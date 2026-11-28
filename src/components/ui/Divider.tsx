@@ -7,22 +7,21 @@ interface DividerProps {
 
 export const Divider: React.FC<DividerProps> = ({
   className = "",
-  variant = "ornamental",
+  variant = "gold",
 }) => {
   if (variant === "gold") {
-    return <hr className={`border-t border-gold/40 my-8 ${className}`} />;
+    return <hr className={`border-t border-[#9B8B6E]/25 my-8 ${className}`} />;
   }
 
-  // Ornamental floral/diamond delicate stationery divider
   return (
     <div
-      className={`flex items-center justify-center space-x-4 my-8 text-gold/70 ${className}`}
+      className={`flex items-center justify-center gap-3 my-6 text-[#9B8B6E]/60 ${className}`}
       role="separator"
       aria-orientation="horizontal"
     >
-      <div className="w-12 sm:w-20 h-[1px] bg-gradient-to-r from-transparent to-gold/50" />
-      <span className="text-xs tracking-widest text-gold select-none">✦</span>
-      <div className="w-12 sm:w-20 h-[1px] bg-gradient-to-l from-transparent to-gold/50" />
+      <div className="w-10 sm:w-16 h-px bg-[#9B8B6E]/30" />
+      <span className="w-1 h-1 rotate-45 bg-[#9B8B6E]/60" />
+      <div className="w-10 sm:w-16 h-px bg-[#9B8B6E]/30" />
     </div>
   );
 };

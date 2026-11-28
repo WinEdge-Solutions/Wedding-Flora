@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCms } from "@/components/cms/CmsProvider";
 import type { PageSectionConfig } from "@/lib/cms/types";
-import { Clock, Palette, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export const SacredCeremoniesSection: React.FC<{ section?: PageSectionConfig }> = ({
   section,
@@ -24,102 +24,79 @@ export const SacredCeremoniesSection: React.FC<{ section?: PageSectionConfig }> 
 
   return (
     <div className="space-y-12 sm:space-y-16">
-      {/* ── Section Header ── */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
-        <p className="font-sans text-[11px] uppercase tracking-[0.3em] text-[#D4AF37] font-semibold flex items-center justify-center gap-2">
-          <span className="opacity-60">—</span>
-          <span>{c?.eyebrow || "Sacred Traditions & Celebrations"}</span>
-          <span className="opacity-60">—</span>
+        <p className="font-sans text-[10.5px] uppercase tracking-[0.28em] text-[#6E5F46] font-medium">
+          {c?.eyebrow || "Cultural & Vedic Curation"}
         </p>
-        <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#1A1209] tracking-tight leading-tight">
+        <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-normal text-[#1C1C1E] leading-tight">
           {c?.title || "Sacred Ceremonies We Curate"}
         </h2>
-        <p className="font-sans text-sm sm:text-base text-[#5C5147] font-normal leading-[1.75]">
+        <p className="font-sans text-sm sm:text-base text-[#686157] leading-[1.75]">
           {c?.subtitle ||
-            "Each ceremony in an Indian wedding carries centuries of spiritual blessings and emotional depth. We design and coordinate every ceremony with reverence, authenticity, and palatial elegance."}
+            "Each ceremony holds generations of sentiment. We stage and orchestrate every gathering with authenticity, poise, and spatial harmony."}
         </p>
       </div>
 
-      {/* ── Ceremonies Grid ── */}
-      <div className={`grid ${gridColsClass} gap-6 sm:gap-8`}>
-        {sacredRitualsList.map((ritual, idx) => {
-          return (
-            <div
-              key={ritual.id}
-              className="group flex flex-col justify-between bg-white border border-gold/25 hover:border-gold/70 rounded-[3px] overflow-hidden shadow-[0_8px_30px_rgba(26,18,9,0.06)] transition-all duration-300 hover:shadow-[0_16px_45px_rgba(212,175,55,0.2)] hover:-translate-y-1"
-            >
-              <div>
-                {/* Visual Image */}
-                <div className="relative aspect-[16/11] overflow-hidden bg-white/5">
-                  <Image
-                    src={ritual.image}
-                    alt={`${ritual.title} - Indian Wedding Ceremony`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
-
-                  {/* Ritual Number Pill */}
-                  <div className="absolute top-3 left-3">
-                    <span className="px-2.5 py-1 rounded-[2px] text-[10px] font-semibold uppercase tracking-wider bg-black/80 backdrop-blur-md text-gold border border-gold/30">
-                      Ceremony 0{idx + 1}
-                    </span>
-                  </div>
-
-                  {/* Hindi Subtitle */}
-                  <div className="absolute bottom-3 left-3 right-3 text-xs text-gold font-serif tracking-wider font-semibold">
-                    {ritual.hindiTitle}
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="p-5 space-y-3.5">
-                  <h3 className="font-serif text-xl font-bold text-[#1A1209] group-hover:text-gold transition-colors leading-snug">
-                    {ritual.title}
-                  </h3>
-
-                  <p className="text-xs text-gold/90 font-medium italic">
-                    &ldquo;{ritual.significance}&rdquo;
-                  </p>
-
-                  <p className="text-xs text-[#5C5147] line-clamp-3 leading-relaxed">
-                    {ritual.description}
-                  </p>
-
-                  {/* Decor Vibe & Duration */}
-                  <div className="space-y-2 pt-2 border-t border-gold/15 text-[11px]">
-                    <div className="flex items-start gap-2 text-[#5C5147]">
-                      <Palette className="w-3.5 h-3.5 text-gold shrink-0 mt-0.5" />
-                      <span className="line-clamp-2">
-                        <strong className="text-[#1A1209]">Atmosphere:</strong> {ritual.decorVibe}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-2 text-[#5C5147]">
-                      <Clock className="w-3.5 h-3.5 text-gold shrink-0" />
-                      <span>
-                        <strong className="text-[#1A1209]">Typical Timing:</strong> {ritual.duration}
-                      </span>
-                    </div>
-                  </div>
-                </div>
+      <div className={`grid ${gridColsClass} gap-x-8 gap-y-12`}>
+        {sacredRitualsList.map((ritual, idx) => (
+          <div
+            key={ritual.id}
+            className="group flex flex-col justify-between space-y-5 border-t border-[#9B8B6E]/25 pt-5"
+          >
+            <div className="space-y-4">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[2px] bg-[#EDE8DF]">
+                <Image
+                  src={ritual.image}
+                  alt={`${ritual.title} - Indian Wedding Ceremony`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  loading="lazy"
+                />
               </div>
 
-              {/* Action Button */}
-              <div className="p-5 pt-0 border-t border-gold/15 mt-4">
-                <Link
-                  href={`/contact?package=custom-bespoke&ritual=${ritual.id}`}
-                  className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-[2px] bg-[#FAF7F2] hover:bg-gold hover:text-black text-[#1A1209] text-xs uppercase tracking-wider font-bold transition-all border border-gold/30 hover:border-gold shadow-sm"
-                >
-                  <span>Curate This Ceremony</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-[#6E5F46] font-medium">
+                  <span>Ceremony 0{idx + 1}</span>
+                  <span className="font-serif italic text-xs normal-case tracking-normal text-[#686157]">
+                    {ritual.hindiTitle}
+                  </span>
+                </div>
+
+                <h3 className="font-serif text-2xl font-normal text-[#1C1C1E] group-hover:text-[#6E5F46] transition-colors leading-snug">
+                  {ritual.title}
+                </h3>
+
+                <p className="text-xs font-serif italic text-[#6E5F46]">
+                  &ldquo;{ritual.significance}&rdquo;
+                </p>
+
+                <p className="text-xs sm:text-sm text-[#686157] line-clamp-3 leading-relaxed">
+                  {ritual.description}
+                </p>
+
+                <div className="space-y-1 pt-2 border-t border-[#9B8B6E]/15 text-xs text-[#686157]">
+                  <p className="line-clamp-1">
+                    <span className="text-[#1C1C1E] font-medium">Mood:</span> {ritual.decorVibe}
+                  </p>
+                  <p>
+                    <span className="text-[#1C1C1E] font-medium">Duration:</span> {ritual.duration}
+                  </p>
+                </div>
               </div>
             </div>
-          );
-        })}
+
+            <div>
+              <Link
+                href={`/contact?package=custom-bespoke&ritual=${ritual.id}`}
+                className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] font-medium text-[#1C1C1E] hover:text-[#6E5F46] transition-colors"
+              >
+                <span>Curate This Gathering</span>
+                <ArrowRight size={13} />
+              </Link>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );

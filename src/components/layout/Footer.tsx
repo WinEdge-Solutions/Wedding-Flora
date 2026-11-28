@@ -14,16 +14,13 @@ export const Footer: React.FC = () => {
   const visibleNavItems = cms.site.navbar.items.filter((i) => i.visible !== false);
 
   return (
-    <footer
-      className="text-[#FAF7F2] border-t border-gold/20 pt-20 sm:pt-24 pb-14 mt-auto"
-      style={{ backgroundColor: "var(--wf-ink, #1A1209)" }}
-    >
+    <footer className="atelier-gradient-charcoal text-[#F5F0E8] border-t border-[#9B8B6E]/20 pt-20 sm:pt-24 pb-12 mt-auto">
       <Container>
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12">
           {/* Brand & Monogram Column */}
-          <div className="md:col-span-5 flex flex-col space-y-4">
-            <Link href="/" className="inline-flex items-center gap-3.5 group">
-              <div className="relative w-12 h-12 shrink-0 transition-transform duration-500 group-hover:scale-105">
+          <div className="md:col-span-5 flex flex-col space-y-5">
+            <Link href="/" className="inline-flex items-center gap-3.5 group w-fit">
+              <div className="relative w-11 h-11 shrink-0 transition-opacity duration-300 group-hover:opacity-80">
                 <Image
                   src={cms.site.logoEmblemUrl || "/images/logo-emblem.png"}
                   alt={`${cms.site.name} Logo`}
@@ -32,24 +29,24 @@ export const Footer: React.FC = () => {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-serif text-2xl sm:text-3xl font-semibold tracking-wide text-[#FAF7F2] block group-hover:text-gold-gradient transition-colors">
+                <span className="font-serif text-2xl sm:text-3xl font-normal tracking-wide text-[#F5F0E8] block group-hover:text-[#B5A48B] transition-colors">
                   {cms.site.name}
                 </span>
-                <span className="text-[10px] uppercase tracking-[0.25em] text-[#D4AF37] font-bold">
+                <span className="text-[10px] uppercase tracking-[0.25em] text-[#B5A48B] font-medium">
                   {cms.site.footer.brandSubtitle}
                 </span>
               </div>
             </Link>
-            <p className="text-[#FAF7F2]/75 text-sm font-medium max-w-sm leading-relaxed">
+            <p className="text-[#F5F0E8]/70 text-sm font-light max-w-sm leading-relaxed">
               {cms.site.footer.brandDescription}
             </p>
             {cms.site.footer.showSocialLinks && (
-              <div className="flex items-center space-x-4 pt-2">
+              <div className="flex items-center space-x-3 pt-1">
                 <a
                   href={cms.site.contact.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-[2px] border border-white/20 flex items-center justify-center text-[#FAF7F2] hover:text-gold hover:border-gold transition-colors duration-200"
+                  className="w-10 h-10 rounded-[2px] border border-[#F5F0E8]/20 flex items-center justify-center text-[#F5F0E8]/80 hover:text-[#B5A48B] hover:border-[#B5A48B] transition-colors duration-200"
                   aria-label="Instagram"
                 >
                   <svg
@@ -63,7 +60,7 @@ export const Footer: React.FC = () => {
                 </a>
                 <a
                   href={`mailto:${cms.site.contact.email}`}
-                  className="w-10 h-10 rounded-[2px] border border-white/20 flex items-center justify-center text-[#FAF7F2] hover:text-gold hover:border-gold transition-colors duration-200"
+                  className="w-10 h-10 rounded-[2px] border border-[#F5F0E8]/20 flex items-center justify-center text-[#F5F0E8]/80 hover:text-[#B5A48B] hover:border-[#B5A48B] transition-colors duration-200"
                   aria-label="Email Us"
                 >
                   <Mail size={16} />
@@ -75,22 +72,22 @@ export const Footer: React.FC = () => {
           {/* Quick Links Column */}
           {cms.site.footer.showQuickLinks && (
             <div className="md:col-span-3">
-              <h4 className="text-[11px] uppercase tracking-[0.25em] text-gold font-semibold mb-4">
-                Navigation
+              <h4 className="text-[10.5px] uppercase tracking-[0.26em] text-[#B5A48B] font-medium mb-4">
+                Index
               </h4>
-              <ul className="space-y-2.5 text-sm font-medium text-[#FAF7F2]/70">
+              <ul className="space-y-2.5 text-sm font-light text-[#F5F0E8]/75">
                 {visibleNavItems.map((item) => (
                   <li key={item.label}>
                     <Link
                       href={item.href}
-                      className="hover:text-gold transition-colors duration-200"
+                      className="hover:text-[#B5A48B] transition-colors duration-200"
                     >
                       {item.label}
                     </Link>
                   </li>
                 ))}
                 <li>
-                  <Link href="/contact" className="hover:text-gold transition-colors duration-200">
+                  <Link href="/contact" className="hover:text-[#B5A48B] transition-colors duration-200">
                     Contact
                   </Link>
                 </li>
@@ -100,36 +97,36 @@ export const Footer: React.FC = () => {
 
           {/* Contact Details Column */}
           <div className={cms.site.footer.showQuickLinks ? "md:col-span-4" : "md:col-span-7"}>
-            <h4 className="text-[11px] uppercase tracking-[0.25em] text-gold font-semibold mb-4">
-              Get in Touch
+            <h4 className="text-[10.5px] uppercase tracking-[0.26em] text-[#B5A48B] font-medium mb-4">
+              Atelier Concierge
             </h4>
-            <div className="space-y-3 text-sm font-medium text-[#FAF7F2]/70">
+            <div className="space-y-3.5 text-sm font-light text-[#F5F0E8]/75">
               <div className="flex items-start space-x-3">
-                <MapPin size={16} className="text-gold mt-1 shrink-0" />
+                <MapPin size={15} className="text-[#B5A48B] mt-1 shrink-0" />
                 <a
                   href={cms.site.contact.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-gold transition-colors"
+                  className="hover:text-[#B5A48B] transition-colors"
                   title="Open office location in Google Maps"
                 >
                   <span>{cms.site.contact.address}</span>
                 </a>
               </div>
               <div className="flex items-center space-x-3">
-                <Phone size={16} className="text-gold shrink-0" />
+                <Phone size={15} className="text-[#B5A48B] shrink-0" />
                 <a
                   href={`tel:${cms.site.contact.phone.replace(/[^0-9+]/g, "")}`}
-                  className="hover:text-gold transition-colors"
+                  className="hover:text-[#B5A48B] transition-colors"
                 >
                   {cms.site.contact.phone}
                 </a>
               </div>
               <div className="flex items-center space-x-3">
-                <Mail size={16} className="text-gold shrink-0" />
+                <Mail size={15} className="text-[#B5A48B] shrink-0" />
                 <a
                   href={`mailto:${cms.site.contact.email}`}
-                  className="hover:text-gold transition-colors"
+                  className="hover:text-[#B5A48B] transition-colors"
                 >
                   {cms.site.contact.email}
                 </a>
@@ -138,13 +135,13 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <Divider variant="gold" className="my-6 opacity-20" />
+        <Divider variant="gold" className="my-6 border-[#F5F0E8]/10" />
 
-        <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-[#FAF7F2]/50 font-normal pt-2 gap-4">
+        <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-[#F5F0E8]/55 font-light pt-2 gap-4">
           <p>
             © {currentYear} {cms.site.footer.copyrightText}
           </p>
-          <p className="tracking-widest uppercase text-[10px] text-[#FAF7F2]/40">
+          <p className="tracking-[0.22em] uppercase text-[10px] text-[#B5A48B]/75">
             {cms.site.footer.citiesLabel}
           </p>
         </div>

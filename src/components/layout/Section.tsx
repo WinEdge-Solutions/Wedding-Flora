@@ -7,6 +7,13 @@ interface SectionProps extends React.HTMLAttributes<HTMLElement> {
   variant?: SectionBgVariant;
 }
 
+const variantClasses: Record<SectionBgVariant, string> = {
+  ivory: "atelier-gradient-parchment text-[#1C1C1E]",
+  stationery: "atelier-gradient-stationery text-[#1C1C1E]",
+  cream: "atelier-gradient-linen text-[#1C1C1E] border-y border-[#9B8B6E]/15",
+  charcoal: "atelier-gradient-charcoal text-[#F5F0E8] border-y border-[#9B8B6E]/20",
+};
+
 export const Section: React.FC<SectionProps> = ({
   children,
   className = "",
@@ -14,36 +21,10 @@ export const Section: React.FC<SectionProps> = ({
   style,
   ...props
 }) => {
-  const variantStyles: Record<SectionBgVariant, React.CSSProperties> = {
-    ivory: {
-      backgroundColor: "var(--wf-paper, #FDFAF5)",
-      color: "var(--wf-ink, #1A1209)",
-    },
-    stationery: {
-      backgroundColor: "var(--wf-stationery, #FAF7F2)",
-      color: "var(--wf-ink, #1A1209)",
-    },
-    cream: {
-      backgroundColor: "var(--wf-cream, #F7F3EC)",
-      color: "var(--wf-ink, #1A1209)",
-    },
-    charcoal: {
-      backgroundColor: "var(--wf-ink, #1A1209)",
-      color: "var(--wf-stationery, #FAF7F2)",
-    },
-  };
-
-  const borderClass =
-    variant === "cream"
-      ? "border-y border-[#D4AF37]/10"
-      : variant === "charcoal"
-        ? "border-y border-gold/20"
-        : "";
-
   return (
     <section
-      className={`w-full relative py-12 sm:py-[var(--wf-section-py,5rem)] ${borderClass} ${className}`}
-      style={{ ...variantStyles[variant], ...style }}
+      className={`w-full relative py-14 sm:py-20 lg:py-[var(--wf-section-py,5.5rem)] ${variantClasses[variant]} ${className}`}
+      style={style}
       {...props}
     >
       {children}

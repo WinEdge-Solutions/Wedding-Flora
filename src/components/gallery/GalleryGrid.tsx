@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { GalleryItem } from "@/lib/content/gallery";
 import { useCms } from "@/components/cms/CmsProvider";
-import { Sparkles, MapPin, Play, X, ArrowRight, Eye, Calendar, Camera, Video } from "lucide-react";
+import { Play, X, ArrowRight, Camera, Video } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface GalleryGridProps {
@@ -14,88 +14,90 @@ interface GalleryGridProps {
   columns?: 2 | 3 | 4;
 }
 
+const MASONRY_ASPECTS = [
+  "aspect-[4/5]",
+  "aspect-[4/3]",
+  "aspect-[3/4]",
+  "aspect-[16/10]",
+] as const;
+
 export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) => {
   const cms = useCms();
   const galleryItems = cms.collections.gallery;
   const searchParams = useSearchParams();
-  const typeParam = searchParams.get("type"); // "photos" | "videos" | null
+  const typeParam = searchParams.get("type");
 
-  // User tab override (if on general gallery page)
   const [selectedMode, setSelectedMode] = useState<"all" | "photos" | "videos" | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>("ALL");
   const [activeItem, setActiveItem] = useState<GalleryItem | null>(null);
 
-  // Derived effective mode without useEffect
   const currentMode: "all" | "photos" | "videos" =
     mode ||
     selectedMode ||
     (typeParam === "photos" ? "photos" : typeParam === "videos" ? "videos" : "all");
 
-  // Counts
   const photoCount = useMemo(() => galleryItems.filter((i) => !i.videoUrl).length, [galleryItems]);
   const videoCount = useMemo(() => galleryItems.filter((i) => Boolean(i.videoUrl)).length, [galleryItems]);
 
-  // Filter items by media mode
   const modeFilteredItems = useMemo(() => {
-    if (currentMode === "photos") {
-      return galleryItems.filter((item) => !item.videoUrl);
-    }
-    if (currentMode === "videos") {
-      return galleryItems.filter((item) => Boolean(item.videoUrl));
-    }
+    if (currentMode === "photos") return galleryItems.filter((item) => !item.videoUrl);
+    if (currentMode === "videos") return galleryItems.filter((item) => Boolean(item.videoUrl));
     return galleryItems;
   }, [currentMode, galleryItems]);
 
-  // Dynamic category options based on mode
   const categories = useMemo(() => {
-    if (currentMode === "videos") {
-      return [{ id: "ALL", label: "All 4K Reels" }];
-    }
+    if (currentMode === "videos") return [{ id: "ALL", label: "All Films" }];
     if (currentMode === "photos") {
       return [
-        { id: "ALL", label: "All Photos" },
-        { id: "MANDAP & DECOR", label: "Mandap & Sacred Decor" },
-        { id: "SANGEET", label: "Sangeet Spectaculars" },
+        { id: "ALL", label: "All Photographs" },
+        { id: "MANDAP & DECOR", label: "Mandap & Decor" },
+        { id: "SANGEET", label: "Sangeet" },
         { id: "MEHENDI & HALDI", label: "Mehendi & Haldi" },
-        { id: "ROYAL BARAAT", label: "Royal Baraat" },
-        { id: "RECEPTION", label: "Grand Reception" },
+        { id: "ROYAL BARAAT", label: "Baraat" },
+        { id: "RECEPTION", label: "Reception" },
       ];
     }
     return [
       { id: "ALL", label: "All Works" },
-      { id: "MANDAP & DECOR", label: "Mandap & Sacred Decor" },
-      { id: "SANGEET", label: "Sangeet Spectaculars" },
+      { id: "MANDAP & DECOR", label: "Mandap & Decor" },
+      { id: "SANGEET", label: "Sangeet" },
       { id: "MEHENDI & HALDI", label: "Mehendi & Haldi" },
-      { id: "ROYAL BARAAT", label: "Royal Baraat" },
-      { id: "RECEPTION", label: "Grand Reception" },
-      { id: "CINEMATIC REELS", label: "Cinematic Reels" },
+      { id: "ROYAL BARAAT", label: "Baraat" },
+      { id: "RECEPTION", label: "Reception" },
+      { id: "CINEMATIC REELS", label: "Films" },
     ];
   }, [currentMode]);
 
-  // Final filtered items
   const finalItems = useMemo(() => {
     if (activeCategory === "ALL") return modeFilteredItems;
     return modeFilteredItems.filter((item) => item.category === activeCategory);
   }, [modeFilteredItems, activeCategory]);
 
+  const masonryColsClass =
+    columns === 4
+      ? "columns-1 sm:columns-2 lg:columns-4"
+      : columns === 2
+        ? "columns-1 sm:columns-2"
+        : "columns-1 sm:columns-2 lg:columns-3";
+
   return (
-    <div className="space-y-8 sm:space-y-12">
-      {/* ── Mode Switcher Tabs (Only shown when not restricted by page prop) ── */}
+    <div className="space-y-10 sm:space-y-14">
+      {/* Mode Switcher Bar */}
       {!mode && (
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 p-1.5 max-w-xl mx-auto rounded-full bg-white border border-gold/30 shadow-sm">
+        <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10 border-b border-[#9B8B6E]/20 pb-4">
           <button
             type="button"
             onClick={() => {
               setSelectedMode("all");
               setActiveCategory("ALL");
             }}
-            className={`px-4 sm:px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
+            className={`pb-2 text-xs uppercase tracking-[0.22em] font-medium border-b transition-colors ${
               currentMode === "all"
-                ? "bg-gold text-midnight shadow-[0_0_15px_rgba(212,175,55,0.4)]"
-                : "text-[#5C5147] hover:text-[#1A1209] hover:bg-gold/10"
+                ? "border-[#1C1C1E] text-[#1C1C1E]"
+                : "border-transparent text-[#686157] hover:text-[#1C1C1E]"
             }`}
           >
-            All Archives ({galleryItems.length})
+            All Works ({galleryItems.length})
           </button>
 
           <button
@@ -104,14 +106,14 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
               setSelectedMode("photos");
               setActiveCategory("ALL");
             }}
-            className={`px-4 sm:px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 flex items-center gap-1.5 ${
+            className={`pb-2 text-xs uppercase tracking-[0.22em] font-medium border-b transition-colors inline-flex items-center gap-2 ${
               currentMode === "photos"
-                ? "bg-gold text-midnight shadow-[0_0_15px_rgba(212,175,55,0.4)]"
-                : "text-[#5C5147] hover:text-[#1A1209] hover:bg-gold/10"
+                ? "border-[#1C1C1E] text-[#1C1C1E]"
+                : "border-transparent text-[#686157] hover:text-[#1C1C1E]"
             }`}
           >
-            <Camera size={13} />
-            <span>Photo Gallery ({photoCount})</span>
+            <Camera size={13} className="text-[#9B8B6E]" />
+            <span>Photographs ({photoCount})</span>
           </button>
 
           <button
@@ -120,21 +122,21 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
               setSelectedMode("videos");
               setActiveCategory("ALL");
             }}
-            className={`px-4 sm:px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 flex items-center gap-1.5 ${
+            className={`pb-2 text-xs uppercase tracking-[0.22em] font-medium border-b transition-colors inline-flex items-center gap-2 ${
               currentMode === "videos"
-                ? "bg-gold text-midnight shadow-[0_0_15px_rgba(212,175,55,0.4)]"
-                : "text-[#5C5147] hover:text-[#1A1209] hover:bg-gold/10"
+                ? "border-[#1C1C1E] text-[#1C1C1E]"
+                : "border-transparent text-[#686157] hover:text-[#1C1C1E]"
             }`}
           >
-            <Video size={13} />
-            <span>Video Gallery ({videoCount})</span>
+            <Video size={13} className="text-[#9B8B6E]" />
+            <span>Motion Films ({videoCount})</span>
           </button>
         </div>
       )}
 
-      {/* ── Subcategory Filter Pills (Shown for all or photos) ── */}
+      {/* Subcategory Filter Strip */}
       {categories.length > 1 && (
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
           {categories.map((cat) => {
             const count =
               cat.id === "ALL"
@@ -147,150 +149,139 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
             return (
               <button
                 key={cat.id}
+                type="button"
                 onClick={() => setActiveCategory(cat.id)}
-                className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold tracking-wider uppercase transition-all duration-300 flex items-center gap-2 ${
+                className={`px-3 py-1.5 text-[11px] tracking-[0.18em] uppercase transition-colors border-b ${
                   active
-                    ? "bg-gold text-midnight font-extrabold shadow-[0_0_15px_rgba(212,175,55,0.4)]"
-                    : "bg-[#FAF7F2] text-[#5C5147] hover:text-[#1A1209] hover:bg-gold/10 border border-gold/25"
+                    ? "border-[#6E5F46] text-[#1C1C1E] font-medium"
+                    : "border-transparent text-[#686157] hover:text-[#1C1C1E]"
                 }`}
               >
-                <span>{cat.label}</span>
-                <span
-                  className={`px-1.5 py-0.5 rounded-full text-[10px] ${
-                    active ? "bg-midnight/20 text-midnight" : "bg-white/10 text-gold"
-                  }`}
-                >
-                  {count}
-                </span>
+                {cat.label} <span className="text-[#9B8B6E] ml-0.5">({count})</span>
               </button>
             );
           })}
         </div>
       )}
 
-      {/* ── Gallery Grid ── */}
-      <motion.div
-        layout
-        className={`grid grid-cols-1 sm:grid-cols-2 ${
-          columns === 4
-            ? "lg:grid-cols-4"
-            : columns === 2
-              ? "lg:grid-cols-2"
-              : "lg:grid-cols-3"
-        } gap-6 sm:gap-8`}
-      >
-        <AnimatePresence>
-          {finalItems.map((item) => {
+      {/* Cinematic Stacked Widescreen for Videos OR Clean Editorial Masonry for Photos/All */}
+      {currentMode === "videos" ? (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-12">
+          {finalItems.map((item) => (
+            <motion.article
+              key={item.id}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              onClick={() => setActiveItem(item)}
+              className="group cursor-pointer space-y-4"
+            >
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[2px] bg-[#1C1C1E]">
+                <Image
+                  src={item.imageUrl}
+                  alt={item.alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-[#1C1C1E]/25 group-hover:bg-[#1C1C1E]/40 transition-colors flex items-center justify-center">
+                  <div className="w-14 h-14 rounded-full border border-[#F5F0E8]/80 backdrop-blur-sm flex items-center justify-center text-[#F5F0E8] group-hover:scale-110 transition-transform duration-300">
+                    <Play size={18} className="fill-current ml-0.5" />
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-baseline justify-between gap-4">
+                <div>
+                  <p className="text-[10px] uppercase tracking-[0.24em] text-[#6E5F46] font-medium">
+                    {item.category} · {item.year}
+                  </p>
+                  <h3 className="font-serif text-2xl font-normal text-[#1C1C1E] group-hover:text-[#6E5F46] transition-colors">
+                    {item.title}
+                  </h3>
+                </div>
+                <span className="text-xs text-[#686157] shrink-0">{item.location}</span>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      ) : (
+        <div className={`${masonryColsClass} gap-5 sm:gap-7 space-y-6 sm:space-y-8`}>
+          {finalItems.map((item, idx) => {
             const isVideo = Boolean(item.videoUrl);
+            const aspectClass = MASONRY_ASPECTS[idx % MASONRY_ASPECTS.length];
 
             return (
-              <motion.div
-                layout
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.3 }}
+              <motion.article
                 key={item.id}
-                className="group relative rounded-[3px] overflow-hidden bg-white border border-gold/25 hover:border-gold/70 shadow-[0_8px_30px_rgba(26,18,9,0.06)] transition-all duration-500 hover:shadow-[0_16px_45px_rgba(212,175,55,0.2)] hover:-translate-y-1.5 cursor-pointer flex flex-col justify-between"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35 }}
                 onClick={() => setActiveItem(item)}
+                className="break-inside-avoid group cursor-pointer space-y-3"
               >
-                {/* Media Container */}
-                <div className="relative aspect-[16/11] w-full overflow-hidden bg-white/5">
+                <div
+                  className={`relative ${aspectClass} w-full overflow-hidden rounded-[2px] bg-[#EDE8DF]`}
+                >
                   <Image
                     src={item.imageUrl}
                     alt={item.alt}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 group-hover:opacity-60 transition-opacity" />
 
-                  {/* Category Pill */}
-                  <div className="absolute top-3 left-3">
-                    <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-midnight/90 backdrop-blur-md text-gold border border-gold/30 flex items-center gap-1.5">
-                      {isVideo ? <Video size={10} /> : <Camera size={10} />}
-                      <span>{item.category}</span>
-                    </span>
-                  </div>
-
-                  {/* Play Icon / View Icon */}
-                  <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 backdrop-blur-md border border-white/25 flex items-center justify-center text-white group-hover:text-gold group-hover:scale-110 transition-all">
-                    {isVideo ? <Play size={14} className="fill-current ml-0.5" /> : <Eye size={14} />}
-                  </div>
-
-                  {/* Location strip */}
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-white font-medium">
-                    <div className="flex items-center gap-1.5 font-medium">
-                      <MapPin className="w-3.5 h-3.5 text-gold shrink-0" />
-                      <span className="truncate">{item.location}</span>
+                  {isVideo && (
+                    <div className="absolute inset-0 bg-[#1C1C1E]/20 group-hover:bg-[#1C1C1E]/35 transition-colors flex items-center justify-center">
+                      <div className="w-12 h-12 rounded-full border border-[#F5F0E8]/80 backdrop-blur-sm flex items-center justify-center text-[#F5F0E8] group-hover:scale-110 transition-transform">
+                        <Play size={16} className="fill-current ml-0.5" />
+                      </div>
                     </div>
-                  </div>
-                </div>
-
-                {/* Content info */}
-                <div className="p-5 space-y-2">
-                  <div className="flex items-center justify-between text-[11px] text-[#5C5147]">
-                    <span className="font-bold text-gold uppercase tracking-wider">
-                      ✦ {isVideo ? "4K Cinematic Film" : "Royal Celebration"}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Calendar size={11} className="text-gold" />
-                      <span>{item.year}</span>
-                    </span>
-                  </div>
-
-                  <h3 className="font-serif text-lg sm:text-xl font-bold text-[#1A1209] group-hover:text-gold transition-colors leading-snug">
-                    {item.title}
-                  </h3>
-
-                  {item.caption && (
-                    <p className="text-xs text-[#5C5147] line-clamp-2 leading-relaxed">
-                      {item.caption}
-                    </p>
                   )}
                 </div>
 
-                {/* View Details Prompt */}
-                <div className="px-5 pb-5 pt-0">
-                  <div className="w-full inline-flex items-center justify-between text-xs text-gold font-bold uppercase tracking-wider group-hover:text-white transition-colors pt-2 border-t border-gold/15">
-                    <span>{isVideo ? "Watch Cinematic Reel" : "Expand High-Res Photo"}</span>
-                    <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+                {/* Understated Print-Style Metadata Below Image */}
+                <div className="space-y-0.5">
+                  <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-[#6E5F46] font-medium">
+                    <span>{item.category}</span>
+                    <span className="text-[#686157]">{item.year}</span>
                   </div>
+                  <h3 className="font-serif text-lg sm:text-xl font-normal text-[#1C1C1E] group-hover:text-[#6E5F46] transition-colors leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-[#686157]">{item.location}</p>
                 </div>
-              </motion.div>
+              </motion.article>
             );
           })}
-        </AnimatePresence>
-      </motion.div>
+        </div>
+      )}
 
-      {/* ── Modal Lightbox ── */}
+      {/* Quiet Charcoal Lightbox Modal */}
       <AnimatePresence>
         {activeItem && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/90 backdrop-blur-xl"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-[#1C1C1E]/92 backdrop-blur-md"
             onClick={() => setActiveItem(null)}
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
+              exit={{ opacity: 0, scale: 0.98 }}
               transition={{ duration: 0.25 }}
-              className="relative max-w-4xl w-full bg-[#090614] border border-gold/40 rounded-[3px] overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.8)]"
+              className="relative max-w-5xl w-full bg-[#1C1C1E] border border-[#9B8B6E]/30 rounded-[2px] overflow-hidden shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Close Button */}
               <button
                 type="button"
                 onClick={() => setActiveItem(null)}
-                className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/80 hover:bg-gold text-white hover:text-gold border border-white/20 flex items-center justify-center transition-colors shadow-lg"
+                className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-[#1C1C1E]/80 hover:bg-[#F5F0E8] text-[#F5F0E8] hover:text-[#1C1C1E] border border-[#F5F0E8]/20 flex items-center justify-center transition-colors"
                 aria-label="Close modal"
               >
                 <X size={18} />
               </button>
 
-              {/* Media Player / Full Photo */}
-              <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[60vh] bg-black">
+              <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[68vh] bg-black">
                 {activeItem.videoUrl ? (
                   <video
                     src={activeItem.videoUrl}
@@ -312,39 +303,28 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
                 )}
               </div>
 
-              {/* Modal Body */}
-              <div className="p-6 sm:p-8 space-y-4 bg-gradient-to-b from-[#090614] to-[#04020a]">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
-                  <div className="space-y-1">
-                    <span className="text-[10px] uppercase tracking-[0.25em] text-[#D4AF37] font-bold block">
-                      {activeItem.category} • {activeItem.year}
-                    </span>
-                    <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#FAF7F2]">
-                      {activeItem.title}
-                    </h3>
-                  </div>
-
-                  <Link
-                    href={`/contact?inspiration=${encodeURIComponent(activeItem.title)}`}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[2px] bg-gold hover:bg-[#b8972e] text-midnight font-sans text-xs uppercase tracking-wider font-extrabold transition-all shadow-md"
-                  >
-                    <span>Plan Wedding Like This</span>
-                    <Sparkles size={13} />
-                  </Link>
+              <div className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-[#F5F0E8]/10">
+                <div className="space-y-1.5 max-w-xl">
+                  <span className="text-[10px] uppercase tracking-[0.26em] text-[#B5A48B] font-medium block">
+                    {activeItem.category} · {activeItem.location} · {activeItem.year}
+                  </span>
+                  <h3 className="font-serif text-2xl sm:text-3xl font-normal text-[#F5F0E8]">
+                    {activeItem.title}
+                  </h3>
+                  {activeItem.caption && (
+                    <p className="text-sm text-[#F5F0E8]/75 font-light leading-relaxed">
+                      {activeItem.caption}
+                    </p>
+                  )}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-4 text-xs text-[#FAF7F2]/80">
-                  <div className="flex items-center gap-1.5">
-                    <MapPin size={14} className="text-gold" />
-                    <span>{activeItem.location}</span>
-                  </div>
-                </div>
-
-                {activeItem.caption && (
-                  <p className="text-sm text-[#FAF7F2]/90 leading-relaxed font-medium">
-                    {activeItem.caption}
-                  </p>
-                )}
+                <Link
+                  href={`/contact?inspiration=${encodeURIComponent(activeItem.title)}`}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-[2px] border border-[#F5F0E8]/40 hover:bg-[#F5F0E8] text-[#F5F0E8] hover:text-[#1C1C1E] font-sans text-[11px] uppercase tracking-[0.2em] font-medium transition-colors shrink-0"
+                >
+                  <span>Enquire About This Vision</span>
+                  <ArrowRight size={13} />
+                </Link>
               </div>
             </motion.div>
           </div>

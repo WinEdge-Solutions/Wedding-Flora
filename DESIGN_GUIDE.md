@@ -1,77 +1,64 @@
-# Design Guide
+# Design Guide — Quiet Atelier
 
-**Aesthetic:** classic, romantic, timeless. Think printed wedding stationery: generous white space, fine lines, elegant serif type, soft natural photography.
+**Aesthetic:** Quiet luxury, old-money minimalism, editorial magazine poise. Inspired by boutique heritage estates, print monographs, and top Indian design ateliers. Photos and wedding films are the hero; chrome, borders, and surface colors whisper underneath.
 
-## Colour palette
+## Colour Palette
 
-The color theme directly revolves around the official **Wedding Flora crest & logo** palette (`/public/images/logo.png` and `logo-emblem.png`):
+Old-money restrained palette derived from warm parchment stationery, burnished bronze hardware, botanical olive foliage, and dramatic estate charcoal contrast.
 
-| Role | Name | Hex | Origin / Purpose |
+| Role | Token | Hex | Purpose |
 | :--- | :--- | :--- | :--- |
-| Primary Base | Ivory | `#FAF7F2` | Canvas & high-end wedding stationery background |
-| Alt Base | Warm cream | `#F1EBE0` | Alternating section backgrounds & subtle cards |
-| Floral Accent | Blossom Blush | `#F1DCE1` | Exact logo blossom petal hue; soft badges & aurora glow |
-| Rich Floral | Petal Rose | `#E5B8C3` | Deeper floral tint for hover states & romantic accents |
-| Brand Accent | Antique gold | `#AB9178` | Exact logo champagne bronze / antique leaf tone |
-| Highlight Accent| Radiant gold | `#D4AF37` | Luminous metallic gold for CTAs, stars, borders, and shimmer |
-| Botanical Accent| Dusty sage | `#9DB49B` | Natural floral foliage companion |
-| Dark Neutral | Emblem Charcoal| `#5D5956` | Exact logo emblem linework & typography |
-| Light Neutral | Warm grey | `#D7D3CF` | Soft logo-matched hairline borders & dividers |
-| Night Backdrop | Midnight Onyx | `#030308` | Luxury nocturnal atmosphere for palace / royal theme |
+| Primary Canvas | `--wf-paper` (`paper`) | `#F5F0E8` | Warm Parchment main canvas |
+| Stationery Light | `--wf-stationery` (`stationery`) | `#FAF7F2` | Ivory Linen editorial surfaces & modals |
+| Deep Alternate | `--wf-cream` (`cream`) | `#EDE8DF` | Deep Linen alternating bands |
+| Estate Ink / Dark | `--wf-ink` (`charcoal` / `ivory`) | `#1C1C1E` | Confident typography & dramatic dark sections |
+| Primary Neutral | `--wf-emblem` (`emblem`) | `#2C2C2C` | Editorial headings & crisp navigation ink |
+| Secondary Neutral | `--wf-warmgrey` (`warmgrey`) | `#686157` | Stone secondary copy (>= 4.8:1 on parchment) |
+| Primary Accent | `--wf-gold` (`gold`) | `#9B8B6E` | Burnished Bronze hairline borders, eyebrow accents |
+| Brass Highlight | `--wf-antiquegold` (`antiquegold`) | `#B5A48B` | Champagne Bronze highlights on dark charcoal |
+| Soft Blush | `--wf-blush` (`blush`) | `#E8D5CC` | Warm Blush atmospheric washes |
+| Heirloom Nude | `--wf-rose` (`rose`) | `#D4B5A9` | Subtle rose editorial tint |
+| Botanical Olive | `--wf-sage` (`sage`) | `#6B7C5E` | Aged Olive natural foliage accent |
 
-Notes:
-- Gold has low contrast on ivory. Use it for lines, icons, borders, large headings, and buttons with dark ink, **not** small body text.
-- Buttons: gradient gold fill with dark ink, or subtle glass with gold outline and hover glow.
-- Keep colour use restrained: 60% ivory/midnight canvas, 30% structural charcoal/linen, with gold and blossom blush as the 10% focal accents.
+### Responsive Atmospheric Gradients
+
+Subtle CSS gradients blend old-money hues cleanly across sections without harsh lines or shiny metallics:
+- `.atelier-gradient-parchment`: subtle vertical blend from Warm Parchment (`#F5F0E8`) to Ivory Linen (`#FAF7F2`)
+- `.atelier-gradient-linen`: quiet diagonal wash pairing Deep Linen (`#EDE8DF`) with soft hints of Warm Blush (`#E8D5CC`) and Aged Olive (`#6B7C5E`)
+- `.atelier-gradient-charcoal`: rich Estate Charcoal atmospheric depth (`#1C1C1E` to `#222420`) for testimonials, photo walls, and footer
+
+Rule: 70% parchment/charcoal canvas, 20% photography/typography, 10% bronze/olive focal restraint. Avoid bright yellow gold gradients, glowing buttons, and ornamental star symbols (`✦`).
 
 ## Typography
 
-- **Headings:** Cormorant Garamond (weights 400 to 600). Large, airy, slightly increased letter-spacing on small caps labels.
-- **Body:** Lato (weights 300 to 400), 16 to 18px, line height 1.7.
-- Optional script font (e.g. Pinyon Script) only for one or two decorative accents such as a logo or a short tagline.
+- **Display / Editorial Headings (`--font-display` / `--font-serif`):** Cormorant Garamond (weights `300`, `400`, `500`, normal & italic). Generous air around headlines, crisp mixed-italic focal words, subtle tracking (`0.015em`–`0.025em`).
+- **UI & Body (`--font-sans`):** Plus Jakarta Sans (weights `300`, `400`, `500`, `600`), `15px–17px`, line-height `1.75`. Eyebrows use tracked uppercase sans (`0.26em`) in Stone or Burnished Bronze.
 
-| Element | Size (desktop) |
-| :--- | :--- |
-| H1 | 56 to 72px |
-| H2 | 40 to 48px |
-| H3 | 24 to 28px |
-| Body | 16 to 18px |
+| Element | Size (desktop) | Weight |
+| :--- | :--- | :--- |
+| H1 | `48px` to `68px` | `300–400` |
+| H2 | `34px` to `48px` | `400` |
+| H3 | `22px` to `28px` | `500` |
+| Body | `16px` | `400` |
 
-## Layout and spacing
+## Layout and Spacing
 
-- Max content width about 1200px, centred.
-- Very generous vertical spacing between sections (96 to 128px desktop, 64px mobile).
-- Use a 12-column grid. Prefer asymmetry through image and text pairs.
-- Thin 1px gold or warm-grey divider lines and small ornamental dividers instead of heavy boxes or shadows.
-- Corners: square or very slightly rounded (2 to 4px). Avoid pill-shaped or bubbly elements.
+- Max content width: `1360px` container for edge-to-edge editorial tension, generous vertical padding (`80px–112px` desktop, `56px` mobile).
+- Prefer **asymmetry** over uniform card grids: paired `40/60` and `5/7` splits, staggered portrait video reels, CSS masonry photo walls, and touch-friendly Swiper galleries.
+- Replace heavy boxed borders and drop shadows with crisp `1px` hairline dividers (`#9B8B6E` at 20–30% opacity) and whitespace.
+- Corners: subtle architectural radius (`2px`). Avoid loud pill bubbles on filter chips and card badges.
 
-## Imagery
+## Imagery & Video
 
-- Soft, natural-light photography: florals, ceremonies, table settings, candid moments.
-- Consistent warm tone across images. Avoid harsh filters.
-- Full-width hero image with a light overlay for text legibility.
-- Gallery: clean masonry or two-column grid with a gentle lightbox.
-
-## Components
-
-- **Navbar:** simple, centred logo, a few links, a clear "Enquire" button. Sticky with a soft ivory background.
-- **Hero:** big serif headline, short subline, one primary call to action.
-- **Service cards:** image on top, serif title, two lines of text, subtle hover lift.
-- **Testimonials:** large serif quote, couple's names in small caps.
-- **Enquiry form:** minimal underlined inputs, clear labels, friendly success message.
-- **Footer:** contact details, social links, small monogram or logo.
+- Let raw lighting and natural wedding photography breathe cleanly with minimal overlays.
+- Masonry layout on photography archives preserves authentic portrait and landscape aspect ratios.
+- Widescreen cinematic framing for films with understated play controls and distraction-free charcoal lightboxes.
 
 ## Motion
 
-Subtle only: fade-in on scroll, 200 to 400ms hover transitions, smooth anchor scrolling. Respect `prefers-reduced-motion`.
-
-## Tone of voice
-
-Warm, graceful, reassuring and professional. Speak to couples directly ("your day", "your story"). Avoid slang and exclamation marks.
+Subtle and purposeful: Lenis smooth scroll, clean Swiper drag/touch galleries, and restrained Framer Motion fade-ins (`duration: 0.5–0.7s`). No floating particles, animated aurora orbs, magnetic cursor hijacks, or bouncing arrows. Always respect `prefers-reduced-motion`.
 
 ## Accessibility
 
-- Text contrast of at least 4.5:1.
-- Visible keyboard focus styles (gold or sage outline).
-- Alt text on all images, labels on all form fields.
-- Touch targets at least 44px on mobile.
+- Contrast ratio >= 4.5:1 across all light parchment and dark estate charcoal pairings.
+- Keyboard focus outlines (`ring-1 ring-[#9B8B6E]`), semantic `<main>`/`<nav>`/`<section>`, explicit alt attributes, and >= 44px mobile touch targets.

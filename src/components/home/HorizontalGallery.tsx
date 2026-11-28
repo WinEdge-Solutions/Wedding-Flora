@@ -1,100 +1,40 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitTextReveal } from "@/components/ui/SplitTextReveal";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { FreeMode, Navigation, Pagination } from "swiper/modules";
+import type { Swiper as SwiperInstance } from "swiper";
+import "swiper/css";
+import "swiper/css/free-mode";
+import "swiper/css/pagination";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useCms } from "@/components/cms/CmsProvider";
 import type { PageSectionConfig } from "@/lib/cms/types";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-gsap.registerPlugin(ScrollTrigger);
+const frameRatios = ["aspect-[4/5]", "aspect-[4/3]", "aspect-[3/4]"] as const;
 
-/**
- * HorizontalGallery —
- * • Desktop (lg:min-width: 1024px): Pinned GSAP horizontal glide (or configurable grid layout).
- * • Mobile & Tablet (lg:hidden): Dedicated pure CSS/touch carousel with snap-center.
- */
 export function HorizontalGallery({ section }: { section?: PageSectionConfig }) {
   const cms = useCms();
   const c = section?.content;
   const limit = section?.itemLimit ?? 6;
   const panels = cms.collections.gallery.slice(0, limit);
+  const bgVariant = section?.bgVariant ?? "ivory";
+  const isCharcoal = bgVariant === "charcoal";
   const isGridMode =
     section?.layout === "grid-2" ||
     section?.layout === "grid-3" ||
     section?.layout === "grid-4";
 
-  const desktopSectionRef = useRef<HTMLElement>(null);
-  const desktopTrackRef = useRef<HTMLDivElement>(null);
-  const mobileTrackRef = useRef<HTMLDivElement>(null);
+  const swiperRef = useRef<SwiperInstance | null>(null);
+  const [activeIdx, setActiveIdx] = useState(0);
 
-  const [desktopActiveIdx, setDesktopActiveIdx] = useState(0);
-  const [mobileActiveIdx, setMobileActiveIdx] = useState(0);
-
-  /* ── Desktop GSAP Pin & Scrub ────────────────────── */
-  useEffect(() => {
-    if (isGridMode) return;
-    const sectionEl = desktopSectionRef.current;
-    const track = desktopTrackRef.current;
-    if (!sectionEl || !track) return;
-
-    const mm = gsap.matchMedia();
-
-    mm.add("(min-width: 1024px)", () => {
-      const totalWidth = Math.max(0, track.scrollWidth - window.innerWidth);
-      if (totalWidth <= 0) return;
-
-      gsap.to(track, {
-        x: -totalWidth,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionEl,
-          pin: true,
-          scrub: 1,
-          start: "top top",
-          end: () => `+=${totalWidth}`,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const idx = Math.round(self.progress * Math.max(1, panels.length - 1));
-            setDesktopActiveIdx(idx);
-          },
-        },
-      });
-    });
-
-    return () => mm.revert();
-  }, [panels.length, isGridMode]);
-
-  /* ── Mobile Touch Scroll Handlers ───────────────── */
-  const handleMobileScroll = (e: React.UIEvent<HTMLDivElement>) => {
-    const target = e.currentTarget;
-    const scrollLeft = target.scrollLeft;
-    const card = target.firstElementChild as HTMLElement;
-    const cardWidth = card ? card.offsetWidth + 16 : 320;
-    const newIdx = Math.round(scrollLeft / cardWidth);
-    if (newIdx !== mobileActiveIdx && newIdx >= 0 && newIdx < panels.length) {
-      setMobileActiveIdx(newIdx);
-    }
-  };
-
-  const scrollMobileTo = (idx: number) => {
-    setMobileActiveIdx(idx);
-    const track = mobileTrackRef.current;
-    if (!track) return;
-    const card = track.children[idx] as HTMLElement;
-    if (card) {
-      const targetScroll = card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
-      track.scrollTo({ left: targetScroll, behavior: "smooth" });
-    }
-  };
-
-  const eyebrow = c?.eyebrow || "Royal Celebrations";
-  const title = c?.title || "A Legacy of Grand Moments";
-  const mobileHint = c?.subtitle || "Swipe sideways to view all celebrations →";
+  const eyebrow = c?.eyebrow || "Visual Monographs";
+  const title = c?.title || "Frames From Our Seasons";
+  const subtitle = c?.subtitle || "Drag or scroll sideways to browse curated frames →";
 
   if (isGridMode) {
     const cols =
@@ -108,41 +48,38 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
           : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
 
     return (
-      <Section variant={section?.bgVariant ?? "cream"}>
+      <Section variant={bgVariant}>
         <Container>
-          <div className="text-center pb-8 space-y-2">
-            <p className="font-sans text-[11px] uppercase tracking-[0.3em] text-[#D4AF37] font-semibold flex items-center justify-center gap-2">
-              <span className="opacity-60">—</span>
-              <span>{eyebrow}</span>
-              <span className="opacity-60">—</span>
-            </p>
-            <h2 className="font-display text-2xl sm:text-5xl text-[#1A1209] font-semibold tracking-[0.03em]">
-              {title}
-            </h2>
-          </div>
-          <div className={`grid ${gridClass} gap-6`}>
+          <SectionHeading eyebrow={eyebrow} title={title} light={isCharcoal} />
+          <div className={`grid ${gridClass} gap-6 sm:gap-8`}>
             {panels.map((item) => (
-              <div
-                key={item.id}
-                className="relative aspect-[4/5] overflow-hidden rounded-[3px] shadow-[0_8px_30px_rgba(26,18,9,0.08)] group"
-              >
-                <Image
-                  src={item.imageUrl}
-                  alt={item.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 400px"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-5">
-                  <p className="font-sans text-[10px] uppercase tracking-[0.25em] text-gold font-bold mb-1">
-                    {item.category}
+              <div key={item.id} className="group space-y-3">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[2px] bg-[#EDE8DF]">
+                  <Image
+                    src={item.imageUrl}
+                    alt={item.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 400px"
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="space-y-0.5">
+                  <p
+                    className={`font-sans text-[10px] uppercase tracking-[0.24em] font-medium ${
+                      isCharcoal ? "text-[#B5A48B]" : "text-[#6E5F46]"
+                    }`}
+                  >
+                    {item.category} · {item.year}
                   </p>
-                  <h3 className="font-serif text-lg text-[#FAF7F2] font-semibold leading-snug">
+                  <h3
+                    className={`font-serif text-lg font-normal ${
+                      isCharcoal ? "text-[#F5F0E8]" : "text-[#1C1C1E]"
+                    }`}
+                  >
                     {item.title}
                   </h3>
-                  <p className="font-sans text-xs text-[#FAF7F2]/80 mt-1">
-                    {item.location} · {item.year}
+                  <p className={`font-sans text-xs ${isCharcoal ? "text-[#F5F0E8]/65" : "text-[#686157]"}`}>
+                    {item.location}
                   </p>
                 </div>
               </div>
@@ -154,197 +91,117 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
   }
 
   return (
-    <>
-      {/* ══════════════════════════════════════════════════════════════
-          1. DESKTOP VIEWPORT (lg:block min-width: 1024px)
-         ══════════════════════════════════════════════════════════════ */}
-      <section
-        ref={desktopSectionRef}
-        className="hidden lg:block relative w-full overflow-hidden border-y border-gold/20"
-        style={{
-          backgroundColor:
-            section?.bgVariant === "ivory"
-              ? "var(--wf-paper, #FDFAF5)"
-              : section?.bgVariant === "charcoal"
-                ? "var(--wf-ink, #1A1209)"
-                : "var(--wf-cream, #F7F3EC)",
-        }}
-        aria-label="Royal Celebrations Gallery"
-      >
-        <div className="relative z-10 pt-16 pb-6 text-center px-4">
-          <p className="font-sans text-[11px] uppercase tracking-[0.3em] text-[#D4AF37] font-semibold mb-3 flex items-center justify-center gap-2">
-            <span className="opacity-60">—</span>
-            <span>{eyebrow}</span>
-            <span className="opacity-60">—</span>
-          </p>
-          <SplitTextReveal
-            text={title}
-            as="h2"
-            className="font-display text-5xl xl:text-6xl text-[#1A1209] font-semibold tracking-[0.03em]"
-            stagger={0.03}
+    <Section variant={bgVariant} className="overflow-hidden">
+      <Container>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8 sm:mb-12">
+          <SectionHeading
+            align="left"
+            eyebrow={eyebrow}
+            title={title}
+            subtitle={subtitle}
+            light={isCharcoal}
+            className="mb-0 sm:mb-0 lg:mb-0"
           />
-        </div>
 
-        <div
-          ref={desktopTrackRef}
-          className="flex items-center gap-6 px-16 pb-24 overflow-x-visible will-change-transform"
-        >
-          {panels.map((item, i) => (
-            <div
-              key={item.id}
-              className={`gallery-panel relative flex-shrink-0 overflow-hidden rounded-[3px] cursor-pointer shadow-[0_8px_30px_rgba(26,18,9,0.08)] hover:shadow-[0_16px_45px_rgba(212,175,55,0.25)] transition-all duration-300 ${
-                i % 3 === 1
-                  ? "w-[340px] xl:w-[360px] h-[500px]"
-                  : "w-[340px] xl:w-[360px] h-[440px]"
+          {/* Minimal Editorial Carousel Controls */}
+          <div className="flex items-center gap-4 shrink-0">
+            <span
+              className={`text-[11px] uppercase tracking-[0.22em] font-sans font-medium ${
+                isCharcoal ? "text-[#B5A48B]" : "text-[#686157]"
               }`}
             >
-              <Image
-                src={item.imageUrl}
-                alt={item.title}
-                fill
-                sizes="360px"
-                className="object-cover transition-transform duration-700 ease-out hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-6">
-                <p className="font-sans text-[10px] uppercase tracking-[0.25em] text-gold font-bold mb-1">
-                  {item.category}
-                </p>
-                <h3 className="font-serif text-xl text-[#FAF7F2] font-semibold leading-snug">
-                  {item.title}
-                </h3>
-                <p className="font-sans text-xs text-[#FAF7F2]/80 mt-1">
-                  {item.location} · {item.year}
-                </p>
-              </div>
-              <div className="absolute inset-0 border border-gold/0 hover:border-gold/50 transition-all duration-500 rounded-[3px]" />
-              {desktopActiveIdx === i && (
-                <div className="absolute top-4 right-4 w-2 h-2 rounded-full bg-gold animate-pulse" />
-              )}
-            </div>
-          ))}
-        </div>
-
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 z-20">
-          {panels.map((_, i) => (
-            <div
-              key={i}
-              className={`rounded-full transition-all duration-300 ${
-                i === desktopActiveIdx
-                  ? "w-6 h-1.5 bg-gold"
-                  : "w-1.5 h-1.5 bg-[#1A1209]/20"
-              }`}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════════
-          2. MOBILE & TABLET VIEWPORT (lg:hidden)
-         ══════════════════════════════════════════════════════════════ */}
-      <section
-        className="block lg:hidden relative w-full overflow-hidden border-y border-gold/20 py-10"
-        style={{
-          backgroundColor:
-            section?.bgVariant === "ivory"
-              ? "var(--wf-paper, #FDFAF5)"
-              : "var(--wf-cream, #F7F3EC)",
-        }}
-        aria-label="Royal Celebrations Gallery Mobile"
-      >
-        <div className="relative z-10 pb-4 text-center px-4">
-          <p className="font-sans text-[10px] uppercase tracking-[0.25em] text-[#D4AF37] font-semibold mb-2 flex items-center justify-center gap-2">
-            <span className="opacity-60">—</span>
-            <span>{eyebrow}</span>
-            <span className="opacity-60">—</span>
-          </p>
-          <SplitTextReveal
-            text={title}
-            as="h2"
-            className="font-display text-2xl sm:text-3xl text-[#1A1209] font-semibold tracking-[0.03em]"
-            stagger={0.03}
-          />
-          <p className="font-sans text-[10px] text-[#D4AF37] font-semibold uppercase tracking-[0.2em] mt-2">
-            {mobileHint}
-          </p>
-        </div>
-
-        <div
-          ref={mobileTrackRef}
-          onScroll={handleMobileScroll}
-          className="relative flex items-center gap-4 px-4 pb-8 overflow-x-auto snap-x snap-mandatory no-scrollbar touch-pan-x"
-        >
-          {panels.map((item, i) => (
-            <div
-              key={item.id}
-              onClick={() => scrollMobileTo(i)}
-              className="relative flex-shrink-0 w-[82vw] max-w-[320px] h-[340px] sm:h-[380px] overflow-hidden rounded-[3px] snap-center cursor-pointer shadow-[0_8px_30px_rgba(26,18,9,0.08)]"
-            >
-              <Image
-                src={item.imageUrl}
-                alt={item.title}
-                fill
-                sizes="(max-width: 768px) 85vw, 320px"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-5">
-                <p className="font-sans text-[10px] uppercase tracking-[0.25em] text-gold font-bold mb-1">
-                  {item.category}
-                </p>
-                <h3 className="font-serif text-lg text-[#FAF7F2] font-semibold leading-snug">
-                  {item.title}
-                </h3>
-                <p className="font-sans text-xs text-[#FAF7F2]/80 mt-1">
-                  {item.location} · {item.year}
-                </p>
-              </div>
-              <div className="absolute inset-0 border border-gold/20 rounded-[3px] pointer-events-none" />
-              {mobileActiveIdx === i && (
-                <div className="absolute top-3.5 right-3.5 w-2 h-2 rounded-full bg-gold animate-pulse" />
-              )}
-            </div>
-          ))}
-        </div>
-
-        <div className="flex items-center justify-center gap-3 pt-2">
-          <button
-            type="button"
-            onClick={() => scrollMobileTo(Math.max(0, mobileActiveIdx - 1))}
-            disabled={mobileActiveIdx === 0}
-            aria-label="Previous gallery image"
-            className="w-7 h-7 rounded-full bg-white border border-gold/30 disabled:opacity-30 disabled:cursor-not-allowed hover:border-gold text-[#1A1209] flex items-center justify-center shadow-sm transition-all"
-          >
-            <ChevronLeft size={14} />
-          </button>
-
-          <div className="flex items-center gap-1.5">
-            {panels.map((_, i) => (
+              0{activeIdx + 1} / 0{panels.length}
+            </span>
+            <div className="flex items-center gap-2">
               <button
-                key={i}
                 type="button"
-                onClick={() => scrollMobileTo(i)}
-                aria-label={`Jump to panel ${i + 1}`}
-                className={`rounded-full transition-all duration-300 p-0 border-0 ${
-                  i === mobileActiveIdx
-                    ? "w-6 h-1.5 bg-gold"
-                    : "w-1.5 h-1.5 bg-[#1A1209]/20 hover:bg-[#1A1209]/40"
+                onClick={() => swiperRef.current?.slidePrev()}
+                aria-label="Previous gallery frame"
+                className={`w-10 h-10 rounded-[2px] border flex items-center justify-center transition-colors ${
+                  isCharcoal
+                    ? "border-[#F5F0E8]/20 text-[#F5F0E8] hover:border-[#B5A48B] hover:text-[#B5A48B]"
+                    : "border-[#9B8B6E]/35 text-[#1C1C1E] hover:border-[#1C1C1E]"
                 }`}
-              />
-            ))}
+              >
+                <ChevronLeft size={16} />
+              </button>
+              <button
+                type="button"
+                onClick={() => swiperRef.current?.slideNext()}
+                aria-label="Next gallery frame"
+                className={`w-10 h-10 rounded-[2px] border flex items-center justify-center transition-colors ${
+                  isCharcoal
+                    ? "border-[#F5F0E8]/20 text-[#F5F0E8] hover:border-[#B5A48B] hover:text-[#B5A48B]"
+                    : "border-[#9B8B6E]/35 text-[#1C1C1E] hover:border-[#1C1C1E]"
+                }`}
+              >
+                <ChevronRight size={16} />
+              </button>
+            </div>
           </div>
-
-          <button
-            type="button"
-            onClick={() => scrollMobileTo(Math.min(panels.length - 1, mobileActiveIdx + 1))}
-            disabled={mobileActiveIdx === panels.length - 1}
-            aria-label="Next gallery image"
-            className="w-7 h-7 rounded-full bg-white border border-gold/30 disabled:opacity-30 disabled:cursor-not-allowed hover:border-gold text-[#1A1209] flex items-center justify-center shadow-sm transition-all"
-          >
-            <ChevronRight size={14} />
-          </button>
         </div>
-      </section>
-    </>
+      </Container>
+
+      {/* Edge-bleeding Swiper Gallery Strip */}
+      <div className="pl-4 sm:pl-8 lg:pl-[max(2rem,calc((100vw-1360px)/2+2.5rem))]">
+        <Swiper
+          modules={[FreeMode, Navigation, Pagination]}
+          onSwiper={(sw) => {
+            swiperRef.current = sw;
+          }}
+          onSlideChange={(sw) => setActiveIdx(sw.activeIndex)}
+          freeMode={{ enabled: true, sticky: false }}
+          grabCursor
+          spaceBetween={24}
+          slidesPerView={1.2}
+          breakpoints={{
+            640: { slidesPerView: 2.1, spaceBetween: 24 },
+            1024: { slidesPerView: 3.15, spaceBetween: 32 },
+            1280: { slidesPerView: 3.4, spaceBetween: 36 },
+          }}
+          pagination={{ clickable: true }}
+          className="wf-swiper pb-12 pr-6"
+        >
+          {panels.map((item, i) => (
+            <SwiperSlide key={item.id}>
+              <div className="group flex flex-col space-y-3.5">
+                <div
+                  className={`relative w-full overflow-hidden rounded-[2px] bg-[#EDE8DF] ${
+                    frameRatios[i % frameRatios.length]
+                  }`}
+                >
+                  <Image
+                    src={item.imageUrl}
+                    alt={item.title}
+                    fill
+                    sizes="(max-width: 640px) 85vw, 420px"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <p
+                    className={`font-sans text-[10px] uppercase tracking-[0.24em] font-medium ${
+                      isCharcoal ? "text-[#B5A48B]" : "text-[#6E5F46]"
+                    }`}
+                  >
+                    {item.category} · {item.year}
+                  </p>
+                  <h3
+                    className={`font-serif text-lg sm:text-xl font-normal leading-snug ${
+                      isCharcoal ? "text-[#F5F0E8]" : "text-[#1C1C1E]"
+                    }`}
+                  >
+                    {item.title}
+                  </h3>
+                  <p className={`font-sans text-xs ${isCharcoal ? "text-[#F5F0E8]/65" : "text-[#686157]"}`}>
+                    {item.location}
+                  </p>
+                </div>
+              </div>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
+    </Section>
   );
 }

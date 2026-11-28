@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -8,21 +8,30 @@ import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { useCms } from "@/components/cms/CmsProvider";
 import type { PageSectionConfig } from "@/lib/cms/types";
-import { ChevronLeft, ChevronRight, MapPin, Sparkles, ArrowRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 
-export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
-  section,
-}) => {
+export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({ section }) => {
   const cms = useCms();
   const testimonialsList = cms.collections.testimonials;
   const c = section?.content;
   const [activeIndex, setActiveIndex] = useState(0);
 
+  const bgVariant = section?.bgVariant ?? "charcoal";
+  const isCharcoal = bgVariant === "charcoal";
+  const isReversed = section?.layout === "split-right";
+  const isGrid = section?.layout === "grid-2" || section?.layout === "grid-3";
+
+  useEffect(() => {
+    if (isGrid || testimonialsList.length <= 1) return;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % testimonialsList.length);
+    }, 8000);
+    return () => clearInterval(timer);
+  }, [isGrid, testimonialsList.length]);
+
   if (testimonialsList.length === 0) return null;
   const safeIdx = activeIndex < testimonialsList.length ? activeIndex : 0;
   const current = testimonialsList[safeIdx];
-  const isReversed = section?.layout === "split-right";
-  const isGrid = section?.layout === "grid-2" || section?.layout === "grid-3";
 
   const handlePrev = () => {
     setActiveIndex((prev) => (prev === 0 ? testimonialsList.length - 1 : prev - 1));
@@ -33,41 +42,63 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
   };
 
   return (
-    <Section variant={section?.bgVariant ?? "ivory"} className="overflow-hidden">
+    <Section variant={bgVariant} className="overflow-hidden">
       <Container>
-        <div className="space-y-8 sm:space-y-12">
-          {/* Micro Section Eyebrow */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-gold/15 pb-5">
+        <div className="space-y-10 sm:space-y-14">
+          {/* Header Bar */}
+          <div
+            className={`flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b pb-6 ${
+              isCharcoal ? "border-[#F5F0E8]/15" : "border-[#9B8B6E]/20"
+            }`}
+          >
             <div>
-              <p className="font-sans text-[11px] uppercase tracking-[0.3em] text-[#D4AF37] font-semibold flex items-center gap-2">
-                <span className="opacity-60">—</span>
-                <span>{c?.eyebrow || "Love Stories & Royal Reflections"}</span>
-                <span className="opacity-60">—</span>
+              <p
+                className={`font-sans text-[10.5px] uppercase tracking-[0.28em] font-medium ${
+                  isCharcoal ? "text-[#B5A48B]" : "text-[#6E5F46]"
+                }`}
+              >
+                {c?.eyebrow || "Words From Our Families"}
               </p>
-              <h2 className="font-display text-2xl sm:text-4xl lg:text-[2.6rem] font-semibold text-[#1A1209] tracking-[0.03em] mt-1.5">
-                {c?.title || "Vows Celebrated in Royal Splendor"}
+              <h2
+                className={`font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-normal tracking-[0.015em] mt-2 ${
+                  isCharcoal ? "text-[#F5F0E8]" : "text-[#1C1C1E]"
+                }`}
+              >
+                {c?.title || "Quiet Gratitude, Lasting Bonds"}
               </h2>
             </div>
 
             {!isGrid && (
-              <div className="flex items-center gap-3 shrink-0">
-                <span className="text-xs uppercase tracking-widest text-[#D4AF37] font-semibold font-sans">
-                  Story 0{safeIdx + 1} / 0{testimonialsList.length}
+              <div className="flex items-center gap-4 shrink-0">
+                <span
+                  className={`text-[11px] uppercase tracking-[0.22em] font-sans ${
+                    isCharcoal ? "text-[#B5A48B]" : "text-[#686157]"
+                  }`}
+                >
+                  0{safeIdx + 1} / 0{testimonialsList.length}
                 </span>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={handlePrev}
-                    aria-label="Previous royal wedding story"
-                    className="w-9 h-9 rounded-full bg-white border border-gold/25 hover:border-gold hover:bg-gold/10 text-[#1A1209] flex items-center justify-center transition-all shadow-sm"
+                    aria-label="Previous testimonial"
+                    className={`w-10 h-10 rounded-[2px] border flex items-center justify-center transition-colors ${
+                      isCharcoal
+                        ? "border-[#F5F0E8]/20 text-[#F5F0E8] hover:border-[#B5A48B] hover:text-[#B5A48B]"
+                        : "border-[#9B8B6E]/35 text-[#1C1C1E] hover:border-[#1C1C1E]"
+                    }`}
                   >
                     <ChevronLeft size={16} />
                   </button>
                   <button
                     type="button"
                     onClick={handleNext}
-                    aria-label="Next royal wedding story"
-                    className="w-9 h-9 rounded-full bg-white border border-gold/25 hover:border-gold hover:bg-gold/10 text-[#1A1209] flex items-center justify-center transition-all shadow-sm"
+                    aria-label="Next testimonial"
+                    className={`w-10 h-10 rounded-[2px] border flex items-center justify-center transition-colors ${
+                      isCharcoal
+                        ? "border-[#F5F0E8]/20 text-[#F5F0E8] hover:border-[#B5A48B] hover:text-[#B5A48B]"
+                        : "border-[#9B8B6E]/35 text-[#1C1C1E] hover:border-[#1C1C1E]"
+                    }`}
                   >
                     <ChevronRight size={16} />
                   </button>
@@ -80,14 +111,16 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
             <div
               className={`grid grid-cols-1 ${
                 section?.layout === "grid-2" ? "md:grid-cols-2" : "md:grid-cols-3"
-              } gap-6`}
+              } gap-8`}
             >
               {testimonialsList.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-white border border-gold/20 rounded-[3px] overflow-hidden shadow-sm flex flex-col justify-between p-6 space-y-4"
+                  className={`border-t pt-6 flex flex-col justify-between space-y-5 ${
+                    isCharcoal ? "border-[#F5F0E8]/15" : "border-[#9B8B6E]/25"
+                  }`}
                 >
-                  <div className="space-y-3">
+                  <div className="space-y-4">
                     <div className="relative aspect-[16/10] rounded-[2px] overflow-hidden">
                       <Image
                         src={item.imageUrl}
@@ -97,167 +130,161 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
                         className="object-cover"
                       />
                     </div>
-                    <blockquote className="font-serif text-base italic text-[#1A1209] leading-relaxed">
+                    <blockquote
+                      className={`font-serif text-lg italic leading-relaxed ${
+                        isCharcoal ? "text-[#F5F0E8]/90" : "text-[#1C1C1E]"
+                      }`}
+                    >
                       &ldquo;{item.quote}&rdquo;
                     </blockquote>
                   </div>
-                  <div className="pt-3 border-t border-gold/15">
-                    <h3 className="font-display text-lg font-bold text-[#1A1209]">{item.couple}</h3>
-                    <p className="text-[11px] uppercase tracking-wider text-gold font-semibold">
-                      {item.venue}
+                  <div className="space-y-0.5">
+                    <h3
+                      className={`font-serif text-lg font-medium ${
+                        isCharcoal ? "text-[#F5F0E8]" : "text-[#1C1C1E]"
+                      }`}
+                    >
+                      — {item.couple}
+                    </h3>
+                    <p
+                      className={`text-[10.5px] uppercase tracking-[0.2em] ${
+                        isCharcoal ? "text-[#B5A48B]" : "text-[#6E5F46]"
+                      }`}
+                    >
+                      {item.venue} · {item.location}
                     </p>
-                    <p className="text-xs text-[#5C5147]">{item.location}</p>
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            /* 35% Content : 65% Photo/Video Editorial Grid */
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-14 items-center">
-              {/* ── 35% CONTENT COLUMN ── */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+              {/* Quote Column */}
               <div
-                className={`lg:col-span-5 xl:col-span-4 flex flex-col justify-between space-y-6 order-2 ${
+                className={`lg:col-span-6 flex flex-col justify-between space-y-8 order-2 ${
                   isReversed ? "lg:order-2" : "lg:order-1"
                 }`}
               >
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={current.id}
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -18 }}
-                  transition={{ duration: 0.35, ease: "easeInOut" }}
-                  className="space-y-6"
-                >
-                  {/* Decorative Quotation Mark */}
-                  <span className="font-serif text-6xl text-[#D4AF37] select-none block leading-none -mb-3">
-                    &ldquo;
-                  </span>
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={current.id}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -12 }}
+                    transition={{ duration: 0.4, ease: "easeOut" }}
+                    className="space-y-7"
+                  >
+                    <blockquote
+                      className={`font-serif text-2xl sm:text-3xl lg:text-[2.1rem] font-light italic leading-[1.45] ${
+                        isCharcoal ? "text-[#F5F0E8]" : "text-[#1C1C1E]"
+                      }`}
+                    >
+                      &ldquo;{current.quote}&rdquo;
+                    </blockquote>
 
-                  {/* Narrative Quote */}
-                  <blockquote className="font-serif text-base sm:text-xl lg:text-[1.35rem] font-normal text-[#1A1209] leading-relaxed italic">
-                    {current.quote}
-                  </blockquote>
-
-                  {/* Couple Attribution & Palace Venue */}
-                  <div className="pt-2 border-t border-gold/20 space-y-1.5">
-                    <h3 className="font-display text-xl sm:text-2xl font-bold text-[#1A1209]">
-                      {current.couple}
-                    </h3>
-                    <div className="flex items-center gap-1.5 text-xs text-[#D4AF37] font-bold uppercase tracking-wider font-sans">
-                      <MapPin size={13} className="text-gold shrink-0" />
-                      <span>{current.venue}</span>
+                    <div
+                      className={`pt-4 border-t space-y-1 ${
+                        isCharcoal ? "border-[#F5F0E8]/15" : "border-[#9B8B6E]/25"
+                      }`}
+                    >
+                      <p
+                        className={`font-serif text-xl font-normal ${
+                          isCharcoal ? "text-[#F5F0E8]" : "text-[#1C1C1E]"
+                        }`}
+                      >
+                        — {current.couple}
+                      </p>
+                      <p
+                        className={`text-[10.5px] font-sans uppercase tracking-[0.22em] ${
+                          isCharcoal ? "text-[#B5A48B]" : "text-[#6E5F46]"
+                        }`}
+                      >
+                        {current.venue} · {current.location} · {current.date}
+                      </p>
                     </div>
-                    <p className="text-xs text-[#5C5147] font-medium tracking-wide">
-                      {current.location} • {current.date}
-                    </p>
-                  </div>
+                  </motion.div>
+                </AnimatePresence>
 
-                  {/* Couple Selector Tabs */}
-                  <div className="pt-2 flex flex-wrap gap-2">
-                    {testimonialsList.map((item, idx) => (
+                {/* Minimal Hairline Tabs */}
+                <div className="flex flex-wrap items-center gap-6 pt-2">
+                  {testimonialsList.map((item, idx) => {
+                    const active = idx === safeIdx;
+                    return (
                       <button
                         key={item.id}
                         type="button"
                         onClick={() => setActiveIndex(idx)}
-                        className={`px-3 py-1.5 rounded-[2px] text-[11px] font-sans uppercase tracking-wider transition-all duration-200 ${
-                          idx === safeIdx
-                            ? "bg-gold text-white font-bold shadow-sm"
-                            : "bg-white border border-gold/25 text-[#5C5147] hover:border-gold hover:text-[#1A1209]"
+                        className={`pb-1.5 text-[11px] font-sans uppercase tracking-[0.2em] border-b transition-colors ${
+                          active
+                            ? isCharcoal
+                              ? "border-[#B5A48B] text-[#F5F0E8] font-medium"
+                              : "border-[#1C1C1E] text-[#1C1C1E] font-medium"
+                            : isCharcoal
+                              ? "border-transparent text-[#F5F0E8]/50 hover:text-[#F5F0E8]/85"
+                              : "border-transparent text-[#686157] hover:text-[#1C1C1E]"
                         }`}
                       >
                         {item.couple}
                       </button>
-                    ))}
-                  </div>
+                    );
+                  })}
+                </div>
 
-                  {/* Link to Full Celebrations Archive */}
-                  <div className="pt-2">
-                    <Link
-                      href="/celebrations"
-                      className="inline-flex items-center gap-2 text-xs font-sans uppercase tracking-[0.18em] text-[#1A1209] font-bold hover:text-gold transition-colors group"
-                    >
-                      <span>Explore All Real Wedding Stories</span>
-                      <ArrowRight size={13} className="text-gold transition-transform group-hover:translate-x-1" />
-                    </Link>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
+                <div>
+                  <Link
+                    href="/celebrations"
+                    className={`inline-flex items-center gap-2 text-[11px] font-sans uppercase tracking-[0.2em] font-medium transition-colors group ${
+                      isCharcoal
+                        ? "text-[#B5A48B] hover:text-[#F5F0E8]"
+                        : "text-[#6E5F46] hover:text-[#1C1C1E]"
+                    }`}
+                  >
+                    <span>Explore Real Wedding Stories</span>
+                    <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </div>
+              </div>
 
-            {/* ── 65% VISUAL ATELIER COLUMN ── */}
-            <div
-              className={`lg:col-span-7 xl:col-span-8 order-1 ${
-                isReversed ? "lg:order-1" : "lg:order-2"
-              }`}
-            >
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={current.id}
-                  initial={{ opacity: 0, scale: 0.98 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.4, ease: "easeOut" }}
-                  className="relative grid grid-cols-12 gap-3 sm:gap-4 items-center"
-                >
-                  {/* Primary Grand Showcase Photo (occupies dominant visual space) */}
-                  <div className="col-span-12 sm:col-span-8 relative aspect-[16/11] sm:aspect-[4/3] rounded-[2px] overflow-hidden shadow-[0_12px_45px_rgba(26,18,9,0.08)] group">
-                    <div className="relative w-full h-full overflow-hidden">
+              {/* Staggered Asymmetric Editorial Diptych */}
+              <div
+                className={`lg:col-span-6 order-1 ${
+                  isReversed ? "lg:order-1" : "lg:order-2"
+                }`}
+              >
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={current.id}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.45 }}
+                    className="grid grid-cols-12 gap-3 sm:gap-5 items-end"
+                  >
+                    <div className="col-span-12 sm:col-span-8 relative aspect-[4/5] rounded-[2px] overflow-hidden">
                       <Image
                         src={current.imageUrl}
-                        alt={`${current.couple} Wedding at ${current.venue}`}
+                        alt={`${current.couple} at ${current.venue}`}
                         fill
-                        sizes="(max-width: 768px) 100vw, 60vw"
-                        className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                        sizes="(max-width: 768px) 100vw, 45vw"
+                        className="object-cover"
                         priority
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-
-                      {/* Top Location Badge */}
-                      <div className="absolute top-3 left-3">
-                        <span className="px-3 py-1 rounded-[2px] text-[10px] font-semibold uppercase tracking-wider bg-white/95 backdrop-blur-md text-[#1A1209] border border-gold/20 flex items-center gap-1.5 shadow-sm">
-                          <Sparkles size={11} className="text-gold" />
-                          <span>{current.location}</span>
-                        </span>
-                      </div>
-
-                      {/* Bottom Ceremony Title Overlay */}
-                      <div className="absolute bottom-3 left-3 right-3 text-left">
-                        <p className="text-xs sm:text-sm font-serif font-semibold text-white tracking-wide">
-                          {current.tagline}
-                        </p>
-                        <p className="text-[11px] font-sans text-white/80 mt-0.5">
-                          Curated by Wedding Flora
-                        </p>
+                    </div>
+                    <div className="hidden sm:block sm:col-span-4 pb-8">
+                      <div className="relative aspect-[3/4] rounded-[2px] overflow-hidden">
+                        <Image
+                          src={current.secondaryImageUrl}
+                          alt={`${current.couple} celebration`}
+                          fill
+                          sizes="20vw"
+                          className="object-cover"
+                        />
                       </div>
                     </div>
-                  </div>
-
-                  {/* Secondary Companion Photo (adds editorial layered depth on tablet/desktop) */}
-                  <div className="hidden sm:block col-span-12 sm:col-span-4 relative aspect-[16/11] sm:aspect-[3/4] rounded-[2px] overflow-hidden shadow-[0_8px_30px_rgba(26,18,9,0.06)] group">
-                    <div className="relative w-full h-full overflow-hidden">
-                      <Image
-                        src={current.secondaryImageUrl}
-                        alt={`${current.couple} Celebration Moments`}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 25vw"
-                        className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-                      <div className="absolute bottom-3 left-3 right-3 text-left">
-                        <span className="text-[10px] font-sans uppercase tracking-widest text-[#D4AF37] font-semibold block">
-                          Atelier Archive
-                        </span>
-                        <p className="text-xs font-serif text-white font-medium line-clamp-1">
-                          {current.venue.split("&")[0].trim()}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
             </div>
-          </div>
           )}
         </div>
       </Container>

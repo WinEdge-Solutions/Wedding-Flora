@@ -55,16 +55,16 @@ export default async function RootLayout({
     <html
       lang="en"
       style={cssVars}
-      className={`${cinzel.variable} ${cormorant.variable} ${jakarta.variable} bg-[#FDFAF5]`}
+      className={`${cinzel.variable} ${cormorant.variable} ${jakarta.variable}`}
     >
       <head>
         <link rel="preload" href="/videos/hero-bg.mp4" as="video" type="video/mp4" />
       </head>
       <body
-        className="font-sans min-h-screen flex flex-col selection:bg-gold selection:text-white relative"
+        className="font-sans min-h-screen flex flex-col selection:bg-[#1C1C1E] selection:text-[#F5F0E8] relative"
         style={{
-          backgroundColor: "var(--wf-paper, #FDFAF5)",
-          color: "var(--wf-ink, #1A1209)",
+          backgroundColor: "var(--wf-paper, #F5F0E8)",
+          color: "var(--wf-ink, #1C1C1E)",
           fontSize: "var(--wf-body-size, 16px)",
         }}
       >

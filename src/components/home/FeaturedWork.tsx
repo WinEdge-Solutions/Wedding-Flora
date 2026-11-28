@@ -2,7 +2,11 @@
 
 import React, { useRef, useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
-import { Volume2, VolumeX, ChevronLeft, ChevronRight } from "lucide-react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Pagination } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/pagination";
+import { Volume2, VolumeX } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -11,7 +15,6 @@ import type { GalleryItem } from "@/lib/content/gallery";
 import { useCms } from "@/components/cms/CmsProvider";
 import type { PageSectionConfig } from "@/lib/cms/types";
 
-/* ── Luxury Indian Wedding Reel Card ──────────────────────── */
 function ReelCard({
   item,
   index,
@@ -30,7 +33,6 @@ function ReelCard({
   const [isMuted, setIsMuted] = useState(true);
   const [progress, setProgress] = useState(0);
 
-  // Strictly enforce muted attribute on the DOM node for browser autoplay compliance
   useEffect(() => {
     if (videoRef.current) {
       videoRef.current.muted = isMuted;
@@ -38,20 +40,16 @@ function ReelCard({
     }
   }, [isMuted]);
 
-  // Desktop hover controls: play strictly on hover
   const handleMouseEnter = () => {
     if (typeof window !== "undefined" && window.innerWidth < 768) return;
-    if (!videoRef.current) return;
-    videoRef.current.play().catch(() => {});
+    videoRef.current?.play().catch(() => {});
   };
 
   const handleMouseLeave = () => {
     if (typeof window !== "undefined" && window.innerWidth < 768) return;
-    if (!videoRef.current) return;
-    videoRef.current.pause();
+    videoRef.current?.pause();
   };
 
-  // Sound toggle
   const handleToggleMute = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (!videoRef.current) return;
@@ -60,16 +58,12 @@ function ReelCard({
     setIsMuted(nextMuted);
   };
 
-  // Live progress bar
   const handleTimeUpdate = () => {
     if (!videoRef.current) return;
     const { currentTime, duration } = videoRef.current;
-    if (duration > 0) {
-      setProgress((currentTime / duration) * 100);
-    }
+    if (duration > 0) setProgress((currentTime / duration) * 100);
   };
 
-  // Tap-to-toggle pause/play
   const handleCardClick = () => {
     if (!videoRef.current) return;
     if (isPlaying) {
@@ -79,12 +73,10 @@ function ReelCard({
     }
   };
 
-  // Sync mobile active state from parent carousel (mobile only)
   useEffect(() => {
     if (typeof window === "undefined" || window.innerWidth >= 768) return;
     const video = videoRef.current;
     if (!video) return;
-
     if (isMobileActive) {
       video.play().catch(() => {});
     } else {
@@ -94,17 +86,16 @@ function ReelCard({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 50 }}
-      animate={inView ? { opacity: 1, y: isDesktop && index === 1 ? 24 : 0 } : {}}
-      transition={{ delay: index * 0.15, duration: 0.7, ease: [0.22, 1, 0.36, 1] as const }}
+      initial={{ opacity: 0, y: 28 }}
+      animate={inView ? { opacity: 1, y: isDesktop && index % 3 === 1 ? 28 : 0 } : {}}
+      transition={{ delay: index * 0.12, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
       className="group flex flex-col cursor-pointer w-full select-none"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onClick={handleCardClick}
     >
-      {/* Reel container with portrait proportions */}
-      <div className="relative aspect-[4/5] sm:aspect-[9/16] w-full overflow-hidden bg-[#1A1209] rounded-[2px] mb-3.5 shadow-[0_8px_30px_rgba(26,18,9,0.06)] group-hover:shadow-[0_16px_40px_rgba(212,175,55,0.2)] transition-all duration-300">
-        {/* Native Video Element */}
+      {/* Borderless Video Reel Container */}
+      <div className="relative aspect-[4/5] sm:aspect-[9/16] w-full overflow-hidden bg-[#1C1C1E] rounded-[2px] mb-4">
         {item.videoUrl && (
           <video
             ref={videoRef}
@@ -117,59 +108,43 @@ function ReelCard({
             onTimeUpdate={handleTimeUpdate}
             onPlay={() => setIsPlaying(true)}
             onPause={() => setIsPlaying(false)}
-            className={`w-full h-full object-cover transition-transform duration-500 ease-out ${
-              isPlaying ? "scale-100" : "scale-[1.02] group-hover:scale-100"
-            }`}
+            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
           />
         )}
 
-        {/* Ambient dark gradient vignette for text legibility */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 pointer-events-none" />
+        {/* Quiet audio control button */}
+        {item.videoUrl && (
+          <button
+            type="button"
+            onClick={handleToggleMute}
+            aria-label={isMuted ? "Unmute reel" : "Mute reel"}
+            title={isMuted ? "Unmute reel" : "Mute reel"}
+            className="absolute top-3.5 right-3.5 z-10 w-8 h-8 rounded-full bg-[#1C1C1E]/55 hover:bg-[#1C1C1E]/85 text-[#F5F0E8] backdrop-blur-sm transition-colors flex items-center justify-center focus:outline-none focus-visible:ring-1 focus-visible:ring-[#F5F0E8]"
+          >
+            {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+          </button>
+        )}
 
-        {/* Top Badges: Category + Audio toggle */}
-        <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between z-10 pointer-events-auto">
-          <span className="inline-block bg-black/75 backdrop-blur-md px-2.5 py-1 text-[10px] uppercase tracking-[0.25em] text-gold font-sans font-semibold rounded-[2px] border border-gold/30 shadow-sm">
-            {item.category}
-          </span>
-
-          {item.videoUrl && (
-            <button
-              onClick={handleToggleMute}
-              title={isMuted ? "Unmute reel" : "Mute reel"}
-              className="p-1.5 rounded-full bg-black/70 hover:bg-black/90 text-white hover:text-gold backdrop-blur-md transition-all duration-300 border border-gold/30 hover:border-gold focus:outline-none"
-            >
-              {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-gold" />}
-            </button>
-          )}
-        </div>
-
-        {/* Live golden progress line on playback */}
+        {/* Minimal hairline playback progress bar */}
         {isPlaying && (
-          <div className="absolute bottom-0 inset-x-0 h-1 bg-black/40 z-20 overflow-hidden pointer-events-none">
+          <div className="absolute bottom-0 inset-x-0 h-[2px] bg-white/20 z-20 pointer-events-none">
             <div
-              className="h-full bg-gradient-to-r from-gold via-champagne to-gold transition-all duration-100 ease-linear"
+              className="h-full bg-[#E8D5CC] transition-all duration-100 ease-linear"
               style={{ width: `${progress}%` }}
             />
           </div>
         )}
-
-        {/* Subtle gold border reveal on hover */}
-        <div className="absolute inset-0 border border-gold/0 group-hover:border-gold/40 transition-all duration-300 rounded-[2px] pointer-events-none" />
       </div>
 
-      {/* Caption & Location metadata */}
-      <div className="space-y-1 px-1">
-        <p className="text-[11px] font-sans text-[#D4AF37] uppercase tracking-[0.2em] font-semibold">
-          {item.category}
+      {/* Editorial Caption Below Media */}
+      <div className="space-y-1">
+        <p className="text-[10px] font-sans text-[#6E5F46] uppercase tracking-[0.24em] font-medium">
+          {item.category} · {item.year}
         </p>
-        <h3 className="font-serif text-lg sm:text-xl md:text-2xl text-[#1A1209] font-semibold group-hover:text-gold transition-colors duration-300 leading-snug">
+        <h3 className="font-serif text-xl sm:text-2xl text-[#1C1C1E] font-normal group-hover:text-[#6E5F46] transition-colors leading-snug">
           {item.title}
         </h3>
-        <p className="text-xs font-sans text-[#5C5147] font-normal tracking-wide">
-          {item.location} • {item.year}
-        </p>
-        {/* Animated underline */}
-        <div className="h-px w-0 group-hover:w-16 bg-gradient-to-r from-gold to-gold/30 transition-all duration-300 mt-2" />
+        <p className="text-xs font-sans text-[#686157]">{item.location}</p>
       </div>
     </motion.div>
   );
@@ -180,204 +155,71 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
   const limit = section?.itemLimit ?? 3;
   const featured = cms.collections.gallery.slice(0, limit);
   const c = section?.content;
-  const cols = section?.columns ?? (section?.layout === "grid-2" ? 2 : section?.layout === "grid-4" ? 4 : 3);
+  const cols =
+    section?.columns ?? (section?.layout === "grid-2" ? 2 : section?.layout === "grid-4" ? 4 : 3);
   const desktopGridClass =
-    cols === 4
-      ? "md:grid-cols-4"
-      : cols === 2
-        ? "md:grid-cols-2"
-        : "md:grid-cols-3";
+    cols === 4 ? "md:grid-cols-4" : cols === 2 ? "md:grid-cols-2" : "md:grid-cols-3";
   const containerRef = useRef<HTMLDivElement>(null);
   const inView = useInView(containerRef, { once: true, margin: "-80px" });
-
-  // Mobile Carousel State — strictly controlled single-slide stepper
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [dragOffset, setDragOffset] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
-
-  const touchStartX = useRef(0);
-  const touchStartY = useRef(0);
-  const isHorizontalSwipe = useRef<boolean | null>(null);
-
-  // Touch gesture handlers: precisely advance ONLY 1 reel per swipe
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-    touchStartY.current = e.touches[0].clientY;
-    isHorizontalSwipe.current = null;
-    setIsDragging(true);
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    if (!isDragging) return;
-
-    const currentX = e.touches[0].clientX;
-    const currentY = e.touches[0].clientY;
-    const diffX = currentX - touchStartX.current;
-    const diffY = currentY - touchStartY.current;
-
-    // Detect gesture direction on first significant movement
-    if (isHorizontalSwipe.current === null) {
-      if (Math.abs(diffX) > 8 || Math.abs(diffY) > 8) {
-        isHorizontalSwipe.current = Math.abs(diffX) > Math.abs(diffY);
-      }
-    }
-
-    if (isHorizontalSwipe.current) {
-      // Elastic resistance at carousel boundaries
-      let resistedDiff = diffX;
-      if (
-        (activeIndex === 0 && diffX > 0) ||
-        (activeIndex === featured.length - 1 && diffX < 0)
-      ) {
-        resistedDiff = diffX * 0.25;
-      }
-      setDragOffset(resistedDiff);
-    }
-  };
-
-  const handleTouchEnd = () => {
-    if (!isDragging) return;
-    setIsDragging(false);
-
-    if (isHorizontalSwipe.current) {
-      // Light flick threshold (35px): strictly advance or retreat by 1 reel ONLY
-      if (dragOffset < -35 && activeIndex < featured.length - 1) {
-        setActiveIndex((prev) => prev + 1);
-      } else if (dragOffset > 35 && activeIndex > 0) {
-        setActiveIndex((prev) => prev - 1);
-      }
-    }
-
-    setDragOffset(0);
-    isHorizontalSwipe.current = null;
-  };
-
-  const handleTouchCancel = () => {
-    setIsDragging(false);
-    setDragOffset(0);
-    isHorizontalSwipe.current = null;
-  };
+  const [mobileActiveIdx, setMobileActiveIdx] = useState(0);
 
   return (
-    <Section variant={section?.bgVariant ?? "ivory"}>
+    <Section variant={section?.bgVariant ?? "cream"}>
       <Container>
         <div ref={containerRef}>
-        <SectionHeading
-          eyebrow={c?.eyebrow || "Royal Celebrations"}
-          title={c?.title || "Recent Wedding Celebrations"}
-          subtitle={
-            c?.subtitle ||
-            "Glimpses into bespoke Sangeet productions, grand palace Mandaps, and royal celebrations across India. Hover on desktop or swipe on mobile to experience each moment."
-          }
-        />
+          <SectionHeading
+            eyebrow={c?.eyebrow || "Moving Archives"}
+            title={c?.title || "Recent Celebrations in Motion"}
+            subtitle={
+              c?.subtitle ||
+              "Uncut moments from candlelit Sangeets, architectural mandaps, and intimate family processions. Hover to preview on desktop or swipe on mobile."
+            }
+          />
 
-        {/* ── Mobile Carousel Navigation Bar (md:hidden) ── */}
-        <div className="md:hidden flex items-center justify-between text-xs text-[#1A1209] mb-4 px-1">
-          <div className="flex items-center gap-2">
-            <span className="text-[10px] uppercase tracking-[0.25em] text-[#D4AF37] font-bold">
-              Reel {activeIndex + 1} of {featured.length}
-            </span>
-          </div>
-
-          {/* Quick Prev / Next Arrows */}
-          <div className="flex items-center gap-1.5">
-            <button
-              onClick={() => setActiveIndex((prev) => Math.max(0, prev - 1))}
-              disabled={activeIndex === 0}
-              aria-label="Previous reel"
-              className="p-1.5 rounded-full border border-gold/30 bg-white text-[#1A1209] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-gold/10 transition-colors shadow-sm"
+          {/* Mobile Swiper Carousel */}
+          <div className="md:hidden">
+            <Swiper
+              modules={[Pagination]}
+              spaceBetween={16}
+              slidesPerView={1.15}
+              centeredSlides
+              pagination={{ clickable: true }}
+              onSlideChange={(sw) => setMobileActiveIdx(sw.activeIndex)}
+              className="wf-swiper pb-10"
             >
-              <ChevronLeft className="w-4 h-4 text-[#1A1209]" />
-            </button>
-
-            {/* Dot indicators */}
-            <div className="flex items-center gap-1.5 px-1">
-              {featured.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setActiveIndex(i)}
-                  aria-label={`Go to reel ${i + 1}`}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    i === activeIndex ? "w-5 bg-gold" : "w-1.5 bg-[#1A1209]/20"
-                  }`}
-                />
+              {featured.map((item, index) => (
+                <SwiperSlide key={item.id}>
+                  <ReelCard
+                    item={item}
+                    index={index}
+                    inView={inView}
+                    isMobileActive={index === mobileActiveIdx}
+                    isDesktop={false}
+                  />
+                </SwiperSlide>
               ))}
-            </div>
-
-            <button
-              onClick={() => setActiveIndex((prev) => Math.min(featured.length - 1, prev + 1))}
-              disabled={activeIndex === featured.length - 1}
-              aria-label="Next reel"
-              className="p-1.5 rounded-full border border-gold/30 bg-white text-[#1A1209] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-gold/10 transition-colors shadow-sm"
-            >
-              <ChevronRight className="w-4 h-4 text-[#1A1209]" />
-            </button>
+            </Swiper>
           </div>
-        </div>
 
-        {/* ── Mobile 1-Reel-Per-Swipe Carousel (md:hidden) ── */}
-        <div
-          className="md:hidden relative w-[calc(100%+2rem)] -mx-4 overflow-hidden pb-4 touch-pan-y"
-          onTouchStart={handleTouchStart}
-          onTouchMove={handleTouchMove}
-          onTouchEnd={handleTouchEnd}
-          onTouchCancel={handleTouchCancel}
-        >
-          <div
-            className="flex items-center gap-4 will-change-transform px-4"
-            style={{
-              transform: `translateX(calc(4vw - ${activeIndex} * (84vw + 16px) + ${dragOffset}px))`,
-              transition: isDragging ? "none" : "transform 0.4s cubic-bezier(0.22, 1, 0.36, 1)",
-            }}
-          >
+          {/* Staggered Desktop Grid */}
+          <div className={`hidden md:grid ${desktopGridClass} md:gap-8 lg:gap-10 pb-8`}>
             {featured.map((item, index) => (
-              <div
+              <ReelCard
                 key={item.id}
-                className={`w-[84vw] flex-shrink-0 transition-opacity duration-300 ${
-                  index === activeIndex ? "opacity-100" : "opacity-60"
-                }`}
-                onClick={() => {
-                  if (index !== activeIndex) {
-                    setActiveIndex(index);
-                  }
-                }}
-              >
-                <ReelCard
-                  item={item}
-                  index={index}
-                  inView={inView}
-                  isMobileActive={index === activeIndex}
-                  isDesktop={false}
-                />
-              </div>
+                item={item}
+                index={index}
+                inView={inView}
+                isMobileActive={false}
+                isDesktop={true}
+              />
             ))}
           </div>
-        </div>
 
-        {/* ── Desktop Multi-Column Grid (hidden md:grid) ── */}
-        <div className={`hidden md:grid ${desktopGridClass} md:gap-8 lg:gap-10`}>
-          {featured.map((item, index) => (
-            <ReelCard
-              key={item.id}
-              item={item}
-              index={index}
-              inView={inView}
-              isMobileActive={false}
-              isDesktop={true}
-            />
-          ))}
-        </div>
-
-        <motion.div
-          className="mt-12 md:mt-20 text-center"
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.55, duration: 0.6 }}
-        >
-          <Button href={c?.primaryCtaHref || "/celebrations"} variant="primary" size="md">
-            {c?.primaryCtaLabel || "View All Royal Celebrations"}
-          </Button>
-        </motion.div>
+          <div className="mt-10 md:mt-16 text-center">
+            <Button href={c?.primaryCtaHref || "/celebrations"} variant="outline" size="md">
+              {c?.primaryCtaLabel || "Explore Full Archive"}
+            </Button>
+          </div>
         </div>
       </Container>
     </Section>

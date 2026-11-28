@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { HotelDirectory } from "@/components/destinations/HotelDirectory";
 import { rajasthanDestinations as defaultDestinations } from "@/lib/content/destinations";
 import { getPublishedCmsData } from "@/lib/cms/server";
-import { Sparkles, ArrowLeft, Calendar, Building2, Crown } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 export function generateStaticParams() {
   return defaultDestinations.map((city) => ({
@@ -28,8 +28,8 @@ export async function generateMetadata({
   if (!destination) return { title: "Destination | Wedding Flora" };
 
   return {
-    title: `Destination Wedding in ${destination.name} (${destination.hotels.length} Luxury Palaces & Venues) | Wedding Flora`,
-    description: `Explore ${destination.hotels.length} premier wedding venues and heritage palaces in ${destination.name}, Rajasthan. Room inventories, guest capacities, and royal wedding planning by Wedding Flora.`,
+    title: `Destination Wedding in ${destination.name} (${destination.hotels.length} Heritage Venues) | Wedding Flora`,
+    description: `Explore ${destination.hotels.length} curated wedding venues and estates in ${destination.name}, Rajasthan, with full capacity and hospitality orchestration by Wedding Flora.`,
   };
 }
 
@@ -47,116 +47,100 @@ export default async function CityDestinationPage({
   }
 
   return (
-    <main className="min-h-screen text-ivory relative z-10">
-      {/* ── Breadcrumb & Back Link ── */}
-      <div className="bg-[#FAF7F2] border-b border-gold/20 py-3">
+    <main className="min-h-screen text-[#1C1C1E] relative z-10">
+      {/* Breadcrumb */}
+      <div className="bg-[#FAF7F2] border-b border-[#9B8B6E]/20 py-3">
         <Container>
           <div className="flex items-center justify-between text-xs">
             <Link
               href="/destinations"
-              className="inline-flex items-center gap-1.5 text-[#1A1209] hover:text-gold font-bold transition-colors font-medium"
+              className="inline-flex items-center gap-1.5 text-[#1C1C1E] hover:text-[#6E5F46] font-medium transition-colors"
             >
-              <ArrowLeft size={14} className="text-gold" />
-              <span>All Rajasthan Destinations</span>
+              <ArrowLeft size={14} className="text-[#9B8B6E]" />
+              <span>All Destinations</span>
             </Link>
-            <span className="text-[10px] uppercase tracking-widest text-[#D4AF37] font-bold">
-              Rajasthan • {destination.name} ({destination.hotels.length} Venues)
+            <span className="text-[10px] uppercase tracking-[0.22em] text-[#6E5F46] font-medium">
+              {destination.region} · {destination.name}
             </span>
           </div>
         </Container>
       </div>
 
-      {/* ── City Hero ── */}
-      <section className="relative py-14 sm:py-20 overflow-hidden bg-[#FAF7F2]/60 border-b border-gold/20">
-        <Container className="relative z-10 text-center">
-          <div className="max-w-3xl mx-auto space-y-3.5 sm:space-y-4">
-            <p className="font-sans text-[9px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.32em] text-[#D4AF37] font-bold flex items-center justify-center gap-1.5 sm:gap-2 px-2">
-              <span>✦</span>
-              <span>Royal Rajasthan Destination</span>
-              <span>✦</span>
+      {/* City Hero */}
+      <section className="relative py-16 sm:py-24 atelier-gradient-stationery border-b border-[#9B8B6E]/20">
+        <Container className="text-center">
+          <div className="max-w-3xl mx-auto space-y-4">
+            <p className="font-sans text-[10.5px] uppercase tracking-[0.28em] text-[#6E5F46] font-medium">
+              Destination Profile · {destination.region}
             </p>
 
-            <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold text-ivory tracking-[0.03em] leading-[1.18]">
-              Destination Wedding in {destination.name}
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-light text-[#1C1C1E] tracking-[0.015em] leading-[1.12]">
+              {destination.name}
             </h1>
 
-            <Divider variant="ornamental" className="my-2.5 sm:my-3" />
-
-            <p className="text-sm font-sans font-bold text-gold uppercase tracking-wider">
+            <p className="text-sm font-serif italic text-[#6E5F46]">
               {destination.tagline}
             </p>
 
-            <p className="font-sans text-sm sm:text-lg text-ivory/80 font-medium leading-relaxed max-w-2xl mx-auto">
+            <Divider variant="gold" className="w-16 mx-auto my-3" />
+
+            <p className="font-sans text-sm sm:text-base text-[#686157] leading-relaxed max-w-2xl mx-auto">
               {destination.description}
             </p>
 
-            {/* Quick stats pills */}
-            <div className="pt-4 flex flex-wrap items-center justify-center gap-3 text-xs">
-              <div className="px-4 py-2 rounded-full bg-white/[0.04] border border-gold/30 text-ivory flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-gold" />
-                <span className="font-bold text-gold">{destination.hotels.length}</span>
-                <span className="text-ivory/80">Signature Venues Listed</span>
-              </div>
-
-              <div className="px-4 py-2 rounded-full bg-white/[0.04] border border-gold/30 text-ivory flex items-center gap-2">
-                <Crown className="w-4 h-4 text-gold" />
-                <span className="text-ivory/80">{destination.vibe}</span>
-              </div>
-
-              <div className="px-4 py-2 rounded-full bg-white/[0.04] border border-gold/30 text-ivory flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-gold" />
-                <span className="text-ivory/80">Best Season:</span>
-                <span className="font-bold text-gold">{destination.bestSeason}</span>
-              </div>
+            <div className="pt-4 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs text-[#686157]">
+              <span>
+                <strong className="font-serif text-lg text-[#1C1C1E] font-normal mr-1.5">
+                  {destination.hotels.length}
+                </strong>
+                Curated Estates
+              </span>
+              <span>·</span>
+              <span>{destination.vibe}</span>
+              <span>·</span>
+              <span>Season: {destination.bestSeason}</span>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* ── City Overview & Logistics ── */}
-      <Section variant="ivory" className="border-b border-white/10">
+      {/* City Overview */}
+      <Section variant="ivory">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            {/* Visual Column */}
-            <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] rounded-[3px] overflow-hidden border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] group">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-6">
+              <div className="relative aspect-[4/3] rounded-[2px] overflow-hidden bg-[#EDE8DF] group">
                 <Image
                   src={destination.imageUrl}
-                  alt={`${destination.name} Royal Wedding Celebration`}
+                  alt={`${destination.name} Wedding Sanctuary`}
                   fill
-                  className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                  className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                   priority
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#090614]/80 via-transparent to-transparent" />
-                <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-gold/40 text-[10px] uppercase tracking-wider text-gold font-bold flex items-center gap-1.5">
-                  <Sparkles size={11} />
-                  <span>{destination.vibe}</span>
-                </div>
               </div>
             </div>
 
-            {/* Strategic Overview */}
-            <div className="lg:col-span-7 space-y-5">
-              <div className="space-y-1">
-                <span className="text-xs uppercase tracking-[0.25em] text-[#D4AF37] font-bold block">
-                  Bespoke Planning in {destination.name}
+            <div className="lg:col-span-6 space-y-5">
+              <div className="space-y-1.5">
+                <span className="text-[10.5px] uppercase tracking-[0.26em] text-[#6E5F46] font-medium block">
+                  Hosting in {destination.name}
                 </span>
-                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-ivory">
-                  From Royal Palaces to Desert Fortresses
+                <h2 className="font-display text-3xl sm:text-4xl font-normal text-[#1C1C1E]">
+                  Architecture, Heritage &amp; Seamless Care
                 </h2>
               </div>
 
-              <p className="font-sans text-sm sm:text-base text-ivory/80 leading-relaxed font-medium">
-                Our in-house production, hospitality, and decor teams coordinate every aspect of royal celebrations across {destination.name}. Whether you are envisioning a multi-day buyout of an ancient Maharaja’s palace or a contemporary luxury resort with sweeping courtyards, our direct relationships guarantee unmatched privilege and exclusivity.
+              <p className="font-sans text-sm sm:text-base text-[#686157] leading-relaxed">
+                Our production, floral, and hospitality directors manage every dimension of multi-day celebrations across {destination.name}. Whether securing a full palace buyout or crafting an intimate courtyard dinner, our direct partnerships ensure calm precision.
               </p>
 
-              <div className="p-5 rounded-[3px] bg-[#FAF7F2] border border-gold/30 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#9B8B6E]/20">
                 <div>
-                  <span className="text-[10px] uppercase tracking-wider text-[#5C5147] block font-semibold">
-                    Have Preferred Dates for {destination.name}?
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#686157] block">
+                    Envisioning {destination.name}?
                   </span>
-                  <span className="font-serif text-base font-bold text-gold">
-                    Check Palace Availability &amp; Get Custom Estimate
+                  <span className="font-serif italic text-lg text-[#1C1C1E]">
+                    Check Venue Availability &amp; Custom Proposals
                   </span>
                 </div>
                 <Button href={`/contact?destination=${destination.id}`} variant="primary" size="sm" className="shrink-0">
@@ -168,35 +152,42 @@ export default async function CityDestinationPage({
         </Container>
       </Section>
 
-      {/* ── Complete Hotels & Venues Directory ── */}
+      {/* Venues Directory */}
       <Section variant="cream">
         <Container>
-          <HotelDirectory
-            cityName={destination.name}
-            hotels={destination.hotels}
-          />
+          <HotelDirectory cityName={destination.name} hotels={destination.hotels} />
         </Container>
       </Section>
 
-      {/* ── Consultation CTA ── */}
-      <section className="bg-[#F7F3EC] text-[#1A1209] py-16 sm:py-20 text-center relative overflow-hidden border-t border-gold/25 text-center relative overflow-hidden border-t border-gold/20">
-        <Container size="narrow" className="relative z-10 space-y-4">
-          <h3 className="font-serif text-2xl sm:text-4xl font-semibold text-ivory">
-            Begin Planning Your {destination.name} Celebration
+      {/* Bottom CTA */}
+      <Section variant="charcoal" className="text-center">
+        <Container size="narrow" className="space-y-5">
+          <h3 className="font-display text-3xl sm:text-4xl font-normal text-[#F5F0E8]">
+            Begin Planning in {destination.name}
           </h3>
-          <p className="font-sans text-sm sm:text-base text-ivory/80 max-w-xl mx-auto leading-relaxed">
-            Our principal planners manage palace contracts, guest transfers, and bespoke decor for royal weddings in {destination.name}.
+          <p className="font-sans text-sm sm:text-base text-[#F5F0E8]/75 max-w-xl mx-auto leading-relaxed">
+            Our principal directors arrange private site inspections, estate negotiations, and bespoke design concepts for families hosting in {destination.name}.
           </p>
-          <div className="pt-2 flex justify-center gap-4">
-            <Button href={`/contact?destination=${destination.id}`} variant="primary" size="md">
-              Plan in {destination.name}
+          <div className="pt-2 flex flex-col sm:flex-row justify-center gap-4">
+            <Button
+              href={`/contact?destination=${destination.id}`}
+              variant="primary"
+              size="md"
+              className="!bg-[#F5F0E8] !text-[#1C1C1E] !border-[#F5F0E8] hover:!bg-[#E8D5CC]"
+            >
+              Enquire Now
             </Button>
-            <Button href="/destinations" variant="outline" size="md">
-              View All Destinations
+            <Button
+              href="/destinations"
+              variant="outline"
+              size="md"
+              className="!border-[#F5F0E8]/35 !text-[#F5F0E8] hover:!bg-[#F5F0E8] hover:!text-[#1C1C1E]"
+            >
+              All Destinations
             </Button>
           </div>
         </Container>
-      </section>
+      </Section>
     </main>
   );
 }

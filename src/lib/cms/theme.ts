@@ -3,14 +3,14 @@ import type { CmsThemeConfig } from "./types";
 export function buildThemeCssVars(theme: CmsThemeConfig): Record<string, string> {
   const radiusMap = {
     sharp: "2px",
-    classic: "3px",
-    soft: "8px",
+    classic: "2px",
+    soft: "6px",
   } as const;
 
   const spacingMap = {
-    compact: "3rem",
-    standard: "5rem",
-    generous: "7rem",
+    compact: "3.5rem",
+    standard: "5.5rem",
+    generous: "7.5rem",
   } as const;
 
   const displayFontMap = {
@@ -54,4 +54,3 @@ export function buildThemeCssVars(theme: CmsThemeConfig): Record<string, string>
     "--wf-body-size": bodySizeMap[theme.typography.bodySize],
   };
 }
-

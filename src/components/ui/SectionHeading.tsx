@@ -16,34 +16,44 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   title,
   subtitle,
   align = "center",
-  withDivider = true,
+  withDivider = false,
   className = "",
   light = false,
 }) => {
   const alignClass = align === "center" ? "text-center mx-auto" : "text-left";
 
   return (
-    <div className={`max-w-2xl mb-6 sm:mb-10 lg:mb-16 ${alignClass} ${className}`}>
+    <div className={`max-w-2xl mb-8 sm:mb-12 lg:mb-14 ${alignClass} ${className}`}>
       {eyebrow && (
-        <p className={`font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.25em] sm:tracking-[0.3em] text-[#D4AF37] font-semibold mb-2 sm:mb-3 flex items-center gap-2 ${align === "center" ? "justify-center" : "justify-start"}`}>
-          <span className="opacity-60">—</span>
-          <span>{eyebrow}</span>
-          <span className="opacity-60">—</span>
+        <p
+          className={`font-sans text-[10.5px] sm:text-[11px] uppercase tracking-[0.26em] font-medium mb-2.5 sm:mb-3 ${
+            light ? "text-[#B5A48B]" : "text-[#6E5F46]"
+          }`}
+        >
+          {eyebrow}
         </p>
       )}
 
-      <h2 className={`font-display text-2xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[0.03em] leading-[1.2] ${light ? "text-[#FAF7F2]" : "text-[#1A1209]"}`}>
+      <h2
+        className={`font-display text-3xl sm:text-4xl lg:text-[2.85rem] font-normal tracking-[0.015em] leading-[1.15] ${
+          light ? "text-[#F5F0E8]" : "text-[#1C1C1E]"
+        }`}
+      >
         {title}
       </h2>
 
       {withDivider && (
         <div className={align === "left" ? "flex justify-start" : "flex justify-center"}>
-          <Divider variant="ornamental" className="my-2.5 sm:my-4" />
+          <Divider variant="gold" className="w-16 my-4" />
         </div>
       )}
 
       {subtitle && (
-        <p className={`font-sans text-xs sm:text-base lg:text-[16px] font-normal leading-[1.75] mt-2 sm:mt-2.5 ${light ? "text-[#FAF7F2]/80" : "text-[#5C5147]"}`}>
+        <p
+          className={`font-sans text-sm sm:text-base font-normal leading-[1.75] mt-3 sm:mt-4 ${
+            light ? "text-[#F5F0E8]/75" : "text-[#686157]"
+          }`}
+        >
           {subtitle}
         </p>
       )}

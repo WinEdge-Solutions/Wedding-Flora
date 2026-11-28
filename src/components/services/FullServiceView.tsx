@@ -2,67 +2,52 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Pagination } from "swiper/modules";
+import type { Swiper as SwiperInstance } from "swiper";
+import "swiper/css";
+import "swiper/css/pagination";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
-import { Divider } from "@/components/ui/Divider";
 import { useCms } from "@/components/cms/CmsProvider";
 import type { PageSectionConfig } from "@/lib/cms/types";
 import {
-  Check,
-  Sparkles,
   ArrowRight,
   PhoneCall,
   MessageCircle,
-  MapPin,
   ChevronRight,
   ChevronLeft,
-  FileCheck,
-  Clock,
-  Plane,
-  Key,
-  Crown,
-  ShieldCheck,
 } from "lucide-react";
-
-const pillarIcons: Record<string, React.ReactNode> = {
-  FileCheck: <FileCheck className="w-5 h-5 text-gold" />,
-  Clock: <Clock className="w-5 h-5 text-gold" />,
-  Plane: <Plane className="w-5 h-5 text-gold" />,
-  Key: <Key className="w-5 h-5 text-gold" />,
-  Crown: <Crown className="w-5 h-5 text-gold" />,
-};
 
 const defaultEditorialSlides = [
   {
     image: "/images/service-varmala-mandap.jpg",
     title: "Vedic Mandap Under Starlit Aravali Skies",
-    subtitle: "Over 15,000 cascading fresh blossoms & sacred architectural geometry",
+    subtitle: "Seasonal floral geometry composed at dawn around sacred fire staging",
     venue: "Udaipur Waterfront Palace",
   },
   {
     image: "/images/service-sangeet-dance.jpg",
     title: "Concert-Grade Sangeet Productions",
-    subtitle: "Panoramic LED visual staging, synchronized SFX & celebrity choreographers",
+    subtitle: "Architectural acoustics, warm stage wash lighting, and seamless transitions",
     venue: "Jaipur Heritage Fortress",
   },
   {
     image: "/images/destinations/hotels/rambagh-palace.webp",
-    title: "Royal Palatial Buyouts & Fortresses",
-    subtitle: "Turnkey heritage permissions, exclusive room blocks & private chauffeurs",
+    title: "Full Palace Buyouts & Estates",
+    subtitle: "Turnkey venue acquisition, private room blocks, and airport transfers",
     venue: "Rambagh Palace, Jaipur",
   },
   {
     image: "/images/service-crystal-reception.jpg",
-    title: "Bespoke Reception Scenography",
-    subtitle: "Crystal chandeliers, imperial brassware & synchronized white-glove dining",
+    title: "Candlelit Reception Scenography",
+    subtitle: "Handcrafted glassware, linen tablescapes, and synchronized white-glove dining",
     venue: "Jodhpur Sandstone Haveli",
   },
   {
     image: "/images/destinations/hotels/fairmont-jaipur.webp",
-    title: "Grand Royal Courtyard Celebrations",
-    subtitle: "Elephant Baraat processions, Rajasthani folk maestros & midnight galas",
+    title: "Grand Courtyard Celebrations",
+    subtitle: "Traditional Baraat processions, folk ensembles, and intimate evening galas",
     venue: "Fairmont, Jaipur",
   },
 ];
@@ -70,28 +55,28 @@ const defaultEditorialSlides = [
 const processSteps = [
   {
     step: "01",
-    title: "Discovery & Heritage Alignment",
-    desc: "We explore your family lineage, auspicious muhurat dates, aesthetic aspirations, and guest hospitality vision.",
+    title: "Discovery & Vision Alignment",
+    desc: "We listen closely to your family traditions, preferred season, and aesthetic sensibilities.",
   },
   {
     step: "02",
-    title: "Venue & Master Commercials",
-    desc: "Direct procurement of iconic palace fortresses or luxury sanctuaries with transparent buyout contracts.",
+    title: "Venue Procurement",
+    desc: "Direct commercial sourcing of heritage palaces and exclusive buyout sanctuaries.",
   },
   {
     step: "03",
-    title: "3D Floral Scenography & Design",
-    desc: "Photorealistic 3D mandap visualisations, lighting schematics, and guest movement zoning with seasonal floral palettes.",
+    title: "Spatial & Floral Design",
+    desc: "Bespoke 3D architectural moodboards, candlelit acoustics, and fresh seasonal botanicals.",
   },
   {
     step: "04",
-    title: "Celebrity & Production Liaison",
-    desc: "Contracting concert-grade acoustics, SFX, celebrity performers, master halwais, and mixology artists.",
+    title: "Curation & Production",
+    desc: "Coordinating sound engineering, culinary menus, hospitality desks, and artist bookings.",
   },
   {
     step: "05",
-    title: "Royal Day-Of Execution",
-    desc: "A dedicated shadow brigade coordinates every second — from airport welcomes to sacred pheras and starlit fireworks.",
+    title: "Unhurried Day-Of Execution",
+    desc: "Dedicated directors quietly managing every cue so your family stays fully present.",
   },
 ];
 
@@ -109,114 +94,76 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
     servicesData[0]?.id || "planning-reccee-process"
   );
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const swiperRef = useRef<SwiperInstance | null>(null);
   const observerRef = useRef<IntersectionObserver | null>(null);
 
-  // Auto-slide gallery every 5 seconds unless paused
-  useEffect(() => {
-    if (isPaused || editorialSlides.length === 0) return;
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % editorialSlides.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, [isPaused, editorialSlides.length]);
-
-  // Scroll spy to highlight active service in sidebar
   useEffect(() => {
     observerRef.current = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveServiceId(entry.target.id);
-          }
+          if (entry.isIntersecting) setActiveServiceId(entry.target.id);
         });
       },
-      {
-        rootMargin: "-20% 0px -60% 0px",
-        threshold: 0.1,
-      }
+      { rootMargin: "-20% 0px -60% 0px", threshold: 0.1 }
     );
 
     servicesData.forEach((s) => {
       const el = document.getElementById(s.id);
-      if (el && observerRef.current) {
-        observerRef.current.observe(el);
-      }
+      if (el && observerRef.current) observerRef.current.observe(el);
     });
 
-    return () => {
-      if (observerRef.current) {
-        observerRef.current.disconnect();
-      }
-    };
+    return () => observerRef.current?.disconnect();
   }, [servicesData]);
 
   const scrollToService = (id: string) => {
     setActiveServiceId(id);
     const element = document.getElementById(id);
     if (element) {
-      const navOffset = 90;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - navOffset;
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
-      });
+      const offsetPosition = element.getBoundingClientRect().top + window.pageYOffset - 92;
+      window.scrollTo({ top: offsetPosition, behavior: "smooth" });
     }
   };
 
   return (
-    <div className="w-full">
-      {/* ── Top Hero: Full-Service Wedding Planners (Tamarind Global Style) ── */}
-      <section className="relative py-12 sm:py-20 lg:py-24 overflow-hidden bg-gradient-to-b from-[#FAF7F2] via-[#FDFAF5] to-[#FAF7F2] border-b border-gold/20">
+    <div className="w-full atelier-gradient-parchment">
+      {/* Top Hero */}
+      <section className="relative py-16 sm:py-24 overflow-hidden atelier-gradient-stationery border-b border-[#9B8B6E]/20">
         <Container className="relative z-10 text-center">
-          <div className="max-w-4xl mx-auto space-y-4 sm:space-y-5">
-            <p className="font-sans text-[11px] uppercase tracking-[0.3em] text-[#D4AF37] font-semibold flex items-center justify-center gap-2">
-              <span className="opacity-60">—</span>
-              <span>{c?.eyebrow || "Turnkey Palatial Wedding Management"}</span>
-              <span className="opacity-60">—</span>
+          <div className="max-w-3xl mx-auto space-y-5">
+            <p className="font-sans text-[10.5px] uppercase tracking-[0.28em] text-[#6E5F46] font-medium">
+              {c?.eyebrow || "Turnkey Wedding Architecture & Management"}
             </p>
 
-            <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-semibold text-[#1A1209] tracking-[0.02em] leading-[1.12]">
-              {c?.title || "Full-Service Wedding Planners"}
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-light text-[#1C1C1E] tracking-[0.015em] leading-[1.12]">
+              {c?.title || "Full-Service Wedding Atelier"}
             </h1>
 
-            <Divider variant="ornamental" className="my-3 sm:my-4" />
-
-            <p className="font-serif italic text-base sm:text-xl lg:text-2xl text-gold/90 max-w-2xl mx-auto leading-relaxed">
-              &ldquo;{c?.quoteText || "While you focus on making each moment count and soaking it all in, let us do all the work for you."}&rdquo;
+            <p className="font-serif italic text-lg sm:text-2xl text-[#6E5F46] max-w-2xl mx-auto leading-relaxed">
+              &ldquo;{c?.quoteText || "While you soak in every fleeting moment, we quietly hold everything else together."}&rdquo;
             </p>
 
-            <p className="font-sans text-xs sm:text-base text-[#5C5147] font-normal leading-[1.75] max-w-3xl mx-auto">
+            <p className="font-sans text-sm sm:text-base text-[#686157] leading-[1.75] max-w-2xl mx-auto">
               {c?.subtitle ||
-                "Wedding Flora operates on a turnkey basis for our couples and families, taking full responsibility as your single point-of-contact for the celebration — from destination and palace selection to planning the honeymoon. We manage every detail of organization, negotiations, meetings, and on-ground troubleshooting so you can truly be a guest at your own event."}
+                "We operate on a singular turnkey mandate — serving as your dedicated architectural, hospitality, and logistical team from first site inspection to final farewell."}
             </p>
 
-            {/* Quick Trust Badges */}
-            <div className="pt-4 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-[10px] sm:text-xs font-sans font-bold uppercase tracking-wider text-[#1A1209]">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[2px] bg-white border border-gold/25 shadow-sm">
-                <ShieldCheck className="w-3.5 h-3.5 text-gold" />
-                <span>100% Turnkey Accountability</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[2px] bg-white border border-gold/25 shadow-sm">
-                <Crown className="w-3.5 h-3.5 text-gold" />
-                <span>Dedicated Wedding Shadow</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[2px] bg-white border border-gold/25 shadow-sm">
-                <MapPin className="w-3.5 h-3.5 text-gold" />
-                <span>Pan-Rajasthan &amp; Global Venues</span>
-              </span>
+            <div className="pt-3 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-[11px] font-sans uppercase tracking-[0.18em] text-[#686157]">
+              <span>Single Point Mandate</span>
+              <span className="text-[#9B8B6E]">·</span>
+              <span>Dedicated Shadow Brigade</span>
+              <span className="text-[#9B8B6E]">·</span>
+              <span>Rajasthan &amp; Destination Estates</span>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* ── Mobile Horizontal Services Quick-Scroller ── */}
+      {/* Mobile Sticky Services Quick-Scroller */}
       <nav
         aria-label="Services Navigation"
-        className="lg:hidden sticky top-[58px] z-30 bg-[#FDFAF5]/95 backdrop-blur-xl border-b border-gold/25 py-2.5 overflow-x-auto no-scrollbar shadow-sm"
+        className="lg:hidden sticky top-[58px] z-30 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#9B8B6E]/20 py-2.5 overflow-x-auto no-scrollbar"
       >
-        <div className="flex items-center gap-1.5 px-4 min-w-max">
+        <div className="flex items-center gap-4 px-4 min-w-max">
           {servicesData.map((s, idx) => {
             const isActive = activeServiceId === s.id;
             return (
@@ -224,10 +171,10 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                 key={s.id}
                 type="button"
                 onClick={() => scrollToService(s.id)}
-                className={`px-3 py-1 text-[11px] font-bold rounded-[2px] whitespace-nowrap transition-all uppercase tracking-wider ${
+                className={`pb-1 text-[11px] whitespace-nowrap transition-colors uppercase tracking-[0.16em] border-b ${
                   isActive
-                    ? "bg-[#D4AF37] text-black shadow-sm"
-                    : "bg-white text-[#1A1209] border border-gold/20 hover:border-gold"
+                    ? "border-[#1C1C1E] text-[#1C1C1E] font-medium"
+                    : "border-transparent text-[#686157]"
                 }`}
               >
                 0{idx + 1}. {s.title}
@@ -237,22 +184,18 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
         </div>
       </nav>
 
-      {/* ── Main Two-Column Layout (Tamarind Global Style) ── */}
-      <div className="py-10 sm:py-16 lg:py-20 bg-[#FAF7F2]">
+      {/* Two-Column Editorial Layout */}
+      <div className="py-12 sm:py-16 lg:py-24">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-start">
-            {/* ── LEFT COLUMN: STICKY SERVICES SIDEBAR (3 Columns on Desktop) ── */}
-            <aside className="hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-24 self-start">
-              <div className="bg-white rounded-[3px] border border-gold/25 shadow-[0_10px_35px_rgba(26,18,9,0.06)] p-5 xl:p-6 space-y-6">
-                <div>
-                  <h2 className="font-serif text-lg font-bold tracking-[0.16em] uppercase text-[#1A1209] pb-2 border-b border-gold/25 flex items-center justify-between">
-                    <span>Services</span>
-                    <span className="text-gold text-xs">✦</span>
-                  </h2>
-                </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-16 items-start">
+            {/* Sticky Left Index */}
+            <aside className="hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-24 self-start space-y-8">
+              <div className="space-y-4">
+                <h2 className="font-sans text-[10.5px] font-medium tracking-[0.26em] uppercase text-[#6E5F46] pb-3 border-b border-[#9B8B6E]/25">
+                  Eight Atelier Suites
+                </h2>
 
-                {/* 12 Service Links */}
-                <ul className="space-y-1 font-sans text-xs">
+                <ul className="divide-y divide-[#9B8B6E]/15 font-sans text-xs">
                   {servicesData.map((s, idx) => {
                     const isActive = activeServiceId === s.id;
                     return (
@@ -260,300 +203,206 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                         <button
                           type="button"
                           onClick={() => scrollToService(s.id)}
-                          className={`w-full text-left py-2 px-3 rounded-[2px] transition-all duration-200 flex items-center justify-between group ${
+                          className={`w-full text-left py-2.5 transition-colors flex items-baseline gap-2.5 ${
                             isActive
-                              ? "bg-[#FAF7F2] text-[#D4AF37] font-bold border-l-2 border-[#D4AF37] pl-3.5 shadow-sm"
-                              : "text-[#1A1209]/80 hover:text-[#1A1209] hover:bg-[#FAF7F2]/60 font-semibold"
+                              ? "text-[#1C1C1E] font-medium"
+                              : "text-[#686157] hover:text-[#1C1C1E]"
                           }`}
                         >
-                          <span className="truncate pr-2">
-                            <span className="text-gold/70 text-[10px] mr-1.5 font-serif font-bold">
-                              {idx < 9 ? `0${idx + 1}` : idx + 1}.
-                            </span>
-                            {s.title}
+                          <span className="text-[10px] font-serif italic text-[#6E5F46]">
+                            {idx < 9 ? `0${idx + 1}` : idx + 1}
                           </span>
-                          <span
-                            className={`text-[9px] transition-transform duration-200 ${
-                              isActive ? "text-[#D4AF37] translate-x-0.5" : "text-transparent group-hover:text-gold"
-                            }`}
-                          >
-                            ✦
-                          </span>
+                          <span className="truncate">{s.title}</span>
                         </button>
                       </li>
                     );
                   })}
                 </ul>
+              </div>
 
-                {/* Concierge Action Box */}
-                <div className="pt-4 border-t border-gold/20 space-y-3">
-                  <div className="p-3.5 rounded-[2px] bg-[#FAF7F2] border border-gold/20 space-y-2">
-                    <p className="text-[10px] uppercase font-bold tracking-widest text-[#D4AF37]">
-                      Direct Palace Concierge
-                    </p>
-                    <p className="text-xs text-[#1A1209] font-medium leading-snug">
-                      Plan your bespoke celebration with our principal wedding designers.
-                    </p>
-                    <div className="pt-1 space-y-1.5">
-                      <a
-                        href={cms.site.contact.whatsapp}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full py-1.5 px-2.5 rounded-[2px] bg-[#25D366]/10 text-[#128C7E] border border-[#25D366]/30 hover:bg-[#25D366]/20 transition-colors flex items-center justify-center gap-1.5 text-[11px] font-bold uppercase tracking-wider"
-                      >
-                        <MessageCircle className="w-3.5 h-3.5" />
-                        <span>WhatsApp Concierge</span>
-                      </a>
-                      <a
-                        href={`tel:${cms.site.contact.phone.replace(/[^0-9+]/g, "")}`}
-                        className="w-full py-1.5 px-2.5 rounded-[2px] bg-white text-[#1A1209] border border-gold/30 hover:border-gold hover:text-gold transition-colors flex items-center justify-center gap-1.5 text-[11px] font-semibold"
-                      >
-                        <PhoneCall className="w-3.5 h-3.5 text-gold" />
-                        <span>{cms.site.contact.phone}</span>
-                      </a>
-                    </div>
-                  </div>
+              <div className="pt-4 border-t border-[#9B8B6E]/25 space-y-3">
+                <p className="text-[10px] uppercase font-medium tracking-[0.22em] text-[#6E5F46]">
+                  Direct Concierge
+                </p>
+                <p className="text-xs text-[#686157] leading-relaxed">
+                  Consult privately with our principal wedding architects.
+                </p>
+                <div className="space-y-2 pt-1">
+                  <a
+                    href={cms.site.contact.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-2.5 px-3 rounded-[2px] bg-[#1C1C1E] text-[#F5F0E8] hover:bg-[#2C2C2C] transition-colors flex items-center justify-center gap-2 text-[10.5px] font-medium uppercase tracking-[0.18em]"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    <span>WhatsApp Concierge</span>
+                  </a>
+                  <a
+                    href={`tel:${cms.site.contact.phone.replace(/[^0-9+]/g, "")}`}
+                    className="w-full py-2 px-3 rounded-[2px] border border-[#9B8B6E]/30 text-[#1C1C1E] hover:border-[#1C1C1E] transition-colors flex items-center justify-center gap-2 text-[11px]"
+                  >
+                    <PhoneCall className="w-3.5 h-3.5 text-[#6E5F46]" />
+                    <span>{cms.site.contact.phone}</span>
+                  </a>
                 </div>
               </div>
             </aside>
 
-            {/* ── RIGHT COLUMN: MAIN EDITORIAL CONTENT (8/9 Columns on Desktop) ── */}
-            <main className="lg:col-span-8 xl:col-span-9 space-y-12 sm:space-y-16">
-              {/* ── Section: The Turnkey Standard & 5 Core Pillars ── */}
-              <div className="bg-white rounded-[3px] border border-gold/25 p-6 sm:p-8 xl:p-10 shadow-[0_12px_40px_rgba(26,18,9,0.06)] space-y-8">
-                <div className="space-y-3">
-                  <span className="text-[10px] sm:text-xs font-sans uppercase tracking-[0.25em] text-[#D4AF37] font-bold block">
-                    Turnkey Wedding Philosophy
+            {/* Right Main Editorial Content */}
+            <main className="lg:col-span-8 xl:col-span-9 space-y-16 sm:space-y-20">
+              {/* Operational Pillars */}
+              <div className="space-y-8 border-b border-[#9B8B6E]/20 pb-12">
+                <div className="space-y-3 max-w-2xl">
+                  <span className="text-[10.5px] font-sans uppercase tracking-[0.26em] text-[#6E5F46] font-medium block">
+                    Turnkey Ethos
                   </span>
-                  <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#1A1209] leading-tight">
-                    Be a Honored Guest at Your Own Celebration
+                  <h2 className="font-display text-3xl sm:text-4xl font-normal text-[#1C1C1E] leading-tight">
+                    Be an Honored Guest at Your Own Celebration
                   </h2>
-                  <p className="font-sans text-xs sm:text-base text-[#5C5147] font-medium leading-relaxed">
-                    A destination wedding in Rajasthan involves dozens of vendors, hundreds of guests traveling across timezones, sacred Vedic muhurats, and multi-tier logistics. Our turnkey management guarantees that you never have to coordinate, negotiate, or solve on-ground challenges. We manage every single thread while you celebrate with your family.
+                  <p className="font-sans text-sm sm:text-base text-[#686157] leading-relaxed">
+                    Multi-day celebrations span dozens of specialists, heritage permissions, and hundreds of arriving guests. We hold every logistical thread quietly behind the scenes.
                   </p>
                 </div>
 
-                {/* 5 Operational Core Pillars Grid */}
-                <div className="pt-2">
-                  <h3 className="font-serif text-lg font-semibold text-[#1A1209] mb-4 pb-2 border-b border-gold/15 flex items-center justify-between">
-                    <span>Our 5 Operational Pillars</span>
-                    <span className="text-[11px] text-gold font-sans font-bold uppercase tracking-wider">
-                      Turnkey Assurance
-                    </span>
-                  </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5 sm:gap-4">
-                    {operationalPillars.map((pillar, pIdx) => (
-                      <div
-                        key={pIdx}
-                        className="p-4 rounded-[2px] bg-[#FAF7F2] border border-gold/20 hover:border-gold/50 transition-colors space-y-2"
-                      >
-                        <div className="flex items-center gap-2.5">
-                          <span className="p-1.5 rounded-[2px] bg-white border border-gold/20 shrink-0">
-                            {pillarIcons[pillar.iconName]}
-                          </span>
-                          <h4 className="font-serif text-sm font-bold text-[#1A1209]">
-                            {pillar.title}
-                          </h4>
-                        </div>
-                        <p className="font-sans text-xs text-[#5C5147] font-medium leading-relaxed">
-                          {pillar.description}
-                        </p>
-                      </div>
-                    ))}
-                    <div className="p-4 rounded-[2px] bg-gradient-to-br from-[#FAF7F2] to-white border border-gold/30 flex flex-col justify-between">
-                      <div className="space-y-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#D4AF37] flex items-center gap-1">
-                          <Sparkles className="w-3 h-3" />
-                          <span>And Everything In-Between</span>
-                        </span>
-                        <p className="text-xs text-[#5C5147] font-medium leading-relaxed">
-                          From royal elephant clearances to private charter flights and midnight safa styling.
-                        </p>
-                      </div>
-                      <div className="pt-2">
-                        <Link
-                          href="/contact"
-                          className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-widest text-gold hover:text-[#1A1209] transition-colors"
-                        >
-                          <span>Request Bespoke Plan</span>
-                          <span>→</span>
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* ── Editorial Visual Showcase (65% Visual Weight Slider) ── */}
-              <div
-                className="relative rounded-[3px] overflow-hidden border border-gold/30 shadow-[0_16px_45px_rgba(26,18,9,0.08)] bg-[#1A1209] group"
-                onMouseEnter={() => setIsPaused(true)}
-                onMouseLeave={() => setIsPaused(false)}
-              >
-                <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={currentSlide}
-                      initial={{ opacity: 0, scale: 1.03 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute inset-0"
-                    >
-                      <Image
-                        src={editorialSlides[currentSlide].image}
-                        alt={editorialSlides[currentSlide].title}
-                        fill
-                        className="object-cover"
-                        priority
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/15" />
-                    </motion.div>
-                  </AnimatePresence>
-
-                  {/* Slide Content Caption */}
-                  <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-8 text-white z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                    <div className="space-y-1 max-w-xl">
-                      <span className="text-[10px] font-sans font-bold uppercase tracking-[0.25em] text-[#D4AF37] block">
-                        Signature Scenography ✦ {editorialSlides[currentSlide].venue}
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 pt-2">
+                  {operationalPillars.map((pillar, pIdx) => (
+                    <div key={pIdx} className="border-t border-[#9B8B6E]/25 pt-4 space-y-2">
+                      <span className="text-[10px] font-serif italic text-[#6E5F46] block">
+                        0{pIdx + 1}
                       </span>
-                      <h3 className="font-serif text-lg sm:text-2xl font-bold text-white tracking-wide leading-snug">
-                        {editorialSlides[currentSlide].title}
-                      </h3>
-                      <p className="font-sans text-xs text-white/80 font-medium hidden sm:block">
-                        {editorialSlides[currentSlide].subtitle}
+                      <h4 className="font-serif text-lg font-normal text-[#1C1C1E]">
+                        {pillar.title}
+                      </h4>
+                      <p className="font-sans text-xs text-[#686157] leading-relaxed">
+                        {pillar.description}
                       </p>
                     </div>
-
-                    {/* Slider Nav Buttons */}
-                    <div className="flex items-center gap-2 self-end sm:self-auto shrink-0">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setCurrentSlide(
-                            (prev) => (prev - 1 + editorialSlides.length) % editorialSlides.length
-                          )
-                        }
-                        className="w-8 h-8 rounded-[2px] bg-black/50 hover:bg-gold text-white hover:text-black border border-white/20 hover:border-gold flex items-center justify-center transition-colors"
-                        aria-label="Previous slide"
-                      >
-                        <ChevronLeft className="w-4 h-4" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setCurrentSlide((prev) => (prev + 1) % editorialSlides.length)
-                        }
-                        className="w-8 h-8 rounded-[2px] bg-black/50 hover:bg-gold text-white hover:text-black border border-white/20 hover:border-gold flex items-center justify-center transition-colors"
-                        aria-label="Next slide"
-                      >
-                        <ChevronRight className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Dot Indicators */}
-                <div className="absolute top-4 right-4 z-20 flex items-center gap-1.5 bg-black/50 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
-                  {editorialSlides.map((_, i) => (
-                    <button
-                      key={i}
-                      type="button"
-                      onClick={() => setCurrentSlide(i)}
-                      className={`h-1.5 rounded-full transition-all ${
-                        currentSlide === i ? "w-5 bg-gold" : "w-1.5 bg-white/40 hover:bg-white"
-                      }`}
-                      aria-label={`Go to slide ${i + 1}`}
-                    />
                   ))}
                 </div>
               </div>
 
-              {/* ── Comprehensive 12 Service Modules (65% Visual Weight) ── */}
-              <div className="space-y-12 sm:space-y-16">
+              {/* Swiper Visual Showcase */}
+              <div className="space-y-4">
+                <div className="relative rounded-[2px] overflow-hidden bg-[#1C1C1E]">
+                  <Swiper
+                    modules={[Autoplay, Pagination]}
+                    onSwiper={(sw) => {
+                      swiperRef.current = sw;
+                    }}
+                    onSlideChange={(sw) => setCurrentSlide(sw.activeIndex)}
+                    autoplay={{ delay: 5000, disableOnInteraction: true }}
+                    pagination={{ clickable: true }}
+                    className="wf-swiper"
+                  >
+                    {editorialSlides.map((slide, i) => (
+                      <SwiperSlide key={i}>
+                        <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full">
+                          <Image
+                            src={slide.image}
+                            alt={slide.title}
+                            fill
+                            className="object-cover"
+                            priority={i === 0}
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#1C1C1E]/85 via-[#1C1C1E]/25 to-transparent" />
+                          <div className="absolute bottom-5 left-5 right-5 sm:bottom-8 sm:left-8 text-[#F5F0E8] max-w-xl space-y-1">
+                            <span className="text-[10px] font-sans uppercase tracking-[0.26em] text-[#B5A48B] block">
+                              {slide.venue}
+                            </span>
+                            <h3 className="font-serif text-xl sm:text-3xl font-normal">
+                              {slide.title}
+                            </h3>
+                            <p className="font-sans text-xs sm:text-sm text-[#F5F0E8]/75 hidden sm:block">
+                              {slide.subtitle}
+                            </p>
+                          </div>
+                        </div>
+                      </SwiperSlide>
+                    ))}
+                  </Swiper>
+                </div>
+
+                <div className="flex items-center justify-between text-xs text-[#686157]">
+                  <span className="uppercase tracking-[0.22em] text-[10.5px]">
+                    0{currentSlide + 1} / 0{editorialSlides.length}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => swiperRef.current?.slidePrev()}
+                      className="w-9 h-9 rounded-[2px] border border-[#9B8B6E]/30 hover:border-[#1C1C1E] text-[#1C1C1E] flex items-center justify-center transition-colors"
+                      aria-label="Previous slide"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => swiperRef.current?.slideNext()}
+                      className="w-9 h-9 rounded-[2px] border border-[#9B8B6E]/30 hover:border-[#1C1C1E] text-[#1C1C1E] flex items-center justify-center transition-colors"
+                      aria-label="Next slide"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Comprehensive Service Modules */}
+              <div className="space-y-16 sm:space-y-20">
                 {servicesData.map((service, index) => {
                   const isEven = index % 2 === 1;
                   return (
                     <article
                       key={service.id}
                       id={service.id}
-                      className="bg-white rounded-[3px] border border-gold/25 p-5 sm:p-7 xl:p-8 shadow-[0_10px_35px_rgba(26,18,9,0.06)] hover:border-gold/50 transition-all duration-300 scroll-mt-28"
+                      className="border-t border-[#9B8B6E]/25 pt-10 scroll-mt-28"
                     >
-                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-10 items-center">
-                        {/* 65% Visual Column */}
-                        <div
-                          className={`lg:col-span-7 xl:col-span-7 ${
-                            isEven ? "lg:order-2" : "lg:order-1"
-                          }`}
-                        >
-                          <div className="relative aspect-[16/10] rounded-[2px] overflow-hidden border border-gold/30 shadow-[0_8px_25px_rgba(26,18,9,0.08)] bg-[#FAF7F2] group/img">
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                        <div className={`lg:col-span-7 ${isEven ? "lg:order-2" : "lg:order-1"}`}>
+                          <div className="relative aspect-[16/10] rounded-[2px] overflow-hidden bg-[#EDE8DF] group/img">
                             <Image
                               src={service.imageUrl}
                               alt={service.title}
                               fill
-                              className="object-cover object-top transition-transform duration-700 group-hover/img:scale-105"
+                              className="object-cover object-center transition-transform duration-700 group-hover/img:scale-[1.03]"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80" />
-                            <div className="absolute top-3 left-3 px-2.5 py-1 rounded-[2px] bg-black/60 backdrop-blur-md border border-white/20 text-[10px] font-sans font-bold uppercase tracking-wider text-gold">
-                              Domain 0{index + 1}
-                            </div>
-                            <div className="absolute bottom-3 left-3 right-3 text-white">
-                              <p className="font-serif text-sm font-semibold text-white/95 truncate">
-                                {service.tagline}
-                              </p>
-                            </div>
                           </div>
                         </div>
 
-                        {/* 35% Curated Content Column */}
-                        <div
-                          className={`lg:col-span-5 xl:col-span-5 space-y-4 ${
-                            isEven ? "lg:order-1" : "lg:order-2"
-                          }`}
-                        >
+                        <div className={`lg:col-span-5 space-y-4 ${isEven ? "lg:order-1" : "lg:order-2"}`}>
                           <div>
-                            <span className="text-[10px] font-sans uppercase tracking-[0.22em] text-[#D4AF37] font-bold block mb-1">
-                              Comprehensive Inclusion
+                            <span className="text-[10.5px] font-sans uppercase tracking-[0.26em] text-[#6E5F46] font-medium block mb-1">
+                              Suite 0{index + 1} · {service.tagline}
                             </span>
-                            <h3 className="font-serif text-xl sm:text-2xl xl:text-3xl font-semibold text-[#1A1209] leading-snug">
+                            <h3 className="font-serif text-2xl sm:text-3xl font-normal text-[#1C1C1E] leading-snug">
                               {service.title}
                             </h3>
                           </div>
 
-                          <p className="font-sans text-xs sm:text-sm text-[#5C5147] font-medium leading-relaxed">
+                          <p className="font-sans text-xs sm:text-sm text-[#686157] leading-relaxed">
                             {service.description}
                           </p>
 
-                          {/* Signature Inclusions */}
-                          <div className="pt-2 border-t border-gold/15 space-y-2">
-                            <p className="text-[10px] uppercase font-bold tracking-wider text-[#1A1209]">
-                              Scope of Orchestration:
-                            </p>
-                            <ul className="space-y-2">
-                              {service.features.map((feat, fIdx) => (
-                                <li
-                                  key={fIdx}
-                                  className="flex items-start gap-2 text-xs text-[#5C5147] font-medium leading-tight"
-                                >
-                                  <span className="mt-0.5 p-0.5 rounded-[2px] bg-gold/15 text-gold shrink-0">
-                                    <Check className="w-3 h-3 text-[#D4AF37]" />
-                                  </span>
-                                  <span>{feat}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
+                          <ul className="space-y-2 pt-2 border-t border-[#9B8B6E]/15">
+                            {service.features.map((feat, fIdx) => (
+                              <li
+                                key={fIdx}
+                                className="flex items-start gap-2.5 text-xs text-[#2C2C2C] leading-relaxed"
+                              >
+                                <span className="text-[#9B8B6E] shrink-0">—</span>
+                                <span>{feat}</span>
+                              </li>
+                            ))}
+                          </ul>
 
-                          {/* Direct Enquiry Trigger */}
                           <div className="pt-2">
                             <Button
                               href={`/contact?service=${service.id}`}
                               variant="outline"
                               size="sm"
-                              className="text-xs"
                             >
                               <span>Enquire for {service.title}</span>
-                              <ArrowRight className="w-3 h-3 ml-1" />
+                              <ArrowRight className="w-3.5 h-3.5 ml-2" />
                             </Button>
                           </div>
                         </div>
@@ -563,71 +412,59 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                 })}
               </div>
 
-              {/* ── The 5-Step Process Roadmap ── */}
-              <div className="bg-white rounded-[3px] border border-gold/25 p-6 sm:p-8 xl:p-10 shadow-[0_12px_40px_rgba(26,18,9,0.06)] space-y-6">
-                <div className="text-center max-w-2xl mx-auto space-y-2">
-                  <span className="text-[10px] uppercase tracking-[0.25em] text-[#D4AF37] font-bold">
-                    The Journey Together
+              {/* 5-Step Process Roadmap */}
+              <div className="border-t border-[#9B8B6E]/25 pt-12 space-y-8">
+                <div className="space-y-2 max-w-xl">
+                  <span className="text-[10.5px] uppercase tracking-[0.26em] text-[#6E5F46] font-medium block">
+                    The Process
                   </span>
-                  <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1A1209]">
-                    How We Orchestrate Royal Celebrations
+                  <h3 className="font-display text-3xl font-normal text-[#1C1C1E]">
+                    How Every Season Unfolds
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#5C5147] font-medium leading-relaxed">
-                    A transparent, milestone-driven execution methodology ensuring every single second unfolds in sublime grandeur.
-                  </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-5 gap-4 pt-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
                   {processSteps.map((s, idx) => (
-                    <div
-                      key={idx}
-                      className="p-4 rounded-[2px] bg-[#FAF7F2] border border-gold/20 flex flex-col justify-between space-y-3"
-                    >
-                      <span className="font-serif text-2xl font-bold text-gold/80 block">
+                    <div key={idx} className="border-t border-[#9B8B6E]/25 pt-4 space-y-2">
+                      <span className="font-serif italic text-xl text-[#6E5F46] block">
                         {s.step}
                       </span>
-                      <div className="space-y-1.5">
-                        <h4 className="font-serif text-sm font-bold text-[#1A1209]">
-                          {s.title}
-                        </h4>
-                        <p className="font-sans text-[11px] text-[#5C5147] font-medium leading-relaxed">
-                          {s.desc}
-                        </p>
-                      </div>
+                      <h4 className="font-serif text-base font-medium text-[#1C1C1E]">
+                        {s.title}
+                      </h4>
+                      <p className="font-sans text-xs text-[#686157] leading-relaxed">{s.desc}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* ── Consultation CTA (Tamarind Global Style: "Let's talk about your wedding") ── */}
-              <div className="bg-gradient-to-br from-[#1A1209] to-[#2B1D12] text-white rounded-[3px] p-8 sm:p-10 xl:p-12 text-center relative overflow-hidden border border-gold/40 shadow-xl space-y-5">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-gold/10 rounded-full blur-3xl pointer-events-none" />
-                <div className="absolute bottom-0 left-0 w-64 h-64 bg-gold/10 rounded-full blur-3xl pointer-events-none" />
-
-                <span className="font-sans text-[10px] sm:text-xs uppercase tracking-[0.3em] text-[#D4AF37] font-bold block relative z-10">
-                  ✦ Bespoke Royal Consultation ✦
+              {/* Charcoal Consultation Callout */}
+              <div className="atelier-gradient-charcoal text-[#F5F0E8] rounded-[2px] p-8 sm:p-12 text-center space-y-5">
+                <span className="font-sans text-[10.5px] uppercase tracking-[0.28em] text-[#B5A48B] block">
+                  Private Consultation
                 </span>
-
-                <h3 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-semibold text-white tracking-wide relative z-10 leading-tight">
+                <h3 className="font-display text-3xl sm:text-4xl font-normal leading-tight">
                   Let&apos;s Talk About Your Wedding
                 </h3>
-
-                <p className="font-sans text-xs sm:text-base text-white/80 font-medium max-w-2xl mx-auto leading-relaxed relative z-10">
-                  Every family and love story is unique. Schedule a private consultation with our principal wedding designers to structure your bespoke destination celebration across Rajasthan and beyond.
+                <p className="font-sans text-sm text-[#F5F0E8]/75 max-w-xl mx-auto leading-relaxed">
+                  Share your envisioned season, venue preferences, and guest scale for a personal consultation with our directors.
                 </p>
-
-                <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3.5 relative z-10">
-                  <Button href="/contact" variant="primary" size="lg">
-                    <span>Schedule Consultation</span>
-                    <ArrowRight className="w-4 h-4 ml-1.5" />
+                <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+                  <Button
+                    href="/contact"
+                    variant="primary"
+                    size="lg"
+                    className="!bg-[#F5F0E8] !text-[#1C1C1E] !border-[#F5F0E8] hover:!bg-[#E8D5CC]"
+                  >
+                    Schedule Consultation
                   </Button>
                   <a
                     href={cms.site.contact.whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs uppercase tracking-wider font-bold text-white hover:text-gold transition-colors py-3 px-6 rounded-[2px] border border-white/20 hover:border-gold bg-white/5 backdrop-blur-sm"
+                    className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] font-medium text-[#F5F0E8] hover:text-[#B5A48B] transition-colors py-3 px-6 rounded-[2px] border border-[#F5F0E8]/25"
                   >
-                    <MessageCircle className="w-4 h-4 text-[#25D366]" />
+                    <MessageCircle className="w-4 h-4 text-[#B5A48B]" />
                     <span>WhatsApp Concierge</span>
                   </a>
                 </div>

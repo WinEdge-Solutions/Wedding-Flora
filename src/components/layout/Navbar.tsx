@@ -18,9 +18,6 @@ import {
   MessageCircle,
 } from "lucide-react";
 
-// ─── Helpers ─────────────────────────────────────────────────────────────────
-
-/** Safely compute initial scroll state to avoid a layout flash on load. */
 function getInitialScrolled(): boolean {
   if (typeof window !== "undefined") {
     return (window.scrollY || document.documentElement.scrollTop || 0) > 15;
@@ -28,12 +25,7 @@ function getInitialScrolled(): boolean {
   return false;
 }
 
-/** Derive the open accordion key from a pathname so it stays in sync after
- *  client-side navigation. */
-function deriveOpenDropdown(
-  pathname: string,
-  navItems: NavItem[]
-): string | null {
+function deriveOpenDropdown(pathname: string, navItems: NavItem[]): string | null {
   for (const item of navItems) {
     if (!item.children && !item.groups) continue;
     if (
@@ -45,10 +37,7 @@ function deriveOpenDropdown(
           (c.href.includes("?") && pathname === c.href.split("?")[0])
       ) ||
       item.groups?.some((g) =>
-        g.items.some(
-          (c) =>
-            pathname === c.href || pathname.startsWith(`${c.href}/`)
-        )
+        g.items.some((c) => pathname === c.href || pathname.startsWith(`${c.href}/`))
       )
     ) {
       return item.label;
@@ -56,8 +45,6 @@ function deriveOpenDropdown(
   }
   return null;
 }
-
-// ─── NavLink ─────────────────────────────────────────────────────────────────
 
 function NavLink({
   href,
@@ -78,19 +65,18 @@ function NavLink({
       onClick={onClick}
       className={`relative uppercase transition-colors duration-200 group/nav whitespace-nowrap ${
         isMobile
-          ? "w-full py-3 px-4 text-xs font-semibold tracking-[0.18em] rounded-[2px] flex items-center justify-between " +
+          ? "w-full py-3 px-4 text-xs font-medium tracking-[0.18em] rounded-[2px] flex items-center justify-between " +
             (isActive
-              ? "text-gold bg-gold/[0.06] font-bold"
-              : "text-[#1A1209] hover:text-gold hover:bg-gold/[0.06] font-bold")
-          : "inline-flex items-center justify-center h-7 leading-none tracking-[0.08em] xl:tracking-[0.12em] 2xl:tracking-[0.15em] text-[10.5px] xl:text-[11px] 2xl:text-xs " +
-            (isActive ? "text-gold font-semibold" : "text-[#1A1209] hover:text-[#D4AF37] font-semibold")
+              ? "text-[#6E5F46] bg-[#9B8B6E]/10 font-semibold"
+              : "text-[#1C1C1E] hover:text-[#6E5F46] hover:bg-[#9B8B6E]/10")
+          : "inline-flex items-center justify-center h-7 leading-none tracking-[0.08em] xl:tracking-[0.12em] 2xl:tracking-[0.15em] text-[10.5px] xl:text-[11px] 2xl:text-xs font-medium " +
+            (isActive ? "text-[#6E5F46]" : "text-[#2C2C2C] hover:text-[#6E5F46]")
       }`}
     >
       <span className="leading-none">{label}</span>
-      {/* Center-expanding gold gradient underline — desktop only */}
       {!isMobile && (
         <span
-          className={`absolute -bottom-0.5 left-1/2 -translate-x-1/2 h-[0.5px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent transition-all duration-300 pointer-events-none ${
+          className={`absolute -bottom-0.5 left-1/2 -translate-x-1/2 h-px bg-[#9B8B6E] transition-all duration-300 pointer-events-none ${
             isActive ? "w-full opacity-100" : "w-0 opacity-0 group-hover/nav:w-full group-hover/nav:opacity-100"
           }`}
         />
@@ -99,15 +85,7 @@ function NavLink({
   );
 }
 
-// ─── NavItemDropdown ──────────────────────────────────────────────────────────
-
-function NavItemDropdown({
-  item,
-  pathname,
-}: {
-  item: NavItem;
-  pathname: string;
-}) {
+function NavItemDropdown({ item, pathname }: { item: NavItem; pathname: string }) {
   const [isOpen, setIsOpen] = useState(false);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -141,23 +119,22 @@ function NavItemDropdown({
     timeoutRef.current = setTimeout(() => setIsOpen(false), 150);
   }, []);
 
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        setIsOpen((prev) => !prev);
-      }
-      if (e.key === "Escape") setIsOpen(false);
-    },
-    []
-  );
-
-  /** Close if focus leaves the entire dropdown container. */
-  const handleBlur = useCallback((e: React.FocusEvent) => {
-    if (!containerRef.current?.contains(e.relatedTarget as Node)) {
-      scheduleClose();
+  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setIsOpen((prev) => !prev);
     }
-  }, [scheduleClose]);
+    if (e.key === "Escape") setIsOpen(false);
+  }, []);
+
+  const handleBlur = useCallback(
+    (e: React.FocusEvent) => {
+      if (!containerRef.current?.contains(e.relatedTarget as Node)) {
+        scheduleClose();
+      }
+    },
+    [scheduleClose]
+  );
 
   useEffect(() => {
     return () => {
@@ -179,10 +156,8 @@ function NavItemDropdown({
         aria-expanded={isOpen}
         onFocus={open}
         onKeyDown={handleKeyDown}
-        className={`relative uppercase tracking-[0.08em] xl:tracking-[0.12em] 2xl:tracking-[0.15em] text-[10.5px] xl:text-[11px] 2xl:text-xs transition-colors duration-200 inline-flex items-center justify-center gap-1 h-7 leading-none group/droptrig whitespace-nowrap ${
-          isParentActive
-            ? "text-gold font-semibold"
-            : "text-[#1A1209] hover:text-[#D4AF37] font-semibold"
+        className={`relative uppercase tracking-[0.08em] xl:tracking-[0.12em] 2xl:tracking-[0.15em] text-[10.5px] xl:text-[11px] 2xl:text-xs font-medium transition-colors duration-200 inline-flex items-center justify-center gap-1 h-7 leading-none group/droptrig whitespace-nowrap ${
+          isParentActive ? "text-[#6E5F46]" : "text-[#2C2C2C] hover:text-[#6E5F46]"
         }`}
       >
         <span className="leading-none">{item.label}</span>
@@ -191,11 +166,10 @@ function NavItemDropdown({
           transition={{ duration: 0.2 }}
           className="inline-flex items-center justify-center w-2.5 h-2.5 shrink-0"
         >
-          <ChevronDown size={10} className="text-gold/80" />
+          <ChevronDown size={10} className="text-[#9B8B6E]" />
         </motion.span>
-        {/* Center-expanding gold gradient underline */}
         <span
-          className={`absolute -bottom-0.5 left-1/2 -translate-x-1/2 h-[0.5px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent transition-all duration-300 pointer-events-none ${
+          className={`absolute -bottom-0.5 left-1/2 -translate-x-1/2 h-px bg-[#9B8B6E] transition-all duration-300 pointer-events-none ${
             isParentActive || isOpen
               ? "w-full opacity-100"
               : "w-0 opacity-0 group-hover/droptrig:w-full group-hover/droptrig:opacity-100"
@@ -203,45 +177,35 @@ function NavItemDropdown({
         />
       </Link>
 
-      {/* Dropdown Menu Container */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 6, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 4, scale: 0.98 }}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 4 }}
             transition={{ duration: 0.16, ease: "easeOut" }}
-            className={`absolute z-50 pt-3.5 top-full ${
-              item.groups
-                ? "left-1/2 -translate-x-1/2 min-w-[390px]"
-                : "left-1/2 -translate-x-1/2 min-w-[280px]"
+            className={`absolute z-50 pt-3.5 top-full left-1/2 -translate-x-1/2 ${
+              item.groups ? "min-w-[390px]" : "min-w-[280px]"
             }`}
             style={{ maxWidth: "calc(100vw - 2rem)" }}
           >
             {item.groups ? (
-              /* Mega-Menu Grid for Destinations */
-              <div className="relative w-[400px] max-w-[calc(100vw-2rem)] p-3.5 rounded-[3px] bg-[#FDFAF5]/98 backdrop-blur-2xl border border-gold/35 shadow-[0_12px_40px_rgba(26,18,9,0.12)] ring-1 ring-gold/[0.08] flex flex-col overflow-hidden">
-                {/* Hairline gold shimmer rim */}
-                <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent pointer-events-none" />
-
+              <div className="relative w-[400px] max-w-[calc(100vw-2rem)] p-4 rounded-[2px] bg-[#FAF7F2]/98 backdrop-blur-2xl border border-[#9B8B6E]/25 shadow-[0_14px_36px_rgba(28,28,30,0.08)] flex flex-col overflow-hidden">
                 {item.groups.map((group) => (
                   <div key={group.title} className="flex flex-col">
-                    {/* Category Header */}
-                    <div className="pb-2 mb-2 border-b border-gold/20 flex items-center justify-between px-1">
-                      <span className="font-serif text-[11.5px] font-bold uppercase tracking-[0.24em] text-[#D4AF37]">
-                        ✦ {group.title}
+                    <div className="pb-2.5 mb-2 border-b border-[#9B8B6E]/20 flex items-center justify-between px-1">
+                      <span className="font-sans text-[10px] font-medium uppercase tracking-[0.26em] text-[#6E5F46]">
+                        {group.title}
                       </span>
-                      <span className="text-[9px] uppercase tracking-wider text-[#5C5147]/60 font-sans font-semibold">
-                        {group.items.length} Royal Venues
+                      <span className="text-[10px] uppercase tracking-wider text-[#686157] font-sans">
+                        {group.items.length} Venues
                       </span>
                     </div>
 
-                    {/* 2-Column Cities Grid */}
                     <div className="grid grid-cols-2 gap-1 py-0.5">
                       {group.items.map((subItem) => {
                         const isSubActive =
-                          pathname === subItem.href ||
-                          pathname.startsWith(`${subItem.href}/`);
+                          pathname === subItem.href || pathname.startsWith(`${subItem.href}/`);
                         return (
                           <Link
                             key={subItem.href}
@@ -249,29 +213,28 @@ function NavItemDropdown({
                             onClick={() => setIsOpen(false)}
                             className={`group/city px-2.5 py-2.5 rounded-[2px] transition-all duration-200 flex items-center justify-between text-left ${
                               isSubActive
-                                ? "bg-white/[0.08] text-gold font-bold border-l-2 border-gold"
-                                : "hover:bg-gold/[0.06] text-[#1A1209] hover:text-[#D4AF37] hover:translate-x-0.5 font-medium"
+                                ? "bg-[#9B8B6E]/10 text-[#1C1C1E] font-medium border-l border-[#9B8B6E]"
+                                : "hover:bg-[#9B8B6E]/10 text-[#2C2C2C] hover:text-[#1C1C1E]"
                             }`}
                           >
-                            <span className="font-serif text-[13.5px] tracking-wide group-hover/city:text-gold transition-colors">
+                            <span className="font-serif text-[15px] tracking-wide">
                               {subItem.label}
                             </span>
-                            <span className="text-[9px] text-gold opacity-0 -translate-x-1 group-hover/city:opacity-100 group-hover/city:translate-x-0 transition-all duration-200">
-                              ✦
+                            <span className="text-[11px] text-[#9B8B6E] opacity-0 group-hover/city:opacity-100 transition-opacity">
+                              →
                             </span>
                           </Link>
                         );
                       })}
                     </div>
 
-                    {/* View All footer link */}
-                    <div className="pt-2.5 mt-2 border-t border-[#D4AF37]/20 px-1 flex items-center justify-between">
+                    <div className="pt-2.5 mt-2 border-t border-[#9B8B6E]/20 px-1">
                       <Link
                         href={item.href}
                         onClick={() => setIsOpen(false)}
-                        className="text-[9.5px] uppercase tracking-[0.18em] text-[#D4AF37] hover:text-[#1A1209] font-bold transition-colors inline-flex items-center gap-1.5"
+                        className="text-[10px] uppercase tracking-[0.2em] text-[#6E5F46] hover:text-[#1C1C1E] font-medium transition-colors inline-flex items-center gap-1.5"
                       >
-                        <span>Explore All Rajasthan Venues</span>
+                        <span>Explore All Destinations</span>
                         <span>→</span>
                       </Link>
                     </div>
@@ -279,19 +242,18 @@ function NavItemDropdown({
                 ))}
               </div>
             ) : (
-              /* Refined Dropdown for Services, About & Gallery */
               <div
                 className={`relative ${
                   item.label === "Services" ? "w-72 sm:w-80" : "w-72"
-                } max-w-[calc(100vw-2rem)] p-2.5 rounded-[3px] bg-[#FDFAF5]/98 backdrop-blur-2xl border border-gold/35 shadow-[0_12px_40px_rgba(26,18,9,0.12)] ring-1 ring-gold/[0.08] flex flex-col space-y-1 overflow-hidden`}
+                } max-w-[calc(100vw-2rem)] p-3 rounded-[2px] bg-[#FAF7F2]/98 backdrop-blur-2xl border border-[#9B8B6E]/25 shadow-[0_14px_36px_rgba(28,28,30,0.08)] flex flex-col space-y-1 overflow-hidden`}
               >
-                {/* Hairline gold shimmer rim */}
-                <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent pointer-events-none" />
-
-                {/* Micro Header */}
-                <div className="px-2 pt-1 pb-1.5 border-b border-gold/15 flex items-center justify-between">
-                  <span className="font-serif text-[10px] font-bold uppercase tracking-[0.24em] text-[#D4AF37]">
-                    ✦ {item.label === "Gallery" ? "Visual Archives" : item.label === "Services" ? "Our Services" : "The Heritage"}
+                <div className="px-2 pt-1 pb-2 border-b border-[#9B8B6E]/20">
+                  <span className="font-sans text-[10px] font-medium uppercase tracking-[0.26em] text-[#6E5F46]">
+                    {item.label === "Gallery"
+                      ? "Visual Archives"
+                      : item.label === "Services"
+                        ? "Our Suites"
+                        : "The Atelier"}
                   </span>
                 </div>
 
@@ -307,37 +269,30 @@ function NavItemDropdown({
                       onClick={() => setIsOpen(false)}
                       className={`group/sub flex items-center gap-2.5 px-3 py-2 rounded-[2px] transition-all duration-200 text-left ${
                         isSubActive
-                          ? "bg-gold/[0.08] border-l-2 border-gold"
-                          : "hover:bg-gold/[0.04] hover:border-l-2 hover:border-gold/60 border-l-2 border-transparent hover:translate-x-0.5"
+                          ? "bg-[#9B8B6E]/10 border-l border-[#9B8B6E]"
+                          : "hover:bg-[#9B8B6E]/[0.06] border-l border-transparent hover:border-[#9B8B6E]/50"
                       }`}
                     >
                       {subItem.icon === "camera" && (
-                        <div className="w-6 h-6 rounded-[2px] bg-gold/10 border border-gold/30 flex items-center justify-center shrink-0 text-gold group-hover/sub:bg-gold group-hover/sub:text-midnight transition-colors">
+                        <div className="w-6 h-6 rounded-[2px] bg-[#EDE8DF] flex items-center justify-center shrink-0 text-[#6E5F46]">
                           <Camera size={12} />
                         </div>
                       )}
                       {subItem.icon === "video" && (
-                        <div className="w-6 h-6 rounded-[2px] bg-gold/10 border border-gold/30 flex items-center justify-center shrink-0 text-gold group-hover/sub:bg-gold group-hover/sub:text-midnight transition-colors">
+                        <div className="w-6 h-6 rounded-[2px] bg-[#EDE8DF] flex items-center justify-center shrink-0 text-[#6E5F46]">
                           <Video size={12} />
                         </div>
                       )}
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between">
-                          <span
-                            className={`font-serif text-[13.5px] tracking-wide transition-colors ${
-                              isSubActive
-                                ? "text-gold font-bold"
-                                : "text-[#1A1209] group-hover/sub:text-gold font-bold"
-                            }`}
-                          >
-                            {subItem.label}
-                          </span>
-                          <span className="text-[9px] text-gold/60 opacity-0 -translate-x-1 group-hover/sub:opacity-100 group-hover/sub:translate-x-0 transition-all duration-200">
-                            ✦
-                          </span>
-                        </div>
+                        <span
+                          className={`font-serif text-[15px] tracking-wide block ${
+                            isSubActive ? "text-[#1C1C1E] font-medium" : "text-[#2C2C2C] group-hover/sub:text-[#1C1C1E]"
+                          }`}
+                        >
+                          {subItem.label}
+                        </span>
                         {subItem.description && item.label !== "Services" && (
-                          <span className="text-[11px] leading-[1.4] tracking-normal text-[#5C5147]/80 font-sans mt-0.5 line-clamp-2 block">
+                          <span className="text-[11px] leading-[1.4] text-[#686157] font-sans mt-0.5 line-clamp-2 block">
                             {subItem.description}
                           </span>
                         )}
@@ -346,19 +301,18 @@ function NavItemDropdown({
                   );
                 })}
 
-                {/* Footer link */}
-                <div className="pt-2 mt-1 border-t border-[#D4AF37]/20 px-2">
+                <div className="pt-2 mt-1 border-t border-[#9B8B6E]/20 px-2">
                   <Link
                     href={item.href}
                     onClick={() => setIsOpen(false)}
-                    className="text-[9.5px] uppercase tracking-[0.18em] text-[#D4AF37] hover:text-[#1A1209] font-bold transition-colors inline-flex items-center justify-between w-full py-1"
+                    className="text-[10px] uppercase tracking-[0.2em] text-[#6E5F46] hover:text-[#1C1C1E] font-medium transition-colors inline-flex items-center justify-between w-full py-1"
                   >
                     <span>
                       {item.label === "Gallery"
                         ? "Explore All Archives"
                         : item.label === "Services"
-                        ? "Explore All Services"
-                        : "Discover Our Story"}
+                          ? "Explore All Suites"
+                          : "Discover Our Story"}
                     </span>
                     <span>→</span>
                   </Link>
@@ -372,8 +326,6 @@ function NavItemDropdown({
   );
 }
 
-// ─── Navbar ───────────────────────────────────────────────────────────────────
-
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(getInitialScrolled);
@@ -382,11 +334,10 @@ export const Navbar: React.FC = () => {
 
   const navItems = cms.site.navbar.items.filter((item) => item.visible !== false);
   const derivedDropdown = deriveOpenDropdown(pathname, navItems);
-  const [mobileDropdownOverride, setMobileDropdownOverride] = useState<
-    string | null | undefined
-  >(undefined);
+  const [mobileDropdownOverride, setMobileDropdownOverride] = useState<string | null | undefined>(
+    undefined
+  );
 
-  // When the user navigates (pathname changes), reset the override.
   const [lastPathname, setLastPathname] = useState(pathname);
   if (lastPathname !== pathname) {
     setLastPathname(pathname);
@@ -410,109 +361,84 @@ export const Navbar: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-50 w-full transition-all duration-300">
-      {/* ── Top Micro-Header for Luxury Heritage Pedigree ── */}
+      {/* Top Studio Info Strip */}
       <div
-        className={`w-full transition-all duration-300 bg-[#FDFAF5]/90 backdrop-blur-md hidden md:block overflow-hidden ${
+        className={`w-full transition-all duration-300 bg-[#FAF7F2]/90 backdrop-blur-md hidden md:block overflow-hidden ${
           isScrolled
             ? "max-h-0 opacity-0 py-0 border-b-0 border-transparent pointer-events-none"
-            : "max-h-10 opacity-100 py-1.5 border-b border-gold/20"
+            : "max-h-10 opacity-100 py-1.5 border-b border-[#9B8B6E]/15"
         }`}
       >
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-end text-[10px] tracking-[0.16em] uppercase text-[#5C5147]">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-end text-[10px] tracking-[0.16em] uppercase text-[#686157]">
           <div className="flex items-center gap-4 xl:gap-6 font-sans">
             <a
               href={`tel:${cms.site.contact.phone.replace(/[^0-9+]/g, "")}`}
-              className="hover:text-gold transition-colors flex items-center gap-1.5" style={{color: "#5C5147"}}
+              className="hover:text-[#1C1C1E] transition-colors flex items-center gap-1.5"
             >
-              <Phone size={10} className="text-gold" />
+              <Phone size={10} className="text-[#9B8B6E]" />
               <span>{cms.site.contact.phone}</span>
             </a>
-            <span className="text-[#D4AF37]/30">|</span>
+            <span className="text-[#9B8B6E]/30">|</span>
             <a
               href={cms.site.contact.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-gold transition-colors flex items-center gap-1.5" style={{color: "#5C5147"}}
+              className="hover:text-[#1C1C1E] transition-colors flex items-center gap-1.5"
             >
-              <MessageCircle size={10} className="text-gold" />
+              <MessageCircle size={10} className="text-[#9B8B6E]" />
               <span>WhatsApp Concierge</span>
             </a>
-            <span className="text-[#D4AF37]/30">|</span>
+            <span className="text-[#9B8B6E]/30">|</span>
             <a
               href={cms.site.contact.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-gold transition-colors flex items-center gap-1.5" style={{color: "#5C5147"}}
+              className="hover:text-[#1C1C1E] transition-colors flex items-center gap-1.5"
             >
-              <MapPin size={10} className="text-gold" />
+              <MapPin size={10} className="text-[#9B8B6E]" />
               <span>Adarsh Nagar, Jaipur</span>
             </a>
           </div>
         </div>
       </div>
 
-      {/* ── Main Navigation Bar (Regal Luxury Dark Glass) ── */}
+      {/* Main Navigation Bar */}
       <div
         className={`w-full transition-all duration-300 relative ${
           isScrolled
-            ? "bg-[#FDFAF5]/96 backdrop-blur-2xl shadow-[0_8px_32px_rgba(26,18,9,0.08)] border-b border-[#D4AF37]/30"
-            : "bg-[#FDFAF5]/90 backdrop-blur-xl border-b border-[#D4AF37]/20"
+            ? "bg-[#F5F0E8]/96 backdrop-blur-xl border-b border-[#9B8B6E]/25 shadow-[0_4px_20px_rgba(28,28,30,0.05)]"
+            : "bg-[#F5F0E8]/90 backdrop-blur-md border-b border-[#9B8B6E]/15"
         }`}
       >
-        {/* Hairline ambient shimmer lines */}
-        <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/35 to-transparent pointer-events-none" />
-        <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/25 to-transparent pointer-events-none" />
-
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between gap-4 py-2 sm:py-2.5">
-          {/* ── Leftmost Royal Monogram & Crest ── */}
+          {/* Leftmost Emblem Logo */}
           <Link
             href="/"
-            className="relative flex items-center gap-2.5 sm:gap-3 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold shrink-0 py-1"
+            className="relative flex items-center gap-2.5 sm:gap-3 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#9B8B6E] shrink-0 py-1"
             aria-label="Wedding Flora Home"
           >
-            <div className="relative w-9 h-9 sm:w-11 sm:h-11 lg:w-13 lg:h-13 xl:w-15 xl:h-15 shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 group-hover:-translate-y-0.5 my-0.5 lg:-my-1 flex items-center justify-center">
-              {/* 1. Deep ambient radial gold aura */}
-              <div className="absolute -inset-3 bg-gradient-to-r from-[#D4AF37]/35 via-[#F3E5AB]/20 to-transparent rounded-full blur-lg opacity-25 group-hover:opacity-90 group-hover:scale-125 transition-all duration-700 ease-out pointer-events-none" />
-
-              {/* 2. Soft golden pulsing core */}
-              <div className="absolute -inset-1 bg-gradient-to-b from-[#FAF7F2] via-[#D4AF37]/25 to-transparent rounded-full blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
-              {/* 3. Concentric hairline celestial ring */}
-              <div className="absolute -inset-2 rounded-full border border-[#D4AF37]/40 opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 ease-out pointer-events-none" />
-
-              {/* 4. Delicate rotating astrolabe dashed ring (subtle slow regal spin on desktop) */}
-              <div className="hidden lg:block absolute -inset-3 rounded-full border border-dashed border-[#D4AF37]/25 opacity-0 scale-75 group-hover:opacity-60 group-hover:scale-100 transition-all duration-700 ease-out animate-[spin_30s_linear_infinite] pointer-events-none" />
-
-              {/* 5. The Royal Crest Emblem with specular gold drop shadow */}
-              <div className="relative w-full h-full">
-                <Image
-                  src={cms.site.logoEmblemUrl || "/images/logo-emblem.png"}
-                  alt={`${cms.site.name} Crest`}
-                  fill
-                  className="object-contain relative z-10 transition-all duration-500 ease-out filter drop-shadow-[0_2px_8px_rgba(212,175,55,0.35)] group-hover:drop-shadow-[0_6px_22px_rgba(212,175,55,0.7)] group-hover:brightness-105"
-                  priority
-                />
-              </div>
-
-              {/* 6. Subtle diagonal light catch sheen beam across crest */}
-              <div className="absolute inset-0 rounded-full overflow-hidden pointer-events-none z-20">
-                <div className="absolute -inset-full bg-gradient-to-tr from-transparent via-white/35 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out" />
-              </div>
+            <div className="relative w-9 h-9 sm:w-11 sm:h-11 lg:w-12 lg:h-12 xl:w-13 xl:h-13 shrink-0 transition-opacity duration-300 group-hover:opacity-80 flex items-center justify-center">
+              <Image
+                src={cms.site.logoEmblemUrl || "/images/logo-emblem.png"}
+                alt={`${cms.site.name} Logo`}
+                fill
+                className="object-contain"
+                priority
+              />
             </div>
 
-            {/* Brand text: visibility configurable in Admin Studio */}
             <div
               className={`flex-col text-left ${
                 cms.site.navbar.showBrandTextMobile ? "flex" : "hidden"
               } ${cms.site.navbar.showBrandTextDesktop ? "lg:flex" : "lg:hidden"}`}
             >
-              <span className="font-serif text-lg sm:text-[22px] font-semibold tracking-[0.04em] text-[#1A1209] group-hover:text-gold-gradient transition-colors duration-300 leading-none">
+              <span className="font-serif text-lg sm:text-[22px] font-medium tracking-[0.03em] text-[#1C1C1E] leading-none">
                 {cms.site.name}
               </span>
             </div>
           </Link>
 
-          {/* ── Primary Navigation Sections ── */}
+          {/* Primary Navigation Sections */}
           <nav
             className="hidden lg:flex items-center justify-center gap-3 xl:gap-5 2xl:gap-6 flex-1 min-w-0"
             aria-label="Primary Navigation"
@@ -531,70 +457,42 @@ export const Navbar: React.FC = () => {
             )}
           </nav>
 
-          {/* ── Right Actions: Enquire CTA (Desktop) & Hamburger (Mobile) ── */}
+          {/* Right Actions: Enquire CTA & Mobile Menu Toggle */}
           <div className="flex items-center shrink-0">
             {cms.site.navbar.showEnquireCta && (
               <Link
                 href={cms.site.navbar.enquireHref || "/contact"}
-                className="hidden lg:inline-flex relative group items-center justify-center px-4 xl:px-5 py-1.5 text-[10px] xl:text-[10.5px] font-sans font-semibold uppercase tracking-[0.2em] rounded-[2px] transition-all duration-300 overflow-hidden bg-[#1A1209] text-[#FAF7F2] border border-[#1A1209] hover:border-gold/60 shadow-[0_2px_10px_rgba(26,18,9,0.1)] hover:shadow-[0_4px_18px_rgba(212,175,55,0.2)] hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
+                className="hidden lg:inline-flex items-center justify-center px-5 py-2 text-[10.5px] font-sans font-medium uppercase tracking-[0.2em] rounded-[2px] transition-all duration-300 bg-[#1C1C1E] text-[#F5F0E8] hover:bg-[#2C2C2C] hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
               >
-                <span className="relative z-10">{cms.site.navbar.enquireLabel || "Enquire"}</span>
+                <span>{cms.site.navbar.enquireLabel || "Enquire"}</span>
               </Link>
             )}
 
-            {/* ── Mobile Hamburger Toggle ── */}
             <div className="flex lg:hidden items-center">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
-                className="p-2 text-[#1A1209] hover:text-gold transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold rounded-[2px]"
+                className="p-2 text-[#1C1C1E] hover:text-[#6E5F46] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#9B8B6E] rounded-[2px] min-w-[44px] min-h-[44px] flex items-center justify-center"
                 aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-nav"
               >
-                <AnimatePresence mode="wait" initial={false}>
-                  {mobileMenuOpen ? (
-                    <motion.span
-                      key="x"
-                      initial={{ rotate: -90, opacity: 0 }}
-                      animate={{ rotate: 0, opacity: 1 }}
-                      exit={{ rotate: 90, opacity: 0 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <X size={22} className="text-gold" />
-                    </motion.span>
-                  ) : (
-                    <motion.span
-                      key="menu"
-                      initial={{ rotate: 90, opacity: 0 }}
-                      animate={{ rotate: 0, opacity: 1 }}
-                      exit={{ rotate: -90, opacity: 0 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <Menu size={22} className="text-[#1A1209]" />
-                    </motion.span>
-                  )}
-                </AnimatePresence>
+                {mobileMenuOpen ? <X size={21} /> : <Menu size={21} />}
               </button>
             </div>
           </div>
         </div>
       </div>
 
-      {/* ── Mobile Navigation Drawer ── */}
+      {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:hidden max-h-[calc(100dvh-64px)] overflow-y-auto overscroll-contain border-b border-gold/25"
-            style={{
-              background: "rgba(253, 250, 245, 0.98)",
-              backdropFilter: "blur(28px)",
-              WebkitBackdropFilter: "blur(28px)",
-            }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:hidden max-h-[calc(100dvh-64px)] overflow-y-auto overscroll-contain border-b border-[#9B8B6E]/20 bg-[#FAF7F2]/98 backdrop-blur-xl"
           >
             <nav
               id="mobile-nav"
@@ -602,7 +500,6 @@ export const Navbar: React.FC = () => {
               aria-label="Mobile Navigation"
               className="flex flex-col space-y-1 text-left px-4 pt-3 pb-6"
             >
-              {/* Mobile Navigation List */}
               {navItems.map((item) => {
                 const hasChildren = Boolean(item.children && item.children.length > 0);
                 const hasGroups = Boolean(item.groups && item.groups.length > 0);
@@ -614,10 +511,10 @@ export const Navbar: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setMobileDropdownOverride(isExpanded ? null : item.label)}
-                        className={`w-full py-3 px-4 text-xs font-semibold rounded-[2px] flex items-center justify-between uppercase tracking-[0.18em] transition-colors ${
+                        className={`w-full py-3 px-4 text-xs font-medium rounded-[2px] flex items-center justify-between uppercase tracking-[0.18em] transition-colors ${
                           pathname.startsWith(item.href)
-                            ? "text-gold bg-gold/[0.06] font-bold"
-                            : "text-[#1A1209] hover:text-gold hover:bg-gold/[0.06]"
+                            ? "text-[#6E5F46] bg-[#9B8B6E]/10 font-semibold"
+                            : "text-[#1C1C1E] hover:text-[#6E5F46] hover:bg-[#9B8B6E]/10"
                         }`}
                         aria-expanded={isExpanded}
                         aria-controls={`mobile-accordion-${item.label.replace(/\s+/g, "-")}`}
@@ -625,7 +522,7 @@ export const Navbar: React.FC = () => {
                         <span className="leading-none">{item.label}</span>
                         <ChevronDown
                           size={13}
-                          className={`text-gold transition-transform duration-300 shrink-0 ${
+                          className={`text-[#9B8B6E] transition-transform duration-300 shrink-0 ${
                             isExpanded ? "rotate-180" : ""
                           }`}
                         />
@@ -647,8 +544,8 @@ export const Navbar: React.FC = () => {
                                     key={group.title}
                                     className="flex flex-col space-y-1 pt-1 pb-1"
                                   >
-                                    <span className="text-[9.5px] uppercase tracking-[0.25em] text-[#D4AF37] font-bold px-6 py-1 text-left">
-                                      ✦ {group.title}
+                                    <span className="text-[10px] uppercase tracking-[0.25em] text-[#6E5F46] font-medium px-6 py-1 text-left">
+                                      {group.title}
                                     </span>
                                     <div className="grid grid-cols-2 gap-1 px-4">
                                       {group.items.map((subItem) => {
@@ -658,14 +555,13 @@ export const Navbar: React.FC = () => {
                                             key={subItem.href}
                                             href={subItem.href}
                                             onClick={closeMobileMenu}
-                                            className={`py-3 px-3 rounded-[2px] text-xs uppercase tracking-[0.14em] flex items-center justify-between transition-colors ${
+                                            className={`py-2.5 px-3 rounded-[2px] text-xs uppercase tracking-[0.14em] flex items-center justify-between transition-colors ${
                                               isSubActive
-                                                ? "text-gold bg-gold/[0.08] font-bold"
-                                                : "text-[#1A1209] hover:text-gold hover:bg-gold/[0.06] font-semibold"
+                                                ? "text-[#1C1C1E] bg-[#9B8B6E]/15 font-semibold"
+                                                : "text-[#2C2C2C] hover:text-[#1C1C1E] hover:bg-[#9B8B6E]/10"
                                             }`}
                                           >
                                             <span className="truncate">{subItem.label}</span>
-                                            <span className="text-gold text-[9px]">✦</span>
                                           </Link>
                                         );
                                       })}
@@ -685,22 +581,21 @@ export const Navbar: React.FC = () => {
                                           key={subItem.href}
                                           href={subItem.href}
                                           onClick={closeMobileMenu}
-                                          className={`py-3 px-6 rounded-[2px] text-xs uppercase tracking-[0.15em] flex items-center justify-between transition-colors ${
+                                          className={`py-2.5 px-6 rounded-[2px] text-xs uppercase tracking-[0.15em] flex items-center justify-between transition-colors ${
                                             isSubActive
-                                              ? "text-gold bg-gold/[0.08] font-bold"
-                                              : "text-[#1A1209] hover:text-gold hover:bg-gold/[0.06] font-semibold"
+                                              ? "text-[#1C1C1E] bg-[#9B8B6E]/15 font-semibold"
+                                              : "text-[#2C2C2C] hover:text-[#1C1C1E] hover:bg-[#9B8B6E]/10"
                                           }`}
                                         >
                                           <div className="flex items-center gap-2">
                                             {subItem.icon === "camera" && (
-                                              <Camera size={13} className="text-gold" />
+                                              <Camera size={13} className="text-[#9B8B6E]" />
                                             )}
                                             {subItem.icon === "video" && (
-                                              <Video size={13} className="text-gold" />
+                                              <Video size={13} className="text-[#9B8B6E]" />
                                             )}
                                             <span>{subItem.label}</span>
                                           </div>
-                                          <span className="text-gold text-[9px]">✦</span>
                                         </Link>
                                       );
                                     })}
@@ -708,7 +603,7 @@ export const Navbar: React.FC = () => {
                                       <Link
                                         href={item.href}
                                         onClick={closeMobileMenu}
-                                        className="py-2 px-6 text-[9.5px] uppercase tracking-widest text-[#D4AF37] hover:text-[#1A1209] font-bold flex items-center gap-1.5"
+                                        className="py-2 px-6 text-[10px] uppercase tracking-widest text-[#6E5F46] hover:text-[#1C1C1E] font-medium flex items-center gap-1.5"
                                       >
                                         <span>View All {item.label}</span>
                                         <span>→</span>
@@ -735,32 +630,30 @@ export const Navbar: React.FC = () => {
                 );
               })}
 
-              {/* Mobile Concierge Action Bar */}
-              <div className="pt-3 grid grid-cols-2 gap-2 border-t border-[#D4AF37]/20 mt-2">
+              <div className="pt-3 grid grid-cols-2 gap-2 border-t border-[#9B8B6E]/20 mt-2">
                 <a
                   href={`tel:${cms.site.contact.phone.replace(/[^0-9+]/g, "")}`}
-                  className="py-3 px-3 rounded-[2px] bg-[#FAF7F0] border border-gold/30 text-xs font-semibold text-[#1A1209] hover:text-gold hover:border-gold flex items-center justify-center gap-1.5"
+                  className="py-3 px-3 rounded-[2px] bg-[#EDE8DF] text-xs font-medium text-[#1C1C1E] hover:bg-[#E6DDD0] flex items-center justify-center gap-1.5"
                 >
-                  <Phone size={12} className="text-gold" />
+                  <Phone size={12} className="text-[#6E5F46]" />
                   <span>Call Us</span>
                 </a>
                 <a
                   href={cms.site.contact.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="py-3 px-3 rounded-[2px] bg-[#FAF7F0] border border-gold/30 text-xs font-semibold text-[#1A1209] hover:text-gold hover:border-gold flex items-center justify-center gap-1.5"
+                  className="py-3 px-3 rounded-[2px] bg-[#EDE8DF] text-xs font-medium text-[#1C1C1E] hover:bg-[#E6DDD0] flex items-center justify-center gap-1.5"
                 >
-                  <MessageCircle size={12} className="text-gold" />
+                  <MessageCircle size={12} className="text-[#6E5F46]" />
                   <span>WhatsApp</span>
                 </a>
               </div>
 
-              {/* Primary Mobile CTA */}
               <div className="pt-2">
                 <Link
                   href="/contact"
                   onClick={closeMobileMenu}
-                  className="w-full py-3 px-4 rounded-[2px] text-xs font-sans font-semibold uppercase tracking-[0.2em] flex items-center justify-center gap-2 bg-[#1A1209] text-[#FAF7F2] border border-[#1A1209] hover:border-gold/60 shadow-[0_2px_10px_rgba(26,18,9,0.1)] transition-all duration-300"
+                  className="w-full py-3.5 px-4 rounded-[2px] text-xs font-sans font-medium uppercase tracking-[0.2em] flex items-center justify-center bg-[#1C1C1E] text-[#F5F0E8] hover:bg-[#2C2C2C] transition-colors"
                 >
                   <span>Book Private Consultation</span>
                 </Link>

@@ -388,11 +388,11 @@ export function ThemeDesignEditor({
     { key: "cream", label: "Warm Cream Alternate" },
     { key: "ivoryInk", label: "Ink & Charcoal" },
     { key: "warmgrey", label: "Warm Grey Secondary" },
-    { key: "gold", label: "Radiant Gold Accent" },
-    { key: "antiquegold", label: "Antique Bronze Gold" },
-    { key: "blush", label: "Blossom Blush" },
-    { key: "rose", label: "Petal Rose" },
-    { key: "sage", label: "Botanical Sage" },
+    { key: "gold", label: "Burnished Bronze Accent" },
+    { key: "antiquegold", label: "Champagne Brass Highlight" },
+    { key: "blush", label: "Warm Blush Wash" },
+    { key: "rose", label: "Heirloom Nude Rose" },
+    { key: "sage", label: "Aged Botanical Olive" },
   ];
 
   return (
@@ -401,7 +401,7 @@ export function ThemeDesignEditor({
       <div className="bg-white border border-gold/25 rounded-[3px] p-4 space-y-3">
         <div className="flex items-center justify-between border-b border-gold/15 pb-2">
           <h3 className="font-serif text-base font-bold text-[#1A1209]">
-            Royal Palette &amp; Colour Tokens
+            Quiet Atelier Palette &amp; Colour Tokens
           </h3>
           <button
             type="button"
