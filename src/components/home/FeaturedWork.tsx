@@ -1,12 +1,14 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
-import { motion, useInView } from "framer-motion";
+import React, { useRef, useState, useEffect, useCallback } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { motion, useInView, AnimatePresence } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
-import { Volume2, VolumeX } from "lucide-react";
+import { Volume2, VolumeX, Maximize2, X, ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -21,12 +23,14 @@ function ReelCard({
   inView,
   isMobileActive = false,
   isDesktop = false,
+  onExpand,
 }: {
   item: GalleryItem;
   index: number;
   inView: boolean;
   isMobileActive?: boolean;
   isDesktop?: boolean;
+  onExpand: (index: number) => void;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -112,18 +116,34 @@ function ReelCard({
           />
         )}
 
-        {/* Quiet audio control button */}
-        {item.videoUrl && (
+        {/* Quiet Corner Controls: Expand Theater & Sound Toggle */}
+        <div className="absolute top-3.5 inset-x-3.5 z-10 flex items-center justify-between pointer-events-auto">
           <button
             type="button"
-            onClick={handleToggleMute}
-            aria-label={isMuted ? "Unmute reel" : "Mute reel"}
-            title={isMuted ? "Unmute reel" : "Mute reel"}
-            className="absolute top-3.5 right-3.5 z-10 w-8 h-8 rounded-full bg-[#1C1C1E]/55 hover:bg-[#1C1C1E]/85 text-[#F5F0E8] backdrop-blur-sm transition-colors flex items-center justify-center focus:outline-none focus-visible:ring-1 focus-visible:ring-[#F5F0E8]"
+            onClick={(e) => {
+              e.stopPropagation();
+              onExpand(index);
+            }}
+            aria-label={`Open ${item.title} in cinema viewer`}
+            title="Watch in Cinema Mode"
+            className="px-2.5 py-1 rounded-[2px] bg-[#1C1C1E]/60 hover:bg-[#1C1C1E]/90 text-[#F5F0E8] text-[9.5px] uppercase tracking-[0.2em] backdrop-blur-sm transition-colors inline-flex items-center gap-1.5"
           >
-            {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+            <Maximize2 className="w-3 h-3" />
+            <span>Cinema</span>
           </button>
-        )}
+
+          {item.videoUrl && (
+            <button
+              type="button"
+              onClick={handleToggleMute}
+              aria-label={isMuted ? "Unmute reel" : "Mute reel"}
+              title={isMuted ? "Unmute reel" : "Mute reel"}
+              className="w-8 h-8 rounded-full bg-[#1C1C1E]/55 hover:bg-[#1C1C1E]/85 text-[#F5F0E8] backdrop-blur-sm transition-colors flex items-center justify-center focus:outline-none focus-visible:ring-1 focus-visible:ring-[#F5F0E8]"
+            >
+              {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+            </button>
+          )}
+        </div>
 
         {/* Minimal hairline playback progress bar */}
         {isPlaying && (
@@ -136,11 +156,12 @@ function ReelCard({
         )}
       </div>
 
-      {/* Editorial Caption Below Media */}
+      {/* Editorial Caption & Chapter Index Below Media */}
       <div className="space-y-1">
-        <p className="text-[10px] font-sans text-[#6E5F46] uppercase tracking-[0.24em] font-medium">
-          {item.category} · {item.year}
-        </p>
+        <div className="flex items-center justify-between text-[10px] font-sans text-[#6E5F46] uppercase tracking-[0.24em] font-medium">
+          <span>Film 0{index + 1} · {item.category}</span>
+          <span className="text-[#686157]">{item.year}</span>
+        </div>
         <h3 className="font-serif text-xl sm:text-2xl text-[#1C1C1E] font-normal group-hover:text-[#6E5F46] transition-colors leading-snug">
           {item.title}
         </h3>
@@ -162,6 +183,30 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
   const containerRef = useRef<HTMLDivElement>(null);
   const inView = useInView(containerRef, { once: true, margin: "-80px" });
   const [mobileActiveIdx, setMobileActiveIdx] = useState(0);
+  const [theaterIdx, setTheaterIdx] = useState<number | null>(null);
+
+  const activeTheaterItem = theaterIdx !== null ? featured[theaterIdx] ?? null : null;
+
+  const stepTheater = useCallback(
+    (delta: -1 | 1) => {
+      if (featured.length === 0) return;
+      setTheaterIdx((prev) =>
+        prev === null ? 0 : (prev + delta + featured.length) % featured.length
+      );
+    },
+    [featured.length]
+  );
+
+  useEffect(() => {
+    if (theaterIdx === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setTheaterIdx(null);
+      if (e.key === "ArrowLeft") stepTheater(-1);
+      if (e.key === "ArrowRight") stepTheater(1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [theaterIdx, stepTheater]);
 
   return (
     <Section variant={section?.bgVariant ?? "cream"}>
@@ -172,7 +217,7 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
             title={c?.title || "Recent Celebrations in Motion"}
             subtitle={
               c?.subtitle ||
-              "Uncut moments from candlelit Sangeets, architectural mandaps, and intimate family processions. Hover to preview on desktop or swipe on mobile."
+              "Uncut moments from candlelit Sangeets, architectural mandaps, and intimate family processions. Hover to preview on desktop or open Cinema Mode."
             }
           />
 
@@ -195,6 +240,7 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
                     inView={inView}
                     isMobileActive={index === mobileActiveIdx}
                     isDesktop={false}
+                    onExpand={setTheaterIdx}
                   />
                 </SwiperSlide>
               ))}
@@ -211,6 +257,7 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
                 inView={inView}
                 isMobileActive={false}
                 isDesktop={true}
+                onExpand={setTheaterIdx}
               />
             ))}
           </div>
@@ -222,6 +269,103 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
           </div>
         </div>
       </Container>
+
+      {/* Estate Charcoal Theater Screening Lightbox */}
+      <AnimatePresence>
+        {activeTheaterItem && theaterIdx !== null && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-[#1C1C1E]/95 backdrop-blur-md"
+            onClick={() => setTheaterIdx(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.98 }}
+              transition={{ duration: 0.25 }}
+              className="relative max-w-5xl w-full bg-[#1C1C1E] border border-[#9B8B6E]/30 rounded-[2px] overflow-hidden shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Top Cinema Bar */}
+              <div className="px-5 py-3 border-b border-[#F5F0E8]/10 flex items-center justify-between text-xs">
+                <span className="text-[10.5px] uppercase tracking-[0.24em] text-[#B5A48B]">
+                  Private Screening · Film 0{theaterIdx + 1} / 0{featured.length}
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => stepTheater(-1)}
+                    aria-label="Previous film"
+                    className="w-8 h-8 rounded-[2px] border border-[#F5F0E8]/20 text-[#F5F0E8] hover:border-[#B5A48B] flex items-center justify-center"
+                  >
+                    <ChevronLeft size={15} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => stepTheater(1)}
+                    aria-label="Next film"
+                    className="w-8 h-8 rounded-[2px] border border-[#F5F0E8]/20 text-[#F5F0E8] hover:border-[#B5A48B] flex items-center justify-center"
+                  >
+                    <ChevronRight size={15} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setTheaterIdx(null)}
+                    aria-label="Close cinema screening"
+                    className="w-8 h-8 rounded-[2px] border border-[#F5F0E8]/20 text-[#F5F0E8] hover:bg-[#F5F0E8] hover:text-[#1C1C1E] flex items-center justify-center transition-colors ml-2"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+              </div>
+
+              <div className="relative w-full aspect-[16/9] max-h-[68vh] bg-black">
+                {activeTheaterItem.videoUrl ? (
+                  <video
+                    key={activeTheaterItem.videoUrl}
+                    src={activeTheaterItem.videoUrl}
+                    poster={activeTheaterItem.imageUrl}
+                    controls
+                    autoPlay
+                    playsInline
+                    className="w-full h-full object-contain"
+                  />
+                ) : (
+                  <Image
+                    src={activeTheaterItem.imageUrl}
+                    alt={activeTheaterItem.alt}
+                    fill
+                    className="object-contain"
+                  />
+                )}
+              </div>
+
+              <div className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-[#F5F0E8]/10">
+                <div className="space-y-1 max-w-xl">
+                  <p className="text-[10px] uppercase tracking-[0.24em] text-[#B5A48B]">
+                    {activeTheaterItem.location} · {activeTheaterItem.year}
+                  </p>
+                  <h3 className="font-serif text-2xl sm:text-3xl font-normal text-[#F5F0E8]">
+                    {activeTheaterItem.title}
+                  </h3>
+                  {activeTheaterItem.caption && (
+                    <p className="text-sm text-[#F5F0E8]/75 font-light">
+                      {activeTheaterItem.caption}
+                    </p>
+                  )}
+                </div>
+
+                <Link
+                  href={`/contact?inspiration=${encodeURIComponent(activeTheaterItem.title)}`}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[2px] border border-[#F5F0E8]/40 text-[#F5F0E8] hover:bg-[#F5F0E8] hover:text-[#1C1C1E] text-[11px] uppercase tracking-[0.2em] font-medium transition-colors shrink-0"
+                >
+                  <span>Enquire About This Vision</span>
+                  <ArrowRight size={13} />
+                </Link>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </Section>
   );
 };

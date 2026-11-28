@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { GalleryItem } from "@/lib/content/gallery";
 import { useCms } from "@/components/cms/CmsProvider";
-import { Play, X, ArrowRight, Camera, Video } from "lucide-react";
+import { Play, X, ArrowRight, Camera, Video, ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface GalleryGridProps {
@@ -72,6 +72,30 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
     if (activeCategory === "ALL") return modeFilteredItems;
     return modeFilteredItems.filter((item) => item.category === activeCategory);
   }, [modeFilteredItems, activeCategory]);
+
+  const activeLightboxIdx = activeItem
+    ? finalItems.findIndex((i) => i.id === activeItem.id)
+    : -1;
+
+  const stepLightbox = useCallback(
+    (delta: -1 | 1) => {
+      if (finalItems.length === 0 || activeLightboxIdx === -1) return;
+      const nextIdx = (activeLightboxIdx + delta + finalItems.length) % finalItems.length;
+      setActiveItem(finalItems[nextIdx]);
+    },
+    [finalItems, activeLightboxIdx]
+  );
+
+  useEffect(() => {
+    if (!activeItem) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveItem(null);
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [activeItem, stepLightbox]);
 
   const masonryColsClass =
     columns === 4
@@ -272,18 +296,47 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
               className="relative max-w-5xl w-full bg-[#1C1C1E] border border-[#9B8B6E]/30 rounded-[2px] overflow-hidden shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <button
-                type="button"
-                onClick={() => setActiveItem(null)}
-                className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-[#1C1C1E]/80 hover:bg-[#F5F0E8] text-[#F5F0E8] hover:text-[#1C1C1E] border border-[#F5F0E8]/20 flex items-center justify-center transition-colors"
-                aria-label="Close modal"
-              >
-                <X size={18} />
-              </button>
+              <div className="px-5 py-3 border-b border-[#F5F0E8]/10 flex items-center justify-between text-xs">
+                <span className="text-[10.5px] uppercase tracking-[0.24em] text-[#B5A48B]">
+                  {activeItem.videoUrl ? "Film Screening" : "Archive Plate"} ·{" "}
+                  {activeLightboxIdx + 1} / {finalItems.length}
+                </span>
+                <div className="flex items-center gap-2">
+                  {finalItems.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => stepLightbox(-1)}
+                        aria-label="Previous item"
+                        className="w-8 h-8 rounded-[2px] border border-[#F5F0E8]/20 text-[#F5F0E8] hover:border-[#B5A48B] flex items-center justify-center"
+                      >
+                        <ChevronLeft size={15} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => stepLightbox(1)}
+                        aria-label="Next item"
+                        className="w-8 h-8 rounded-[2px] border border-[#F5F0E8]/20 text-[#F5F0E8] hover:border-[#B5A48B] flex items-center justify-center"
+                      >
+                        <ChevronRight size={15} />
+                      </button>
+                    </>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setActiveItem(null)}
+                    className="w-8 h-8 rounded-[2px] border border-[#F5F0E8]/20 text-[#F5F0E8] hover:bg-[#F5F0E8] hover:text-[#1C1C1E] flex items-center justify-center transition-colors ml-2"
+                    aria-label="Close modal"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+              </div>
 
-              <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[68vh] bg-black">
+              <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[65vh] bg-black">
                 {activeItem.videoUrl ? (
                   <video
+                    key={activeItem.videoUrl}
                     src={activeItem.videoUrl}
                     poster={activeItem.imageUrl}
                     controls

@@ -20,6 +20,7 @@ import { PlanningProcessSection } from "@/components/rituals/PlanningProcessSect
 import { SacredCeremoniesSection } from "@/components/rituals/SacredCeremoniesSection";
 import { RitualsFaqSection } from "@/components/rituals/RitualsFaqSection";
 import { GalleryGrid } from "@/components/gallery/GalleryGrid";
+import { DestinationAtlas } from "@/components/destinations/DestinationAtlas";
 import { BlogGrid } from "@/components/blog/BlogGrid";
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
 import type { PageKey, PageSectionConfig, PillarCardItem } from "@/lib/cms/types";
@@ -363,6 +364,9 @@ function renderSection(
 
     case "services-showcase":
       return <FullServiceView section={section} />;
+
+    case "home-atlas":
+      return <DestinationAtlas section={section} />;
 
     case "destinations-directory": {
       const isCardGrid = section.layout === "grid-2" || section.layout === "grid-3";

@@ -89,6 +89,7 @@ export type BuiltinSectionKind =
   | "home-hero"
   | "home-services"
   | "home-featured-work"
+  | "home-atlas"
   | "home-horizontal-gallery"
   | "home-testimonials"
   | "home-cta"

@@ -146,9 +146,23 @@ export const DEFAULT_CMS_DATA: SiteCmsData = {
             eyebrow: "Moving Archives",
             title: "Recent Celebrations in Motion",
             subtitle:
-              "Uncut moments from candlelit Sangeets, architectural mandaps, and intimate family processions. Hover to preview on desktop or swipe on mobile.",
+              "Uncut moments from candlelit Sangeets, architectural mandaps, and intimate family processions. Hover to preview on desktop or open Cinema Mode.",
             primaryCtaLabel: "Explore Full Archive",
             primaryCtaHref: "/celebrations",
+          },
+        },
+        {
+          id: "home-atlas",
+          kind: "home-atlas",
+          name: "Interactive Destination Atlas",
+          visible: true,
+          bgVariant: "charcoal",
+          layout: "default",
+          content: {
+            eyebrow: "Interactive Destination Atlas",
+            title: "Sanctuaries Across the Map",
+            subtitle:
+              "Select a sanctuary coordinate to fly across Rajasthan's heritage estates and preview films recorded on location.",
           },
         },
         {
@@ -488,12 +502,27 @@ export const DEFAULT_CMS_DATA: SiteCmsData = {
           bgVariant: "stationery",
           layout: "centered",
           content: {
-            eyebrow: "Royal Indian Wedding Destinations",
-            title: "Rajasthan's Grandest Wedding Sanctuaries",
+            eyebrow: "Curated Heritage Sanctuaries",
+            title: "Rajasthan's Historic Wedding Destinations",
             subtitle:
-              "From the shimmering fairytale lake palaces of Udaipur to the pink sandstone fortresses of Jaipur and golden sands of Jaisalmer, immerse your celebration in timeless regal heritage.",
-            showDivider: true,
+              "Explore lake palaces, sandstone citadels, and desert retreats across our architectural destination atlas.",
+            showCrest: false,
+            showDivider: false,
             showQuickJump: true,
+          },
+        },
+        {
+          id: "destinations-atlas",
+          kind: "home-atlas",
+          name: "Interactive Destination Atlas",
+          visible: true,
+          bgVariant: "charcoal",
+          layout: "default",
+          content: {
+            eyebrow: "Interactive Destination Atlas",
+            title: "Navigate by Coordinate",
+            subtitle:
+              "Fly between cities or toggle Global View to inspect heritage sanctuary corridors.",
           },
         },
         {
