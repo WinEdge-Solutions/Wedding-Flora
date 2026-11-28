@@ -1,41 +1,37 @@
 "use client";
 
-import React, { useRef, useState, useEffect, useCallback } from "react";
+import React, { useRef, useState, useEffect, useCallback, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useInView, AnimatePresence } from "framer-motion";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/pagination";
-import { Volume2, VolumeX, Maximize2, X, ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Volume2, VolumeX, Maximize2, X, ChevronLeft, ChevronRight, ArrowRight, Play } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Button } from "@/components/ui/Button";
 import type { GalleryItem } from "@/lib/content/gallery";
 import { useCms } from "@/components/cms/CmsProvider";
 import type { PageSectionConfig } from "@/lib/cms/types";
 
-function ReelCard({
+const FILTER_TABS = [
+  { id: "ALL", label: "Recents" },
+  { id: "CINEMATIC REELS", label: "Favourites" },
+  { id: "MANDAP & DECOR", label: "Mandaps" },
+  { id: "SANGEET", label: "Sangeet" },
+  { id: "ROYAL BARAAT", label: "Palace Processions" },
+] as const;
+
+function TrailerCard({
   item,
   index,
-  inView,
-  isMobileActive = false,
-  isDesktop = false,
   onExpand,
 }: {
   item: GalleryItem;
   index: number;
-  inView: boolean;
-  isMobileActive?: boolean;
-  isDesktop?: boolean;
   onExpand: (index: number) => void;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
-  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     if (videoRef.current) {
@@ -45,13 +41,11 @@ function ReelCard({
   }, [isMuted]);
 
   const handleMouseEnter = () => {
-    if (typeof window !== "undefined" && window.innerWidth < 768) return;
-    videoRef.current?.play().catch(() => {});
+    if (item.videoUrl) videoRef.current?.play().catch(() => {});
   };
 
   const handleMouseLeave = () => {
-    if (typeof window !== "undefined" && window.innerWidth < 768) return;
-    videoRef.current?.pause();
+    if (item.videoUrl) videoRef.current?.pause();
   };
 
   const handleToggleMute = (e: React.MouseEvent) => {
@@ -62,139 +56,105 @@ function ReelCard({
     setIsMuted(nextMuted);
   };
 
-  const handleTimeUpdate = () => {
-    if (!videoRef.current) return;
-    const { currentTime, duration } = videoRef.current;
-    if (duration > 0) setProgress((currentTime / duration) * 100);
-  };
-
-  const handleCardClick = () => {
-    if (!videoRef.current) return;
-    if (isPlaying) {
-      videoRef.current.pause();
-    } else {
-      videoRef.current.play().catch(() => {});
-    }
-  };
-
-  useEffect(() => {
-    if (typeof window === "undefined" || window.innerWidth >= 768) return;
-    const video = videoRef.current;
-    if (!video) return;
-    if (isMobileActive) {
-      video.play().catch(() => {});
-    } else {
-      video.pause();
-    }
-  }, [isMobileActive]);
-
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 28 }}
-      animate={inView ? { opacity: 1, y: isDesktop && index % 3 === 1 ? 28 : 0 } : {}}
-      transition={{ delay: index * 0.12, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-      className="group flex flex-col cursor-pointer w-full select-none"
+    <div
+      className="group relative aspect-[52/53] w-full rounded-[20px] overflow-hidden bg-[#000000] cursor-pointer select-none"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      onClick={handleCardClick}
+      onClick={() => onExpand(index)}
     >
-      {/* Borderless Video Reel Container */}
-      <div className="relative aspect-[4/5] sm:aspect-[9/16] w-full overflow-hidden bg-[#1C1C1E] rounded-[2px] mb-4">
-        {item.videoUrl && (
-          <video
-            ref={videoRef}
-            src={item.videoUrl}
-            poster={item.imageUrl}
-            loop
-            muted={isMuted}
-            playsInline
-            preload="metadata"
-            onTimeUpdate={handleTimeUpdate}
-            onPlay={() => setIsPlaying(true)}
-            onPause={() => setIsPlaying(false)}
-            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-          />
-        )}
+      {item.videoUrl ? (
+        <video
+          ref={videoRef}
+          src={item.videoUrl}
+          poster={item.imageUrl}
+          loop
+          muted={isMuted}
+          playsInline
+          preload="metadata"
+          onPlay={() => setIsPlaying(true)}
+          onPause={() => setIsPlaying(false)}
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+        />
+      ) : (
+        <Image
+          src={item.imageUrl}
+          alt={item.alt}
+          fill
+          sizes="(max-width: 768px) 100vw, 33vw"
+          className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+        />
+      )}
 
-        {/* Quiet Corner Controls: Expand Theater & Sound Toggle */}
-        <div className="absolute top-3.5 inset-x-3.5 z-10 flex items-center justify-between pointer-events-auto">
+      {/* TWF Exact Bottom Scrim Gradient */}
+      <div className="trailer-content-wrap absolute inset-0 pointer-events-none" />
+
+      {/* Center Play Cue (subtle when paused) */}
+      {item.videoUrl && !isPlaying && (
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div className="w-12 h-12 rounded-full bg-black/45 text-white flex items-center justify-center backdrop-blur-sm border border-white/25 opacity-90 group-hover:opacity-0 transition-opacity">
+            <Play size={16} className="fill-current ml-0.5" />
+          </div>
+        </div>
+      )}
+
+      {/* Top Controls */}
+      <div className="absolute top-4 right-4 z-10 flex items-center gap-2">
+        {item.videoUrl && (
           <button
             type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onExpand(index);
-            }}
-            aria-label={`Open ${item.title} in cinema viewer`}
-            title="Watch in Cinema Mode"
-            className="px-2.5 py-1 rounded-[2px] bg-[#1C1C1E]/60 hover:bg-[#1C1C1E]/90 text-[#F5F0E8] text-[9.5px] uppercase tracking-[0.2em] backdrop-blur-sm transition-colors inline-flex items-center gap-1.5"
+            onClick={handleToggleMute}
+            aria-label={isMuted ? "Unmute" : "Mute"}
+            className="w-8 h-8 rounded-full bg-black/55 hover:bg-[#FF3333] text-white backdrop-blur-sm flex items-center justify-center transition-colors"
           >
-            <Maximize2 className="w-3 h-3" />
-            <span>Cinema</span>
+            {isMuted ? <VolumeX size={13} /> : <Volume2 size={13} />}
           </button>
-
-          {item.videoUrl && (
-            <button
-              type="button"
-              onClick={handleToggleMute}
-              aria-label={isMuted ? "Unmute reel" : "Mute reel"}
-              title={isMuted ? "Unmute reel" : "Mute reel"}
-              className="w-8 h-8 rounded-full bg-[#1C1C1E]/55 hover:bg-[#1C1C1E]/85 text-[#F5F0E8] backdrop-blur-sm transition-colors flex items-center justify-center focus:outline-none focus-visible:ring-1 focus-visible:ring-[#F5F0E8]"
-            >
-              {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-            </button>
-          )}
-        </div>
-
-        {/* Minimal hairline playback progress bar */}
-        {isPlaying && (
-          <div className="absolute bottom-0 inset-x-0 h-[2px] bg-white/20 z-20 pointer-events-none">
-            <div
-              className="h-full bg-[#E8D5CC] transition-all duration-100 ease-linear"
-              style={{ width: `${progress}%` }}
-            />
-          </div>
         )}
+        <span className="w-8 h-8 rounded-full bg-black/55 hover:bg-black text-white backdrop-blur-sm flex items-center justify-center">
+          <Maximize2 size={13} />
+        </span>
       </div>
 
-      {/* Editorial Caption & Chapter Index Below Media */}
-      <div className="space-y-1">
-        <div className="flex items-center justify-between text-[10px] font-sans text-[#6E5F46] uppercase tracking-[0.24em] font-medium">
-          <span>Film 0{index + 1} · {item.category}</span>
-          <span className="text-[#686157]">{item.year}</span>
-        </div>
-        <h3 className="font-serif text-xl sm:text-2xl text-[#1C1C1E] font-normal group-hover:text-[#6E5F46] transition-colors leading-snug">
+      {/* Bottom-Left TWF Uppercase Metadata */}
+      <div className="absolute bottom-5 left-5 right-5 z-10 text-left space-y-1">
+        <p className="font-serif font-extralight text-[13px] sm:text-[14px] uppercase tracking-[2px] text-[#FAFAFA] leading-tight">
+          {item.location} · {item.year}
+        </p>
+        <h3 className="font-serif font-extralight text-[20px] sm:text-[23px] uppercase tracking-[1px] text-[#FFFFFF] leading-[26px]">
           {item.title}
         </h3>
-        <p className="text-xs font-sans text-[#686157]">{item.location}</p>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
 export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ section }) => {
   const cms = useCms();
   const limit = section?.itemLimit ?? 3;
-  const featured = cms.collections.gallery.slice(0, limit);
+  const allGallery = cms.collections.gallery;
   const c = section?.content;
-  const cols =
-    section?.columns ?? (section?.layout === "grid-2" ? 2 : section?.layout === "grid-4" ? 4 : 3);
-  const desktopGridClass =
-    cols === 4 ? "md:grid-cols-4" : cols === 2 ? "md:grid-cols-2" : "md:grid-cols-3";
-  const containerRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(containerRef, { once: true, margin: "-80px" });
-  const [mobileActiveIdx, setMobileActiveIdx] = useState(0);
+
+  const [activeTab, setActiveTab] = useState<string>("ALL");
   const [theaterIdx, setTheaterIdx] = useState<number | null>(null);
 
-  const activeTheaterItem = theaterIdx !== null ? featured[theaterIdx] ?? null : null;
+  const visibleItems = useMemo(() => {
+    const filtered =
+      activeTab === "ALL"
+        ? allGallery
+        : allGallery.filter((item) => item.category === activeTab);
+    return (filtered.length > 0 ? filtered : allGallery).slice(0, limit);
+  }, [allGallery, activeTab, limit]);
+
+  const activeTheaterItem = theaterIdx !== null ? visibleItems[theaterIdx] ?? null : null;
 
   const stepTheater = useCallback(
     (delta: -1 | 1) => {
-      if (featured.length === 0) return;
+      if (visibleItems.length === 0) return;
       setTheaterIdx((prev) =>
-        prev === null ? 0 : (prev + delta + featured.length) % featured.length
+        prev === null ? 0 : (prev + delta + visibleItems.length) % visibleItems.length
       );
     },
-    [featured.length]
+    [visibleItems.length]
   );
 
   useEffect(() => {
@@ -209,72 +169,67 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
   }, [theaterIdx, stepTheater]);
 
   return (
-    <Section variant={section?.bgVariant ?? "cream"}>
+    <Section variant="ivory">
       <Container>
-        <div ref={containerRef}>
+        <div className="space-y-8">
           <SectionHeading
-            eyebrow={c?.eyebrow || "Moving Archives"}
-            title={c?.title || "Recent Celebrations in Motion"}
-            subtitle={
-              c?.subtitle ||
-              "Uncut moments from candlelit Sangeets, architectural mandaps, and intimate family processions. Hover to preview on desktop or open Cinema Mode."
-            }
+            eyebrow={c?.eyebrow || "Our celebrations bring families closer."}
+            title={c?.title || "Watch A Celebration"}
+            className="mb-4 sm:mb-6"
           />
 
-          {/* Mobile Swiper Carousel */}
-          <div className="md:hidden">
-            <Swiper
-              modules={[Pagination]}
-              spaceBetween={16}
-              slidesPerView={1.15}
-              centeredSlides
-              pagination={{ clickable: true }}
-              onSlideChange={(sw) => setMobileActiveIdx(sw.activeIndex)}
-              className="wf-swiper pb-10"
-            >
-              {featured.map((item, index) => (
-                <SwiperSlide key={item.id}>
-                  <ReelCard
-                    item={item}
-                    index={index}
-                    inView={inView}
-                    isMobileActive={index === mobileActiveIdx}
-                    isDesktop={false}
-                    onExpand={setTheaterIdx}
-                  />
-                </SwiperSlide>
-              ))}
-            </Swiper>
+          {/* Centered TWF Filter Pills */}
+          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+            {FILTER_TABS.map((tab) => {
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`px-5 py-2 rounded-full text-xs sm:text-[13px] tracking-[0.5px] transition-colors border ${
+                    isActive
+                      ? "bg-[#FF3333] border-[#FF3333] text-[#FAFAFA]"
+                      : "bg-transparent border-[#E0E0E0] text-[#222222] hover:border-[#000000]"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
           </div>
 
-          {/* Staggered Desktop Grid */}
-          <div className={`hidden md:grid ${desktopGridClass} md:gap-8 lg:gap-10 pb-8`}>
-            {featured.map((item, index) => (
-              <ReelCard
-                key={item.id}
-                item={item}
-                index={index}
-                inView={inView}
-                isMobileActive={false}
-                isDesktop={true}
-                onExpand={setTheaterIdx}
-              />
+          {/* 3-Card Large Square/Portrait Strip */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+            {visibleItems.map((item, idx) => (
+              <TrailerCard key={item.id} item={item} index={idx} onExpand={setTheaterIdx} />
             ))}
           </div>
 
-          <div className="mt-10 md:mt-16 text-center">
-            <Button href={c?.primaryCtaHref || "/celebrations"} variant="outline" size="md">
-              {c?.primaryCtaLabel || "Explore Full Archive"}
-            </Button>
+          {/* Centered Black "view more ->" Pill */}
+          <div className="text-center pt-2">
+            <Link
+              href={c?.primaryCtaHref || "/celebrations"}
+              className="wf-roll-btn px-7 py-2.5 rounded-full bg-[#000000] text-[#FAFAFA] hover:bg-[#FF3333] text-[14px] tracking-[0.5px] transition-colors"
+            >
+              <span className="wf-roll-inner">
+                <span>
+                  {c?.primaryCtaLabel || "view more"} <ArrowRight size={14} />
+                </span>
+                <span>
+                  {c?.primaryCtaLabel || "view more"} <ArrowRight size={14} />
+                </span>
+              </span>
+            </Link>
           </div>
         </div>
       </Container>
 
-      {/* Estate Charcoal Theater Screening Lightbox */}
+      {/* Screening Theater Modal */}
       <AnimatePresence>
         {activeTheaterItem && theaterIdx !== null && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-[#1C1C1E]/95 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-black/92 backdrop-blur-md"
             onClick={() => setTheaterIdx(null)}
           >
             <motion.div
@@ -282,43 +237,42 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.98 }}
               transition={{ duration: 0.25 }}
-              className="relative max-w-5xl w-full bg-[#1C1C1E] border border-[#9B8B6E]/30 rounded-[2px] overflow-hidden shadow-2xl"
+              className="relative max-w-5xl w-full bg-[#000000] border border-white/15 rounded-[20px] overflow-hidden shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Top Cinema Bar */}
-              <div className="px-5 py-3 border-b border-[#F5F0E8]/10 flex items-center justify-between text-xs">
-                <span className="text-[10.5px] uppercase tracking-[0.24em] text-[#B5A48B]">
-                  Private Screening · Film 0{theaterIdx + 1} / 0{featured.length}
+              <div className="px-6 py-3.5 border-b border-white/10 flex items-center justify-between text-xs text-white">
+                <span className="uppercase tracking-[2px] text-[11px] text-[#F8E5C1]">
+                  Screening · 0{theaterIdx + 1} / 0{visibleItems.length}
                 </span>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => stepTheater(-1)}
-                    aria-label="Previous film"
-                    className="w-8 h-8 rounded-[2px] border border-[#F5F0E8]/20 text-[#F5F0E8] hover:border-[#B5A48B] flex items-center justify-center"
+                    aria-label="Previous"
+                    className="w-8 h-8 rounded-full border border-white/20 hover:border-[#FF3333] flex items-center justify-center"
                   >
                     <ChevronLeft size={15} />
                   </button>
                   <button
                     type="button"
                     onClick={() => stepTheater(1)}
-                    aria-label="Next film"
-                    className="w-8 h-8 rounded-[2px] border border-[#F5F0E8]/20 text-[#F5F0E8] hover:border-[#B5A48B] flex items-center justify-center"
+                    aria-label="Next"
+                    className="w-8 h-8 rounded-full border border-white/20 hover:border-[#FF3333] flex items-center justify-center"
                   >
                     <ChevronRight size={15} />
                   </button>
                   <button
                     type="button"
                     onClick={() => setTheaterIdx(null)}
-                    aria-label="Close cinema screening"
-                    className="w-8 h-8 rounded-[2px] border border-[#F5F0E8]/20 text-[#F5F0E8] hover:bg-[#F5F0E8] hover:text-[#1C1C1E] flex items-center justify-center transition-colors ml-2"
+                    aria-label="Close modal"
+                    className="w-8 h-8 rounded-full bg-white text-black hover:bg-[#FF3333] hover:text-white flex items-center justify-center ml-2 transition-colors"
                   >
-                    <X size={16} />
+                    <X size={15} />
                   </button>
                 </div>
               </div>
 
-              <div className="relative w-full aspect-[16/9] max-h-[68vh] bg-black">
+              <div className="relative w-full aspect-[16/9] max-h-[65vh] bg-black">
                 {activeTheaterItem.videoUrl ? (
                   <video
                     key={activeTheaterItem.videoUrl}
@@ -339,24 +293,19 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
                 )}
               </div>
 
-              <div className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-[#F5F0E8]/10">
-                <div className="space-y-1 max-w-xl">
-                  <p className="text-[10px] uppercase tracking-[0.24em] text-[#B5A48B]">
+              <div className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10">
+                <div className="space-y-1">
+                  <p className="text-[11px] uppercase tracking-[2px] text-[#838383]">
                     {activeTheaterItem.location} · {activeTheaterItem.year}
                   </p>
-                  <h3 className="font-serif text-2xl sm:text-3xl font-normal text-[#F5F0E8]">
+                  <h3 className="font-serif text-xl sm:text-2xl uppercase tracking-[1px] text-white">
                     {activeTheaterItem.title}
                   </h3>
-                  {activeTheaterItem.caption && (
-                    <p className="text-sm text-[#F5F0E8]/75 font-light">
-                      {activeTheaterItem.caption}
-                    </p>
-                  )}
                 </div>
 
                 <Link
                   href={`/contact?inspiration=${encodeURIComponent(activeTheaterItem.title)}`}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[2px] border border-[#F5F0E8]/40 text-[#F5F0E8] hover:bg-[#F5F0E8] hover:text-[#1C1C1E] text-[11px] uppercase tracking-[0.2em] font-medium transition-colors shrink-0"
+                  className="px-6 py-2.5 rounded-full bg-[#FF3333] text-[#FAFAFA] text-xs tracking-[0.5px] hover:bg-[#e62929] inline-flex items-center gap-1.5 shrink-0"
                 >
                   <span>Enquire About This Vision</span>
                   <ArrowRight size={13} />

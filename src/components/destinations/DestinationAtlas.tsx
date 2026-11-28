@@ -3,65 +3,49 @@
 import React, { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { geoMercator, geoPath, geoGraticule10 } from "d3-geo";
+import { geoOrthographic, geoPath, geoGraticule10 } from "d3-geo";
 import { feature } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
 import type { FeatureCollection } from "geojson";
 import worldAtlas from "world-atlas/countries-110m.json";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useCms } from "@/components/cms/CmsProvider";
 import type { PageSectionConfig } from "@/lib/cms/types";
 import type { DestinationCity } from "@/lib/content/destinations";
-import {
-  ArrowRight,
-  Compass,
-  Globe2,
-  Minimize2,
-  Plus,
-  Minus,
-  RotateCcw,
-  Volume2,
-  VolumeX,
-} from "lucide-react";
+import { ArrowRight, Plus, Minus, RotateCcw, X, Globe2 } from "lucide-react";
 
-const VIEW_W = 860;
-const VIEW_H = 540;
+const VIEW_W = 880;
+const VIEW_H = 560;
 
-interface CityGeoMeta {
-  lng: number;
-  lat: number;
-  coordLabel: string;
-  labelSide: "left" | "right" | "top" | "bottom";
-}
-
-const CITY_COORDS: Record<string, CityGeoMeta> = {
-  jaipur: { lng: 75.7873, lat: 26.9124, coordLabel: "26.91° N, 75.79° E", labelSide: "right" },
-  udaipur: { lng: 73.7125, lat: 24.5854, coordLabel: "24.59° N, 73.71° E", labelSide: "bottom" },
-  jodhpur: { lng: 73.0243, lat: 26.2389, coordLabel: "26.24° N, 73.02° E", labelSide: "left" },
-  bikaner: { lng: 73.3119, lat: 28.0229, coordLabel: "28.02° N, 73.31° E", labelSide: "top" },
-  pushkar: { lng: 74.5511, lat: 26.4899, coordLabel: "26.49° N, 74.55° E", labelSide: "bottom" },
-  ranthambore: { lng: 76.5026, lat: 26.0173, coordLabel: "26.02° N, 76.50° E", labelSide: "right" },
-  jaisalmer: { lng: 70.9083, lat: 26.9157, coordLabel: "26.92° N, 70.91° E", labelSide: "left" },
-  jhunjhunu: { lng: 75.3987, lat: 28.1289, coordLabel: "28.13° N, 75.40° E", labelSide: "right" },
+const CITY_COORDS: Record<string, { lng: number; lat: number }> = {
+  jaipur: { lng: 75.7873, lat: 26.9124 },
+  udaipur: { lng: 73.7125, lat: 24.5854 },
+  jodhpur: { lng: 73.0243, lat: 26.2389 },
+  bikaner: { lng: 73.3119, lat: 28.0229 },
+  pushkar: { lng: 74.5511, lat: 26.4899 },
+  ranthambore: { lng: 76.5026, lat: 26.0173 },
+  jaisalmer: { lng: 70.9083, lat: 26.9157 },
+  jhunjhunu: { lng: 75.3987, lat: 28.1289 },
 };
 
-const WORLD_CORRIDORS: { name: string; lng: number; lat: number }[] = [
-  { name: "Mumbai Atelier", lng: 72.8777, lat: 19.076 },
-  { name: "Tuscany", lng: 11.2558, lat: 43.7696 },
-  { name: "Lake Como", lng: 9.2572, lat: 45.987 },
-  { name: "Dubai", lng: 55.2708, lat: 25.2048 },
+const EXTRA_GLOBAL_PINS = [
+  { id: "mumbai", name: "Mumbai Studio", lng: 72.8777, lat: 19.076 },
+  { id: "tuscany", name: "Tuscany", lng: 11.2558, lat: 43.7696 },
+  { id: "valencia", name: "Valencia", lng: -0.3763, lat: 39.4699 },
+  { id: "bali", name: "Bali", lng: 115.1889, lat: -8.4095 },
 ];
 
-type CameraState = { lng: number; lat: number; scale: number };
+type GlobeCamera = { rotLng: number; rotLat: number; scale: number };
 
-const CAMERA_RAJASTHAN: CameraState = { lng: 73.9, lat: 26.4, scale: 3400 };
-const CAMERA_WORLD: CameraState = { lng: 42.0, lat: 28.0, scale: 260 };
+// Mirrors TWF #1.05/39.5/14.5 perspective (shows Europe/Africa/India globe in white void)
+const CAM_GLOBAL: GlobeCamera = { rotLng: -38, rotLat: -28, scale: 270 };
+const CAM_INDIA: GlobeCamera = { rotLng: -74, rotLat: -26, scale: 1250 };
 
-type CountryProperties = { name?: string };
-
+type CountryProps = { name?: string };
 const worldTopology = worldAtlas as unknown as Topology<{
-  countries: GeometryCollection<CountryProperties>;
+  countries: GeometryCollection<CountryProps>;
 }>;
 const countriesGeo = feature(
   worldTopology,
@@ -69,23 +53,33 @@ const countriesGeo = feature(
 ) as FeatureCollection;
 const graticuleGeo = geoGraticule10();
 
+function HeartMarker({ active }: { active: boolean }) {
+  return (
+    <path
+      d="M0 4.5 C-0.5 3.8 -6 0 -6 -3.8 C-6 -6.2 -4 -7.5 -2.2 -7.5 C-0.9 -7.5 0 -6.6 0 -5.7 C0 -6.6 0.9 -7.5 2.2 -7.5 C4 -7.5 6 -6.2 6 -3.8 C6 0 0.5 3.8 0 4.5 Z"
+      fill="#FF3333"
+      stroke="#FFFFFF"
+      strokeWidth={active ? 1.5 : 0.9}
+      transform={active ? "scale(1.35)" : "scale(1)"}
+      style={{ transition: "transform 0.2s ease" }}
+    />
+  );
+}
+
 export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ section }) => {
   const cms = useCms();
   const destinations = cms.collections.destinations;
   const gallery = cms.collections.gallery;
   const c = section?.content;
 
-  const bgVariant = section?.bgVariant ?? "charcoal";
-  const isCharcoal = bgVariant === "charcoal";
-
   const [selectedId, setSelectedId] = useState<string>(destinations[1]?.id || destinations[0]?.id || "udaipur");
-  const [viewMode, setViewMode] = useState<"rajasthan" | "world">("rajasthan");
-  const [camera, setCamera] = useState<CameraState>(CAMERA_RAJASTHAN);
-  const [isMuted, setIsMuted] = useState(true);
+  const [camera, setCamera] = useState<GlobeCamera>(CAM_GLOBAL);
+  const [drawerOpen, setDrawerOpen] = useState(true);
+  const [showPopup, setShowPopup] = useState(true);
   const [isDragging, setIsDragging] = useState(false);
 
   const animRef = useRef<number | null>(null);
-  const dragStartRef = useRef<{ x: number; y: number; cam: CameraState } | null>(null);
+  const dragStartRef = useRef<{ x: number; y: number; cam: GlobeCamera } | null>(null);
 
   const selectedCity: DestinationCity =
     destinations.find((d) => d.id === selectedId) || destinations[0];
@@ -100,23 +94,21 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
     );
   }, [gallery, selectedCity]);
 
-  const animateCamera = useCallback((target: CameraState) => {
+  const flyToCamera = useCallback((target: GlobeCamera) => {
     if (animRef.current) cancelAnimationFrame(animRef.current);
-    const startCam = camera;
-    const startTime = performance.now();
-    const duration = 680;
+    const start = camera;
+    const t0 = performance.now();
+    const duration = 700;
 
     const tick = (now: number) => {
-      const elapsed = Math.min(1, (now - startTime) / duration);
-      const ease = 1 - Math.pow(1 - elapsed, 3);
+      const p = Math.min(1, (now - t0) / duration);
+      const ease = 1 - Math.pow(1 - p, 3);
       setCamera({
-        lng: startCam.lng + (target.lng - startCam.lng) * ease,
-        lat: startCam.lat + (target.lat - startCam.lat) * ease,
-        scale: startCam.scale + (target.scale - startCam.scale) * ease,
+        rotLng: start.rotLng + (target.rotLng - start.rotLng) * ease,
+        rotLat: start.rotLat + (target.rotLat - start.rotLat) * ease,
+        scale: start.scale + (target.scale - start.scale) * ease,
       });
-      if (elapsed < 1) {
-        animRef.current = requestAnimationFrame(tick);
-      }
+      if (p < 1) animRef.current = requestAnimationFrame(tick);
     };
     animRef.current = requestAnimationFrame(tick);
   }, [camera]);
@@ -129,25 +121,15 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
 
   const handleSelectCity = (cityId: string) => {
     setSelectedId(cityId);
-    const coords = CITY_COORDS[cityId];
-    if (coords) {
-      setViewMode("rajasthan");
-      animateCamera({
-        lng: coords.lng,
-        lat: coords.lat,
-        scale: Math.max(camera.scale, 3600),
+    setShowPopup(true);
+    const coord = CITY_COORDS[cityId];
+    if (coord) {
+      flyToCamera({
+        rotLng: -coord.lng,
+        rotLat: -coord.lat,
+        scale: Math.max(camera.scale, 1300),
       });
     }
-  };
-
-  const handleSwitchMode = (mode: "rajasthan" | "world") => {
-    setViewMode(mode);
-    animateCamera(mode === "world" ? CAMERA_WORLD : CAMERA_RAJASTHAN);
-  };
-
-  const handleZoom = (factor: number) => {
-    const nextScale = Math.min(8000, Math.max(200, camera.scale * factor));
-    animateCamera({ ...camera, scale: nextScale });
   };
 
   const handlePointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
@@ -159,14 +141,12 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
 
   const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
     if (!isDragging || !dragStartRef.current) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const scaleX = VIEW_W / Math.max(1, rect.width);
-    const dx = (e.clientX - dragStartRef.current.x) * scaleX;
-    const dy = (e.clientY - dragStartRef.current.y) * scaleX;
-    const degPerPx = 57.2958 / dragStartRef.current.cam.scale;
+    const dx = e.clientX - dragStartRef.current.x;
+    const dy = e.clientY - dragStartRef.current.y;
+    const sensitivity = Math.max(0.05, 85 / dragStartRef.current.cam.scale);
     setCamera({
-      lng: Math.max(-170, Math.min(170, dragStartRef.current.cam.lng - dx * degPerPx)),
-      lat: Math.max(-60, Math.min(72, dragStartRef.current.cam.lat + dy * degPerPx)),
+      rotLng: dragStartRef.current.cam.rotLng + dx * sensitivity,
+      rotLat: Math.max(-75, Math.min(75, dragStartRef.current.cam.rotLat - dy * sensitivity)),
       scale: dragStartRef.current.cam.scale,
     });
   };
@@ -176,431 +156,321 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
     dragStartRef.current = null;
   };
 
-  const { projection, pathGen, graticulePath, indiaPaths, otherPaths } = useMemo(() => {
-    const proj = geoMercator()
-      .center([camera.lng, camera.lat])
+  const { projection, spherePath, gratPath, indiaPaths, otherPaths } = useMemo(() => {
+    const proj = geoOrthographic()
+      .rotate([camera.rotLng, camera.rotLat, 0])
       .scale(camera.scale)
-      .translate([VIEW_W / 2, VIEW_H / 2]);
+      .clipAngle(90)
+      .translate([drawerOpen ? VIEW_W * 0.42 : VIEW_W * 0.5, VIEW_H * 0.52]);
+
     const gen = geoPath(proj);
-    const grat = gen(graticuleGeo) || "";
-    const india: string[] = [];
-    const others: string[] = [];
+    const sp = gen({ type: "Sphere" }) || "";
+    const gr = gen(graticuleGeo) || "";
+    const ind: string[] = [];
+    const oth: string[] = [];
+
     for (const f of countriesGeo.features) {
       const d = gen(f);
       if (!d) continue;
-      if (String(f.id) === "356") {
-        india.push(d);
-      } else {
-        others.push(d);
-      }
+      if (String(f.id) === "356") ind.push(d);
+      else oth.push(d);
     }
     return {
       projection: proj,
-      pathGen: gen,
-      graticulePath: grat,
-      indiaPaths: india,
-      otherPaths: others,
+      spherePath: sp,
+      gratPath: gr,
+      indiaPaths: ind,
+      otherPaths: oth,
     };
-  }, [camera]);
-
-  // Global corridor flight arc from Udaipur/India when zoomed out
-  const corridorArcs = useMemo(() => {
-    if (camera.scale > 1100) return [];
-    const hub: [number, number] = [74.2, 26.0];
-    return WORLD_CORRIDORS.map((corridor) => {
-      const d =
-        pathGen({
-          type: "LineString",
-          coordinates: [hub, [corridor.lng, corridor.lat]],
-        }) || "";
-      const pt = projection([corridor.lng, corridor.lat]);
-      return { name: corridor.name, d, pt };
-    });
-  }, [camera.scale, pathGen, projection]);
+  }, [camera, drawerOpen]);
 
   if (!selectedCity) return null;
-  const activeCoord = CITY_COORDS[selectedCity.id] || {
-    lng: 74.2,
-    lat: 26.5,
-    coordLabel: "Rajasthan · India",
-    labelSide: "right" as const,
-  };
 
   return (
-    <Section variant={bgVariant} className="overflow-hidden">
+    <Section variant="ivory">
       <Container>
-        <div className="space-y-8 sm:space-y-12">
-          {/* Header Row */}
-          <div
-            className={`flex flex-col md:flex-row md:items-end justify-between gap-6 border-b pb-6 ${
-              isCharcoal ? "border-[#F5F0E8]/15" : "border-[#9B8B6E]/25"
-            }`}
-          >
-            <div className="space-y-2 max-w-2xl">
-              <p
-                className={`font-sans text-[10.5px] uppercase tracking-[0.28em] font-medium flex items-center gap-2 ${
-                  isCharcoal ? "text-[#B5A48B]" : "text-[#6E5F46]"
-                }`}
-              >
-                <Compass size={13} />
-                <span>{c?.eyebrow || "Interactive Destination Atlas"}</span>
-              </p>
-              <h2
-                className={`font-display text-3xl sm:text-4xl lg:text-[2.85rem] font-normal tracking-[0.015em] ${
-                  isCharcoal ? "text-[#F5F0E8]" : "text-[#1C1C1E]"
-                }`}
-              >
-                {c?.title || "Sanctuaries Across the Map"}
-              </h2>
-              <p
-                className={`font-sans text-sm sm:text-base ${
-                  isCharcoal ? "text-[#F5F0E8]/70" : "text-[#686157]"
-                }`}
-              >
-                {c?.subtitle ||
-                  "Select a coordinate pin to fly across Rajasthan's heritage estates and preview real moments filmed on location."}
-              </p>
-            </div>
+        <div className="space-y-6">
+          <SectionHeading
+            eyebrow={c?.eyebrow || "Click on the hearts to know where we've curated"}
+            title={c?.title || "Wedding Flora Around India"}
+            className="mb-4 sm:mb-6"
+          />
 
-            {/* Camera Perspective Toggle */}
-            <div className="flex items-center gap-2 shrink-0">
+          {/* TWF Pure White Framed Rounded-20px Interactive 3D Globe */}
+          <div className="relative rounded-[20px] border border-[#E0E0E0] bg-[#FFFFFF] h-[540px] sm:h-[630px] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.03)]">
+            {/* Corner Map Controls */}
+            <div className="absolute top-4 left-4 z-20 flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => handleSwitchMode("rajasthan")}
-                className={`px-3.5 py-2 rounded-[2px] text-[10.5px] uppercase tracking-[0.2em] font-medium border transition-colors inline-flex items-center gap-1.5 ${
-                  viewMode === "rajasthan"
-                    ? isCharcoal
-                      ? "bg-[#F5F0E8] text-[#1C1C1E] border-[#F5F0E8]"
-                      : "bg-[#1C1C1E] text-[#F5F0E8] border-[#1C1C1E]"
-                    : isCharcoal
-                      ? "border-[#F5F0E8]/25 text-[#F5F0E8]/75 hover:border-[#B5A48B]"
-                      : "border-[#9B8B6E]/35 text-[#686157] hover:text-[#1C1C1E]"
-                }`}
+                onClick={() => flyToCamera({ ...camera, scale: Math.min(3400, camera.scale * 1.45) })}
+                aria-label="Zoom in globe"
+                className="w-8 h-8 rounded-full bg-white border border-[#E0E0E0] text-black hover:border-black flex items-center justify-center shadow-sm"
               >
-                <Minimize2 size={12} />
-                <span>Rajasthan Corridor</span>
+                <Plus size={14} />
               </button>
               <button
                 type="button"
-                onClick={() => handleSwitchMode("world")}
-                className={`px-3.5 py-2 rounded-[2px] text-[10.5px] uppercase tracking-[0.2em] font-medium border transition-colors inline-flex items-center gap-1.5 ${
-                  viewMode === "world"
-                    ? isCharcoal
-                      ? "bg-[#F5F0E8] text-[#1C1C1E] border-[#F5F0E8]"
-                      : "bg-[#1C1C1E] text-[#F5F0E8] border-[#1C1C1E]"
-                    : isCharcoal
-                      ? "border-[#F5F0E8]/25 text-[#F5F0E8]/75 hover:border-[#B5A48B]"
-                      : "border-[#9B8B6E]/35 text-[#686157] hover:text-[#1C1C1E]"
-                }`}
+                onClick={() => flyToCamera({ ...camera, scale: Math.max(220, camera.scale * 0.7) })}
+                aria-label="Zoom out globe"
+                className="w-8 h-8 rounded-full bg-white border border-[#E0E0E0] text-black hover:border-black flex items-center justify-center shadow-sm"
               >
-                <Globe2 size={12} />
-                <span>Global View</span>
+                <Minus size={14} />
+              </button>
+              <button
+                type="button"
+                onClick={() => flyToCamera(CAM_GLOBAL)}
+                aria-label="Reset globe overview"
+                title="Globe Overview"
+                className="px-3 h-8 rounded-full bg-white border border-[#E0E0E0] text-black hover:border-black text-[11px] inline-flex items-center gap-1.5 shadow-sm"
+              >
+                <RotateCcw size={12} />
+                <span>World View</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => flyToCamera(CAM_INDIA)}
+                className="px-3 h-8 rounded-full bg-white border border-[#E0E0E0] text-black hover:border-black text-[11px] inline-flex items-center gap-1.5 shadow-sm"
+              >
+                <Globe2 size={12} className="text-[#FF3333]" />
+                <span>Rajasthan</span>
               </button>
             </div>
-          </div>
 
-          {/* 12-Column Split: 7-col Vector Atlas + 5-col Screening Preview Card */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-            {/* Interactive Vector Cartography */}
-            <div className="lg:col-span-7 relative rounded-[2px] overflow-hidden border border-[#9B8B6E]/25 bg-[#171816] min-h-[340px] sm:min-h-[440px]">
-              {/* Top Coordinate Readout Overlay */}
-              <div className="absolute top-3.5 left-4 z-10 pointer-events-none flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-[#B5A48B]/90 font-sans">
-                <span>{activeCoord.coordLabel}</span>
-                <span className="text-[#F5F0E8]/30">|</span>
-                <span className="hidden sm:inline text-[#F5F0E8]/60">Drag to pan · Select pin</span>
-              </div>
-
-              {/* Zoom & Reset Controls */}
-              <div className="absolute bottom-3.5 right-3.5 z-10 flex flex-col gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => handleZoom(1.45)}
-                  aria-label="Zoom in map"
-                  className="w-8 h-8 rounded-[2px] bg-[#1C1C1E]/85 border border-[#9B8B6E]/35 text-[#F5F0E8] hover:border-[#B5A48B] flex items-center justify-center transition-colors backdrop-blur-sm"
-                >
-                  <Plus size={14} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleZoom(0.7)}
-                  aria-label="Zoom out map"
-                  className="w-8 h-8 rounded-[2px] bg-[#1C1C1E]/85 border border-[#9B8B6E]/35 text-[#F5F0E8] hover:border-[#B5A48B] flex items-center justify-center transition-colors backdrop-blur-sm"
-                >
-                  <Minus size={14} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSwitchMode("rajasthan")}
-                  aria-label="Reset camera view"
-                  className="w-8 h-8 rounded-[2px] bg-[#1C1C1E]/85 border border-[#9B8B6E]/35 text-[#F5F0E8] hover:border-[#B5A48B] flex items-center justify-center transition-colors backdrop-blur-sm"
-                >
-                  <RotateCcw size={13} />
-                </button>
-              </div>
-
-              <svg
-                viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-                className={`w-full h-full min-h-[340px] sm:min-h-[440px] select-none touch-none ${
-                  isDragging ? "cursor-grabbing" : "cursor-grab"
-                }`}
-                onPointerDown={handlePointerDown}
-                onPointerMove={handlePointerMove}
-                onPointerUp={handlePointerUp}
-                onPointerLeave={handlePointerUp}
-                role="img"
-                aria-label="Interactive Wedding Destinations Atlas"
+            {!drawerOpen && (
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(true)}
+                className="absolute top-4 right-4 z-20 px-4 h-9 rounded-full bg-[#000000] text-[#FAFAFA] text-xs font-medium hover:bg-[#FF3333] transition-colors shadow-md"
               >
-                {/* Graticule Lat/Lng Hairlines */}
+                Open Sanctuaries
+              </button>
+            )}
+
+            {/* SVG 3D Orthographic Spherical Globe */}
+            <svg
+              viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
+              className={`w-full h-full select-none touch-none ${
+                isDragging ? "cursor-grabbing" : "cursor-grab"
+              }`}
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUp}
+              onPointerLeave={handlePointerUp}
+              role="img"
+              aria-label="Interactive Wedding Destinations 3D Globe"
+            >
+              {/* Globe Sphere Ocean */}
+              <path
+                d={spherePath}
+                fill="#F7F8FA"
+                stroke="#E0E0E0"
+                strokeWidth={1.2}
+              />
+
+              {/* Subtle Graticule Lat/Lng Lines */}
+              <path
+                d={gratPath}
+                fill="none"
+                stroke="rgba(0, 0, 0, 0.04)"
+                strokeWidth={0.6}
+              />
+
+              {/* Pale-Grey World Continents */}
+              {otherPaths.map((d, idx) => (
                 <path
-                  d={graticulePath}
-                  fill="none"
-                  stroke="rgba(155, 139, 110, 0.12)"
+                  key={`c-${idx}`}
+                  d={d}
+                  fill="#E4E5E8"
+                  stroke="#CFD1D6"
                   strokeWidth={0.6}
                 />
+              ))}
 
-                {/* Global Continents */}
-                {otherPaths.map((d, idx) => (
-                  <path
-                    key={`w-${idx}`}
-                    d={d}
-                    fill="#232421"
-                    stroke="rgba(155, 139, 110, 0.22)"
-                    strokeWidth={0.65}
-                  />
-                ))}
+              {/* Slightly Richer Neutral Grey for India */}
+              {indiaPaths.map((d, idx) => (
+                <path
+                  key={`in-${idx}`}
+                  d={d}
+                  fill="#D6D8DE"
+                  stroke="#B6B9C2"
+                  strokeWidth={0.9}
+                />
+              ))}
 
-                {/* Highlighted India Sanctuary Region */}
-                {indiaPaths.map((d, idx) => (
-                  <path
-                    key={`in-${idx}`}
-                    d={d}
-                    fill="#2C2A24"
-                    stroke="rgba(181, 164, 139, 0.55)"
-                    strokeWidth={1.1}
-                  />
-                ))}
-
-                {/* Global Route Corridors when in World View */}
-                {corridorArcs.map((arc) => (
-                  <g key={arc.name}>
-                    <path
-                      d={arc.d}
-                      fill="none"
-                      stroke="rgba(181, 164, 139, 0.35)"
-                      strokeWidth={1}
-                      strokeDasharray="3 4"
-                    />
-                    {arc.pt && (
-                      <g transform={`translate(${arc.pt[0]}, ${arc.pt[1]})`}>
-                        <circle r={2.5} fill="#6B7C5E" />
-                        <text
-                          x={6}
-                          y={3}
-                          fill="rgba(245, 240, 232, 0.6)"
-                          fontSize={9}
-                          letterSpacing="0.14em"
-                          className="uppercase font-sans"
-                        >
-                          {arc.name}
-                        </text>
-                      </g>
-                    )}
+              {/* Extra Global Heart Pins */}
+              {EXTRA_GLOBAL_PINS.map((gp) => {
+                const pt = genPointVisible(projection, camera.rotLng, camera.rotLat, gp.lng, gp.lat);
+                if (!pt) return null;
+                return (
+                  <g key={gp.id} transform={`translate(${pt[0]}, ${pt[1]})`} className="opacity-75">
+                    <HeartMarker active={false} />
                   </g>
-                ))}
+                );
+              })}
 
-                {/* Destination Sanctuary Pins */}
-                {destinations.map((city) => {
-                  const meta = CITY_COORDS[city.id];
-                  if (!meta) return null;
-                  const projected = projection([meta.lng, meta.lat]);
-                  if (!projected) return null;
-                  const [px, py] = projected;
-                  if (px < -30 || px > VIEW_W + 30 || py < -30 || py > VIEW_H + 30) {
-                    return null;
-                  }
-                  const isActive = city.id === selectedCity.id;
-                  const labelOffset =
-                    meta.labelSide === "left"
-                      ? { x: -12, y: 3, anchor: "end" as const }
-                      : meta.labelSide === "top"
-                        ? { x: 0, y: -12, anchor: "middle" as const }
-                        : meta.labelSide === "bottom"
-                          ? { x: 0, y: 18, anchor: "middle" as const }
-                          : { x: 12, y: 3, anchor: "start" as const };
+              {/* Clickable Wedding Flora Red Heart Pins */}
+              {destinations.map((city) => {
+                const meta = CITY_COORDS[city.id];
+                if (!meta) return null;
+                const pt = genPointVisible(projection, camera.rotLng, camera.rotLat, meta.lng, meta.lat);
+                if (!pt) return null;
+                const active = city.id === selectedCity.id;
 
-                  return (
-                    <g
-                      key={city.id}
-                      data-pin="true"
-                      transform={`translate(${px}, ${py})`}
-                      onClick={() => handleSelectCity(city.id)}
-                      className="cursor-pointer group/pin"
-                    >
-                      {/* Accessible Hit Area */}
-                      <circle r={18} fill="transparent" />
-
-                      {/* Subtle Active Ring */}
-                      {isActive && (
-                        <circle
-                          r={12}
-                          fill="rgba(181, 164, 139, 0.14)"
-                          stroke="rgba(181, 164, 139, 0.7)"
-                          strokeWidth={1}
-                        />
-                      )}
-
-                      {/* Core Sanctuary Dot */}
-                      <circle
-                        r={isActive ? 4.5 : 3.2}
-                        fill={isActive ? "#F5F0E8" : "#B5A48B"}
-                        stroke="#1C1C1E"
-                        strokeWidth={1.2}
-                      />
-
-                      {/* Label */}
+                return (
+                  <g
+                    key={city.id}
+                    data-pin="true"
+                    transform={`translate(${pt[0]}, ${pt[1]})`}
+                    onClick={() => handleSelectCity(city.id)}
+                    className="cursor-pointer"
+                  >
+                    <circle r={16} fill="transparent" />
+                    <HeartMarker active={active} />
+                    {(active || camera.scale > 850) && (
                       <text
-                        x={labelOffset.x}
-                        y={labelOffset.y}
-                        textAnchor={labelOffset.anchor}
-                        fill={isActive ? "#F5F0E8" : "rgba(245, 240, 232, 0.68)"}
-                        fontSize={isActive ? 11.5 : 9.5}
-                        fontWeight={isActive ? 600 : 400}
-                        letterSpacing="0.16em"
-                        className="uppercase font-sans pointer-events-none transition-opacity"
+                        x={10}
+                        y={3}
+                        fill="#000000"
+                        fontSize={active ? 11 : 9}
+                        fontWeight={active ? 700 : 500}
+                        letterSpacing="0.08em"
+                        className="uppercase font-sans pointer-events-none"
                       >
                         {city.name}
                       </text>
-                    </g>
-                  );
-                })}
-              </svg>
-            </div>
+                    )}
+                  </g>
+                );
+              })}
+            </svg>
 
-            {/* Right Screening Card for Selected City */}
-            <div className="lg:col-span-5 flex flex-col justify-between space-y-5 border border-[#9B8B6E]/25 rounded-[2px] p-5 sm:p-7 bg-[#222320] text-[#F5F0E8]">
-              <div className="space-y-4">
-                {/* Media Preview — Plays City Reel if Available, Else Palace Photography */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px] bg-[#141513]">
+            {/* TWF White Floating Pin Popup Card (Bottom-Left) */}
+            {showPopup && (
+              <div className="absolute bottom-4 left-4 z-20 w-[260px] sm:w-[290px] bg-[#FFFFFF] rounded-[16px] border border-[#E0E0E0] shadow-[0_14px_40px_rgba(0,0,0,0.12)] overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => setShowPopup(false)}
+                  aria-label="Close pin popup"
+                  className="absolute top-2.5 right-2.5 z-10 w-6 h-6 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-[#FF3333]"
+                >
+                  <X size={12} />
+                </button>
+                <div className="relative aspect-[16/10] w-full bg-black">
                   {matchingReel?.videoUrl ? (
-                    <>
-                      <video
-                        key={matchingReel.videoUrl}
-                        src={matchingReel.videoUrl}
-                        poster={matchingReel.imageUrl}
-                        autoPlay
-                        loop
-                        muted={isMuted}
-                        playsInline
-                        className="w-full h-full object-cover"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setIsMuted((m) => !m)}
-                        aria-label={isMuted ? "Unmute film audio" : "Mute film audio"}
-                        className="absolute bottom-3 right-3 z-10 w-8 h-8 rounded-full bg-[#1C1C1E]/75 border border-[#F5F0E8]/25 text-[#F5F0E8] flex items-center justify-center hover:border-[#B5A48B] transition-colors"
-                      >
-                        {isMuted ? <VolumeX size={13} /> : <Volume2 size={13} />}
-                      </button>
-                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-[2px] bg-[#1C1C1E]/75 text-[9.5px] uppercase tracking-[0.2em] text-[#E8D5CC] backdrop-blur-sm">
-                        Filmed On Location
-                      </span>
-                    </>
+                    <video
+                      key={matchingReel.videoUrl}
+                      src={matchingReel.videoUrl}
+                      poster={matchingReel.imageUrl}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      className="w-full h-full object-cover"
+                    />
                   ) : (
                     <Image
                       src={selectedCity.imageUrl}
-                      alt={`${selectedCity.name} Wedding Estate`}
+                      alt={selectedCity.name}
                       fill
-                      sizes="(max-width: 1024px) 100vw, 45vw"
+                      sizes="290px"
                       className="object-cover"
                     />
                   )}
                 </div>
-
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.24em] text-[#B5A48B]">
-                    <span>{activeCoord.coordLabel}</span>
-                    <span>{selectedCity.hotels.length} Heritage Estates</span>
+                <div className="p-3.5 space-y-2">
+                  <div>
+                    <h4 className="font-serif text-[15px] uppercase tracking-[1px] text-[#000000] leading-tight">
+                      {selectedCity.name}
+                    </h4>
+                    <p className="font-sans text-[11px] text-[#838383]">
+                      {selectedCity.hotels.length} Palaces &amp; Estates · {selectedCity.bestSeason}
+                    </p>
                   </div>
+                  <Link
+                    href={`/destinations/${selectedCity.id}`}
+                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-[#E0E0E0] hover:border-[#000000] hover:bg-[#000000] hover:text-white text-[11px] font-medium text-[#000000] transition-colors"
+                  >
+                    <span>View Destination</span>
+                    <ArrowRight size={11} />
+                  </Link>
+                </div>
+              </div>
+            )}
 
-                  <h3 className="font-display text-3xl sm:text-4xl font-normal text-[#F5F0E8]">
-                    {selectedCity.name}
+            {/* TWF Floating Right Black Drawer */}
+            {drawerOpen && (
+              <div className="hidden md:flex flex-col absolute top-4 right-4 bottom-4 w-[285px] lg:w-[310px] rounded-[20px] bg-[#000000] text-[#FAFAFA] z-20 p-4 shadow-2xl">
+                <div className="flex items-center justify-between pb-3 border-b border-white/10">
+                  <h3 className="font-sans text-[15px] font-bold tracking-[0.3px] text-[#FAFAFA]">
+                    Curated Sanctuaries
                   </h3>
-
-                  <p className="font-serif italic text-sm text-[#E8D5CC]">
-                    {selectedCity.tagline}
-                  </p>
-
-                  <p className="font-sans text-xs sm:text-sm text-[#F5F0E8]/75 leading-relaxed line-clamp-3">
-                    {selectedCity.description}
-                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setDrawerOpen(false)}
+                    aria-label="Hide destinations drawer"
+                    className="w-7 h-7 rounded-full border border-white/25 text-white hover:border-[#FF3333] hover:text-[#FF3333] flex items-center justify-center transition-colors"
+                  >
+                    <X size={13} />
+                  </button>
                 </div>
 
-                <div className="pt-2 border-t border-[#F5F0E8]/10 text-xs text-[#F5F0E8]/65 space-y-1">
-                  <p>
-                    <span className="text-[#B5A48B]">Featured Venues:</span>{" "}
-                    {selectedCity.venues.slice(0, 3).join(" · ")}
-                  </p>
-                  <p>
-                    <span className="text-[#B5A48B]">Best Season:</span>{" "}
-                    {selectedCity.bestSeason}
-                  </p>
+                <div className="flex-1 overflow-y-auto no-scrollbar pt-3 space-y-2">
+                  {destinations.map((city) => {
+                    const active = city.id === selectedCity.id;
+                    return (
+                      <button
+                        key={city.id}
+                        type="button"
+                        onClick={() => handleSelectCity(city.id)}
+                        className={`w-full p-2 rounded-[12px] flex items-center gap-3 text-left transition-colors ${
+                          active ? "bg-white/15" : "hover:bg-white/10"
+                        }`}
+                      >
+                        <div className="relative w-12 h-12 rounded-[10px] overflow-hidden shrink-0 bg-neutral-800">
+                          <Image
+                            src={city.imageUrl}
+                            alt={city.name}
+                            fill
+                            sizes="48px"
+                            className="object-cover"
+                          />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <span className="font-serif text-[14px] uppercase tracking-[1px] text-[#E7E8EC] block truncate">
+                            {city.name}
+                          </span>
+                          <span className="font-sans text-[12px] text-[#838383] block truncate">
+                            {city.hotels.length} Venues · {city.bestSeason}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
-
-              <div className="pt-3 border-t border-[#F5F0E8]/15 flex items-center justify-between gap-4">
-                <Link
-                  href={`/destinations/${selectedCity.id}`}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[2px] bg-[#F5F0E8] text-[#1C1C1E] hover:bg-[#E8D5CC] text-[10.5px] uppercase tracking-[0.2em] font-medium transition-colors"
-                >
-                  <span>Explore {selectedCity.name}</span>
-                  <ArrowRight size={13} />
-                </Link>
-
-                <Link
-                  href={`/contact?destination=${selectedCity.id}`}
-                  className="text-[11px] uppercase tracking-[0.18em] text-[#B5A48B] hover:text-[#F5F0E8] underline underline-offset-4 transition-colors"
-                >
-                  Enquire
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* City Coordinates Quick Index */}
-          <div
-            className={`grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 pt-2 border-t ${
-              isCharcoal ? "border-[#F5F0E8]/15" : "border-[#9B8B6E]/20"
-            }`}
-          >
-            {destinations.map((city, idx) => {
-              const active = city.id === selectedCity.id;
-              return (
-                <button
-                  key={city.id}
-                  type="button"
-                  onClick={() => handleSelectCity(city.id)}
-                  className={`py-2.5 px-3 text-left transition-colors rounded-[2px] border-t-2 ${
-                    active
-                      ? isCharcoal
-                        ? "border-[#B5A48B] bg-[#F5F0E8]/[0.06] text-[#F5F0E8]"
-                        : "border-[#1C1C1E] bg-[#9B8B6E]/10 text-[#1C1C1E]"
-                      : isCharcoal
-                        ? "border-transparent text-[#F5F0E8]/60 hover:text-[#F5F0E8]"
-                        : "border-transparent text-[#686157] hover:text-[#1C1C1E]"
-                  }`}
-                >
-                  <span className="text-[9.5px] font-serif italic block text-[#B5A48B]">
-                    0{idx + 1}
-                  </span>
-                  <span className="text-xs uppercase tracking-[0.15em] font-medium block truncate">
-                    {city.name}
-                  </span>
-                </button>
-              );
-            })}
+            )}
           </div>
         </div>
       </Container>
     </Section>
   );
 };
+
+// Check spherical hemisphere visibility cleanly before projecting point
+function genPointVisible(
+  projection: ReturnType<typeof geoOrthographic>,
+  rotLng: number,
+  rotLat: number,
+  lng: number,
+  lat: number
+): [number, number] | null {
+  const lambda1 = (lng * Math.PI) / 180;
+  const phi1 = (lat * Math.PI) / 180;
+  const lambda0 = (-rotLng * Math.PI) / 180;
+  const phi0 = (-rotLat * Math.PI) / 180;
+  const cosAngle =
+    Math.sin(phi0) * Math.sin(phi1) +
+    Math.cos(phi0) * Math.cos(phi1) * Math.cos(lambda1 - lambda0);
+  if (cosAngle <= 0.05) return null;
+  return projection([lng, lat]) as [number, number] | null;
+}

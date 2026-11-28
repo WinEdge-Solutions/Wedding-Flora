@@ -2,26 +2,26 @@ import type { CmsThemeConfig } from "./types";
 
 export function buildThemeCssVars(theme: CmsThemeConfig): Record<string, string> {
   const radiusMap = {
-    sharp: "2px",
-    classic: "2px",
-    soft: "6px",
+    sharp: "10px",
+    classic: "20px",
+    soft: "24px",
   } as const;
 
   const spacingMap = {
-    compact: "3.5rem",
-    standard: "5.5rem",
-    generous: "7.5rem",
+    compact: "3rem",
+    standard: "4.5rem",
+    generous: "6.5rem",
   } as const;
 
   const displayFontMap = {
-    cinzel: "var(--font-cinzel), 'Cinzel', Georgia, serif",
+    cinzel: "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
     cormorant: "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
   } as const;
 
   const bodySizeMap = {
-    sm: "15px",
-    md: "16px",
-    lg: "18px",
+    sm: "13px",
+    md: "14px",
+    lg: "16px",
   } as const;
 
   return {

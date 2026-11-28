@@ -6,9 +6,34 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useCms } from "@/components/cms/CmsProvider";
 import type { PageSectionConfig } from "@/lib/cms/types";
-import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+const WHY_PILLARS = [
+  {
+    eyebrow: "Architectural Storytelling",
+    title: "Heartfelt Celebrations",
+    desc: "Every gathering is tailored around your family history — weaving ancestral rituals seamlessly into welcoming luxury experiences.",
+    image: "/images/service-varmala-mandap.jpg",
+    href: "/about",
+  },
+  {
+    eyebrow: "Pioneering Scenography",
+    title: "Spatial Excellence",
+    desc: "From sculptural botanical mandaps built at dawn to stadium-grade lighting for sangeet nights, we choreograph spaces that move guests.",
+    image: "/images/service-sangeet-dance.jpg",
+    href: "/services",
+  },
+  {
+    eyebrow: "Hospitality & Care",
+    title: "Timeless Grace",
+    desc: "Dedicated directors remain on-site through every ceremony so parents and couples soak in every fleeting second undisturbed.",
+    image: "/images/service-crystal-reception.jpg",
+    href: "/working-process",
+  },
+] as const;
 
 export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({ section }) => {
   const cms = useCms();
@@ -16,18 +41,13 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
   const c = section?.content;
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const bgVariant = section?.bgVariant ?? "charcoal";
-  const isCharcoal = bgVariant === "charcoal";
-  const isReversed = section?.layout === "split-right";
-  const isGrid = section?.layout === "grid-2" || section?.layout === "grid-3";
-
   useEffect(() => {
-    if (isGrid || testimonialsList.length <= 1) return;
+    if (testimonialsList.length <= 1) return;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % testimonialsList.length);
     }, 8000);
     return () => clearInterval(timer);
-  }, [isGrid, testimonialsList.length]);
+  }, [testimonialsList.length]);
 
   if (testimonialsList.length === 0) return null;
   const safeIdx = activeIndex < testimonialsList.length ? activeIndex : 0;
@@ -42,250 +62,140 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
   };
 
   return (
-    <Section variant={bgVariant} className="overflow-hidden">
+    <Section variant="ivory" className="space-y-20 sm:space-y-28">
+      {/* ── Band 8: Notes of Gratitude 50/50 Split Carousel (TWF Style) ── */}
       <Container>
-        <div className="space-y-10 sm:space-y-14">
-          {/* Header Bar */}
-          <div
-            className={`flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b pb-6 ${
-              isCharcoal ? "border-[#F5F0E8]/15" : "border-[#9B8B6E]/20"
-            }`}
-          >
-            <div>
-              <p
-                className={`font-sans text-[10.5px] uppercase tracking-[0.28em] font-medium ${
-                  isCharcoal ? "text-[#B5A48B]" : "text-[#6E5F46]"
-                }`}
-              >
-                {c?.eyebrow || "Words From Our Families"}
-              </p>
-              <h2
-                className={`font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-normal tracking-[0.015em] mt-2 ${
-                  isCharcoal ? "text-[#F5F0E8]" : "text-[#1C1C1E]"
-                }`}
-              >
-                {c?.title || "Quiet Gratitude, Lasting Bonds"}
-              </h2>
-            </div>
+        <div className="space-y-10">
+          <SectionHeading
+            eyebrow={c?.eyebrow || "Here's what our couples have to say"}
+            title={c?.title || "Notes of Gratitude"}
+            className="mb-4 sm:mb-6"
+          />
 
-            {!isGrid && (
-              <div className="flex items-center gap-4 shrink-0">
-                <span
-                  className={`text-[11px] uppercase tracking-[0.22em] font-sans ${
-                    isCharcoal ? "text-[#B5A48B]" : "text-[#686157]"
-                  }`}
-                >
-                  0{safeIdx + 1} / 0{testimonialsList.length}
-                </span>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={handlePrev}
-                    aria-label="Previous testimonial"
-                    className={`w-10 h-10 rounded-[2px] border flex items-center justify-center transition-colors ${
-                      isCharcoal
-                        ? "border-[#F5F0E8]/20 text-[#F5F0E8] hover:border-[#B5A48B] hover:text-[#B5A48B]"
-                        : "border-[#9B8B6E]/35 text-[#1C1C1E] hover:border-[#1C1C1E]"
-                    }`}
-                  >
-                    <ChevronLeft size={16} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleNext}
-                    aria-label="Next testimonial"
-                    className={`w-10 h-10 rounded-[2px] border flex items-center justify-center transition-colors ${
-                      isCharcoal
-                        ? "border-[#F5F0E8]/20 text-[#F5F0E8] hover:border-[#B5A48B] hover:text-[#B5A48B]"
-                        : "border-[#9B8B6E]/35 text-[#1C1C1E] hover:border-[#1C1C1E]"
-                    }`}
-                  >
-                    <ChevronRight size={16} />
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {isGrid ? (
-            <div
-              className={`grid grid-cols-1 ${
-                section?.layout === "grid-2" ? "md:grid-cols-2" : "md:grid-cols-3"
-              } gap-8`}
+          <div className="relative flex items-center">
+            {/* Left Slider Arrow */}
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous note of gratitude"
+              className="hidden sm:flex w-12 h-24 items-center justify-center text-[#000000]/40 hover:text-[#000000] transition-colors shrink-0"
             >
-              {testimonialsList.map((item) => (
-                <div
-                  key={item.id}
-                  className={`border-t pt-6 flex flex-col justify-between space-y-5 ${
-                    isCharcoal ? "border-[#F5F0E8]/15" : "border-[#9B8B6E]/25"
-                  }`}
-                >
-                  <div className="space-y-4">
-                    <div className="relative aspect-[16/10] rounded-[2px] overflow-hidden">
-                      <Image
-                        src={item.imageUrl}
-                        alt={item.couple}
-                        fill
-                        sizes="400px"
-                        className="object-cover"
-                      />
-                    </div>
-                    <blockquote
-                      className={`font-serif text-lg italic leading-relaxed ${
-                        isCharcoal ? "text-[#F5F0E8]/90" : "text-[#1C1C1E]"
-                      }`}
-                    >
-                      &ldquo;{item.quote}&rdquo;
-                    </blockquote>
-                  </div>
-                  <div className="space-y-0.5">
-                    <h3
-                      className={`font-serif text-lg font-medium ${
-                        isCharcoal ? "text-[#F5F0E8]" : "text-[#1C1C1E]"
-                      }`}
-                    >
-                      — {item.couple}
-                    </h3>
-                    <p
-                      className={`text-[10.5px] uppercase tracking-[0.2em] ${
-                        isCharcoal ? "text-[#B5A48B]" : "text-[#6E5F46]"
-                      }`}
-                    >
-                      {item.venue} · {item.location}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-              {/* Quote Column */}
-              <div
-                className={`lg:col-span-6 flex flex-col justify-between space-y-8 order-2 ${
-                  isReversed ? "lg:order-2" : "lg:order-1"
-                }`}
-              >
+              <ChevronLeft size={28} strokeWidth={1.25} />
+            </button>
+
+            <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              {/* Left 50%: Centered Roslindale-Style Quote */}
+              <div className="lg:col-span-6 order-2 lg:order-1 flex flex-col items-center text-center px-2 sm:px-6">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={current.id}
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -12 }}
-                    transition={{ duration: 0.4, ease: "easeOut" }}
-                    className="space-y-7"
+                    transition={{ duration: 0.35 }}
+                    className="space-y-6 max-w-md mx-auto"
                   >
-                    <blockquote
-                      className={`font-serif text-2xl sm:text-3xl lg:text-[2.1rem] font-light italic leading-[1.45] ${
-                        isCharcoal ? "text-[#F5F0E8]" : "text-[#1C1C1E]"
-                      }`}
-                    >
+                    <blockquote className="font-serif text-[18px] sm:text-[20px] leading-[26px] tracking-[1.5px] font-normal text-[#000000]">
                       &ldquo;{current.quote}&rdquo;
                     </blockquote>
-
-                    <div
-                      className={`pt-4 border-t space-y-1 ${
-                        isCharcoal ? "border-[#F5F0E8]/15" : "border-[#9B8B6E]/25"
-                      }`}
-                    >
-                      <p
-                        className={`font-serif text-xl font-normal ${
-                          isCharcoal ? "text-[#F5F0E8]" : "text-[#1C1C1E]"
-                        }`}
-                      >
-                        — {current.couple}
+                    <div className="space-y-0.5">
+                      <p className="font-serif text-[14px] uppercase tracking-[2px] text-[#000000]">
+                        {current.couple}
                       </p>
-                      <p
-                        className={`text-[10.5px] font-sans uppercase tracking-[0.22em] ${
-                          isCharcoal ? "text-[#B5A48B]" : "text-[#6E5F46]"
-                        }`}
-                      >
-                        {current.venue} · {current.location} · {current.date}
+                      <p className="font-sans font-light text-[12px] capitalize tracking-[2px] text-[#000000]">
+                        {current.venue} · {current.location}
                       </p>
                     </div>
                   </motion.div>
                 </AnimatePresence>
-
-                {/* Minimal Hairline Tabs */}
-                <div className="flex flex-wrap items-center gap-6 pt-2">
-                  {testimonialsList.map((item, idx) => {
-                    const active = idx === safeIdx;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => setActiveIndex(idx)}
-                        className={`pb-1.5 text-[11px] font-sans uppercase tracking-[0.2em] border-b transition-colors ${
-                          active
-                            ? isCharcoal
-                              ? "border-[#B5A48B] text-[#F5F0E8] font-medium"
-                              : "border-[#1C1C1E] text-[#1C1C1E] font-medium"
-                            : isCharcoal
-                              ? "border-transparent text-[#F5F0E8]/50 hover:text-[#F5F0E8]/85"
-                              : "border-transparent text-[#686157] hover:text-[#1C1C1E]"
-                        }`}
-                      >
-                        {item.couple}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div>
-                  <Link
-                    href="/celebrations"
-                    className={`inline-flex items-center gap-2 text-[11px] font-sans uppercase tracking-[0.2em] font-medium transition-colors group ${
-                      isCharcoal
-                        ? "text-[#B5A48B] hover:text-[#F5F0E8]"
-                        : "text-[#6E5F46] hover:text-[#1C1C1E]"
-                    }`}
-                  >
-                    <span>Explore Real Wedding Stories</span>
-                    <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
-                  </Link>
-                </div>
               </div>
 
-              {/* Staggered Asymmetric Editorial Diptych */}
-              <div
-                className={`lg:col-span-6 order-1 ${
-                  isReversed ? "lg:order-1" : "lg:order-2"
-                }`}
-              >
+              {/* Right 50%: Rounded-20px Couple Portrait */}
+              <div className="lg:col-span-6 order-1 lg:order-2">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={current.id}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.45 }}
-                    className="grid grid-cols-12 gap-3 sm:gap-5 items-end"
+                    transition={{ duration: 0.4 }}
+                    className="relative aspect-[4/3] sm:aspect-[5/4] w-full rounded-[20px] overflow-hidden bg-[#F2F2F2]"
                   >
-                    <div className="col-span-12 sm:col-span-8 relative aspect-[4/5] rounded-[2px] overflow-hidden">
-                      <Image
-                        src={current.imageUrl}
-                        alt={`${current.couple} at ${current.venue}`}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 45vw"
-                        className="object-cover"
-                        priority
-                      />
-                    </div>
-                    <div className="hidden sm:block sm:col-span-4 pb-8">
-                      <div className="relative aspect-[3/4] rounded-[2px] overflow-hidden">
-                        <Image
-                          src={current.secondaryImageUrl}
-                          alt={`${current.couple} celebration`}
-                          fill
-                          sizes="20vw"
-                          className="object-cover"
-                        />
-                      </div>
-                    </div>
+                    <Image
+                      src={current.imageUrl}
+                      alt={`${current.couple} at ${current.venue}`}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 45vw"
+                      className="object-cover"
+                    />
                   </motion.div>
                 </AnimatePresence>
               </div>
             </div>
-          )}
+
+            {/* Right Slider Arrow */}
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next note of gratitude"
+              className="hidden sm:flex w-12 h-24 items-center justify-center text-[#000000]/40 hover:text-[#000000] transition-colors shrink-0"
+            >
+              <ChevronRight size={28} strokeWidth={1.25} />
+            </button>
+          </div>
+
+          {/* TWF Inverted Dot Pagination (#222222 40px pill) */}
+          <div className="flex items-center justify-center gap-2 pt-2">
+            {testimonialsList.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                aria-label={`View quote by ${item.couple}`}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  idx === safeIdx ? "w-10 bg-[#222222]" : "w-1.5 bg-[#222222]/40 hover:bg-[#222222]/70"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      </Container>
+
+      {/* ── Band 9: Why Wedding Flora? (3 Equal Vertical Portrait Columns) ── */}
+      <Container>
+        <div className="space-y-10">
+          <SectionHeading
+            eyebrow="Why Wedding Flora?"
+            title="Heartfelt • Bespoke • Timeless"
+            className="mb-4 sm:mb-8"
+          />
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            {WHY_PILLARS.map((pillar) => (
+              <Link key={pillar.title} href={pillar.href} className="group space-y-4 text-left block">
+                <div className="relative aspect-[4/5] w-full rounded-[20px] overflow-hidden bg-[#F2F2F2]">
+                  <Image
+                    src={pillar.image}
+                    alt={pillar.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+                <div className="space-y-1.5 px-1">
+                  <p className="font-serif text-[13px] uppercase tracking-[1.5px] text-[#8B8171]">
+                    {pillar.eyebrow}
+                  </p>
+                  <h3 className="font-serif text-[18px] uppercase tracking-[2px] text-[#000000] group-hover:text-[#FF3333] transition-colors">
+                    {pillar.title}
+                  </h3>
+                  <p className="font-sans font-light text-[11px] leading-[16px] tracking-[1px] text-[#000000]/60">
+                    {pillar.desc}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </Container>
     </Section>

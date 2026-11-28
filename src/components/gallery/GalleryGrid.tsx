@@ -6,20 +6,13 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { GalleryItem } from "@/lib/content/gallery";
 import { useCms } from "@/components/cms/CmsProvider";
-import { Play, X, ArrowRight, Camera, Video, ChevronLeft, ChevronRight } from "lucide-react";
+import { Play, X, ArrowRight, ChevronLeft, ChevronRight, Lock } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface GalleryGridProps {
   mode?: "all" | "photos" | "videos";
   columns?: 2 | 3 | 4;
 }
-
-const MASONRY_ASPECTS = [
-  "aspect-[4/5]",
-  "aspect-[4/3]",
-  "aspect-[3/4]",
-  "aspect-[16/10]",
-] as const;
 
 export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) => {
   const cms = useCms();
@@ -36,9 +29,6 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
     selectedMode ||
     (typeParam === "photos" ? "photos" : typeParam === "videos" ? "videos" : "all");
 
-  const photoCount = useMemo(() => galleryItems.filter((i) => !i.videoUrl).length, [galleryItems]);
-  const videoCount = useMemo(() => galleryItems.filter((i) => Boolean(i.videoUrl)).length, [galleryItems]);
-
   const modeFilteredItems = useMemo(() => {
     if (currentMode === "photos") return galleryItems.filter((item) => !item.videoUrl);
     if (currentMode === "videos") return galleryItems.filter((item) => Boolean(item.videoUrl));
@@ -47,24 +37,14 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
 
   const categories = useMemo(() => {
     if (currentMode === "videos") return [{ id: "ALL", label: "All Films" }];
-    if (currentMode === "photos") {
-      return [
-        { id: "ALL", label: "All Photographs" },
-        { id: "MANDAP & DECOR", label: "Mandap & Decor" },
-        { id: "SANGEET", label: "Sangeet" },
-        { id: "MEHENDI & HALDI", label: "Mehendi & Haldi" },
-        { id: "ROYAL BARAAT", label: "Baraat" },
-        { id: "RECEPTION", label: "Reception" },
-      ];
-    }
     return [
-      { id: "ALL", label: "All Works" },
+      { id: "ALL", label: "All" },
+      { id: "CINEMATIC REELS", label: "Featured Films" },
       { id: "MANDAP & DECOR", label: "Mandap & Decor" },
       { id: "SANGEET", label: "Sangeet" },
       { id: "MEHENDI & HALDI", label: "Mehendi & Haldi" },
-      { id: "ROYAL BARAAT", label: "Baraat" },
+      { id: "ROYAL BARAAT", label: "Royal Baraat" },
       { id: "RECEPTION", label: "Reception" },
-      { id: "CINEMATIC REELS", label: "Films" },
     ];
   }, [currentMode]);
 
@@ -72,6 +52,23 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
     if (activeCategory === "ALL") return modeFilteredItems;
     return modeFilteredItems.filter((item) => item.category === activeCategory);
   }, [modeFilteredItems, activeCategory]);
+
+  // TWF Swimlane Categories when browsing "ALL" & no sub-filter active
+  const swimlanes = useMemo(() => {
+    if (activeCategory !== "ALL" || currentMode === "photos") return null;
+    const laneDefs = [
+      { key: "CINEMATIC REELS", title: "TRENDING NOW" },
+      { key: "MANDAP & DECOR", title: "MANDAP & DECOR" },
+      { key: "SANGEET", title: "SANGEET NIGHTS" },
+    ];
+    const groups = laneDefs
+      .map((lane) => ({
+        ...lane,
+        items: modeFilteredItems.filter((i) => i.category === lane.key),
+      }))
+      .filter((g) => g.items.length > 0);
+    return groups.length > 0 ? groups : null;
+  }, [activeCategory, currentMode, modeFilteredItems]);
 
   const activeLightboxIdx = activeItem
     ? finalItems.findIndex((i) => i.id === activeItem.id)
@@ -97,195 +94,157 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
     return () => window.removeEventListener("keydown", onKey);
   }, [activeItem, stepLightbox]);
 
-  const masonryColsClass =
+  const gridColsClass =
     columns === 4
-      ? "columns-1 sm:columns-2 lg:columns-4"
+      ? "lg:grid-cols-4"
       : columns === 2
-        ? "columns-1 sm:columns-2"
-        : "columns-1 sm:columns-2 lg:columns-3";
+        ? "lg:grid-cols-2"
+        : "lg:grid-cols-3";
+
+  const renderCard = (item: GalleryItem, idx: number) => {
+    const isVideo = Boolean(item.videoUrl);
+    return (
+      <article
+        key={item.id}
+        onClick={() => setActiveItem(item)}
+        className="group cursor-pointer space-y-3"
+      >
+        {/* TWF Landscape ~16:10 Rounded-14px Card */}
+        <div className="relative aspect-[16/10] w-full rounded-[14px] overflow-hidden bg-black">
+          <Image
+            src={item.imageUrl}
+            alt={item.alt}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
+            loading="lazy"
+          />
+
+          {idx === 0 && (
+            <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#F8E5C1] text-[#000000] text-[10px] font-medium tracking-[0.5px]">
+              Featured
+            </span>
+          )}
+
+          {item.category === "RECEPTION" && (
+            <span
+              className="absolute top-3 right-3 w-7 h-7 rounded-full bg-white text-black flex items-center justify-center shadow"
+              title="Private Celebration Archive"
+            >
+              <Lock size={12} />
+            </span>
+          )}
+
+          {isVideo && (
+            <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors flex items-center justify-center">
+              <div className="w-12 h-12 rounded-full bg-black/60 text-white backdrop-blur-sm border border-white/25 flex items-center justify-center group-hover:bg-[#FF3333] group-hover:border-[#FF3333] transition-colors">
+                <Play size={16} className="fill-current ml-0.5" />
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="space-y-0.5 text-left px-0.5">
+          <p className="font-sans text-[11px] uppercase tracking-[1.5px] text-[#838383]">
+            {item.year} • {item.location}
+          </p>
+          <h3 className="font-serif text-[19px] uppercase tracking-[1px] font-light text-[#000000] group-hover:text-[#FF3333] transition-colors leading-snug line-clamp-1">
+            {item.title}
+          </h3>
+        </div>
+      </article>
+    );
+  };
 
   return (
-    <div className="space-y-10 sm:space-y-14">
-      {/* Mode Switcher Bar */}
-      {!mode && (
-        <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10 border-b border-[#9B8B6E]/20 pb-4">
-          <button
-            type="button"
-            onClick={() => {
-              setSelectedMode("all");
-              setActiveCategory("ALL");
-            }}
-            className={`pb-2 text-xs uppercase tracking-[0.22em] font-medium border-b transition-colors ${
-              currentMode === "all"
-                ? "border-[#1C1C1E] text-[#1C1C1E]"
-                : "border-transparent text-[#686157] hover:text-[#1C1C1E]"
-            }`}
-          >
-            All Works ({galleryItems.length})
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setSelectedMode("photos");
-              setActiveCategory("ALL");
-            }}
-            className={`pb-2 text-xs uppercase tracking-[0.22em] font-medium border-b transition-colors inline-flex items-center gap-2 ${
-              currentMode === "photos"
-                ? "border-[#1C1C1E] text-[#1C1C1E]"
-                : "border-transparent text-[#686157] hover:text-[#1C1C1E]"
-            }`}
-          >
-            <Camera size={13} className="text-[#9B8B6E]" />
-            <span>Photographs ({photoCount})</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setSelectedMode("videos");
-              setActiveCategory("ALL");
-            }}
-            className={`pb-2 text-xs uppercase tracking-[0.22em] font-medium border-b transition-colors inline-flex items-center gap-2 ${
-              currentMode === "videos"
-                ? "border-[#1C1C1E] text-[#1C1C1E]"
-                : "border-transparent text-[#686157] hover:text-[#1C1C1E]"
-            }`}
-          >
-            <Video size={13} className="text-[#9B8B6E]" />
-            <span>Motion Films ({videoCount})</span>
-          </button>
-        </div>
-      )}
-
-      {/* Subcategory Filter Strip */}
-      {categories.length > 1 && (
-        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
-          {categories.map((cat) => {
-            const count =
-              cat.id === "ALL"
-                ? modeFilteredItems.length
-                : modeFilteredItems.filter((i) => i.category === cat.id).length;
-            const active = activeCategory === cat.id;
-
-            if (cat.id !== "ALL" && count === 0) return null;
-
-            return (
+    <div className="space-y-12">
+      {/* Mode Switcher Bar & TWF Pills */}
+      <div className="space-y-5 text-center">
+        {!mode && (
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            {(["all", "photos", "videos"] as const).map((m) => (
               <button
-                key={cat.id}
+                key={m}
                 type="button"
-                onClick={() => setActiveCategory(cat.id)}
-                className={`px-3 py-1.5 text-[11px] tracking-[0.18em] uppercase transition-colors border-b ${
-                  active
-                    ? "border-[#6E5F46] text-[#1C1C1E] font-medium"
-                    : "border-transparent text-[#686157] hover:text-[#1C1C1E]"
+                onClick={() => {
+                  setSelectedMode(m);
+                  setActiveCategory("ALL");
+                }}
+                className={`px-5 py-2 rounded-full text-xs tracking-[0.5px] border transition-colors ${
+                  currentMode === m
+                    ? "bg-[#000000] border-[#000000] text-[#FAFAFA]"
+                    : "border-[#E0E0E0] text-[#222222] hover:border-[#000000]"
                 }`}
               >
-                {cat.label} <span className="text-[#9B8B6E] ml-0.5">({count})</span>
+                {m === "all" ? "All Archives" : m === "photos" ? "Photographs" : "Wedding Films"}
               </button>
-            );
-          })}
-        </div>
-      )}
+            ))}
+          </div>
+        )}
 
-      {/* Cinematic Stacked Widescreen for Videos OR Clean Editorial Masonry for Photos/All */}
-      {currentMode === "videos" ? (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-12">
-          {finalItems.map((item) => (
-            <motion.article
-              key={item.id}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              onClick={() => setActiveItem(item)}
-              className="group cursor-pointer space-y-4"
-            >
-              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[2px] bg-[#1C1C1E]">
-                <Image
-                  src={item.imageUrl}
-                  alt={item.alt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                />
-                <div className="absolute inset-0 bg-[#1C1C1E]/25 group-hover:bg-[#1C1C1E]/40 transition-colors flex items-center justify-center">
-                  <div className="w-14 h-14 rounded-full border border-[#F5F0E8]/80 backdrop-blur-sm flex items-center justify-center text-[#F5F0E8] group-hover:scale-110 transition-transform duration-300">
-                    <Play size={18} className="fill-current ml-0.5" />
-                  </div>
-                </div>
+        {categories.length > 1 && (
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            {categories.map((cat) => {
+              const count =
+                cat.id === "ALL"
+                  ? modeFilteredItems.length
+                  : modeFilteredItems.filter((i) => i.category === cat.id).length;
+              if (cat.id !== "ALL" && count === 0) return null;
+              const active = activeCategory === cat.id;
+
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setActiveCategory(cat.id)}
+                  className={`px-5 py-2 rounded-full text-xs tracking-[0.5px] border transition-colors ${
+                    active
+                      ? "bg-[#FF3333] border-[#FF3333] text-[#FAFAFA]"
+                      : "border-[#E0E0E0] text-[#222222] hover:border-[#000000]"
+                  }`}
+                >
+                  {cat.label} ({count})
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {/* Category Swimlanes (TWF /twf-films orientation) OR Filtered Grid */}
+      {swimlanes ? (
+        <div className="space-y-14">
+          {swimlanes.map((lane) => (
+            <div key={lane.key} className="space-y-5">
+              <div className="flex items-center justify-between gap-4">
+                <h2 className="font-display text-2xl sm:text-[28px] font-light uppercase tracking-[3px] text-[#000000]">
+                  {lane.title}
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setActiveCategory(lane.key)}
+                  className="px-5 py-1.5 rounded-full bg-[#000000] text-[#FAFAFA] hover:bg-[#FF3333] text-xs tracking-[0.5px] transition-colors shrink-0"
+                >
+                  view all
+                </button>
               </div>
-              <div className="flex items-baseline justify-between gap-4">
-                <div>
-                  <p className="text-[10px] uppercase tracking-[0.24em] text-[#6E5F46] font-medium">
-                    {item.category} · {item.year}
-                  </p>
-                  <h3 className="font-serif text-2xl font-normal text-[#1C1C1E] group-hover:text-[#6E5F46] transition-colors">
-                    {item.title}
-                  </h3>
-                </div>
-                <span className="text-xs text-[#686157] shrink-0">{item.location}</span>
+              <div className={`grid grid-cols-1 md:grid-cols-2 ${gridColsClass} gap-6`}>
+                {lane.items.map((item, idx) => renderCard(item, idx))}
               </div>
-            </motion.article>
+            </div>
           ))}
         </div>
       ) : (
-        <div className={`${masonryColsClass} gap-5 sm:gap-7 space-y-6 sm:space-y-8`}>
-          {finalItems.map((item, idx) => {
-            const isVideo = Boolean(item.videoUrl);
-            const aspectClass = MASONRY_ASPECTS[idx % MASONRY_ASPECTS.length];
-
-            return (
-              <motion.article
-                key={item.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35 }}
-                onClick={() => setActiveItem(item)}
-                className="break-inside-avoid group cursor-pointer space-y-3"
-              >
-                <div
-                  className={`relative ${aspectClass} w-full overflow-hidden rounded-[2px] bg-[#EDE8DF]`}
-                >
-                  <Image
-                    src={item.imageUrl}
-                    alt={item.alt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
-                    loading="lazy"
-                  />
-
-                  {isVideo && (
-                    <div className="absolute inset-0 bg-[#1C1C1E]/20 group-hover:bg-[#1C1C1E]/35 transition-colors flex items-center justify-center">
-                      <div className="w-12 h-12 rounded-full border border-[#F5F0E8]/80 backdrop-blur-sm flex items-center justify-center text-[#F5F0E8] group-hover:scale-110 transition-transform">
-                        <Play size={16} className="fill-current ml-0.5" />
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Understated Print-Style Metadata Below Image */}
-                <div className="space-y-0.5">
-                  <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-[#6E5F46] font-medium">
-                    <span>{item.category}</span>
-                    <span className="text-[#686157]">{item.year}</span>
-                  </div>
-                  <h3 className="font-serif text-lg sm:text-xl font-normal text-[#1C1C1E] group-hover:text-[#6E5F46] transition-colors leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs text-[#686157]">{item.location}</p>
-                </div>
-              </motion.article>
-            );
-          })}
+        <div className={`grid grid-cols-1 md:grid-cols-2 ${gridColsClass} gap-6 sm:gap-8`}>
+          {finalItems.map((item, idx) => renderCard(item, idx))}
         </div>
       )}
 
-      {/* Quiet Charcoal Lightbox Modal */}
+      {/* TWF Screening Lightbox */}
       <AnimatePresence>
         {activeItem && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-[#1C1C1E]/92 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-black/92 backdrop-blur-md"
             onClick={() => setActiveItem(null)}
           >
             <motion.div
@@ -293,12 +252,12 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.98 }}
               transition={{ duration: 0.25 }}
-              className="relative max-w-5xl w-full bg-[#1C1C1E] border border-[#9B8B6E]/30 rounded-[2px] overflow-hidden shadow-2xl"
+              className="relative max-w-5xl w-full bg-[#000000] border border-white/15 rounded-[20px] overflow-hidden shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="px-5 py-3 border-b border-[#F5F0E8]/10 flex items-center justify-between text-xs">
-                <span className="text-[10.5px] uppercase tracking-[0.24em] text-[#B5A48B]">
-                  {activeItem.videoUrl ? "Film Screening" : "Archive Plate"} ·{" "}
+              <div className="px-6 py-3.5 border-b border-white/10 flex items-center justify-between text-xs text-white">
+                <span className="uppercase tracking-[2px] text-[11px] text-[#F8E5C1]">
+                  {activeItem.videoUrl ? "Film Screening" : "Archive Frame"} ·{" "}
                   {activeLightboxIdx + 1} / {finalItems.length}
                 </span>
                 <div className="flex items-center gap-2">
@@ -307,16 +266,16 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
                       <button
                         type="button"
                         onClick={() => stepLightbox(-1)}
-                        aria-label="Previous item"
-                        className="w-8 h-8 rounded-[2px] border border-[#F5F0E8]/20 text-[#F5F0E8] hover:border-[#B5A48B] flex items-center justify-center"
+                        aria-label="Previous"
+                        className="w-8 h-8 rounded-full border border-white/20 hover:border-[#FF3333] flex items-center justify-center"
                       >
                         <ChevronLeft size={15} />
                       </button>
                       <button
                         type="button"
                         onClick={() => stepLightbox(1)}
-                        aria-label="Next item"
-                        className="w-8 h-8 rounded-[2px] border border-[#F5F0E8]/20 text-[#F5F0E8] hover:border-[#B5A48B] flex items-center justify-center"
+                        aria-label="Next"
+                        className="w-8 h-8 rounded-full border border-white/20 hover:border-[#FF3333] flex items-center justify-center"
                       >
                         <ChevronRight size={15} />
                       </button>
@@ -325,15 +284,15 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
                   <button
                     type="button"
                     onClick={() => setActiveItem(null)}
-                    className="w-8 h-8 rounded-[2px] border border-[#F5F0E8]/20 text-[#F5F0E8] hover:bg-[#F5F0E8] hover:text-[#1C1C1E] flex items-center justify-center transition-colors ml-2"
                     aria-label="Close modal"
+                    className="w-8 h-8 rounded-full bg-white text-black hover:bg-[#FF3333] hover:text-white flex items-center justify-center ml-2 transition-colors"
                   >
-                    <X size={16} />
+                    <X size={15} />
                   </button>
                 </div>
               </div>
 
-              <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[65vh] bg-black">
+              <div className="relative w-full aspect-[16/9] max-h-[65vh] bg-black">
                 {activeItem.videoUrl ? (
                   <video
                     key={activeItem.videoUrl}
@@ -356,24 +315,22 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
                 )}
               </div>
 
-              <div className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-[#F5F0E8]/10">
-                <div className="space-y-1.5 max-w-xl">
-                  <span className="text-[10px] uppercase tracking-[0.26em] text-[#B5A48B] font-medium block">
-                    {activeItem.category} · {activeItem.location} · {activeItem.year}
+              <div className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10">
+                <div className="space-y-1 max-w-xl">
+                  <span className="text-[11px] uppercase tracking-[2px] text-[#838383] block">
+                    {activeItem.location} · {activeItem.year}
                   </span>
-                  <h3 className="font-serif text-2xl sm:text-3xl font-normal text-[#F5F0E8]">
+                  <h3 className="font-serif text-2xl font-light uppercase tracking-[1px] text-white">
                     {activeItem.title}
                   </h3>
                   {activeItem.caption && (
-                    <p className="text-sm text-[#F5F0E8]/75 font-light leading-relaxed">
-                      {activeItem.caption}
-                    </p>
+                    <p className="text-xs text-white/75 leading-relaxed">{activeItem.caption}</p>
                   )}
                 </div>
 
                 <Link
                   href={`/contact?inspiration=${encodeURIComponent(activeItem.title)}`}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-[2px] border border-[#F5F0E8]/40 hover:bg-[#F5F0E8] text-[#F5F0E8] hover:text-[#1C1C1E] font-sans text-[11px] uppercase tracking-[0.2em] font-medium transition-colors shrink-0"
+                  className="px-6 py-2.5 rounded-full bg-[#FF3333] text-[#FAFAFA] hover:bg-[#e62929] text-xs tracking-[0.5px] inline-flex items-center gap-1.5 shrink-0"
                 >
                   <span>Enquire About This Vision</span>
                   <ArrowRight size={13} />

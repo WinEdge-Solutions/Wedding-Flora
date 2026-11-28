@@ -14,12 +14,12 @@ export const Container: React.FC<ContainerProps> = ({
 }) => {
   const sizeClasses = {
     narrow: "max-w-3xl",
-    default: "max-w-[1200px]",
+    default: "max-w-[1340px]",
   };
 
   return (
     <div
-      className={`w-full mx-auto px-4 sm:px-8 lg:px-12 ${sizeClasses[size]} ${className}`}
+      className={`w-full mx-auto px-4 sm:px-6 lg:px-8 ${sizeClasses[size]} ${className}`}
       {...props}
     >
       {children}

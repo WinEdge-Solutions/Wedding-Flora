@@ -12,35 +12,26 @@ import type { PageSectionConfig, PillarCardItem } from "@/lib/cms/types";
 import { Award, Compass, Crown, HeartHandshake, ShieldCheck, Sparkles } from "lucide-react";
 
 const PILLAR_ICONS: Record<PillarCardItem["icon"], React.ReactNode> = {
-  crown: <Crown className="w-4 h-4 text-[#6E5F46]" />,
-  sparkles: <Sparkles className="w-4 h-4 text-[#6E5F46]" />,
-  heart: <HeartHandshake className="w-4 h-4 text-[#6E5F46]" />,
-  compass: <Compass className="w-4 h-4 text-[#6E5F46]" />,
-  award: <Award className="w-4 h-4 text-[#6E5F46]" />,
-  shield: <ShieldCheck className="w-4 h-4 text-[#6E5F46]" />,
+  crown: <Crown className="w-4 h-4 text-[#FF3333]" />,
+  sparkles: <Sparkles className="w-4 h-4 text-[#FF3333]" />,
+  heart: <HeartHandshake className="w-4 h-4 text-[#FF3333]" />,
+  compass: <Compass className="w-4 h-4 text-[#FF3333]" />,
+  award: <Award className="w-4 h-4 text-[#FF3333]" />,
+  shield: <ShieldCheck className="w-4 h-4 text-[#FF3333]" />,
 };
 
 export function PageHeroBlock({ section }: { section: PageSectionConfig }) {
   const cms = useCms();
   const c = section.content;
   const isLeft = section.layout === "left-aligned";
-  const isCharcoal = section.bgVariant === "charcoal";
 
   return (
-    <section
-      className={`relative py-16 sm:py-24 overflow-hidden border-b ${
-        isCharcoal
-          ? "atelier-gradient-charcoal text-[#F5F0E8] border-[#F5F0E8]/10"
-          : section.bgVariant === "cream"
-            ? "atelier-gradient-linen text-[#1C1C1E] border-[#9B8B6E]/20"
-            : "atelier-gradient-stationery text-[#1C1C1E] border-[#9B8B6E]/20"
-      }`}
-    >
-      <Container className={`relative z-10 ${isLeft ? "text-left" : "text-center"}`}>
-        <div className={`max-w-3xl space-y-4 sm:space-y-5 ${isLeft ? "" : "mx-auto"}`}>
+    <section className="relative pt-8 pb-10 sm:pt-12 sm:pb-14 bg-[#FAFAFA] border-b border-[#E0E0E0]">
+      <Container className={isLeft ? "text-left" : "text-center"}>
+        <div className={`max-w-3xl space-y-3 ${isLeft ? "" : "mx-auto"}`}>
           {c.showCrest && (
-            <div className={`flex -mb-1 ${isLeft ? "justify-start" : "justify-center"}`}>
-              <div className="relative w-11 h-11 sm:w-14 sm:h-14 shrink-0">
+            <div className={`flex pb-1 ${isLeft ? "justify-start" : "justify-center"}`}>
+              <div className="relative w-12 h-12 shrink-0">
                 <Image
                   src={cms.site.logoEmblemUrl}
                   alt={`${cms.site.name} Crest`}
@@ -53,28 +44,18 @@ export function PageHeroBlock({ section }: { section: PageSectionConfig }) {
           )}
 
           {c.eyebrow && (
-            <p
-              className={`font-sans text-[10.5px] sm:text-[11px] uppercase tracking-[0.26em] font-medium ${
-                isCharcoal ? "text-[#B5A48B]" : "text-[#6E5F46]"
-              }`}
-            >
+            <p className="font-serif text-[11px] sm:text-[12px] uppercase tracking-[2px] text-[#000000]">
               {c.eyebrow}
             </p>
           )}
 
           {c.title && (
-            <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-light tracking-[0.015em] leading-[1.12]">
+            <h1 className="font-display text-3xl sm:text-[42px] font-light uppercase tracking-[3px] sm:tracking-[4px] leading-[1.2] text-[#000000]">
               {c.title}{" "}
               {c.titleHighlight && (
                 <>
                   <br className="hidden sm:block" />
-                  <span
-                    className={`font-serif font-normal italic ${
-                      isCharcoal ? "text-[#E8D5CC]" : "text-[#6E5F46]"
-                    }`}
-                  >
-                    {c.titleHighlight}
-                  </span>
+                  <span className="text-[#FF3333]">{c.titleHighlight}</span>
                 </>
               )}
               {c.titleSuffix ? ` ${c.titleSuffix}` : ""}
@@ -89,9 +70,9 @@ export function PageHeroBlock({ section }: { section: PageSectionConfig }) {
 
           {c.subtitle && (
             <p
-              className={`font-sans text-sm sm:text-base lg:text-[17px] font-normal leading-[1.75] max-w-2xl ${
-                isCharcoal ? "text-[#F5F0E8]/75" : "text-[#686157]"
-              } ${isLeft ? "" : "mx-auto"}`}
+              className={`font-sans text-xs sm:text-[14px] text-[#838383] leading-[1.7] max-w-2xl ${
+                isLeft ? "" : "mx-auto"
+              }`}
             >
               {c.subtitle}
             </p>
@@ -99,26 +80,17 @@ export function PageHeroBlock({ section }: { section: PageSectionConfig }) {
 
           {c.stats && c.stats.length > 0 && (
             <div
-              className={`pt-4 flex flex-wrap items-center gap-6 sm:gap-10 text-xs ${
+              className={`pt-4 flex flex-wrap items-center gap-3 text-xs ${
                 isLeft ? "justify-start" : "justify-center"
               }`}
             >
               {c.stats.map((stat, idx) => (
-                <div key={idx} className="flex items-baseline gap-2">
-                  <span
-                    className={`font-serif text-xl sm:text-2xl font-normal ${
-                      isCharcoal ? "text-[#F5F0E8]" : "text-[#1C1C1E]"
-                    }`}
-                  >
-                    {stat.value}
-                  </span>
-                  <span
-                    className={`text-[10.5px] uppercase tracking-[0.18em] ${
-                      isCharcoal ? "text-[#B5A48B]" : "text-[#686157]"
-                    }`}
-                  >
-                    {stat.label}
-                  </span>
+                <div
+                  key={idx}
+                  className="px-4 py-1.5 rounded-full bg-[#F2F2F2] text-[#000000] flex items-center gap-2"
+                >
+                  <span className="font-medium text-[#FF3333]">{stat.value}</span>
+                  <span className="text-[#838383]">{stat.label}</span>
                 </div>
               ))}
             </div>
@@ -131,74 +103,45 @@ export function PageHeroBlock({ section }: { section: PageSectionConfig }) {
 
 export function PageCtaBlock({ section }: { section: PageSectionConfig }) {
   const c = section.content;
-  const isCharcoal = section.bgVariant === "charcoal";
 
   return (
-    <Section variant={section.bgVariant} className="text-center border-t border-[#9B8B6E]/20">
-      <Container size="narrow" className="relative z-10 space-y-5">
-        {c.eyebrow && (
-          <p
-            className={`font-sans text-[10.5px] uppercase tracking-[0.28em] font-medium ${
-              isCharcoal ? "text-[#B5A48B]" : "text-[#6E5F46]"
-            }`}
-          >
-            {c.eyebrow}
-          </p>
-        )}
+    <Section variant="ivory" className="py-6 sm:py-10">
+      <Container>
+        <div className="rounded-[20px] bg-[#F2F2F2] px-6 py-10 sm:p-14 text-center space-y-4">
+          {c.eyebrow && (
+            <p className="font-serif text-[11px] uppercase tracking-[2px] text-[#8B8171]">
+              {c.eyebrow}
+            </p>
+          )}
 
-        {c.title && (
-          <h2 className="font-serif text-3xl sm:text-5xl font-normal leading-[1.15]">
-            {c.title}{" "}
-            {c.titleHighlight && (
-              <span className={`italic ${isCharcoal ? "text-[#E8D5CC]" : "text-[#6E5F46]"}`}>
-                {c.titleHighlight}
-              </span>
-            )}
-          </h2>
-        )}
+          {c.title && (
+            <h2 className="font-display text-2xl sm:text-[34px] font-light uppercase tracking-[3px] text-[#000000]">
+              {c.title}{" "}
+              {c.titleHighlight && <span className="text-[#FF3333]">{c.titleHighlight}</span>}
+            </h2>
+          )}
 
-        {c.subtitle && (
-          <p
-            className={`font-sans text-sm sm:text-base font-normal max-w-xl mx-auto leading-[1.75] ${
-              isCharcoal ? "text-[#F5F0E8]/75" : "text-[#686157]"
-            }`}
-          >
-            {c.subtitle}
-          </p>
-        )}
+          {c.subtitle && (
+            <p className="font-sans text-xs sm:text-sm text-[#838383] max-w-xl mx-auto leading-relaxed">
+              {c.subtitle}
+            </p>
+          )}
 
-        {(c.primaryCtaLabel || c.secondaryCtaLabel) && (
-          <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-4">
-            {c.primaryCtaLabel && c.primaryCtaHref && (
-              <Button
-                href={c.primaryCtaHref}
-                variant="primary"
-                size="lg"
-                className={
-                  isCharcoal
-                    ? "!bg-[#F5F0E8] !text-[#1C1C1E] !border-[#F5F0E8] hover:!bg-[#E8D5CC]"
-                    : ""
-                }
-              >
-                {c.primaryCtaLabel}
-              </Button>
-            )}
-            {c.secondaryCtaLabel && c.secondaryCtaHref && (
-              <Button
-                href={c.secondaryCtaHref}
-                variant="outline"
-                size="lg"
-                className={
-                  isCharcoal
-                    ? "!border-[#F5F0E8]/35 !text-[#F5F0E8] hover:!bg-[#F5F0E8] hover:!text-[#1C1C1E]"
-                    : ""
-                }
-              >
-                {c.secondaryCtaLabel}
-              </Button>
-            )}
-          </div>
-        )}
+          {(c.primaryCtaLabel || c.secondaryCtaLabel) && (
+            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+              {c.primaryCtaLabel && c.primaryCtaHref && (
+                <Button href={c.primaryCtaHref} variant="primary" size="md">
+                  {c.primaryCtaLabel}
+                </Button>
+              )}
+              {c.secondaryCtaLabel && c.secondaryCtaHref && (
+                <Button href={c.secondaryCtaHref} variant="outline" size="md">
+                  {c.secondaryCtaLabel}
+                </Button>
+              )}
+            </div>
+          )}
+        </div>
       </Container>
     </Section>
   );
@@ -206,7 +149,6 @@ export function PageCtaBlock({ section }: { section: PageSectionConfig }) {
 
 export function CustomSectionRenderer({ section }: { section: PageSectionConfig }) {
   const c = section.content;
-  const isCharcoal = section.bgVariant === "charcoal";
   const cols = section.columns ?? (section.layout === "grid-4" ? 4 : section.layout === "grid-2" ? 2 : 3);
   const gridColClass =
     cols === 4
@@ -217,54 +159,31 @@ export function CustomSectionRenderer({ section }: { section: PageSectionConfig 
 
   if (section.kind === "custom-banner") {
     return (
-      <Section variant={section.bgVariant} className="overflow-hidden">
+      <Section variant="ivory">
         <Container size="narrow" className={section.layout === "left-aligned" ? "text-left" : "text-center"}>
-          <div className="py-4 sm:py-8 space-y-5">
+          <div className="rounded-[20px] bg-[#F2F2F2] p-8 sm:p-12 space-y-4">
             {c.eyebrow && (
-              <p
-                className={`font-sans text-[10.5px] uppercase tracking-[0.28em] font-medium ${
-                  isCharcoal ? "text-[#B5A48B]" : "text-[#6E5F46]"
-                }`}
-              >
+              <p className="font-serif text-[11px] uppercase tracking-[2px] text-[#8B8171]">
                 {c.eyebrow}
               </p>
             )}
             {c.title && (
-              <h2 className="font-display text-3xl sm:text-4xl font-normal tracking-[0.015em]">
+              <h2 className="font-display text-2xl sm:text-[34px] font-light uppercase tracking-[3px] text-[#000000]">
                 {c.title}
               </h2>
             )}
-            {c.showDivider && (
-              <Divider
-                variant="gold"
-                className={`w-16 my-3 ${section.layout === "left-aligned" ? "" : "mx-auto"}`}
-              />
-            )}
             {c.subtitle && (
-              <p
-                className={`font-sans text-sm sm:text-base leading-[1.75] max-w-2xl ${
-                  isCharcoal ? "text-[#F5F0E8]/75" : "text-[#686157]"
-                } ${section.layout === "left-aligned" ? "" : "mx-auto"}`}
-              >
+              <p className="font-sans text-xs sm:text-sm text-[#838383] leading-relaxed max-w-2xl mx-auto">
                 {c.subtitle}
               </p>
             )}
             {c.paragraphs?.map((p, idx) => (
-              <p
-                key={idx}
-                className={`font-sans text-sm sm:text-base leading-[1.75] max-w-2xl ${
-                  isCharcoal ? "text-[#F5F0E8]/75" : "text-[#686157]"
-                } ${section.layout === "left-aligned" ? "" : "mx-auto"}`}
-              >
+              <p key={idx} className="font-sans text-xs sm:text-sm text-[#838383] leading-relaxed max-w-2xl mx-auto">
                 {p}
               </p>
             ))}
             {(c.primaryCtaLabel || c.secondaryCtaLabel) && (
-              <div
-                className={`pt-3 flex flex-wrap items-center gap-4 ${
-                  section.layout === "left-aligned" ? "justify-start" : "justify-center"
-                }`}
-              >
+              <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
                 {c.primaryCtaLabel && c.primaryCtaHref && (
                   <Button href={c.primaryCtaHref} variant="primary" size="md">
                     {c.primaryCtaLabel}
@@ -286,14 +205,11 @@ export function CustomSectionRenderer({ section }: { section: PageSectionConfig 
   if (section.kind === "custom-split") {
     const mediaRight = section.layout === "split-right";
     return (
-      <Section variant={section.bgVariant}>
+      <Section variant="ivory">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <div className="rounded-[20px] bg-[#F2F2F2] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className={`lg:col-span-6 ${mediaRight ? "lg:order-2" : "lg:order-1"}`}>
-              <div
-                className="relative aspect-[4/3] overflow-hidden bg-[#EDE8DF]"
-                style={{ borderRadius: "var(--wf-radius, 2px)" }}
-              >
+              <div className="relative aspect-[16/10] rounded-[16px] overflow-hidden bg-black">
                 {c.videoUrl ? (
                   <video
                     src={c.videoUrl}
@@ -309,36 +225,24 @@ export function CustomSectionRenderer({ section }: { section: PageSectionConfig 
                     fill
                     className="object-cover"
                   />
-                ) : (
-                  <div className="w-full h-full bg-[#EDE8DF] flex items-center justify-center text-xs uppercase tracking-widest text-[#686157]">
-                    Add Image or Video in Studio
-                  </div>
-                )}
+                ) : null}
               </div>
             </div>
 
             <div className={`lg:col-span-6 space-y-4 ${mediaRight ? "lg:order-1" : "lg:order-2"}`}>
               {c.eyebrow && (
-                <p
-                  className={`font-sans text-[10.5px] uppercase tracking-[0.26em] font-medium ${
-                    isCharcoal ? "text-[#B5A48B]" : "text-[#6E5F46]"
-                  }`}
-                >
+                <p className="font-serif text-[11px] uppercase tracking-[2px] text-[#8B8171]">
                   {c.eyebrow}
                 </p>
               )}
               {c.title && (
-                <h2 className="font-display text-3xl sm:text-4xl font-normal leading-tight">
+                <h2 className="font-display text-2xl sm:text-[30px] font-light uppercase tracking-[3px] text-[#000000]">
                   {c.title}
                 </h2>
               )}
-              {c.subtitle && (
-                <p className={`font-sans text-sm sm:text-base leading-relaxed ${isCharcoal ? "text-[#F5F0E8]/80" : "text-[#686157]"}`}>
-                  {c.subtitle}
-                </p>
-              )}
+              {c.subtitle && <p className="font-sans text-xs sm:text-sm text-[#838383]">{c.subtitle}</p>}
               {c.paragraphs?.map((p, idx) => (
-                <p key={idx} className={`font-sans text-sm sm:text-base leading-relaxed ${isCharcoal ? "text-[#F5F0E8]/75" : "text-[#686157]"}`}>
+                <p key={idx} className="font-sans text-xs sm:text-sm text-[#838383]">
                   {p}
                 </p>
               ))}
@@ -359,42 +263,34 @@ export function CustomSectionRenderer({ section }: { section: PageSectionConfig 
   if (section.kind === "custom-gallery-strip") {
     const items = c.mediaGallery ?? [];
     return (
-      <Section variant={section.bgVariant}>
+      <Section variant="ivory">
         <Container>
           <div className="space-y-8">
             <div className="text-center max-w-2xl mx-auto space-y-2">
               {c.eyebrow && (
-                <p className={`font-sans text-[10.5px] uppercase tracking-[0.26em] font-medium ${isCharcoal ? "text-[#B5A48B]" : "text-[#6E5F46]"}`}>
+                <p className="font-serif text-[11px] uppercase tracking-[2px] text-[#8B8171]">
                   {c.eyebrow}
                 </p>
               )}
-              {c.title && <h2 className="font-display text-3xl sm:text-4xl font-normal">{c.title}</h2>}
-              {c.subtitle && (
-                <p className={`font-sans text-sm sm:text-base ${isCharcoal ? "text-[#F5F0E8]/75" : "text-[#686157]"}`}>
-                  {c.subtitle}
-                </p>
+              {c.title && (
+                <h2 className="font-display text-2xl sm:text-[34px] font-light uppercase tracking-[3px] text-[#000000]">
+                  {c.title}
+                </h2>
               )}
             </div>
 
             <div className={`grid ${gridColClass} gap-6`}>
               {items.map((item, idx) => (
-                <div key={idx} className="space-y-2.5 group">
-                  <div
-                    className="relative aspect-[4/3] overflow-hidden bg-[#EDE8DF]"
-                    style={{ borderRadius: "var(--wf-radius, 2px)" }}
-                  >
+                <div key={idx} className="space-y-2">
+                  <div className="relative aspect-[16/10] rounded-[20px] overflow-hidden bg-[#F2F2F2]">
                     <Image
                       src={item.url}
                       alt={item.caption || `Gallery visual ${idx + 1}`}
                       fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="object-cover"
                     />
                   </div>
-                  {item.caption && (
-                    <p className={`text-xs ${isCharcoal ? "text-[#F5F0E8]/75" : "text-[#686157]"}`}>
-                      {item.caption}
-                    </p>
-                  )}
+                  {item.caption && <p className="text-xs text-[#838383]">{item.caption}</p>}
                 </div>
               ))}
             </div>
@@ -406,36 +302,32 @@ export function CustomSectionRenderer({ section }: { section: PageSectionConfig 
 
   // custom-cards
   return (
-    <Section variant={section.bgVariant}>
+    <Section variant="ivory">
       <Container>
-        <div className="space-y-10">
+        <div className="space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2">
             {c.eyebrow && (
-              <p className={`font-sans text-[10.5px] uppercase tracking-[0.26em] font-medium ${isCharcoal ? "text-[#B5A48B]" : "text-[#6E5F46]"}`}>
+              <p className="font-serif text-[11px] uppercase tracking-[2px] text-[#8B8171]">
                 {c.eyebrow}
               </p>
             )}
-            {c.title && <h2 className="font-display text-3xl sm:text-4xl font-normal">{c.title}</h2>}
-            {c.subtitle && (
-              <p className={`font-sans text-sm sm:text-base ${isCharcoal ? "text-[#F5F0E8]/75" : "text-[#686157]"}`}>
-                {c.subtitle}
-              </p>
+            {c.title && (
+              <h2 className="font-display text-2xl sm:text-[34px] font-light uppercase tracking-[3px] text-[#000000]">
+                {c.title}
+              </h2>
             )}
           </div>
 
-          <div className={`grid ${gridColClass} gap-8`}>
+          <div className={`grid ${gridColClass} gap-6`}>
             {(c.cards ?? []).map((card, idx) => (
-              <div
-                key={idx}
-                className={`border-t pt-6 space-y-3 ${
-                  isCharcoal ? "border-[#F5F0E8]/15" : "border-[#9B8B6E]/25"
-                }`}
-              >
+              <div key={idx} className="p-6 rounded-[20px] bg-[#F2F2F2] space-y-3">
                 <div className="flex items-center gap-2.5">
                   {PILLAR_ICONS[card.icon] ?? PILLAR_ICONS.sparkles}
-                  <h3 className="font-serif text-xl font-normal">{card.title}</h3>
+                  <h3 className="font-serif text-lg uppercase tracking-[1px] text-[#000000]">
+                    {card.title}
+                  </h3>
                 </div>
-                <p className={`font-sans text-sm leading-relaxed ${isCharcoal ? "text-[#F5F0E8]/75" : "text-[#686157]"}`}>
+                <p className="font-sans text-xs sm:text-sm text-[#838383] leading-relaxed">
                   {card.description}
                 </p>
               </div>
@@ -446,7 +338,7 @@ export function CustomSectionRenderer({ section }: { section: PageSectionConfig 
             <div className="text-center pt-2">
               <Link
                 href={c.primaryCtaHref}
-                className="inline-flex items-center px-7 py-3 bg-[#1C1C1E] text-[#F5F0E8] text-[11px] uppercase tracking-[0.2em] font-medium hover:bg-[#2C2C2C] transition-colors rounded-[2px]"
+                className="inline-flex items-center px-6 py-2.5 rounded-full bg-[#000000] text-[#FAFAFA] hover:bg-[#FF3333] text-xs tracking-[0.5px] transition-colors"
               >
                 {c.primaryCtaLabel}
               </Link>

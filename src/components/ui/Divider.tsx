@@ -10,18 +10,28 @@ export const Divider: React.FC<DividerProps> = ({
   variant = "gold",
 }) => {
   if (variant === "gold") {
-    return <hr className={`border-t border-[#9B8B6E]/25 my-8 ${className}`} />;
+    return <hr className={`border-t border-[#E0E0E0] my-6 ${className}`} />;
   }
 
   return (
     <div
-      className={`flex items-center justify-center gap-3 my-6 text-[#9B8B6E]/60 ${className}`}
+      className={`w-full flex items-center justify-center my-6 sm:my-10 ${className}`}
       role="separator"
       aria-orientation="horizontal"
     >
-      <div className="w-10 sm:w-16 h-px bg-[#9B8B6E]/30" />
-      <span className="w-1 h-1 rotate-45 bg-[#9B8B6E]/60" />
-      <div className="w-10 sm:w-16 h-px bg-[#9B8B6E]/30" />
+      <svg
+        viewBox="0 0 800 32"
+        className="w-full max-w-2xl h-6 overflow-visible"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 18 H372 C382 18 386 6 393 6 C398 6 400 12 400 15 C400 12 402 6 407 6 C414 6 418 18 400 26 C388 21 391 18 428 18 H800"
+          stroke="#FF3333"
+          strokeWidth="1.25"
+          strokeLinecap="round"
+        />
+      </svg>
     </div>
   );
 };

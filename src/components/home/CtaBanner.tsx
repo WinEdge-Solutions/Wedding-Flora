@@ -1,82 +1,62 @@
 "use client";
 
-import React, { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import React from "react";
+import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
-import { Button } from "@/components/ui/Button";
-import { Divider } from "@/components/ui/Divider";
 import type { PageSectionConfig } from "@/lib/cms/types";
+import { ArrowRight } from "lucide-react";
 
 export const CtaBanner: React.FC<{ section?: PageSectionConfig }> = ({ section }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
   const c = section?.content;
-  const isLeft = section?.layout === "left-aligned";
-
-  const eyebrow = c?.eyebrow || "Private Consultations";
-  const title = c?.title || "Let Us Design Your";
-  const highlight = c?.titleHighlight || "Timeless";
-  const suffix = c?.titleSuffix ?? "Celebration";
+  const eyebrow = c?.eyebrow || "Private Commissions • Limited Each Season";
+  const title = c?.title || "We'd Love To Hear Your";
+  const highlight = c?.titleHighlight || "Story";
   const subtitle =
     c?.subtitle ||
-    "We take on a small number of weddings each season so our directors remain personally present from first site visit to final farewell.";
-  const primaryLabel = c?.primaryCtaLabel || "Schedule a Conversation";
+    "Tell us about your preferred season, family traditions, and dream venues to schedule a personal consultation.";
+  const primaryLabel = c?.primaryCtaLabel || "Enquire Now";
   const primaryHref = c?.primaryCtaHref || "/contact";
-  const secondaryLabel = c?.secondaryCtaLabel || "Explore Services";
+  const secondaryLabel = c?.secondaryCtaLabel || "View Services";
   const secondaryHref = c?.secondaryCtaHref || "/services";
 
   return (
-    <Section variant={section?.bgVariant ?? "cream"} className="overflow-hidden">
-      <Container size="narrow">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className={`space-y-5 sm:space-y-6 py-4 sm:py-8 ${
-            isLeft ? "text-left" : "text-center"
-          }`}
-        >
-          <p className="font-sans text-[10.5px] uppercase tracking-[0.28em] text-[#6E5F46] font-medium">
+    <Section variant="ivory" className="py-6 sm:py-10">
+      <Container>
+        <div className="rounded-[20px] bg-[#F2F2F2] px-6 py-10 sm:p-14 text-center space-y-4">
+          <p className="font-serif text-[11px] uppercase tracking-[2px] text-[#8B8171]">
             {eyebrow}
           </p>
-
-          <h2 className="font-display text-3xl sm:text-5xl font-normal text-[#1C1C1E] tracking-[0.015em] leading-[1.15]">
-            {title}{" "}
-            {highlight && <span className="font-serif italic text-[#6E5F46]">{highlight}</span>}{" "}
-            {suffix}
+          <h2 className="font-display text-2xl sm:text-[34px] font-light uppercase tracking-[3px] text-[#000000]">
+            {title} {highlight && <span className="text-[#FF3333]">{highlight}</span>}
           </h2>
-
-          {c?.showDivider === true && (
-            <div className={`flex ${isLeft ? "justify-start" : "justify-center"}`}>
-              <Divider variant="gold" className="w-16 my-2" />
-            </div>
-          )}
-
-          <p
-            className={`font-sans text-sm sm:text-base text-[#686157] font-normal max-w-xl leading-[1.75] ${
-              isLeft ? "" : "mx-auto"
-            }`}
-          >
+          <p className="font-sans text-xs sm:text-sm text-[#838383] max-w-xl mx-auto leading-relaxed">
             {subtitle}
           </p>
-
-          <div
-            className={`flex flex-col sm:flex-row items-center gap-4 pt-3 ${
-              isLeft ? "justify-start" : "justify-center"
-            }`}
-          >
-            <Button href={primaryHref} variant="primary" size="lg" className="w-full sm:w-auto">
-              {primaryLabel}
-            </Button>
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <Link
+              href={primaryHref}
+              className="wf-roll-btn px-7 py-2.5 rounded-full bg-[#FF3333] text-[#FAFAFA] text-sm tracking-[0.5px] hover:bg-[#e62929] transition-colors"
+            >
+              <span className="wf-roll-inner">
+                <span>
+                  {primaryLabel} <ArrowRight size={14} />
+                </span>
+                <span>
+                  {primaryLabel} <ArrowRight size={14} />
+                </span>
+              </span>
+            </Link>
             {secondaryLabel && (
-              <Button href={secondaryHref} variant="text" size="md" className="py-2">
+              <Link
+                href={secondaryHref}
+                className="px-7 py-2.5 rounded-full border border-[#E0E0E0] text-[#000000] hover:border-[#000000] text-sm tracking-[0.5px] transition-colors"
+              >
                 {secondaryLabel}
-              </Button>
+              </Link>
             )}
           </div>
-        </motion.div>
+        </div>
       </Container>
     </Section>
   );

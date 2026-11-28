@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
-import { Cinzel, Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { Cormorant_Garamond, Parisienne, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { getPublishedCmsData } from "@/lib/cms/server";
 import { buildThemeCssVars } from "@/lib/cms/theme";
 import { CmsProvider } from "@/components/cms/CmsProvider";
 import { SiteChromeShell } from "@/components/layout/SiteChromeShell";
-
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800", "900"],
-  variable: "--font-cinzel",
-  display: "swap",
-});
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -25,6 +18,13 @@ const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
   variable: "--font-jakarta",
+  display: "swap",
+});
+
+const parisienne = Parisienne({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-parisienne",
   display: "swap",
 });
 
@@ -55,17 +55,17 @@ export default async function RootLayout({
     <html
       lang="en"
       style={cssVars}
-      className={`${cinzel.variable} ${cormorant.variable} ${jakarta.variable}`}
+      className={`${cormorant.variable} ${jakarta.variable} ${parisienne.variable}`}
     >
       <head>
         <link rel="preload" href="/videos/hero-bg.mp4" as="video" type="video/mp4" />
       </head>
       <body
-        className="font-sans min-h-screen flex flex-col selection:bg-[#1C1C1E] selection:text-[#F5F0E8] relative"
+        className="font-sans min-h-screen flex flex-col selection:bg-[#FF3333] selection:text-[#FAFAFA] relative"
         style={{
-          backgroundColor: "var(--wf-paper, #F5F0E8)",
-          color: "var(--wf-ink, #1C1C1E)",
-          fontSize: "var(--wf-body-size, 16px)",
+          backgroundColor: "var(--wf-paper, #FAFAFA)",
+          color: "var(--wf-ink, #000000)",
+          fontSize: "var(--wf-body-size, 14px)",
         }}
       >
         <CmsProvider initialData={cmsData}>

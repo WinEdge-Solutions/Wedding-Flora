@@ -8,10 +8,10 @@ interface SectionProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 const variantClasses: Record<SectionBgVariant, string> = {
-  ivory: "atelier-gradient-parchment text-[#1C1C1E]",
-  stationery: "atelier-gradient-stationery text-[#1C1C1E]",
-  cream: "atelier-gradient-linen text-[#1C1C1E] border-y border-[#9B8B6E]/15",
-  charcoal: "atelier-gradient-charcoal text-[#F5F0E8] border-y border-[#9B8B6E]/20",
+  ivory: "bg-[#FAFAFA] text-[#000000]",
+  stationery: "bg-[#FFFFFF] text-[#000000]",
+  cream: "bg-[#F2F2F2] text-[#000000]",
+  charcoal: "bg-[#000000] text-[#FAFAFA]",
 };
 
 export const Section: React.FC<SectionProps> = ({
@@ -23,7 +23,7 @@ export const Section: React.FC<SectionProps> = ({
 }) => {
   return (
     <section
-      className={`w-full relative py-14 sm:py-20 lg:py-[var(--wf-section-py,5.5rem)] ${variantClasses[variant]} ${className}`}
+      className={`w-full relative py-10 sm:py-14 lg:py-[var(--wf-section-py,4.5rem)] ${variantClasses[variant]} ${className}`}
       style={style}
       {...props}
     >

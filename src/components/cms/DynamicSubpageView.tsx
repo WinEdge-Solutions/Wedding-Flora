@@ -41,12 +41,12 @@ import {
 } from "lucide-react";
 
 const PILLAR_ICON_MAP: Record<PillarCardItem["icon"], React.ReactNode> = {
-  crown: <Crown className="w-5 h-5 text-[#6E5F46]" />,
-  sparkles: <Sparkles className="w-5 h-5 text-[#6E5F46]" />,
-  heart: <HeartHandshake className="w-5 h-5 text-[#6E5F46]" />,
-  compass: <Compass className="w-5 h-5 text-[#6E5F46]" />,
-  award: <Award className="w-5 h-5 text-[#6E5F46]" />,
-  shield: <ShieldCheck className="w-5 h-5 text-[#6E5F46]" />,
+  crown: <Crown className="w-5 h-5 text-[#FF3333]" />,
+  sparkles: <Sparkles className="w-5 h-5 text-[#FF3333]" />,
+  heart: <HeartHandshake className="w-5 h-5 text-[#FF3333]" />,
+  compass: <Compass className="w-5 h-5 text-[#FF3333]" />,
+  award: <Award className="w-5 h-5 text-[#FF3333]" />,
+  shield: <ShieldCheck className="w-5 h-5 text-[#FF3333]" />,
 };
 
 export function DynamicSubpageView({
@@ -61,7 +61,7 @@ export function DynamicSubpageView({
   const visibleSections = pageConfig.sections.filter((s) => s.visible);
 
   return (
-    <main className="min-h-screen text-[#1C1C1E] relative z-10">
+    <main className="min-h-screen bg-[#FAFAFA] text-[#000000] relative z-10">
       {visibleSections.map((section) => (
         <React.Fragment key={section.id}>
           {renderSection(section, pageKey, cms, galleryMode)}
@@ -87,18 +87,18 @@ function renderSection(
           {c.showQuickJump && pageKey === "destinations" && (
             <nav
               aria-label="Rajasthan Cities"
-              className="sticky top-[62px] z-30 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#9B8B6E]/20 py-3 overflow-x-auto no-scrollbar"
+              className="sticky top-[56px] lg:top-0 z-30 bg-[#FAFAFA]/95 backdrop-blur-md border-b border-[#E0E0E0] py-3 overflow-x-auto no-scrollbar"
             >
               <Container>
-                <div className="flex items-center justify-start lg:justify-center gap-5 min-w-max px-2">
-                  <span className="text-[10px] uppercase tracking-[0.24em] text-[#6E5F46] font-medium hidden sm:inline">
-                    Rajasthan:
+                <div className="flex items-center justify-start lg:justify-center gap-2.5 min-w-max px-2">
+                  <span className="text-[10px] uppercase tracking-[0.22em] text-[#8B8171] font-medium hidden sm:inline mr-1">
+                    Destinations:
                   </span>
                   {cms.collections.destinations.map((city) => (
                     <a
                       key={city.id}
                       href={`#${city.id}`}
-                      className="text-xs font-medium text-[#2C2C2C] hover:text-[#6E5F46] transition-colors whitespace-nowrap"
+                      className="px-4 py-1.5 rounded-full bg-[#F2F2F2] hover:bg-[#000000] hover:text-[#FFFFFF] text-xs font-medium text-[#000000] transition-colors whitespace-nowrap"
                     >
                       {city.name}
                     </a>
@@ -110,27 +110,25 @@ function renderSection(
           {c.showQuickJump && pageKey === "workingProcess" && (
             <nav
               aria-label="Working Process Quick Jump"
-              className="sticky top-[58px] z-30 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#9B8B6E]/20 py-3 overflow-x-auto no-scrollbar"
+              className="sticky top-[56px] lg:top-0 z-30 bg-[#FAFAFA]/95 backdrop-blur-md border-b border-[#E0E0E0] py-3 overflow-x-auto no-scrollbar"
             >
               <Container>
-                <div className="flex items-center justify-start sm:justify-center gap-6 min-w-max px-2">
+                <div className="flex items-center justify-start sm:justify-center gap-3 min-w-max px-2">
                   <a
                     href="#working-process"
-                    className="text-xs font-medium text-[#2C2C2C] hover:text-[#6E5F46] transition-colors whitespace-nowrap"
+                    className="px-4 py-1.5 rounded-full bg-[#F2F2F2] hover:bg-[#000000] hover:text-[#FFFFFF] text-xs font-medium text-[#000000] transition-colors whitespace-nowrap"
                   >
                     7-Step Methodology
                   </a>
-                  <span className="text-[#9B8B6E]/40">·</span>
                   <a
                     href="#sacred-ceremonies"
-                    className="text-xs font-medium text-[#2C2C2C] hover:text-[#6E5F46] transition-colors whitespace-nowrap"
+                    className="px-4 py-1.5 rounded-full bg-[#F2F2F2] hover:bg-[#000000] hover:text-[#FFFFFF] text-xs font-medium text-[#000000] transition-colors whitespace-nowrap"
                   >
                     Sacred Ceremonies
                   </a>
-                  <span className="text-[#9B8B6E]/40">·</span>
                   <a
                     href="#faqs"
-                    className="text-xs font-medium text-[#2C2C2C] hover:text-[#6E5F46] transition-colors whitespace-nowrap"
+                    className="px-4 py-1.5 rounded-full bg-[#F2F2F2] hover:bg-[#000000] hover:text-[#FFFFFF] text-xs font-medium text-[#000000] transition-colors whitespace-nowrap"
                   >
                     Process FAQ
                   </a>
@@ -146,10 +144,10 @@ function renderSection(
       return (
         <Section variant={section.bgVariant}>
           <Container>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
               <div className={`lg:col-span-7 relative ${textFirst ? "lg:order-2" : "lg:order-1"}`}>
                 <div className="grid grid-cols-12 gap-4 items-end">
-                  <div className="col-span-12 sm:col-span-8 relative aspect-[4/5] rounded-[2px] overflow-hidden bg-[#EDE8DF] group">
+                  <div className="col-span-12 sm:col-span-8 relative aspect-[4/5] rounded-[20px] overflow-hidden bg-[#F2F2F2] group">
                     {c.imageUrl && (
                       <Image
                         src={c.imageUrl}
@@ -163,7 +161,7 @@ function renderSection(
 
                   <div className="hidden sm:block sm:col-span-4 space-y-4">
                     {c.secondaryImageUrl && (
-                      <div className="relative aspect-[3/4] rounded-[2px] overflow-hidden bg-[#EDE8DF] group">
+                      <div className="relative aspect-[3/4] rounded-[20px] overflow-hidden bg-[#F2F2F2] group">
                         <Image
                           src={c.secondaryImageUrl}
                           alt={c.secondaryImageAlt || "Handcrafted Floral Detail"}
@@ -173,7 +171,7 @@ function renderSection(
                       </div>
                     )}
                     {c.extraNote && (
-                      <p className="font-serif italic text-xs text-[#686157]">
+                      <p className="font-serif italic text-xs text-[#838383] pl-1">
                         {c.extraNote}
                       </p>
                     )}
@@ -183,28 +181,28 @@ function renderSection(
 
               <div className={`lg:col-span-5 space-y-6 ${textFirst ? "lg:order-1" : "lg:order-2"}`}>
                 {c.eyebrow && (
-                  <span className="text-[10.5px] font-sans uppercase tracking-[0.26em] text-[#6E5F46] font-medium block">
+                  <span className="text-[11px] font-sans uppercase tracking-[0.22em] text-[#8B8171] font-medium block">
                     {c.eyebrow}
                   </span>
                 )}
                 {c.title && (
-                  <h2 className="font-display text-3xl sm:text-4xl font-normal text-[#1C1C1E] leading-[1.18]">
+                  <h2 className="font-serif text-3xl sm:text-4xl font-light uppercase tracking-[2px] text-[#000000] leading-[1.18]">
                     {c.title}
                   </h2>
                 )}
                 {(c.paragraphs ?? []).map((p, idx) => (
-                  <p key={idx} className="font-sans text-[#686157] text-sm sm:text-base leading-[1.75]">
+                  <p key={idx} className="font-sans text-[#838383] text-sm sm:text-base leading-[1.75]">
                     {p}
                   </p>
                 ))}
                 {c.stats && c.stats.length > 0 && (
-                  <div className="grid grid-cols-3 gap-6 pt-5 border-t border-[#9B8B6E]/25">
+                  <div className="grid grid-cols-3 gap-4 pt-5 border-t border-[#E0E0E0]">
                     {c.stats.map((st, idx) => (
-                      <div key={idx}>
-                        <span className="font-serif text-3xl font-normal text-[#1C1C1E] block">
+                      <div key={idx} className="rounded-[14px] bg-[#F2F2F2] p-3.5 text-center">
+                        <span className="font-serif text-2xl sm:text-3xl font-light text-[#000000] block">
                           {st.value}
                         </span>
-                        <span className="text-[10px] uppercase tracking-[0.18em] text-[#6E5F46] block mt-1">
+                        <span className="text-[10px] uppercase tracking-[0.16em] text-[#FF3333] block mt-1">
                           {st.label}
                         </span>
                       </div>
@@ -238,19 +236,21 @@ function renderSection(
               title={c.title || ""}
               subtitle={c.subtitle}
             />
-            <div className={`grid ${gridClass} gap-8 pt-2`}>
+            <div className={`grid ${gridClass} gap-6 pt-2`}>
               {(c.cards ?? []).map((card, idx) => (
                 <div
                   key={idx}
-                  className="border-t border-[#9B8B6E]/30 pt-6 space-y-3"
+                  className="rounded-[20px] bg-[#F2F2F2] p-7 space-y-3 transition-colors hover:bg-[#EAEAEA]"
                 >
-                  <div className="flex items-center gap-2.5">
-                    {PILLAR_ICON_MAP[card.icon] ?? PILLAR_ICON_MAP.crown}
-                    <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#1C1C1E]">
+                  <div className="flex items-center gap-3">
+                    <span className="w-10 h-10 rounded-full bg-[#FFFFFF] flex items-center justify-center shrink-0">
+                      {PILLAR_ICON_MAP[card.icon] ?? PILLAR_ICON_MAP.crown}
+                    </span>
+                    <h3 className="font-serif text-xl sm:text-2xl font-light uppercase tracking-[1px] text-[#000000]">
                       {card.title}
                     </h3>
                   </div>
-                  <p className="font-sans text-sm text-[#686157] leading-relaxed">
+                  <p className="font-sans text-sm text-[#838383] leading-relaxed">
                     {card.description}
                   </p>
                 </div>
@@ -266,15 +266,15 @@ function renderSection(
         <Section variant={section.bgVariant} className="relative">
           <Container>
             <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
-              <div className="inline-flex items-center gap-2 text-[10.5px] uppercase tracking-[0.26em] font-medium text-[#6E5F46]">
-                <InstagramIcon className="w-4 h-4 text-[#6E5F46]" />
+              <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] font-medium text-[#FF3333]">
+                <InstagramIcon className="w-4 h-4 text-[#FF3333]" />
                 <span>{c.eyebrow || "Editorial Feed"}</span>
               </div>
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#1C1C1E]">
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light uppercase tracking-[3px] text-[#000000]">
                 {c.title || `@${cms.site.contact.instagramHandle}`}
               </h2>
               {c.subtitle && (
-                <p className="font-sans text-sm sm:text-base text-[#686157]">{c.subtitle}</p>
+                <p className="font-sans text-sm sm:text-base text-[#838383]">{c.subtitle}</p>
               )}
             </div>
             <InstagramShowcase />
@@ -289,7 +289,7 @@ function renderSection(
           <Container>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
               <div className={`lg:col-span-5 relative ${portraitRight ? "lg:order-2" : "lg:order-1"}`}>
-                <div className="relative aspect-[4/5] rounded-[2px] overflow-hidden bg-[#EDE8DF]">
+                <div className="relative aspect-[4/5] rounded-[20px] overflow-hidden bg-[#F2F2F2]">
                   {c.imageUrl && (
                     <Image
                       src={c.imageUrl}
@@ -300,11 +300,11 @@ function renderSection(
                   )}
                 </div>
                 {(c.badgeText || c.extraNote) && (
-                  <div className="pt-3 flex items-baseline justify-between gap-3">
-                    <span className="text-[10.5px] uppercase tracking-[0.22em] text-[#6E5F46] font-medium">
+                  <div className="pt-3 flex items-baseline justify-between gap-3 px-1">
+                    <span className="text-[11px] uppercase tracking-[0.2em] text-[#FF3333] font-medium">
                       {c.badgeText}
                     </span>
-                    <span className="font-serif italic text-xs text-[#686157]">
+                    <span className="font-serif italic text-xs text-[#838383]">
                       {c.extraNote}
                     </span>
                   </div>
@@ -313,33 +313,33 @@ function renderSection(
 
               <div className={`lg:col-span-7 space-y-6 ${portraitRight ? "lg:order-1" : "lg:order-2"}`}>
                 {c.eyebrow && (
-                  <span className="text-[10.5px] font-sans uppercase tracking-[0.26em] text-[#6E5F46] font-medium block">
+                  <span className="text-[11px] font-sans uppercase tracking-[0.22em] text-[#8B8171] font-medium block">
                     {c.eyebrow}
                   </span>
                 )}
                 {c.title && (
-                  <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.8rem] font-normal text-[#1C1C1E] leading-[1.18]">
+                  <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.7rem] font-light uppercase tracking-[2px] text-[#000000] leading-[1.18]">
                     {c.title}
                   </h2>
                 )}
                 {(c.paragraphs ?? []).map((p, idx) => (
-                  <p key={idx} className="font-sans text-[#686157] text-sm sm:text-base leading-[1.75]">
+                  <p key={idx} className="font-sans text-[#838383] text-sm sm:text-base leading-[1.75]">
                     {p}
                   </p>
                 ))}
                 {c.quoteText && (
-                  <div className="pl-5 border-l-2 border-[#9B8B6E] py-1">
-                    <p className="font-serif text-lg sm:text-xl text-[#1C1C1E] italic leading-relaxed">
+                  <div className="p-6 rounded-[20px] border-l-4 border-[#FF3333] bg-[#F2F2F2]">
+                    <p className="font-serif text-lg sm:text-xl text-[#000000] italic leading-relaxed">
                       &ldquo;{c.quoteText}&rdquo;
                     </p>
                     {c.quoteAuthor && (
-                      <p className="text-[10.5px] font-sans uppercase tracking-[0.22em] text-[#6E5F46] mt-2">
+                      <p className="text-[11px] font-sans uppercase tracking-[0.2em] text-[#8B8171] mt-2">
                         {c.quoteAuthor}
                       </p>
                     )}
                   </div>
                 )}
-                <div className="pt-2 flex flex-wrap items-center gap-6">
+                <div className="pt-2 flex flex-wrap items-center gap-4">
                   {c.primaryCtaLabel && c.primaryCtaHref && (
                     <Button href={c.primaryCtaHref} variant="primary" size="md">
                       {c.primaryCtaLabel}
@@ -348,7 +348,7 @@ function renderSection(
                   {c.secondaryCtaLabel && c.secondaryCtaHref && (
                     <Link
                       href={c.secondaryCtaHref}
-                      className="inline-flex items-center text-[11px] uppercase tracking-[0.2em] text-[#1C1C1E] font-medium hover:text-[#6E5F46] transition-colors gap-2"
+                      className="inline-flex items-center text-xs uppercase tracking-[0.18em] text-[#000000] font-medium hover:text-[#FF3333] transition-colors gap-2 px-4 py-2"
                     >
                       <span>{c.secondaryCtaLabel}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -377,16 +377,16 @@ function renderSection(
               <div
                 className={`grid grid-cols-1 ${
                   section.layout === "grid-3" ? "lg:grid-cols-3" : "lg:grid-cols-2"
-                } gap-8 sm:gap-10`}
+                } gap-6 sm:gap-8`}
               >
                 {cms.collections.destinations.map((city) => (
                   <div
                     key={city.id}
                     id={city.id}
-                    className="group border-t border-[#9B8B6E]/25 pt-5 flex flex-col justify-between space-y-5 scroll-mt-32"
+                    className="group rounded-[20px] bg-[#F2F2F2] p-5 flex flex-col justify-between space-y-5 scroll-mt-32 transition-colors hover:bg-[#EAEAEA]"
                   >
                     <div className="space-y-4">
-                      <div className="relative aspect-[16/10] overflow-hidden rounded-[2px] bg-[#EDE8DF]">
+                      <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-[#000000]">
                         <Image
                           src={city.imageUrl}
                           alt={city.name}
@@ -396,15 +396,15 @@ function renderSection(
                       </div>
                       <div className="space-y-1.5">
                         <div className="flex items-baseline justify-between">
-                          <h2 className="font-serif text-2xl font-normal text-[#1C1C1E]">
+                          <h2 className="font-serif text-2xl font-light uppercase tracking-[1.5px] text-[#000000]">
                             {city.name}
                           </h2>
-                          <span className="text-[10.5px] uppercase tracking-[0.2em] text-[#6E5F46]">
+                          <span className="text-[11px] uppercase tracking-[0.18em] text-[#FF3333] font-medium">
                             {city.hotels.length} Estates
                           </span>
                         </div>
-                        <p className="text-xs font-serif italic text-[#6E5F46]">{city.tagline}</p>
-                        <p className="text-sm text-[#686157] leading-relaxed">{city.description}</p>
+                        <p className="text-xs font-serif italic text-[#8B8171]">{city.tagline}</p>
+                        <p className="text-sm text-[#838383] leading-relaxed">{city.description}</p>
                       </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-4">
@@ -419,7 +419,7 @@ function renderSection(
                 ))}
               </div>
             ) : (
-              <div className="space-y-20 lg:space-y-28">
+              <div className="space-y-12 lg:space-y-16">
                 {cms.collections.destinations.map((city, index) => {
                   const isEven =
                     section.layout === "split-right" ? index % 2 === 0 : index % 2 === 1;
@@ -427,10 +427,10 @@ function renderSection(
                     <div
                       key={city.id}
                       id={city.id}
-                      className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center scroll-mt-32"
+                      className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center rounded-[20px] bg-[#F2F2F2] p-6 sm:p-10 scroll-mt-32"
                     >
                       <div className={`lg:col-span-7 ${isEven ? "lg:order-2" : "lg:order-1"}`}>
-                        <div className="relative aspect-[16/10] rounded-[2px] overflow-hidden bg-[#EDE8DF] group">
+                        <div className="relative aspect-[16/10] rounded-[20px] overflow-hidden bg-[#000000] group">
                           <Image
                             src={city.imageUrl}
                             alt={`${city.name} Destination Wedding by Wedding Flora`}
@@ -438,37 +438,37 @@ function renderSection(
                             className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                           />
                         </div>
-                        <div className="pt-2.5 flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-[#686157]">
+                        <div className="pt-3 flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-[#838383] px-1">
                           <span>{city.vibe}</span>
                           <span>Season: {city.bestSeason}</span>
                         </div>
                       </div>
 
                       <div className={`lg:col-span-5 space-y-5 ${isEven ? "lg:order-1" : "lg:order-2"}`}>
-                        <span className="text-[10.5px] font-sans uppercase tracking-[0.26em] text-[#6E5F46] font-medium block">
+                        <span className="text-[11px] font-sans uppercase tracking-[0.22em] text-[#FF3333] font-medium block">
                           0{index + 1} · {city.region}
                         </span>
-                        <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-normal text-[#1C1C1E] tracking-[0.015em] leading-tight">
+                        <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light uppercase tracking-[2px] text-[#000000] leading-tight">
                           {city.name}
                         </h2>
-                        <p className="text-sm font-serif italic text-[#6E5F46]">{city.tagline}</p>
-                        <p className="text-sm sm:text-base text-[#686157] leading-relaxed">
+                        <p className="text-sm font-serif italic text-[#8B8171]">{city.tagline}</p>
+                        <p className="text-sm sm:text-base text-[#838383] leading-relaxed">
                           {city.description}
                         </p>
-                        <div className="space-y-2 pt-2 border-t border-[#9B8B6E]/20">
-                          <p className="text-[10.5px] uppercase tracking-[0.22em] text-[#1C1C1E] font-medium">
+                        <div className="space-y-2 pt-3 border-t border-[#E0E0E0]">
+                          <p className="text-[10.5px] uppercase tracking-[0.22em] text-[#000000] font-medium">
                             Notable Estates ({city.hotels.length} Total):
                           </p>
-                          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-[#686157]">
+                          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-[#838383]">
                             {city.venues.map((venue, vIdx) => (
                               <li key={vIdx} className="flex items-start gap-2">
-                                <span className="text-[#9B8B6E]">—</span>
+                                <span className="text-[#FF3333] font-bold">—</span>
                                 <span>{venue}</span>
                               </li>
                             ))}
                           </ul>
                         </div>
-                        <div className="pt-2 flex flex-wrap items-center gap-5">
+                        <div className="pt-2 flex flex-wrap items-center gap-4">
                           <Button href={`/destinations/${city.id}`} variant="primary" size="sm">
                             View {city.hotels.length} Venues
                           </Button>
@@ -530,8 +530,8 @@ function renderSection(
             <Suspense
               fallback={
                 <div className="py-20 text-center flex flex-col items-center justify-center space-y-3">
-                  <div className="w-6 h-6 rounded-full border border-[#9B8B6E] border-t-transparent animate-spin" />
-                  <p className="text-[11px] uppercase tracking-[0.25em] text-[#686157]">
+                  <div className="w-6 h-6 rounded-full border-2 border-[#FF3333] border-t-transparent animate-spin" />
+                  <p className="text-[11px] uppercase tracking-[0.25em] text-[#838383]">
                     Loading Visual Archives...
                   </p>
                 </div>
@@ -554,25 +554,25 @@ function renderSection(
               title={c.title || "Real Wedding Monographs"}
               subtitle={c.subtitle}
             />
-            <div className="space-y-20 sm:space-y-28 pt-4">
+            <div className="space-y-16 sm:space-y-24 pt-4">
               {cms.collections.celebrations.map((story) => (
                 <article
                   key={story.id}
                   id={story.slug}
-                  className="border-t border-[#9B8B6E]/25 pt-12 space-y-10"
+                  className="rounded-[20px] bg-[#F2F2F2] p-6 sm:p-10 space-y-10"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                     <div className="lg:col-span-6 space-y-4">
-                      <p className="text-[10.5px] uppercase tracking-[0.24em] text-[#6E5F46] font-medium">
+                      <p className="text-[11px] uppercase tracking-[0.22em] text-[#FF3333] font-medium">
                         {story.venue} · {story.location} · {story.season} · {story.guestCount}
                       </p>
-                      <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-normal text-[#1C1C1E] leading-tight">
+                      <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light uppercase tracking-[2px] text-[#000000] leading-tight">
                         {story.title}
                       </h2>
-                      <p className="font-serif italic text-lg text-[#6E5F46]">
+                      <p className="font-script text-2xl sm:text-3xl text-[#8B8171]">
                         {story.couple} — {story.tagline}
                       </p>
-                      <div className="space-y-3 pt-2 text-[#686157] text-sm sm:text-base leading-[1.75]">
+                      <div className="space-y-3 pt-2 text-[#838383] text-sm sm:text-base leading-[1.75]">
                         {story.narrative.map((paragraph, pIdx) => (
                           <p key={pIdx}>{paragraph}</p>
                         ))}
@@ -580,7 +580,7 @@ function renderSection(
                     </div>
 
                     <div className="lg:col-span-6">
-                      <div className="relative aspect-[4/5] rounded-[2px] overflow-hidden bg-[#EDE8DF] group">
+                      <div className="relative aspect-[4/5] rounded-[20px] overflow-hidden bg-[#000000] group">
                         <Image
                           src={story.coverImage}
                           alt={story.title}
@@ -591,14 +591,14 @@ function renderSection(
                     </div>
                   </div>
 
-                  <div className="py-5 border-y border-[#9B8B6E]/20">
-                    <h4 className="text-[10.5px] uppercase tracking-[0.24em] text-[#6E5F46] font-medium mb-3">
+                  <div className="py-5 border-y border-[#E0E0E0]">
+                    <h4 className="text-[11px] uppercase tracking-[0.22em] text-[#8B8171] font-medium mb-3">
                       Ceremony Highlights
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                       {story.highlights.map((item, hIdx) => (
-                        <div key={hIdx} className="text-xs text-[#2C2C2C] flex items-start gap-2">
-                          <span className="text-[#9B8B6E] shrink-0">—</span>
+                        <div key={hIdx} className="text-xs text-[#000000]/80 flex items-start gap-2">
+                          <span className="text-[#FF3333] font-bold shrink-0">—</span>
                           <span>{item}</span>
                         </div>
                       ))}
@@ -607,13 +607,13 @@ function renderSection(
 
                   {story.gallery.length > 0 && (
                     <div>
-                      <h4 className="font-serif text-xl font-normal text-[#1C1C1E] mb-4">
+                      <h4 className="font-serif text-xl font-light uppercase tracking-[1.5px] text-[#000000] mb-4">
                         Archive Plates · {story.couple}
                       </h4>
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         {story.gallery.map((photo, gIdx) => (
                           <div key={gIdx} className="group space-y-2">
-                            <div className="relative aspect-[4/3] rounded-[2px] overflow-hidden bg-[#EDE8DF]">
+                            <div className="relative aspect-[4/3] rounded-[16px] overflow-hidden bg-[#000000]">
                               <Image
                                 src={photo.url}
                                 alt={photo.caption}
@@ -622,18 +622,18 @@ function renderSection(
                                 className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                               />
                             </div>
-                            <p className="text-xs text-[#686157]">{photo.caption}</p>
+                            <p className="text-xs text-[#838383]">{photo.caption}</p>
                           </div>
                         ))}
                       </div>
                     </div>
                   )}
 
-                  <div className="pl-5 border-l-2 border-[#9B8B6E] py-1">
-                    <blockquote className="font-serif text-lg sm:text-xl text-[#1C1C1E] italic leading-relaxed">
+                  <div className="p-6 rounded-[20px] border-l-4 border-[#FF3333] bg-[#FFFFFF]">
+                    <blockquote className="font-serif text-lg sm:text-xl text-[#000000] italic leading-relaxed">
                       &ldquo;{story.quote.text}&rdquo;
                     </blockquote>
-                    <p className="text-[10.5px] font-sans uppercase tracking-[0.22em] text-[#6E5F46] mt-2">
+                    <p className="text-[11px] font-sans uppercase tracking-[0.2em] text-[#8B8171] mt-2">
                       — {story.quote.author}
                     </p>
                   </div>
@@ -659,7 +659,7 @@ function renderSection(
             <div className={`grid grid-cols-1 ${cols === 2 ? "md:grid-cols-2" : "md:grid-cols-3"} gap-8 pt-2`}>
               {cms.collections.gallery.slice(0, limit).map((item) => (
                 <div key={item.id} className="space-y-3 group">
-                  <div className="relative aspect-[9/16] max-h-[460px] w-full overflow-hidden rounded-[2px] bg-[#1C1C1E]">
+                  <div className="relative aspect-[9/16] max-h-[460px] w-full overflow-hidden rounded-[20px] bg-[#000000]">
                     {item.videoUrl ? (
                       <video
                         src={item.videoUrl}
@@ -676,14 +676,14 @@ function renderSection(
                       <Image src={item.imageUrl} alt={item.title} fill className="object-cover" />
                     )}
                   </div>
-                  <div className="space-y-0.5">
-                    <p className="text-[10px] uppercase tracking-[0.22em] text-[#6E5F46] font-medium">
+                  <div className="space-y-0.5 px-1">
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-[#FF3333] font-medium">
                       {item.category} · {item.year}
                     </p>
-                    <h4 className="font-serif text-lg font-normal text-[#1C1C1E]">
+                    <h4 className="font-serif text-lg font-light uppercase tracking-[1px] text-[#000000]">
                       {item.title}
                     </h4>
-                    <p className="text-xs text-[#686157]">{item.location}</p>
+                    <p className="text-xs text-[#838383]">{item.location}</p>
                   </div>
                 </div>
               ))}
@@ -711,7 +711,7 @@ function renderSection(
               <div className={`lg:col-span-7 ${formRight ? "lg:order-2" : "lg:order-1"}`}>
                 <Suspense
                   fallback={
-                    <div className="p-12 text-center text-[#686157]">
+                    <div className="p-12 text-center text-[#838383]">
                       Loading enquiry form...
                     </div>
                   }
@@ -721,107 +721,107 @@ function renderSection(
               </div>
 
               <div className={`lg:col-span-5 space-y-8 ${formRight ? "lg:order-1" : "lg:order-2"}`}>
-                <div className="p-6 bg-[#FAF7F2] border border-[#9B8B6E]/20 rounded-[2px] space-y-4">
+                <div className="p-7 bg-[#000000] text-[#FFFFFF] rounded-[20px] space-y-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-[#6B7C5E]/15 flex items-center justify-center text-[#6B7C5E]">
-                      <MessageCircle className="w-4 h-4" />
+                    <div className="w-10 h-10 rounded-full bg-[#FF3333]/20 flex items-center justify-center text-[#FF3333]">
+                      <MessageCircle className="w-5 h-5" />
                     </div>
                     <div>
-                      <span className="text-[10px] uppercase tracking-[0.22em] text-[#6E5F46] font-medium block">
+                      <span className="text-[10px] uppercase tracking-[0.22em] text-[#F8E5C1] font-medium block">
                         {c.badgeText || "Direct Desk"}
                       </span>
-                      <h4 className="font-serif text-xl font-normal text-[#1C1C1E]">
+                      <h4 className="font-serif text-xl font-light uppercase tracking-[1.5px] text-[#FFFFFF]">
                         {c.title || "WhatsApp Concierge"}
                       </h4>
                     </div>
                   </div>
-                  <p className="text-xs text-[#686157] leading-relaxed">{c.subtitle}</p>
+                  <p className="text-xs text-[#FFFFFF]/75 leading-relaxed">{c.subtitle}</p>
                   <a
                     href={cms.site.contact.whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[2px] bg-[#1C1C1E] hover:bg-[#2C2C2C] text-[#F5F0E8] font-sans text-[11px] uppercase tracking-[0.18em] font-medium transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#FF3333] hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#000000] font-sans text-xs uppercase tracking-[0.16em] font-medium transition-colors"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>Message on WhatsApp ({cms.site.contact.phone})</span>
                   </a>
                 </div>
 
-                <div className="border-t border-[#9B8B6E]/25 pt-6 space-y-5">
-                  <h4 className="font-serif text-2xl font-normal text-[#1C1C1E]">
+                <div className="rounded-[20px] bg-[#F2F2F2] p-7 space-y-5">
+                  <h4 className="font-serif text-2xl font-light uppercase tracking-[1.5px] text-[#000000]">
                     Atelier Studio &amp; Direct Lines
                   </h4>
-                  <div className="space-y-4 text-sm text-[#686157]">
+                  <div className="space-y-4 text-sm text-[#838383]">
                     <div className="flex items-start gap-3">
-                      <MapPin className="w-4 h-4 text-[#9B8B6E] shrink-0 mt-1" />
+                      <MapPin className="w-4 h-4 text-[#FF3333] shrink-0 mt-1" />
                       <div>
-                        <span className="text-[10px] uppercase tracking-[0.22em] text-[#6E5F46] font-medium block">
+                        <span className="text-[10px] uppercase tracking-[0.22em] text-[#8B8171] font-medium block">
                           Jaipur Studio
                         </span>
-                        <p className="text-[#1C1C1E] text-xs sm:text-sm leading-relaxed">
+                        <p className="text-[#000000] text-xs sm:text-sm leading-relaxed">
                           {cms.site.contact.address}
                         </p>
                       </div>
                     </div>
                     <div className="flex items-start gap-3">
-                      <Phone className="w-4 h-4 text-[#9B8B6E] shrink-0 mt-1" />
+                      <Phone className="w-4 h-4 text-[#FF3333] shrink-0 mt-1" />
                       <div>
-                        <span className="text-[10px] uppercase tracking-[0.22em] text-[#6E5F46] font-medium block">
+                        <span className="text-[10px] uppercase tracking-[0.22em] text-[#8B8171] font-medium block">
                           Direct Telephone
                         </span>
                         <a
                           href={`tel:${cms.site.contact.phone.replace(/[^0-9+]/g, "")}`}
-                          className="hover:text-[#6E5F46] transition-colors font-medium text-[#1C1C1E] text-xs sm:text-sm"
+                          className="hover:text-[#FF3333] transition-colors font-medium text-[#000000] text-xs sm:text-sm"
                         >
                           {cms.site.contact.phone}
                         </a>
                       </div>
                     </div>
                     <div className="flex items-start gap-3">
-                      <Mail className="w-4 h-4 text-[#9B8B6E] shrink-0 mt-1" />
+                      <Mail className="w-4 h-4 text-[#FF3333] shrink-0 mt-1" />
                       <div>
-                        <span className="text-[10px] uppercase tracking-[0.22em] text-[#6E5F46] font-medium block">
+                        <span className="text-[10px] uppercase tracking-[0.22em] text-[#8B8171] font-medium block">
                           Enquiries
                         </span>
                         <a
                           href={`mailto:${cms.site.contact.email}`}
-                          className="hover:text-[#6E5F46] transition-colors font-medium text-[#1C1C1E] text-xs sm:text-sm"
+                          className="hover:text-[#FF3333] transition-colors font-medium text-[#000000] text-xs sm:text-sm"
                         >
                           {cms.site.contact.email}
                         </a>
                       </div>
                     </div>
                     <div className="flex items-start gap-3">
-                      <InstagramIcon className="w-4 h-4 text-[#9B8B6E] shrink-0 mt-1" />
+                      <InstagramIcon className="w-4 h-4 text-[#FF3333] shrink-0 mt-1" />
                       <div>
-                        <span className="text-[10px] uppercase tracking-[0.22em] text-[#6E5F46] font-medium block">
+                        <span className="text-[10px] uppercase tracking-[0.22em] text-[#8B8171] font-medium block">
                           Instagram
                         </span>
                         <a
                           href={cms.site.contact.instagram}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="hover:text-[#6E5F46] transition-colors font-medium text-[#1C1C1E] text-xs sm:text-sm"
+                          className="hover:text-[#FF3333] transition-colors font-medium text-[#000000] text-xs sm:text-sm"
                         >
                           @{cms.site.contact.instagramHandle}
                         </a>
                       </div>
                     </div>
                     <div className="flex items-start gap-3">
-                      <Clock className="w-4 h-4 text-[#9B8B6E] shrink-0 mt-1" />
+                      <Clock className="w-4 h-4 text-[#FF3333] shrink-0 mt-1" />
                       <div>
-                        <span className="text-[10px] uppercase tracking-[0.22em] text-[#6E5F46] font-medium block">
+                        <span className="text-[10px] uppercase tracking-[0.22em] text-[#8B8171] font-medium block">
                           Appointments
                         </span>
-                        <p className="text-xs sm:text-sm text-[#1C1C1E]">{cms.site.contact.consultationHours}</p>
+                        <p className="text-xs sm:text-sm text-[#000000]">{cms.site.contact.consultationHours}</p>
                       </div>
                     </div>
                   </div>
                 </div>
 
                 {cms.site.contact.mapsEmbedUrl && (
-                  <div className="border-t border-[#9B8B6E]/25 pt-6 space-y-3">
-                    <div className="overflow-hidden rounded-[2px] border border-[#9B8B6E]/20">
+                  <div className="space-y-3">
+                    <div className="overflow-hidden rounded-[20px] border border-[#E0E0E0]">
                       <iframe
                         title="Wedding Flora Office Map"
                         src={cms.site.contact.mapsEmbedUrl}
@@ -838,7 +838,7 @@ function renderSection(
                       href={cms.site.contact.mapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] font-medium text-[#6E5F46] hover:text-[#1C1C1E]"
+                      className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] font-medium text-[#000000] hover:text-[#FF3333] transition-colors"
                     >
                       <span>Open Directions</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -847,7 +847,7 @@ function renderSection(
                 )}
 
                 {c.extraNote && (
-                  <p className="text-xs text-[#686157] italic border-t border-[#9B8B6E]/20 pt-4">
+                  <p className="text-xs text-[#838383] italic border-t border-[#E0E0E0] pt-4">
                     {c.extraNote}
                   </p>
                 )}

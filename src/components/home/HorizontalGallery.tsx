@@ -1,10 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { FreeMode, Navigation, Pagination } from "swiper/modules";
-import type { Swiper as SwiperInstance } from "swiper";
+import { FreeMode, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/free-mode";
 import "swiper/css/pagination";
@@ -13,195 +13,188 @@ import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useCms } from "@/components/cms/CmsProvider";
 import type { PageSectionConfig } from "@/lib/cms/types";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const frameRatios = ["aspect-[4/5]", "aspect-[4/3]", "aspect-[3/4]"] as const;
+const FEATURE_TABS = [
+  {
+    id: "udaipur",
+    label: "Taj Lake Palace",
+    eyebrow: "WATERFRONT HERITAGE • UDAIPUR",
+    titleBlack: "CURATED BUYOUTS AT",
+    titleRed: "LAKE PICHOLA SANCTUARIES",
+    desc: "Multi-day royal boat arrivals, floating lotus mandaps, and intimate candlelit courtyard dinners orchestrated across Udaipur's lakeside palaces.",
+    image: "/images/reel-2-poster.jpg",
+    href: "/destinations/udaipur",
+  },
+  {
+    id: "jaipur",
+    label: "Rambagh & Forts",
+    eyebrow: "ARCHITECTURAL DECOR • JAIPUR",
+    titleBlack: "DESIGNED FOR",
+    titleRed: "PINK CITY FORTRESSES",
+    desc: "Concert-grade sangeet stages, dawn flower auctions of scented mogra, and bespoke spatial scenography honoring Rajputana proportions.",
+    image: "/images/service-varmala-mandap.jpg",
+    href: "/destinations/jaipur",
+  },
+  {
+    id: "jodhpur",
+    label: "Umaid Bhawan",
+    eyebrow: "ROYAL BARAAT & SUFI • JODHPUR",
+    titleBlack: "CHOREOGRAPHED IN",
+    titleRed: "THE GOLDEN SANDSTONE CITADEL",
+    desc: "Heritage rampart processions, curated folk ensembles, and unforgettable night productions beneath Mehrangarh's skyline.",
+    image: "/images/hero-royal-stage.jpg",
+    href: "/destinations/jodhpur",
+  },
+  {
+    id: "services",
+    label: "Turnkey Hospitality",
+    eyebrow: "WHITE-GLOVE CARE • PAN-INDIA",
+    titleBlack: "SINGLE-POINT",
+    titleRed: "FAMILY & GUEST CONCIERGE",
+    desc: "Airport tarmac welcomes, curated luxury fleets, multi-cuisine menus, and dedicated shadow directors present at every hour.",
+    image: "/images/service-crystal-reception.jpg",
+    href: "/services",
+  },
+] as const;
 
 export function HorizontalGallery({ section }: { section?: PageSectionConfig }) {
   const cms = useCms();
   const c = section?.content;
   const limit = section?.itemLimit ?? 6;
   const panels = cms.collections.gallery.slice(0, limit);
-  const bgVariant = section?.bgVariant ?? "ivory";
-  const isCharcoal = bgVariant === "charcoal";
-  const isGridMode =
-    section?.layout === "grid-2" ||
-    section?.layout === "grid-3" ||
-    section?.layout === "grid-4";
+  const [activeFeatureIdx, setActiveFeatureIdx] = useState(0);
+  const activeFeature = FEATURE_TABS[activeFeatureIdx] || FEATURE_TABS[0];
 
-  const swiperRef = useRef<SwiperInstance | null>(null);
-  const [activeIdx, setActiveIdx] = useState(0);
-
-  const eyebrow = c?.eyebrow || "Visual Monographs";
-  const title = c?.title || "Frames From Our Seasons";
-  const subtitle = c?.subtitle || "Drag or scroll sideways to browse curated frames →";
-
-  if (isGridMode) {
-    const cols =
-      section?.columns ??
-      (section?.layout === "grid-4" ? 4 : section?.layout === "grid-2" ? 2 : 3);
-    const gridClass =
-      cols === 4
-        ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
-        : cols === 2
-          ? "grid-cols-1 sm:grid-cols-2"
-          : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
-
-    return (
-      <Section variant={bgVariant}>
-        <Container>
-          <SectionHeading eyebrow={eyebrow} title={title} light={isCharcoal} />
-          <div className={`grid ${gridClass} gap-6 sm:gap-8`}>
-            {panels.map((item) => (
-              <div key={item.id} className="group space-y-3">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[2px] bg-[#EDE8DF]">
-                  <Image
-                    src={item.imageUrl}
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 400px"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="space-y-0.5">
-                  <p
-                    className={`font-sans text-[10px] uppercase tracking-[0.24em] font-medium ${
-                      isCharcoal ? "text-[#B5A48B]" : "text-[#6E5F46]"
-                    }`}
-                  >
-                    {item.category} · {item.year}
-                  </p>
-                  <h3
-                    className={`font-serif text-lg font-normal ${
-                      isCharcoal ? "text-[#F5F0E8]" : "text-[#1C1C1E]"
-                    }`}
-                  >
-                    {item.title}
-                  </h3>
-                  <p className={`font-sans text-xs ${isCharcoal ? "text-[#F5F0E8]/65" : "text-[#686157]"}`}>
-                    {item.location}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </Section>
-    );
-  }
+  const eyebrow = c?.eyebrow || "Real Wedding Productions Made By Real Curators";
+  const title = c?.title || "We Curate Living Heirlooms";
 
   return (
-    <Section variant={bgVariant} className="overflow-hidden">
-      <Container>
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8 sm:mb-12">
-          <SectionHeading
-            align="left"
-            eyebrow={eyebrow}
-            title={title}
-            subtitle={subtitle}
-            light={isCharcoal}
-            className="mb-0 sm:mb-0 lg:mb-0"
+    <Section variant="ivory" className="space-y-16 sm:space-y-24">
+      {/* ── Band 5: Calligraphic Script Quote Interlude (TWF Parisienne Style) ── */}
+      <Container size="narrow" className="text-center space-y-4">
+        <div className="relative w-12 h-12 mx-auto opacity-85">
+          <Image
+            src={cms.site.logoEmblemUrl || "/images/logo-emblem.png"}
+            alt={cms.site.name}
+            fill
+            className="object-contain"
           />
+        </div>
+        <div className="space-y-1">
+          <p className="font-script text-[26px] sm:text-[30px] leading-[32px] tracking-[0.5px] text-[#000000]">
+            &ldquo;{c?.subtitle || "Nothing is ever lost to us as long as we remember it"}&rdquo;
+          </p>
+          <p className="font-script text-[22px] sm:text-[25px] leading-[26px] tracking-[0.5px] text-[#FF3333]">
+            - {cms.site.name}
+          </p>
+        </div>
+      </Container>
 
-          {/* Minimal Editorial Carousel Controls */}
-          <div className="flex items-center gap-4 shrink-0">
-            <span
-              className={`text-[11px] uppercase tracking-[0.22em] font-sans font-medium ${
-                isCharcoal ? "text-[#B5A48B]" : "text-[#686157]"
-              }`}
-            >
-              0{activeIdx + 1} / 0{panels.length}
-            </span>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => swiperRef.current?.slidePrev()}
-                aria-label="Previous gallery frame"
-                className={`w-10 h-10 rounded-[2px] border flex items-center justify-center transition-colors ${
-                  isCharcoal
-                    ? "border-[#F5F0E8]/20 text-[#F5F0E8] hover:border-[#B5A48B] hover:text-[#B5A48B]"
-                    : "border-[#9B8B6E]/35 text-[#1C1C1E] hover:border-[#1C1C1E]"
-                }`}
+      {/* ── Band 6: #F2F2F2 Rounded-20px Split Showcase Card (TWF Productions Layout) ── */}
+      <Container>
+        <div className="rounded-[20px] bg-[#F2F2F2] p-6 sm:p-10 lg:p-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left 50%: Clean 16:9 Showcase Frame */}
+            <div className="lg:col-span-6">
+              <Link
+                href={activeFeature.href}
+                className="block relative aspect-video w-full rounded-[16px] overflow-hidden bg-black group"
               >
-                <ChevronLeft size={16} />
-              </button>
-              <button
-                type="button"
-                onClick={() => swiperRef.current?.slideNext()}
-                aria-label="Next gallery frame"
-                className={`w-10 h-10 rounded-[2px] border flex items-center justify-center transition-colors ${
-                  isCharcoal
-                    ? "border-[#F5F0E8]/20 text-[#F5F0E8] hover:border-[#B5A48B] hover:text-[#B5A48B]"
-                    : "border-[#9B8B6E]/35 text-[#1C1C1E] hover:border-[#1C1C1E]"
-                }`}
-              >
-                <ChevronRight size={16} />
-              </button>
+                <Image
+                  src={activeFeature.image}
+                  alt={activeFeature.label}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </Link>
+            </div>
+
+            {/* Right 50%: Two-Tone Split Headline + Bottom Tab Switcher */}
+            <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
+              <div className="space-y-3">
+                <p className="font-serif text-[11px] uppercase tracking-[2px] text-[#838383]">
+                  {activeFeature.eyebrow}
+                </p>
+                <h2 className="font-display text-2xl sm:text-[32px] font-light uppercase tracking-[3px] leading-[1.2] text-[#000000]">
+                  {activeFeature.titleBlack}{" "}
+                  <span className="text-[#FF3333] block sm:inline">{activeFeature.titleRed}</span>
+                </h2>
+                <p className="font-sans text-xs sm:text-[13.5px] leading-[1.7] text-[#000000]/75 max-w-lg">
+                  {activeFeature.desc}
+                </p>
+              </div>
+
+              {/* TWF Muted Tab Bar (0.2 inactive opacity -> black active) */}
+              <div className="flex flex-wrap items-center gap-5 pt-4 border-t border-black/10">
+                {FEATURE_TABS.map((tab, i) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveFeatureIdx(i)}
+                    className={`text-[13px] sm:text-[14px] font-medium tracking-[0.5px] transition-colors ${
+                      i === activeFeatureIdx
+                        ? "text-[#000000]"
+                        : "text-black/25 hover:text-black/65"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </Container>
 
-      {/* Edge-bleeding Swiper Gallery Strip */}
-      <div className="pl-4 sm:pl-8 lg:pl-[max(2rem,calc((100vw-1360px)/2+2.5rem))]">
-        <Swiper
-          modules={[FreeMode, Navigation, Pagination]}
-          onSwiper={(sw) => {
-            swiperRef.current = sw;
-          }}
-          onSlideChange={(sw) => setActiveIdx(sw.activeIndex)}
-          freeMode={{ enabled: true, sticky: false }}
-          grabCursor
-          spaceBetween={24}
-          slidesPerView={1.2}
-          breakpoints={{
-            640: { slidesPerView: 2.1, spaceBetween: 24 },
-            1024: { slidesPerView: 3.15, spaceBetween: 32 },
-            1280: { slidesPerView: 3.4, spaceBetween: 36 },
-          }}
-          pagination={{ clickable: true }}
-          className="wf-swiper pb-12 pr-6"
-        >
-          {panels.map((item, i) => (
-            <SwiperSlide key={item.id}>
-              <div className="group flex flex-col space-y-3.5">
-                <div
-                  className={`relative w-full overflow-hidden rounded-[2px] bg-[#EDE8DF] ${
-                    frameRatios[i % frameRatios.length]
-                  }`}
-                >
-                  <Image
-                    src={item.imageUrl}
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 640px) 85vw, 420px"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="space-y-1">
-                  <p
-                    className={`font-sans text-[10px] uppercase tracking-[0.24em] font-medium ${
-                      isCharcoal ? "text-[#B5A48B]" : "text-[#6E5F46]"
-                    }`}
+      {/* ── Band 7: Rounded-20px Dark 3-Panel Visual Filmstrip (TWF BTS Frame) ── */}
+      <Container>
+        <div className="space-y-6">
+          <SectionHeading eyebrow={eyebrow} title={title} className="mb-4 sm:mb-6" />
+
+          <div className="rounded-[20px] bg-[#000000] p-4 sm:p-6">
+            <Swiper
+              modules={[FreeMode, Pagination]}
+              freeMode={{ enabled: true, sticky: false }}
+              grabCursor
+              spaceBetween={16}
+              slidesPerView={1.2}
+              breakpoints={{
+                640: { slidesPerView: 2.1, spaceBetween: 18 },
+                1024: { slidesPerView: 3, spaceBetween: 20 },
+              }}
+              pagination={{ clickable: true }}
+              className="wf-swiper-dark pb-10"
+            >
+              {panels.map((item) => (
+                <SwiperSlide key={item.id}>
+                  <Link
+                    href="/gallery"
+                    className="group block relative aspect-[16/10] w-full rounded-[12px] overflow-hidden bg-neutral-900"
                   >
-                    {item.category} · {item.year}
-                  </p>
-                  <h3
-                    className={`font-serif text-lg sm:text-xl font-normal leading-snug ${
-                      isCharcoal ? "text-[#F5F0E8]" : "text-[#1C1C1E]"
-                    }`}
-                  >
-                    {item.title}
-                  </h3>
-                  <p className={`font-sans text-xs ${isCharcoal ? "text-[#F5F0E8]/65" : "text-[#686157]"}`}>
-                    {item.location}
-                  </p>
-                </div>
-              </div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
-      </div>
+                    <Image
+                      src={item.imageUrl}
+                      alt={item.title}
+                      fill
+                      sizes="(max-width: 768px) 85vw, 33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="trailer-content-wrap absolute inset-0" />
+                    <div className="absolute bottom-3.5 left-4 right-4 text-left">
+                      <p className="font-serif text-[10px] uppercase tracking-[2px] text-[#FAFAFA]/80">
+                        {item.location}
+                      </p>
+                      <h3 className="font-serif text-[15px] uppercase tracking-[1px] text-[#FFFFFF] line-clamp-1">
+                        {item.title}
+                      </h3>
+                    </div>
+                  </Link>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          </div>
+        </div>
+      </Container>
     </Section>
   );
 }

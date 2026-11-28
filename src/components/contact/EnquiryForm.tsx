@@ -2,16 +2,15 @@
 
 import React, { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Button } from "@/components/ui/Button";
 import { siteConfig } from "@/lib/site";
-import { CheckCircle2, MessageCircle } from "lucide-react";
+import { CheckCircle2, MessageCircle, ArrowRight } from "lucide-react";
 import { InstagramIcon } from "@/components/ui/InstagramIcon";
 
 const fieldClass =
-  "w-full px-0 py-3 bg-transparent border-0 border-b border-[#9B8B6E]/35 text-[#1C1C1E] placeholder-[#686157]/55 text-sm font-normal focus:outline-none focus:border-[#1C1C1E] transition-colors rounded-none";
+  "w-full px-4 py-3 rounded-[14px] bg-[#FFFFFF] border border-[#E0E0E0] text-[#000000] placeholder-[#838383] text-sm focus:outline-none focus:border-[#000000] transition-colors";
 
 const labelClass =
-  "text-[10.5px] uppercase tracking-[0.22em] text-[#686157] font-medium block";
+  "text-[11px] uppercase tracking-[1.5px] text-[#000000] font-medium block";
 
 export const EnquiryForm: React.FC = () => {
   const searchParams = useSearchParams();
@@ -50,25 +49,25 @@ export const EnquiryForm: React.FC = () => {
   };
 
   const whatsappMessage = encodeURIComponent(
-    `Hello Wedding Flora team! I would like to enquire about wedding planning for ${formData.fullName || "our celebration"} in ${formData.destination} around ${formData.weddingDate || "upcoming season"}.`
+    `Hello Wedding Flora! I would like to enquire about wedding planning for ${formData.fullName || "our celebration"} in ${formData.destination} around ${formData.weddingDate || "upcoming season"}.`
   );
 
   if (isSubmitted) {
     return (
-      <div className="p-8 sm:p-12 bg-[#FAF7F2] border border-[#9B8B6E]/25 rounded-[2px] text-center space-y-6">
-        <div className="w-12 h-12 mx-auto rounded-full border border-[#9B8B6E]/40 text-[#6E5F46] flex items-center justify-center">
+      <div className="p-8 sm:p-12 rounded-[20px] bg-[#F2F2F2] text-center space-y-6">
+        <div className="w-12 h-12 mx-auto rounded-full bg-[#FF3333]/10 text-[#FF3333] flex items-center justify-center">
           <CheckCircle2 className="w-6 h-6" />
         </div>
 
         <div className="space-y-2">
-          <span className="text-[10.5px] uppercase tracking-[0.26em] text-[#6E5F46] font-medium block">
+          <span className="text-[11px] uppercase tracking-[2px] text-[#FF3333] font-medium block">
             Enquiry Received
           </span>
-          <h3 className="font-serif text-3xl sm:text-4xl font-normal text-[#1C1C1E]">
+          <h3 className="font-display text-3xl uppercase tracking-[2px] font-light text-[#000000]">
             Thank You, {formData.fullName || "Dear Family"}
           </h3>
-          <p className="font-sans text-sm sm:text-base text-[#686157] max-w-lg mx-auto leading-relaxed">
-            Our principal planning directors have received your note and will reach out personally within 24 hours.
+          <p className="font-sans text-sm text-[#838383] max-w-md mx-auto leading-relaxed">
+            Our principal planning directors have received your story and will reach out personally within 24 hours.
           </p>
         </div>
 
@@ -77,7 +76,7 @@ export const EnquiryForm: React.FC = () => {
             href={`${siteConfig.contact.whatsapp}?text=${whatsappMessage}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[2px] bg-[#1C1C1E] text-[#F5F0E8] font-sans text-[11px] uppercase tracking-[0.18em] font-medium hover:bg-[#2C2C2C] transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#000000] text-[#FAFAFA] text-xs tracking-[0.5px] hover:bg-[#FF3333] transition-colors"
           >
             <MessageCircle className="w-4 h-4" />
             <span>Continue on WhatsApp</span>
@@ -87,17 +86,10 @@ export const EnquiryForm: React.FC = () => {
             href={siteConfig.contact.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[2px] border border-[#1C1C1E]/25 text-[#1C1C1E] font-sans text-[11px] uppercase tracking-[0.18em] font-medium hover:border-[#1C1C1E] transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-[#E0E0E0] bg-white text-[#000000] text-xs hover:border-[#000000] transition-colors"
           >
-            <InstagramIcon className="w-4 h-4 text-[#6E5F46]" />
-            <span>Instagram Journal</span>
-          </a>
-        </div>
-
-        <div className="pt-4 border-t border-[#9B8B6E]/20 text-xs text-[#686157]">
-          Prefer speaking directly? Call us on{" "}
-          <a href={`tel:${siteConfig.contact.phone.replace(/[^0-9+]/g, "")}`} className="font-medium text-[#1C1C1E] underline underline-offset-4">
-            {siteConfig.contact.phone}
+            <InstagramIcon className="w-4 h-4 text-[#FF3333]" />
+            <span>Instagram</span>
           </a>
         </div>
       </div>
@@ -107,28 +99,28 @@ export const EnquiryForm: React.FC = () => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="p-6 sm:p-10 bg-[#FAF7F2] border border-[#9B8B6E]/20 rounded-[2px] space-y-7"
+      className="p-6 sm:p-10 rounded-[20px] bg-[#F2F2F2] space-y-6"
     >
-      <div className="space-y-1.5 border-b border-[#9B8B6E]/20 pb-5">
-        <span className="text-[10.5px] uppercase tracking-[0.26em] text-[#6E5F46] font-medium block">
+      <div className="space-y-1.5 border-b border-black/10 pb-4">
+        <span className="text-[11px] uppercase tracking-[2px] text-[#FF3333] font-medium block">
           Private Consultation Request
         </span>
-        <h3 className="font-serif text-2xl sm:text-3xl font-normal text-[#1C1C1E]">
-          Share Your Celebration Vision
+        <h3 className="font-display text-2xl sm:text-3xl font-light uppercase tracking-[2px] text-[#000000]">
+          Share Your Celebration Story
         </h3>
-        <p className="text-xs sm:text-sm text-[#686157]">
-          Tell us a little about your dates and aesthetic sensibility to arrange a personal consultation.
+        <p className="text-xs sm:text-sm text-[#838383]">
+          Tell us about your preferred season, location, and scale to schedule a private session.
         </p>
 
         {formData.venue && (
-          <div className="mt-3 pt-3 border-t border-[#9B8B6E]/15 flex items-center justify-between text-xs">
-            <span className="text-[#686157]">
-              Selected Venue: <strong className="text-[#1C1C1E] font-medium">{formData.venue}</strong> ({formData.destination})
+          <div className="mt-3 p-3 rounded-[12px] bg-white border border-[#E0E0E0] flex items-center justify-between text-xs">
+            <span>
+              Selected Venue: <strong>{formData.venue}</strong> ({formData.destination})
             </span>
             <button
               type="button"
               onClick={() => setFormData({ ...formData, venue: "" })}
-              className="text-[10px] uppercase tracking-wider text-[#6E5F46] hover:text-[#1C1C1E] underline"
+              className="text-[#FF3333] underline text-[11px]"
             >
               Clear
             </button>
@@ -136,8 +128,8 @@ export const EnquiryForm: React.FC = () => {
         )}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
-        <div className="space-y-1">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div className="space-y-1.5">
           <label htmlFor="wf-fullName" className={labelClass}>
             Host / Couple Name *
           </label>
@@ -152,7 +144,7 @@ export const EnquiryForm: React.FC = () => {
           />
         </div>
 
-        <div className="space-y-1">
+        <div className="space-y-1.5">
           <label htmlFor="wf-partnerName" className={labelClass}>
             Partner&apos;s Name
           </label>
@@ -166,7 +158,7 @@ export const EnquiryForm: React.FC = () => {
           />
         </div>
 
-        <div className="space-y-1">
+        <div className="space-y-1.5">
           <label htmlFor="wf-email" className={labelClass}>
             Email Address *
           </label>
@@ -181,7 +173,7 @@ export const EnquiryForm: React.FC = () => {
           />
         </div>
 
-        <div className="space-y-1">
+        <div className="space-y-1.5">
           <label htmlFor="wf-phone" className={labelClass}>
             Phone / WhatsApp *
           </label>
@@ -196,7 +188,7 @@ export const EnquiryForm: React.FC = () => {
           />
         </div>
 
-        <div className="space-y-1">
+        <div className="space-y-1.5">
           <label htmlFor="wf-date" className={labelClass}>
             Preferred Dates / Season *
           </label>
@@ -211,7 +203,7 @@ export const EnquiryForm: React.FC = () => {
           />
         </div>
 
-        <div className="space-y-1">
+        <div className="space-y-1.5">
           <label htmlFor="wf-destination" className={labelClass}>
             Preferred Destination *
           </label>
@@ -235,7 +227,7 @@ export const EnquiryForm: React.FC = () => {
           </select>
         </div>
 
-        <div className="space-y-1">
+        <div className="space-y-1.5">
           <label htmlFor="wf-guests" className={labelClass}>
             Estimated Guest Count
           </label>
@@ -252,7 +244,7 @@ export const EnquiryForm: React.FC = () => {
           </select>
         </div>
 
-        <div className="space-y-1">
+        <div className="space-y-1.5">
           <label htmlFor="wf-package" className={labelClass}>
             Scope of Engagement
           </label>
@@ -271,28 +263,32 @@ export const EnquiryForm: React.FC = () => {
         </div>
       </div>
 
-      <div className="space-y-1">
+      <div className="space-y-1.5">
         <label htmlFor="wf-message" className={labelClass}>
-          Notes &amp; Sensibility
+          Tell Us About Your Vision
         </label>
         <textarea
           id="wf-message"
           rows={3}
-          placeholder="Tell us about the atmosphere, ceremonies, and venues you are drawn to..."
+          placeholder="Tell us about the atmosphere, ceremonies, and venues you have in mind..."
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
           className={fieldClass}
         />
       </div>
 
-      <div className="pt-2 space-y-3">
-        <Button type="submit" variant="primary" fullWidth size="lg" disabled={isSubmitting}>
-          {isSubmitting ? "Sending Note..." : "Submit Private Enquiry"}
-        </Button>
-        <p className="text-[11px] text-[#686157] text-center">
-          Handled with strict discretion directly by our principal directors.
-        </p>
-      </div>
+      <button
+        type="submit"
+        disabled={isSubmitting}
+        className="w-full py-3.5 rounded-full bg-[#FF3333] hover:bg-[#e62929] text-[#FAFAFA] text-sm tracking-[0.5px] font-normal transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-50"
+      >
+        <span>{isSubmitting ? "Sending Enquiry..." : "Enquire Now"}</span>
+        <ArrowRight size={15} />
+      </button>
+
+      <p className="text-[11px] text-[#838383] text-center">
+        Handled confidentially by our principal directors.
+      </p>
     </form>
   );
 };

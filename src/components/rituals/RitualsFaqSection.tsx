@@ -17,35 +17,37 @@ export const RitualsFaqSection: React.FC<{ section?: PageSectionConfig }> = ({ s
   };
 
   return (
-    <div className="max-w-3xl mx-auto space-y-10">
-      <div className="text-center space-y-2.5">
-        <p className="text-[10.5px] font-medium uppercase tracking-[0.28em] text-[#6E5F46]">
+    <div className="max-w-3xl mx-auto space-y-8">
+      <div className="text-center space-y-2">
+        <p className="font-serif text-[11px] uppercase tracking-[2px] text-[#8B8171]">
           {c?.eyebrow || "Guidance & Timelines"}
         </p>
-        <h2 className="font-display text-3xl sm:text-4xl font-normal text-[#1C1C1E]">
+        <h2 className="font-display text-2xl sm:text-[34px] font-light uppercase tracking-[3px] text-[#000000]">
           {c?.title || "Frequently Asked Questions"}
         </h2>
-        <p className="text-sm text-[#686157] leading-[1.75]">
-          {c?.subtitle ||
-            "Notes on our planning approach, ceremony curation, and multi-day destination logistics."}
+        <p className="text-xs sm:text-sm text-[#838383]">
+          {c?.subtitle || "Notes on our planning approach, ceremony curation, and destination timelines."}
         </p>
       </div>
 
-      <div className="divide-y divide-[#9B8B6E]/25 border-y border-[#9B8B6E]/25">
+      <div className="space-y-3">
         {ritualsFaqs.map((faq, index) => {
           const isOpen = openIndex === index;
 
           return (
-            <div key={index} className="overflow-hidden">
+            <div
+              key={index}
+              className="rounded-[16px] bg-[#F2F2F2] overflow-hidden"
+            >
               <button
                 type="button"
                 onClick={() => toggle(index)}
-                className="w-full flex items-center justify-between py-5 text-left text-base sm:text-lg font-serif font-normal text-[#1C1C1E] hover:text-[#6E5F46] transition-colors gap-4"
+                className="w-full flex items-center justify-between p-5 text-left text-sm sm:text-base font-serif font-normal text-[#000000] hover:text-[#FF3333] transition-colors gap-4"
                 aria-expanded={isOpen}
               >
                 <span>{faq.question}</span>
                 <ChevronDown
-                  className={`w-4 h-4 text-[#9B8B6E] shrink-0 transition-transform duration-300 ${
+                  className={`w-4 h-4 text-[#FF3333] shrink-0 transition-transform duration-300 ${
                     isOpen ? "rotate-180" : ""
                   }`}
                 />
@@ -60,7 +62,7 @@ export const RitualsFaqSection: React.FC<{ section?: PageSectionConfig }> = ({ s
                     transition={{ duration: 0.25 }}
                     className="overflow-hidden"
                   >
-                    <div className="pb-5 text-xs sm:text-sm text-[#686157] font-sans leading-relaxed">
+                    <div className="px-5 pb-5 text-xs sm:text-sm text-[#838383] font-sans leading-relaxed">
                       {faq.answer}
                     </div>
                   </motion.div>
