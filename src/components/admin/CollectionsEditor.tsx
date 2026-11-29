@@ -71,16 +71,16 @@ export function CollectionsEditor({
   return (
     <div className="space-y-4">
       {/* Collection Selector Tabs */}
-      <div className="flex flex-wrap gap-1.5 bg-white p-2 rounded-[3px] border border-gold/25">
+      <div className="flex flex-wrap gap-1.5 bg-white p-2 rounded-[20px] border border-[#E0E0E0]">
         {tabs.map((t) => (
           <button
             key={t.key}
             type="button"
             onClick={() => switchTab(t.key)}
-            className={`px-3 py-1.5 rounded-[2px] text-[11px] font-bold uppercase tracking-wider transition-colors ${
+            className={`px-3 py-1.5 rounded-[12px] text-[11px] font-bold uppercase tracking-wider transition-colors ${
               tab === t.key
-                ? "bg-[#1A1209] text-white"
-                : "bg-[#FAF7F2] text-[#5C5147] hover:text-[#1A1209]"
+                ? "bg-[#000000] text-white"
+                : "bg-[#F2F2F2] text-[#838383] hover:text-[#000000]"
             }`}
           >
             {t.label}
@@ -128,7 +128,7 @@ export function CollectionsEditor({
             />
 
             {active && (
-              <div className="bg-white border border-gold/25 rounded-[3px] p-4 space-y-3">
+              <div className="bg-white border border-[#E0E0E0] rounded-[20px] p-4 space-y-3">
                 <TextField
                   label="Service Slug / ID"
                   value={active.id}
@@ -240,7 +240,7 @@ export function CollectionsEditor({
               }}
             />
             {active && (
-              <div className="bg-white border border-gold/25 rounded-[3px] p-4 space-y-3">
+              <div className="bg-white border border-[#E0E0E0] rounded-[20px] p-4 space-y-3">
                 <TextField
                   label="Title"
                   value={active.title}
@@ -253,7 +253,7 @@ export function CollectionsEditor({
                 />
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="space-y-1">
-                    <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+                    <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383] block">
                       Category
                     </label>
                     <select
@@ -268,7 +268,7 @@ export function CollectionsEditor({
                           ),
                         })
                       }
-                      className="w-full px-2.5 py-2 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px]"
+                      className="w-full px-2.5 py-2 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px]"
                     >
                       {GALLERY_CATEGORIES.map((cat) => (
                         <option key={cat} value={cat}>
@@ -399,7 +399,7 @@ export function CollectionsEditor({
             />
 
             {active && (
-              <div className="bg-white border border-gold/25 rounded-[3px] p-4 space-y-3">
+              <div className="bg-white border border-[#E0E0E0] rounded-[20px] p-4 space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <TextField
                     label="Story Title"
@@ -594,7 +594,7 @@ export function CollectionsEditor({
             />
 
             {active && (
-              <div className="bg-white border border-gold/25 rounded-[3px] p-4 space-y-3">
+              <div className="bg-white border border-[#E0E0E0] rounded-[20px] p-4 space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <TextField
                     label="City Name"
@@ -695,9 +695,9 @@ export function CollectionsEditor({
                 />
 
                 {/* Nested Hotels Manager */}
-                <div className="pt-3 border-t border-gold/15 space-y-2">
+                <div className="pt-3 border-t border-[#E0E0E0] space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#5C5147]">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#838383]">
                       Hotel &amp; Palace Directory ({active.hotels.length})
                     </span>
                     <button
@@ -725,7 +725,7 @@ export function CollectionsEditor({
                           ),
                         });
                       }}
-                      className="text-[10px] font-bold uppercase tracking-wider text-gold hover:text-[#1A1209]"
+                      className="text-[10px] font-bold uppercase tracking-wider text-[#FF3333] hover:text-[#000000]"
                     >
                       + Add Hotel / Palace
                     </button>
@@ -734,7 +734,7 @@ export function CollectionsEditor({
                   {active.hotels.map((hotel, hIdx) => (
                     <div
                       key={`${hotel.slug}-${hIdx}`}
-                      className="p-3 rounded-[2px] bg-[#FAF7F2] border border-gold/20 space-y-2"
+                      className="p-3 rounded-[12px] bg-[#F2F2F2] border border-[#E0E0E0] space-y-2"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <input
@@ -751,7 +751,7 @@ export function CollectionsEditor({
                               ),
                             });
                           }}
-                          className="flex-1 px-2.5 py-1 text-xs font-semibold bg-white border border-gold/25 rounded-[2px]"
+                          className="flex-1 px-2.5 py-1 text-xs font-semibold bg-white border border-[#E0E0E0] rounded-[12px]"
                         />
                         <button
                           type="button"
@@ -785,7 +785,7 @@ export function CollectionsEditor({
                               ),
                             });
                           }}
-                          className="px-2 py-1 text-xs bg-white border border-gold/25 rounded-[2px]"
+                          className="px-2 py-1 text-xs bg-white border border-[#E0E0E0] rounded-[12px]"
                         >
                           <option value="heritage-palace">Heritage Palace</option>
                           <option value="luxury-resort">Luxury Resort</option>
@@ -806,7 +806,7 @@ export function CollectionsEditor({
                             });
                           }}
                           placeholder="Rooms"
-                          className="px-2 py-1 text-xs bg-white border border-gold/25 rounded-[2px]"
+                          className="px-2 py-1 text-xs bg-white border border-[#E0E0E0] rounded-[12px]"
                         />
                         <input
                           type="number"
@@ -823,7 +823,7 @@ export function CollectionsEditor({
                             });
                           }}
                           placeholder="Capacity"
-                          className="px-2 py-1 text-xs bg-white border border-gold/25 rounded-[2px]"
+                          className="px-2 py-1 text-xs bg-white border border-[#E0E0E0] rounded-[12px]"
                         />
                       </div>
                       <MediaField
@@ -855,7 +855,7 @@ export function CollectionsEditor({
                             ),
                           });
                         }}
-                        className="w-full px-2.5 py-1 text-xs bg-white border border-gold/25 rounded-[2px]"
+                        className="w-full px-2.5 py-1 text-xs bg-white border border-[#E0E0E0] rounded-[12px]"
                       />
                     </div>
                   ))}
@@ -905,7 +905,7 @@ export function CollectionsEditor({
               }}
             />
             {active && (
-              <div className="bg-white border border-gold/25 rounded-[3px] p-4 space-y-3">
+              <div className="bg-white border border-[#E0E0E0] rounded-[20px] p-4 space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <TextField
                     label="Couple Name"
@@ -1059,7 +1059,7 @@ export function CollectionsEditor({
               }}
             />
             {active && (
-              <div className="bg-white border border-gold/25 rounded-[3px] p-4 space-y-3">
+              <div className="bg-white border border-[#E0E0E0] rounded-[20px] p-4 space-y-3">
                 <TextField
                   label="Slug (URL)"
                   value={active.slug}
@@ -1086,7 +1086,7 @@ export function CollectionsEditor({
                 />
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="space-y-1">
-                    <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+                    <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383] block">
                       Category
                     </label>
                     <select
@@ -1101,7 +1101,7 @@ export function CollectionsEditor({
                           ),
                         })
                       }
-                      className="w-full px-2.5 py-2 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px]"
+                      className="w-full px-2.5 py-2 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px]"
                     >
                       {BLOG_CATEGORIES.map((cat) => (
                         <option key={cat} value={cat}>
@@ -1159,9 +1159,9 @@ export function CollectionsEditor({
                     })
                   }
                 />
-                <div className="space-y-2 pt-2 border-t border-gold/15">
+                <div className="space-y-2 pt-2 border-t border-[#E0E0E0]">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#5C5147]">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#838383]">
                       Article Content Blocks ({active.content.length})
                     </span>
                     <button
@@ -1182,7 +1182,7 @@ export function CollectionsEditor({
                           ),
                         })
                       }
-                      className="text-[10px] font-bold uppercase tracking-wider text-gold hover:text-[#1A1209]"
+                      className="text-[10px] font-bold uppercase tracking-wider text-[#FF3333] hover:text-[#000000]"
                     >
                       + Add Block
                     </button>
@@ -1190,7 +1190,7 @@ export function CollectionsEditor({
                   {active.content.map((block, bIdx) => (
                     <div
                       key={bIdx}
-                      className="p-3 rounded-[2px] bg-[#FAF7F2] border border-gold/20 space-y-2"
+                      className="p-3 rounded-[12px] bg-[#F2F2F2] border border-[#E0E0E0] space-y-2"
                     >
                       <div className="flex items-center gap-2">
                         <input
@@ -1208,7 +1208,7 @@ export function CollectionsEditor({
                               ),
                             });
                           }}
-                          className="flex-1 px-2.5 py-1 text-xs font-semibold bg-white border border-gold/25 rounded-[2px]"
+                          className="flex-1 px-2.5 py-1 text-xs font-semibold bg-white border border-[#E0E0E0] rounded-[12px]"
                         />
                         <button
                           type="button"
@@ -1255,16 +1255,16 @@ export function CollectionsEditor({
       {tab === "process" && (
         <div className="space-y-6">
           {/* Process Steps */}
-          <div className="bg-white border border-gold/25 rounded-[3px] p-4 space-y-3">
-            <div className="flex items-center justify-between border-b border-gold/15 pb-2">
-              <h4 className="font-serif text-base font-bold text-[#1A1209]">
+          <div className="bg-white border border-[#E0E0E0] rounded-[20px] p-4 space-y-3">
+            <div className="flex items-center justify-between border-b border-[#E0E0E0] pb-2">
+              <h4 className="font-serif text-base font-bold text-[#000000]">
                 Working Process Steps ({collections.processSteps.length})
               </h4>
             </div>
             {collections.processSteps.map((step, sIdx) => (
               <div
                 key={step.stepNumber}
-                className="p-3 rounded-[2px] bg-[#FAF7F2] border border-gold/20 space-y-2"
+                className="p-3 rounded-[12px] bg-[#F2F2F2] border border-[#E0E0E0] space-y-2"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <TextField
@@ -1333,9 +1333,9 @@ export function CollectionsEditor({
           </div>
 
           {/* FAQs */}
-          <div className="bg-white border border-gold/25 rounded-[3px] p-4 space-y-3">
-            <div className="flex items-center justify-between border-b border-gold/15 pb-2">
-              <h4 className="font-serif text-base font-bold text-[#1A1209]">
+          <div className="bg-white border border-[#E0E0E0] rounded-[20px] p-4 space-y-3">
+            <div className="flex items-center justify-between border-b border-[#E0E0E0] pb-2">
+              <h4 className="font-serif text-base font-bold text-[#000000]">
                 FAQs ({collections.ritualFaqs.length})
               </h4>
               <button
@@ -1349,7 +1349,7 @@ export function CollectionsEditor({
                     ],
                   })
                 }
-                className="text-[10px] font-bold uppercase tracking-wider text-gold hover:text-[#1A1209]"
+                className="text-[10px] font-bold uppercase tracking-wider text-[#FF3333] hover:text-[#000000]"
               >
                 + Add FAQ
               </button>
@@ -1357,7 +1357,7 @@ export function CollectionsEditor({
             {collections.ritualFaqs.map((faq, fIdx) => (
               <div
                 key={fIdx}
-                className="p-3 rounded-[2px] bg-[#FAF7F2] border border-gold/20 space-y-2"
+                className="p-3 rounded-[12px] bg-[#F2F2F2] border border-[#E0E0E0] space-y-2"
               >
                 <div className="flex items-center gap-2">
                   <input
@@ -1371,7 +1371,7 @@ export function CollectionsEditor({
                         ),
                       })
                     }
-                    className="flex-1 px-2.5 py-1.5 text-xs font-semibold bg-white border border-gold/25 rounded-[2px]"
+                    className="flex-1 px-2.5 py-1.5 text-xs font-semibold bg-white border border-[#E0E0E0] rounded-[12px]"
                   />
                   <button
                     type="button"
@@ -1397,7 +1397,7 @@ export function CollectionsEditor({
                       ),
                     })
                   }
-                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-gold/25 rounded-[2px]"
+                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#E0E0E0] rounded-[12px]"
                 />
               </div>
             ))}
@@ -1427,13 +1427,13 @@ function ListSelectorBar({
   onDelete: (idx: number) => void;
 }) {
   return (
-    <div className="bg-white border border-gold/25 rounded-[3px] p-3 space-y-2">
+    <div className="bg-white border border-[#E0E0E0] rounded-[20px] p-3 space-y-2">
       <div className="flex items-center justify-between">
-        <span className="font-serif text-sm font-bold text-[#1A1209]">{title}</span>
+        <span className="font-serif text-sm font-bold text-[#000000]">{title}</span>
         <button
           type="button"
           onClick={onAdd}
-          className="px-2.5 py-1 rounded-[2px] bg-[#D4AF37] text-[#1A1209] hover:bg-[#1A1209] hover:text-white text-[10px] font-bold uppercase tracking-wider inline-flex items-center gap-1 transition-colors"
+          className="px-2.5 py-1 rounded-[12px] bg-[#FF3333] text-[#000000] hover:bg-[#000000] hover:text-white text-[10px] font-bold uppercase tracking-wider inline-flex items-center gap-1 transition-colors"
         >
           <Plus size={11} />
           <span>Add New</span>
@@ -1443,10 +1443,10 @@ function ListSelectorBar({
         {items.map((label, idx) => (
           <div
             key={idx}
-            className={`flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-[2px] border text-xs ${
+            className={`flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-[12px] border text-xs ${
               idx === selectedIdx
-                ? "bg-[#FAF7F2] border-gold font-semibold"
-                : "bg-white border-gold/15"
+                ? "bg-[#F2F2F2] border-[#FF3333] font-semibold"
+                : "bg-white border-[#E0E0E0]"
             }`}
           >
             <button
@@ -1500,14 +1500,14 @@ function TextField({
 }) {
   return (
     <div className="space-y-1">
-      <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+      <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383] block">
         {label}
       </label>
       <input
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full px-3 py-1.5 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px] focus:outline-none focus:border-gold"
+        className="w-full px-3 py-1.5 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px] focus:outline-none focus:border-[#000000]"
       />
     </div>
   );
@@ -1524,14 +1524,14 @@ function TextAreaField({
 }) {
   return (
     <div className="space-y-1">
-      <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+      <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383] block">
         {label}
       </label>
       <textarea
         rows={3}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full px-3 py-1.5 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px] focus:outline-none focus:border-gold"
+        className="w-full px-3 py-1.5 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px] focus:outline-none focus:border-[#000000]"
       />
     </div>
   );
@@ -1551,13 +1551,13 @@ function StringListEditor({
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between">
-        <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147]">
+        <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383]">
           {label} ({values.length})
         </label>
         <button
           type="button"
           onClick={() => onChange([...values, ""])}
-          className="text-[10px] font-bold uppercase tracking-wider text-gold hover:text-[#1A1209]"
+          className="text-[10px] font-bold uppercase tracking-wider text-[#FF3333] hover:text-[#000000]"
         >
           + Add
         </button>
@@ -1573,7 +1573,7 @@ function StringListEditor({
                 copy[idx] = e.target.value;
                 onChange(copy);
               }}
-              className="flex-1 px-2.5 py-1.5 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px]"
+              className="flex-1 px-2.5 py-1.5 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px]"
             />
           ) : (
             <input
@@ -1584,7 +1584,7 @@ function StringListEditor({
                 copy[idx] = e.target.value;
                 onChange(copy);
               }}
-              className="flex-1 px-2.5 py-1.5 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px]"
+              className="flex-1 px-2.5 py-1.5 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px]"
             />
           )}
           <button

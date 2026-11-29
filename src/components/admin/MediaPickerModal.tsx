@@ -196,40 +196,40 @@ export function MediaPickerModal({
   });
 
   return (
-    <div className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-[#FDFAF5] border border-gold/40 rounded-[3px] w-full max-w-5xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="twf-gold-rim bg-[#FFFFFF] border border-[#E0E0E0] rounded-[20px] w-full max-w-5xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="px-5 py-4 border-b border-gold/20 bg-[#FAF7F2] flex items-center justify-between gap-4">
+        <div className="px-6 py-4 bg-[#000000] text-[#FFFFFF] flex items-center justify-between gap-4">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.25em] text-[#D4AF37] font-bold">
-              ✦ Visual Archives
+            <p className="text-[10px] uppercase tracking-[2px] text-[#F8E5C1]">
+              Visual Archives
             </p>
-            <h3 className="font-serif text-xl font-semibold text-[#1A1209]">
+            <h3 className="font-serif text-xl font-light uppercase tracking-[1.5px] text-[#FFFFFF]">
               Media Library &amp; Uploader
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-[2px] border border-gold/25 hover:border-gold text-[#1A1209]"
+            className="w-8 h-8 rounded-full border border-white/25 hover:border-[#FF3333] hover:text-[#FF3333] text-white flex items-center justify-center transition-colors"
             aria-label="Close media picker"
           >
-            <X size={16} />
+            <X size={15} />
           </button>
         </div>
 
         {/* Controls & Upload Dropzone */}
-        <div className="p-4 border-b border-gold/15 bg-white flex flex-wrap items-center justify-between gap-3">
+        <div className="p-4 border-b border-[#E0E0E0] bg-[#FAFAFA] flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 flex-wrap">
             {(["all", "image", "video"] as const).map((t) => (
               <button
                 key={t}
                 type="button"
                 onClick={() => setFilterOverride(t)}
-                className={`px-3 py-1.5 rounded-[2px] text-xs font-semibold uppercase tracking-wider transition-colors ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
                   filter === t
-                    ? "bg-[#1A1209] text-white"
-                    : "bg-[#FAF7F2] text-[#5C5147] border border-gold/20 hover:border-gold"
+                    ? "bg-[#000000] text-white"
+                    : "bg-[#FFFFFF] text-[#000000] border border-[#E0E0E0] hover:border-[#000000]"
                 }`}
               >
                 {t === "all" ? "All Media" : t === "image" ? "Photos" : "Videos"}
@@ -237,18 +237,18 @@ export function MediaPickerModal({
             ))}
 
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-gold absolute left-2.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-[#838383] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search filenames..."
-                className="pl-8 pr-3 py-1.5 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px] focus:outline-none focus:border-gold w-48 sm:w-60"
+                className="pl-8 pr-3 py-1.5 text-xs bg-[#FFFFFF] border border-[#E0E0E0] rounded-full focus:outline-none focus:border-[#000000] w-48 sm:w-60"
               />
             </div>
           </div>
 
-          <label className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-[2px] bg-[#D4AF37] hover:bg-[#1A1209] hover:text-white text-[#1A1209] text-xs font-bold uppercase tracking-wider transition-colors">
+          <label className="cursor-pointer inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#FF3333] hover:bg-[#000000] text-white text-xs font-medium transition-colors">
             {uploading ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
             ) : (
@@ -267,24 +267,24 @@ export function MediaPickerModal({
         </div>
 
         {error && (
-          <div className="mx-4 mt-3 p-2.5 rounded-[2px] bg-red-50 border border-red-200 text-red-800 text-xs">
+          <div className="mx-4 mt-3 p-3 rounded-[14px] bg-[#FF3333]/10 border border-[#FF3333]/30 text-[#FF3333] text-xs font-medium">
             {error}
           </div>
         )}
 
         {/* Asset Grid */}
-        <div className="flex-1 overflow-y-auto p-4">
+        <div className="flex-1 overflow-y-auto p-4 bg-[#FAFAFA]">
           {loading ? (
-            <div className="py-16 flex flex-col items-center justify-center gap-2 text-xs text-[#5C5147]">
-              <Loader2 className="w-6 h-6 text-gold animate-spin" />
+            <div className="py-16 flex flex-col items-center justify-center gap-2 text-xs text-[#838383]">
+              <Loader2 className="w-6 h-6 text-[#FF3333] animate-spin" />
               <span>Loading media library...</span>
             </div>
           ) : filtered.length === 0 ? (
-            <div className="py-16 text-center text-xs text-[#5C5147]">
+            <div className="py-16 text-center text-xs text-[#838383]">
               No matching photos or videos found. Upload a new file above.
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5">
               {filtered.map((asset) => {
                 const canDelete =
                   asset.source === "cloudinary" ||
@@ -293,7 +293,7 @@ export function MediaPickerModal({
                 return (
                   <div
                     key={asset.url}
-                    className="group relative border border-gold/25 hover:border-gold rounded-[3px] bg-white overflow-hidden flex flex-col justify-between shadow-sm"
+                    className="group relative border border-[#E0E0E0] hover:border-[#000000] rounded-[14px] bg-white overflow-hidden flex flex-col justify-between shadow-sm transition-colors"
                   >
                     <button
                       type="button"
@@ -303,7 +303,7 @@ export function MediaPickerModal({
                       }}
                       className="block w-full text-left focus:outline-none"
                     >
-                      <div className="relative aspect-[4/3] bg-[#1A1209] overflow-hidden">
+                      <div className="relative aspect-[4/3] bg-[#000000] overflow-hidden">
                         {asset.type === "video" ? (
                           <video
                             src={asset.url}
@@ -320,7 +320,7 @@ export function MediaPickerModal({
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />
                         )}
-                        <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-[2px] bg-black/75 text-[9px] uppercase tracking-wider text-gold font-bold flex items-center gap-1">
+                        <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/75 text-[9px] uppercase tracking-wider text-[#F8E5C1] font-medium flex items-center gap-1">
                           {asset.type === "video" ? (
                             <Film size={10} />
                           ) : (
@@ -329,8 +329,8 @@ export function MediaPickerModal({
                           {asset.source}
                         </span>
                       </div>
-                      <div className="p-2">
-                        <p className="text-[11px] font-medium text-[#1A1209] truncate">
+                      <div className="p-2.5">
+                        <p className="text-[11px] font-medium text-[#000000] truncate">
                           {asset.name}
                         </p>
                       </div>
@@ -341,7 +341,7 @@ export function MediaPickerModal({
                         type="button"
                         onClick={() => void handleDelete(asset)}
                         title="Delete uploaded file"
-                        className="absolute top-1.5 right-1.5 p-1 rounded-[2px] bg-red-600/90 text-white opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-700"
+                        className="absolute top-2 right-2 p-1.5 rounded-full bg-[#FF3333] text-white opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-700"
                       >
                         <Trash2 size={11} />
                       </button>
@@ -375,12 +375,12 @@ export function MediaField({
 
   return (
     <div className="space-y-1.5">
-      <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+      <label className="text-[11px] font-medium uppercase tracking-wider text-[#838383] block">
         {label}
       </label>
       <div className="flex items-center gap-2">
         {value && (
-          <div className="w-10 h-10 rounded-[2px] border border-gold/30 overflow-hidden bg-[#1A1209] shrink-0">
+          <div className="w-10 h-10 rounded-[10px] border border-[#E0E0E0] overflow-hidden bg-[#000000] shrink-0">
             {acceptType === "video" || /\.(mp4|webm|mov)(\?|$)/i.test(value) ? (
               <video src={value} muted className="w-full h-full object-cover" />
             ) : (
@@ -394,12 +394,12 @@ export function MediaField({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className="flex-1 px-3 py-2 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px] focus:outline-none focus:border-gold text-[#1A1209]"
+          className="flex-1 px-3 py-2 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px] focus:outline-none focus:border-[#000000] text-[#000000]"
         />
         <button
           type="button"
           onClick={() => setPickerOpen(true)}
-          className="px-3 py-2 rounded-[2px] bg-white border border-gold/40 hover:bg-gold hover:text-[#1A1209] text-[#1A1209] text-[11px] font-bold uppercase tracking-wider shrink-0 transition-colors"
+          className="px-3.5 py-2 rounded-full bg-[#000000] hover:bg-[#FF3333] text-white text-[11px] font-medium shrink-0 transition-colors"
         >
           Browse / Upload
         </button>

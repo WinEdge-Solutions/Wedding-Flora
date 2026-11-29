@@ -33,11 +33,11 @@ export function GlobalSiteEditor({
   return (
     <div className="space-y-5">
       {/* Brand Identity */}
-      <div className="bg-white border border-gold/25 rounded-[3px] p-4 space-y-3">
-        <h3 className="font-serif text-base font-bold text-[#1A1209] border-b border-gold/15 pb-2">
+      <div className="twf-gold-rim-light bg-[#FFFFFF] border border-[#E0E0E0] rounded-[20px] p-5 space-y-4">
+        <h3 className="font-serif text-lg font-light uppercase tracking-[1.5px] text-[#000000] border-b border-[#E0E0E0] pb-2.5">
           Brand Identity &amp; Logos
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <InputRow
             label="Brand Name"
             value={site.name}
@@ -62,11 +62,11 @@ export function GlobalSiteEditor({
       </div>
 
       {/* Contact & Social Details */}
-      <div className="bg-white border border-gold/25 rounded-[3px] p-4 space-y-3">
-        <h3 className="font-serif text-base font-bold text-[#1A1209] border-b border-gold/15 pb-2">
-          Contact Details, WhatsApp &amp; Maps
+      <div className="twf-gold-rim-light bg-[#FFFFFF] border border-[#E0E0E0] rounded-[20px] p-5 space-y-4">
+        <h3 className="font-serif text-lg font-light uppercase tracking-[1.5px] text-[#000000] border-b border-[#E0E0E0] pb-2.5">
+          Contact Details, YouTube, WhatsApp &amp; Maps
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <InputRow
             label="Enquiry Email"
             value={site.contact.email}
@@ -89,6 +89,13 @@ export function GlobalSiteEditor({
             }
           />
           <InputRow
+            label="YouTube Channel / Film URL"
+            value={site.contact.youtube ?? ""}
+            onChange={(val) =>
+              onChange({ ...site, contact: { ...site.contact, youtube: val } })
+            }
+          />
+          <InputRow
             label="Instagram Handle"
             value={site.contact.instagramHandle}
             onChange={(val) =>
@@ -105,17 +112,17 @@ export function GlobalSiteEditor({
               onChange({ ...site, contact: { ...site.contact, instagram: val } })
             }
           />
-          <InputRow
-            label="Consultation Hours"
-            value={site.contact.consultationHours}
-            onChange={(val) =>
-              onChange({
-                ...site,
-                contact: { ...site.contact, consultationHours: val },
-              })
-            }
-          />
         </div>
+        <InputRow
+          label="Consultation Hours"
+          value={site.contact.consultationHours}
+          onChange={(val) =>
+            onChange({
+              ...site,
+              contact: { ...site.contact, consultationHours: val },
+            })
+          }
+        />
         <InputRow
           label="Studio Street Address"
           value={site.contact.address}
@@ -140,9 +147,9 @@ export function GlobalSiteEditor({
       </div>
 
       {/* Navigation Bar Controls */}
-      <div className="bg-white border border-gold/25 rounded-[3px] p-4 space-y-3">
-        <div className="flex items-center justify-between border-b border-gold/15 pb-2">
-          <h3 className="font-serif text-base font-bold text-[#1A1209]">
+      <div className="twf-gold-rim-light bg-[#FFFFFF] border border-[#E0E0E0] rounded-[20px] p-5 space-y-4">
+        <div className="flex items-center justify-between border-b border-[#E0E0E0] pb-2.5">
+          <h3 className="font-serif text-lg font-light uppercase tracking-[1.5px] text-[#000000]">
             Navigation Bar &amp; Links
           </h3>
           <button
@@ -159,14 +166,14 @@ export function GlobalSiteEditor({
                 },
               })
             }
-            className="px-2.5 py-1 rounded-[2px] bg-[#FAF7F2] border border-gold/30 text-[10px] font-bold uppercase tracking-wider hover:bg-gold inline-flex items-center gap-1"
+            className="px-3.5 py-1.5 rounded-full bg-[#000000] text-white text-[11px] font-medium hover:bg-[#FF3333] transition-colors inline-flex items-center gap-1"
           >
-            <Plus size={11} />
+            <Plus size={12} />
             <span>Add Link</span>
           </button>
         </div>
 
-        <div className="flex flex-wrap gap-4 text-xs">
+        <div className="flex flex-wrap gap-4 text-xs text-[#000000]">
           <label className="inline-flex items-center gap-1.5 cursor-pointer">
             <input
               type="checkbox"
@@ -204,11 +211,11 @@ export function GlobalSiteEditor({
                 })
               }
             />
-            <span>Show Right CTA Button</span>
+            <span>Show Enquire CTA Pill</span>
           </label>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <InputRow
             label="CTA Button Label"
             value={site.navbar.enquireLabel}
@@ -225,11 +232,11 @@ export function GlobalSiteEditor({
           />
         </div>
 
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           {navItems.map((item, idx) => (
             <div
               key={`${item.href}-${idx}`}
-              className="flex items-center gap-2 p-2 rounded-[2px] bg-[#FAF7F2] border border-gold/20"
+              className="flex items-center gap-2 p-2.5 rounded-[14px] bg-[#F2F2F2]"
             >
               <input
                 type="text"
@@ -240,7 +247,7 @@ export function GlobalSiteEditor({
                   );
                   onChange({ ...site, navbar: { ...site.navbar, items: next } });
                 }}
-                className="w-36 px-2 py-1 text-xs font-semibold bg-white border border-gold/25 rounded-[2px]"
+                className="w-36 px-3 py-1.5 text-xs font-medium bg-white border border-[#E0E0E0] rounded-[10px] focus:outline-none focus:border-[#000000]"
               />
               <input
                 type="text"
@@ -251,13 +258,13 @@ export function GlobalSiteEditor({
                   );
                   onChange({ ...site, navbar: { ...site.navbar, items: next } });
                 }}
-                className="flex-1 px-2 py-1 text-xs bg-white border border-gold/25 rounded-[2px]"
+                className="flex-1 px-3 py-1.5 text-xs bg-white border border-[#E0E0E0] rounded-[10px] focus:outline-none focus:border-[#000000]"
               />
               <button
                 type="button"
                 onClick={() => moveNav(idx, -1)}
                 disabled={idx === 0}
-                className="p-1 disabled:opacity-30"
+                className="p-1.5 rounded-full hover:bg-white disabled:opacity-30"
               >
                 <ArrowUp size={13} />
               </button>
@@ -265,7 +272,7 @@ export function GlobalSiteEditor({
                 type="button"
                 onClick={() => moveNav(idx, 1)}
                 disabled={idx === navItems.length - 1}
-                className="p-1 disabled:opacity-30"
+                className="p-1.5 rounded-full hover:bg-white disabled:opacity-30"
               >
                 <ArrowDown size={13} />
               </button>
@@ -277,8 +284,8 @@ export function GlobalSiteEditor({
                   );
                   onChange({ ...site, navbar: { ...site.navbar, items: next } });
                 }}
-                className={`p-1 rounded ${
-                  item.visible !== false ? "text-[#1A1209]" : "text-amber-600 bg-amber-50"
+                className={`p-1.5 rounded-full ${
+                  item.visible !== false ? "text-[#000000] hover:bg-white" : "text-[#FF3333] bg-white"
                 }`}
               >
                 {item.visible !== false ? <Eye size={13} /> : <EyeOff size={13} />}
@@ -289,7 +296,7 @@ export function GlobalSiteEditor({
                   const next = navItems.filter((_, i) => i !== idx);
                   onChange({ ...site, navbar: { ...site.navbar, items: next } });
                 }}
-                className="p-1 text-red-600"
+                className="p-1.5 rounded-full text-[#FF3333] hover:bg-white"
               >
                 <Trash2 size={13} />
               </button>
@@ -299,8 +306,8 @@ export function GlobalSiteEditor({
       </div>
 
       {/* Footer Settings */}
-      <div className="bg-white border border-gold/25 rounded-[3px] p-4 space-y-3">
-        <h3 className="font-serif text-base font-bold text-[#1A1209] border-b border-gold/15 pb-2">
+      <div className="twf-gold-rim-light bg-[#FFFFFF] border border-[#E0E0E0] rounded-[20px] p-5 space-y-4">
+        <h3 className="font-serif text-lg font-light uppercase tracking-[1.5px] text-[#000000] border-b border-[#E0E0E0] pb-2.5">
           Footer Copy &amp; Visibility
         </h3>
         <InputRow
@@ -311,7 +318,7 @@ export function GlobalSiteEditor({
           }
         />
         <div className="space-y-1">
-          <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+          <label className="text-[11px] font-medium uppercase tracking-wider text-[#838383] block">
             Footer Description
           </label>
           <textarea
@@ -323,10 +330,10 @@ export function GlobalSiteEditor({
                 footer: { ...site.footer, brandDescription: e.target.value },
               })
             }
-            className="w-full px-3 py-1.5 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px]"
+            className="w-full px-3 py-2 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px] focus:outline-none focus:border-[#000000]"
           />
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <InputRow
             label="Cities Strip"
             value={site.footer.citiesLabel}
@@ -383,30 +390,29 @@ export function ThemeDesignEditor({
   onChange: (next: CmsThemeConfig) => void;
 }) {
   const colorFields: { key: keyof CmsThemeConfig["colors"]; label: string }[] = [
-    { key: "paper", label: "Primary Canvas (Paper)" },
-    { key: "stationery", label: "Stationery Surface" },
-    { key: "cream", label: "Warm Cream Alternate" },
-    { key: "ivoryInk", label: "Ink & Charcoal" },
-    { key: "warmgrey", label: "Warm Grey Secondary" },
-    { key: "gold", label: "Burnished Bronze Accent" },
-    { key: "antiquegold", label: "Champagne Brass Highlight" },
-    { key: "blush", label: "Warm Blush Wash" },
-    { key: "rose", label: "Heirloom Nude Rose" },
-    { key: "sage", label: "Aged Botanical Olive" },
+    { key: "paper", label: "Primary Gallery Canvas (#FAFAFA)" },
+    { key: "stationery", label: "Pure Card Surface (#FFFFFF)" },
+    { key: "cream", label: "Soft Surface Showcase (#F2F2F2)" },
+    { key: "ivoryInk", label: "Obsidian Ink (#000000)" },
+    { key: "warmgrey", label: "Muted Caption Ink (#838383)" },
+    { key: "gold", label: "Focal Signature Accent (#FF3333)" },
+    { key: "antiquegold", label: "Champagne Glow (#F7E3B8)" },
+    { key: "blush", label: "Soft Divider Tint (#E8E6E3)" },
+    { key: "rose", label: "Champagne Rim Light (#F8E5C1)" },
+    { key: "sage", label: "Warm Stone Eyebrow (#8B8171)" },
   ];
 
   return (
     <div className="space-y-5">
-      {/* Colors */}
-      <div className="bg-white border border-gold/25 rounded-[3px] p-4 space-y-3">
-        <div className="flex items-center justify-between border-b border-gold/15 pb-2">
-          <h3 className="font-serif text-base font-bold text-[#1A1209]">
-            Quiet Atelier Palette &amp; Colour Tokens
+      <div className="twf-gold-rim-light bg-[#FFFFFF] border border-[#E0E0E0] rounded-[20px] p-5 space-y-4">
+        <div className="flex items-center justify-between border-b border-[#E0E0E0] pb-2.5">
+          <h3 className="font-serif text-lg font-light uppercase tracking-[1.5px] text-[#000000]">
+            Design System &amp; Colour Tokens
           </h3>
           <button
             type="button"
             onClick={() => onChange(DEFAULT_CMS_DATA.theme)}
-            className="text-[10px] font-bold uppercase tracking-wider text-gold hover:text-[#1A1209] inline-flex items-center gap-1"
+            className="px-3 py-1 rounded-full bg-[#F2F2F2] hover:bg-[#000000] hover:text-white text-[10px] font-medium uppercase tracking-wider inline-flex items-center gap-1 transition-colors"
           >
             <RotateCcw size={11} />
             <span>Reset Palette</span>
@@ -417,9 +423,9 @@ export function ThemeDesignEditor({
           {colorFields.map(({ key, label }) => (
             <div
               key={key}
-              className="flex items-center justify-between gap-2 p-2 rounded-[2px] bg-[#FAF7F2] border border-gold/20"
+              className="flex items-center justify-between gap-2 p-2.5 rounded-[14px] bg-[#F2F2F2]"
             >
-              <span className="text-xs font-medium text-[#1A1209]">{label}</span>
+              <span className="text-xs font-medium text-[#000000]">{label}</span>
               <div className="flex items-center gap-1.5">
                 <input
                   type="color"
@@ -430,7 +436,7 @@ export function ThemeDesignEditor({
                       colors: { ...theme.colors, [key]: e.target.value },
                     })
                   }
-                  className="w-7 h-7 rounded border border-gold/30 cursor-pointer bg-transparent"
+                  className="w-7 h-7 rounded-full border border-[#E0E0E0] cursor-pointer bg-transparent"
                 />
                 <input
                   type="text"
@@ -441,7 +447,7 @@ export function ThemeDesignEditor({
                       colors: { ...theme.colors, [key]: e.target.value },
                     })
                   }
-                  className="w-20 px-1.5 py-1 text-[11px] font-mono bg-white border border-gold/25 rounded-[2px]"
+                  className="w-20 px-2 py-1 text-[11px] font-mono bg-white border border-[#E0E0E0] rounded-[8px]"
                 />
               </div>
             </div>
@@ -449,15 +455,14 @@ export function ThemeDesignEditor({
         </div>
       </div>
 
-      {/* Typography & Spacing */}
-      <div className="bg-white border border-gold/25 rounded-[3px] p-4 space-y-4">
-        <h3 className="font-serif text-base font-bold text-[#1A1209] border-b border-gold/15 pb-2">
+      <div className="twf-gold-rim-light bg-[#FFFFFF] border border-[#E0E0E0] rounded-[20px] p-5 space-y-4">
+        <h3 className="font-serif text-lg font-light uppercase tracking-[1.5px] text-[#000000] border-b border-[#E0E0E0] pb-2.5">
           Typography, Corners &amp; Spacing Rhythm
         </h3>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div className="space-y-1">
-            <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+            <label className="text-[11px] font-medium uppercase tracking-wider text-[#838383] block">
               Display Heading Font
             </label>
             <select
@@ -471,15 +476,15 @@ export function ThemeDesignEditor({
                   },
                 })
               }
-              className="w-full px-3 py-2 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px]"
+              className="w-full px-3 py-2 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px]"
             >
-              <option value="cinzel">Cinzel (Royal Carved Display)</option>
-              <option value="cormorant">Cormorant Garamond (Editorial Italic/Serif)</option>
+              <option value="cormorant">Cormorant Garamond (Editorial Light)</option>
+              <option value="cinzel">Cinzel (Classic Display)</option>
             </select>
           </div>
 
           <div className="space-y-1">
-            <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+            <label className="text-[11px] font-medium uppercase tracking-wider text-[#838383] block">
               Base Body Font Size
             </label>
             <select
@@ -493,33 +498,33 @@ export function ThemeDesignEditor({
                   },
                 })
               }
-              className="w-full px-3 py-2 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px]"
+              className="w-full px-3 py-2 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px]"
             >
-              <option value="sm">Refined Compact (15px)</option>
-              <option value="md">Classic Editorial (16px)</option>
-              <option value="lg">Generous Print (18px)</option>
+              <option value="sm">Compact (13px)</option>
+              <option value="md">Cinema Editorial (14px)</option>
+              <option value="lg">Generous Print (16px)</option>
             </select>
           </div>
 
           <div className="space-y-1">
-            <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
-              Card &amp; Button Corners
+            <label className="text-[11px] font-medium uppercase tracking-wider text-[#838383] block">
+              Card Corners
             </label>
             <select
               value={theme.radius}
               onChange={(e) =>
                 onChange({ ...theme, radius: e.target.value as RadiusPreset })
               }
-              className="w-full px-3 py-2 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px]"
+              className="w-full px-3 py-2 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px]"
             >
-              <option value="sharp">Sharp Stationery (2px)</option>
-              <option value="classic">Classic Fine Edge (3px)</option>
-              <option value="soft">Soft Editorial (8px)</option>
+              <option value="sharp">Subtle (10px)</option>
+              <option value="classic">TWF Signature (20px)</option>
+              <option value="soft">Soft Curved (24px)</option>
             </select>
           </div>
 
           <div className="space-y-1">
-            <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+            <label className="text-[11px] font-medium uppercase tracking-wider text-[#838383] block">
               Section Vertical Spacing
             </label>
             <select
@@ -530,17 +535,16 @@ export function ThemeDesignEditor({
                   sectionSpacing: e.target.value as SpacingPreset,
                 })
               }
-              className="w-full px-3 py-2 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px]"
+              className="w-full px-3 py-2 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px]"
             >
               <option value="compact">Compact (48px)</option>
-              <option value="standard">Balanced Luxury (80px)</option>
-              <option value="generous">Ultra-Airy Estate (112px)</option>
+              <option value="standard">Balanced Cinema (80px)</option>
+              <option value="generous">Airy Gallery (112px)</option>
             </select>
           </div>
         </div>
 
-        {/* Motion Effects */}
-        <div className="pt-2 border-t border-gold/15 flex flex-wrap gap-5 text-xs">
+        <div className="pt-2 border-t border-[#E0E0E0] flex flex-wrap gap-5 text-xs">
           <label className="inline-flex items-center gap-1.5 cursor-pointer">
             <input
               type="checkbox"
@@ -552,7 +556,7 @@ export function ThemeDesignEditor({
                 })
               }
             />
-            <span>Hero Floating Gold Bokeh Particles</span>
+            <span>Subtle Particle Accent</span>
           </label>
           <label className="inline-flex items-center gap-1.5 cursor-pointer">
             <input
@@ -565,7 +569,7 @@ export function ThemeDesignEditor({
                 })
               }
             />
-            <span>Subtle Ambient Ivory Aurora</span>
+            <span>Ambient Champagne Halo</span>
           </label>
           <label className="inline-flex items-center gap-1.5 cursor-pointer">
             <input
@@ -578,7 +582,7 @@ export function ThemeDesignEditor({
                 })
               }
             />
-            <span>Hero Scroll Parallax</span>
+            <span>Scroll Strip &amp; Parallax Motion</span>
           </label>
         </div>
       </div>
@@ -597,16 +601,15 @@ function InputRow({
 }) {
   return (
     <div className="space-y-1">
-      <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+      <label className="text-[11px] font-medium uppercase tracking-wider text-[#838383] block">
         {label}
       </label>
       <input
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full px-3 py-1.5 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px] focus:outline-none focus:border-gold"
+        className="w-full px-3 py-2 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px] focus:outline-none focus:border-[#000000] transition-colors"
       />
     </div>
   );
 }
-

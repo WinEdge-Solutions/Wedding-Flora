@@ -21,10 +21,10 @@ import {
 } from "lucide-react";
 
 const BG_OPTIONS: { value: SectionBgVariant; label: string }[] = [
-  { value: "ivory", label: "Paper Ivory (#FDFAF5)" },
-  { value: "cream", label: "Warm Cream (#F7F3EC)" },
-  { value: "stationery", label: "Stationery (#FAF7F2)" },
-  { value: "charcoal", label: "Midnight Ink (#1A1209)" },
+  { value: "ivory", label: "Gallery White (#FAFAFA)" },
+  { value: "cream", label: "Showcase Surface (#F2F2F2)" },
+  { value: "stationery", label: "Pure White (#FFFFFF)" },
+  { value: "charcoal", label: "Obsidian Dark (#000000)" },
 ];
 
 const LAYOUT_OPTIONS: { value: SectionLayoutVariant; label: string }[] = [
@@ -184,42 +184,42 @@ export function PageSectionEditor({
   return (
     <div className="space-y-6">
       {/* Page SEO Metadata Card */}
-      <div className="bg-white border border-gold/25 rounded-[3px] p-4 space-y-3">
-        <div className="flex items-center justify-between border-b border-gold/15 pb-2">
-          <h3 className="font-serif text-base font-bold text-[#1A1209]">
+      <div className="bg-white border border-[#E0E0E0] rounded-[20px] p-4 space-y-3">
+        <div className="flex items-center justify-between border-b border-[#E0E0E0] pb-2">
+          <h3 className="font-serif text-base font-bold text-[#000000]">
             {page.label} — SEO &amp; Route ({page.route})
           </h3>
         </div>
         <div className="grid grid-cols-1 gap-3">
           <div className="space-y-1">
-            <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+            <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383] block">
               Page SEO Title
             </label>
             <input
               type="text"
               value={page.seoTitle}
               onChange={(e) => onChange({ ...page, seoTitle: e.target.value })}
-              className="w-full px-3 py-1.5 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px] focus:outline-none focus:border-gold"
+              className="w-full px-3 py-1.5 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px] focus:outline-none focus:border-[#000000]"
             />
           </div>
           <div className="space-y-1">
-            <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+            <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383] block">
               Meta Description
             </label>
             <textarea
               rows={2}
               value={page.seoDescription}
               onChange={(e) => onChange({ ...page, seoDescription: e.target.value })}
-              className="w-full px-3 py-1.5 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px] focus:outline-none focus:border-gold"
+              className="w-full px-3 py-1.5 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px] focus:outline-none focus:border-[#000000]"
             />
           </div>
         </div>
       </div>
 
       {/* Section Order Stack */}
-      <div className="bg-white border border-gold/25 rounded-[3px] p-4 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gold/15 pb-2">
-          <h3 className="font-serif text-base font-bold text-[#1A1209]">
+      <div className="bg-white border border-[#E0E0E0] rounded-[20px] p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E0E0E0] pb-2">
+          <h3 className="font-serif text-base font-bold text-[#000000]">
             Sections &amp; Order ({page.sections.length})
           </h3>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -235,7 +235,7 @@ export function PageSectionEditor({
                 key={kind}
                 type="button"
                 onClick={() => addCustomSection(kind)}
-                className="px-2.5 py-1 rounded-[2px] bg-[#FAF7F2] hover:bg-gold hover:text-[#1A1209] border border-gold/30 text-[10px] font-bold uppercase tracking-wider transition-colors inline-flex items-center gap-1"
+                className="px-2.5 py-1 rounded-[12px] bg-[#F2F2F2] hover:bg-[#FF3333] hover:text-white hover:text-[#000000] border border-[#E0E0E0] text-[10px] font-bold uppercase tracking-wider transition-colors inline-flex items-center gap-1"
               >
                 <Plus size={11} />
                 <span>{btnLabel.replace("+ ", "")}</span>
@@ -250,10 +250,10 @@ export function PageSectionEditor({
             return (
               <div
                 key={sec.id}
-                className={`flex items-center justify-between gap-2 px-3 py-2 rounded-[2px] border transition-colors ${
+                className={`flex items-center justify-between gap-2 px-3 py-2 rounded-[12px] border transition-colors ${
                   isSelected
-                    ? "bg-[#FAF7F2] border-gold shadow-sm"
-                    : "bg-white border-gold/15 hover:border-gold/40"
+                    ? "bg-[#F2F2F2] border-[#FF3333] shadow-sm"
+                    : "bg-white border-[#E0E0E0] hover:border-[#000000]/30"
                 }`}
               >
                 <button
@@ -262,17 +262,17 @@ export function PageSectionEditor({
                   className="flex-1 text-left min-w-0"
                 >
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-bold text-gold shrink-0">
+                    <span className="text-[10px] font-bold text-[#FF3333] shrink-0">
                       0{idx + 1}
                     </span>
                     <span
                       className={`text-xs font-semibold truncate ${
-                        sec.visible ? "text-[#1A1209]" : "text-[#5C5147]/50 line-through"
+                        sec.visible ? "text-[#000000]" : "text-[#838383]/50 line-through"
                       }`}
                     >
                       {sec.name}
                     </span>
-                    <span className="text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded-[2px] bg-white border border-gold/20 text-[#5C5147] shrink-0">
+                    <span className="text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded-[12px] bg-white border border-[#E0E0E0] text-[#838383] shrink-0">
                       {sec.bgVariant} · {sec.layout}
                     </span>
                   </div>
@@ -284,7 +284,7 @@ export function PageSectionEditor({
                     onClick={() => moveSection(idx, -1)}
                     disabled={idx === 0}
                     title="Move Up"
-                    className="p-1 rounded hover:bg-gold/15 disabled:opacity-30"
+                    className="p-1 rounded hover:bg-[#F2F2F2] disabled:opacity-30"
                   >
                     <ArrowUp size={13} />
                   </button>
@@ -293,7 +293,7 @@ export function PageSectionEditor({
                     onClick={() => moveSection(idx, 1)}
                     disabled={idx === page.sections.length - 1}
                     title="Move Down"
-                    className="p-1 rounded hover:bg-gold/15 disabled:opacity-30"
+                    className="p-1 rounded hover:bg-[#F2F2F2] disabled:opacity-30"
                   >
                     <ArrowDown size={13} />
                   </button>
@@ -308,7 +308,7 @@ export function PageSectionEditor({
                     }
                     title={sec.visible ? "Hide Section" : "Show Section"}
                     className={`p-1 rounded ${
-                      sec.visible ? "text-[#1A1209] hover:bg-gold/15" : "text-amber-600 bg-amber-50"
+                      sec.visible ? "text-[#000000] hover:bg-[#F2F2F2]" : "text-amber-600 bg-amber-50"
                     }`}
                   >
                     {sec.visible ? <Eye size={13} /> : <EyeOff size={13} />}
@@ -317,7 +317,7 @@ export function PageSectionEditor({
                     type="button"
                     onClick={() => duplicateSection(sec)}
                     title="Duplicate Section"
-                    className="p-1 rounded hover:bg-gold/15"
+                    className="p-1 rounded hover:bg-[#F2F2F2]"
                   >
                     <Copy size={13} />
                   </button>
@@ -339,34 +339,34 @@ export function PageSectionEditor({
 
       {/* Selected Section Inspector */}
       {activeSection && (
-        <div className="bg-white border border-gold/30 rounded-[3px] p-4 space-y-4 shadow-sm">
-          <div className="border-b border-gold/15 pb-2 flex items-center justify-between gap-2">
+        <div className="bg-white border border-[#E0E0E0] rounded-[20px] p-4 space-y-4 shadow-sm">
+          <div className="border-b border-[#E0E0E0] pb-2 flex items-center justify-between gap-2">
             <div>
-              <span className="text-[10px] uppercase tracking-widest text-gold font-bold block">
+              <span className="text-[10px] uppercase tracking-widest text-[#FF3333] font-bold block">
                 Editing Section ({activeSection.kind})
               </span>
-              <h4 className="font-serif text-lg font-semibold text-[#1A1209]">
+              <h4 className="font-serif text-lg font-semibold text-[#000000]">
                 {activeSection.name}
               </h4>
             </div>
           </div>
 
           {/* Layout & Visual Style Controls */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-[2px] bg-[#FAF7F2] border border-gold/20">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-[12px] bg-[#F2F2F2] border border-[#E0E0E0]">
             <div className="space-y-1">
-              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383] block">
                 Section Label (Studio)
               </label>
               <input
                 type="text"
                 value={activeSection.name}
                 onChange={(e) => updateActiveSection({ name: e.target.value })}
-                className="w-full px-2.5 py-1.5 text-xs bg-white border border-gold/25 rounded-[2px]"
+                className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#E0E0E0] rounded-[12px]"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383] block">
                 Background Surface
               </label>
               <select
@@ -374,7 +374,7 @@ export function PageSectionEditor({
                 onChange={(e) =>
                   updateActiveSection({ bgVariant: e.target.value as SectionBgVariant })
                 }
-                className="w-full px-2.5 py-1.5 text-xs bg-white border border-gold/25 rounded-[2px]"
+                className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#E0E0E0] rounded-[12px]"
               >
                 {BG_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -385,7 +385,7 @@ export function PageSectionEditor({
             </div>
 
             <div className="space-y-1">
-              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383] block">
                 Layout Variant
               </label>
               <select
@@ -393,7 +393,7 @@ export function PageSectionEditor({
                 onChange={(e) =>
                   updateActiveSection({ layout: e.target.value as SectionLayoutVariant })
                 }
-                className="w-full px-2.5 py-1.5 text-xs bg-white border border-gold/25 rounded-[2px]"
+                className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#E0E0E0] rounded-[12px]"
               >
                 {LAYOUT_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -405,7 +405,7 @@ export function PageSectionEditor({
 
             <div className="grid grid-cols-2 gap-2">
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383] block">
                   Columns
                 </label>
                 <select
@@ -415,7 +415,7 @@ export function PageSectionEditor({
                       columns: Number(e.target.value) as 2 | 3 | 4,
                     })
                   }
-                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-gold/25 rounded-[2px]"
+                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#E0E0E0] rounded-[12px]"
                 >
                   <option value={2}>2 Columns</option>
                   <option value={3}>3 Columns</option>
@@ -423,7 +423,7 @@ export function PageSectionEditor({
                 </select>
               </div>
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383] block">
                   Item Limit
                 </label>
                 <input
@@ -437,7 +437,7 @@ export function PageSectionEditor({
                       itemLimit: e.target.value ? Number(e.target.value) : undefined,
                     })
                   }
-                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-gold/25 rounded-[2px]"
+                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#E0E0E0] rounded-[12px]"
                 />
               </div>
             </div>
@@ -478,81 +478,81 @@ export function PageSectionEditor({
           <div className="space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383] block">
                   Eyebrow Label
                 </label>
                 <input
                   type="text"
                   value={activeSection.content.eyebrow ?? ""}
                   onChange={(e) => updateContent({ eyebrow: e.target.value })}
-                  className="w-full px-3 py-1.5 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px]"
+                  className="w-full px-3 py-1.5 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px]"
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383] block">
                   Badge / Tag Text
                 </label>
                 <input
                   type="text"
                   value={activeSection.content.badgeText ?? ""}
                   onChange={(e) => updateContent({ badgeText: e.target.value })}
-                  className="w-full px-3 py-1.5 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px]"
+                  className="w-full px-3 py-1.5 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="space-y-1 sm:col-span-1">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383] block">
                   Main Heading
                 </label>
                 <input
                   type="text"
                   value={activeSection.content.title ?? ""}
                   onChange={(e) => updateContent({ title: e.target.value })}
-                  className="w-full px-3 py-1.5 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px]"
+                  className="w-full px-3 py-1.5 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px]"
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383] block">
                   Gold Highlight Word
                 </label>
                 <input
                   type="text"
                   value={activeSection.content.titleHighlight ?? ""}
                   onChange={(e) => updateContent({ titleHighlight: e.target.value })}
-                  className="w-full px-3 py-1.5 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px]"
+                  className="w-full px-3 py-1.5 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px]"
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383] block">
                   Heading Suffix
                 </label>
                 <input
                   type="text"
                   value={activeSection.content.titleSuffix ?? ""}
                   onChange={(e) => updateContent({ titleSuffix: e.target.value })}
-                  className="w-full px-3 py-1.5 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px]"
+                  className="w-full px-3 py-1.5 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px]"
                 />
               </div>
             </div>
 
             <div className="space-y-1">
-              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383] block">
                 Subtitle / Lead Copy
               </label>
               <textarea
                 rows={2}
                 value={activeSection.content.subtitle ?? ""}
                 onChange={(e) => updateContent({ subtitle: e.target.value })}
-                className="w-full px-3 py-1.5 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px]"
+                className="w-full px-3 py-1.5 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px]"
               />
             </div>
 
             {/* Paragraphs Array */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147]">
+                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383]">
                   Body Paragraphs ({(activeSection.content.paragraphs ?? []).length})
                 </label>
                 <button
@@ -562,7 +562,7 @@ export function PageSectionEditor({
                       paragraphs: [...(activeSection.content.paragraphs ?? []), ""],
                     })
                   }
-                  className="text-[10px] font-bold uppercase tracking-wider text-gold hover:text-[#1A1209]"
+                  className="text-[10px] font-bold uppercase tracking-wider text-[#FF3333] hover:text-[#000000]"
                 >
                   + Add Paragraph
                 </button>
@@ -577,7 +577,7 @@ export function PageSectionEditor({
                       next[pIdx] = e.target.value;
                       updateContent({ paragraphs: next });
                     }}
-                    className="flex-1 px-3 py-1.5 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px]"
+                    className="flex-1 px-3 py-1.5 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px]"
                   />
                   <button
                     type="button"
@@ -598,18 +598,18 @@ export function PageSectionEditor({
             {/* Pull Quote & Extra Note */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383] block">
                   Pull Quote / Tagline
                 </label>
                 <input
                   type="text"
                   value={activeSection.content.quoteText ?? ""}
                   onChange={(e) => updateContent({ quoteText: e.target.value })}
-                  className="w-full px-3 py-1.5 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px]"
+                  className="w-full px-3 py-1.5 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px]"
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383] block">
                   Quote Attribution / Extra Note
                 </label>
                 <input
@@ -621,61 +621,61 @@ export function PageSectionEditor({
                       quoteAuthor: e.target.value,
                     })
                   }
-                  className="w-full px-3 py-1.5 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px]"
+                  className="w-full px-3 py-1.5 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px]"
                 />
               </div>
             </div>
 
             {/* CTAs */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-gold/10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-[#E0E0E0]">
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383] block">
                   Primary Button Text
                 </label>
                 <input
                   type="text"
                   value={activeSection.content.primaryCtaLabel ?? ""}
                   onChange={(e) => updateContent({ primaryCtaLabel: e.target.value })}
-                  className="w-full px-3 py-1.5 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px]"
+                  className="w-full px-3 py-1.5 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px]"
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383] block">
                   Primary Button Link
                 </label>
                 <input
                   type="text"
                   value={activeSection.content.primaryCtaHref ?? ""}
                   onChange={(e) => updateContent({ primaryCtaHref: e.target.value })}
-                  className="w-full px-3 py-1.5 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px]"
+                  className="w-full px-3 py-1.5 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px]"
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383] block">
                   Secondary Button Text
                 </label>
                 <input
                   type="text"
                   value={activeSection.content.secondaryCtaLabel ?? ""}
                   onChange={(e) => updateContent({ secondaryCtaLabel: e.target.value })}
-                  className="w-full px-3 py-1.5 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px]"
+                  className="w-full px-3 py-1.5 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px]"
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383] block">
                   Secondary Button Link
                 </label>
                 <input
                   type="text"
                   value={activeSection.content.secondaryCtaHref ?? ""}
                   onChange={(e) => updateContent({ secondaryCtaHref: e.target.value })}
-                  className="w-full px-3 py-1.5 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px]"
+                  className="w-full px-3 py-1.5 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px]"
                 />
               </div>
             </div>
 
             {/* Media Fields */}
-            <div className="space-y-3 pt-2 border-t border-gold/10">
+            <div className="space-y-3 pt-2 border-t border-[#E0E0E0]">
               <MediaField
                 label="Primary Image / Poster"
                 value={activeSection.content.imageUrl ?? ""}
@@ -696,7 +696,7 @@ export function PageSectionEditor({
               />
               {activeSection.kind === "home-hero" && (
                 <div className="space-y-1">
-                  <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147] block">
+                  <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383] block">
                     Video Scrim Overlay Opacity ({activeSection.content.overlayOpacity ?? 30}%)
                   </label>
                   <input
@@ -707,7 +707,7 @@ export function PageSectionEditor({
                     onChange={(e) =>
                       updateContent({ overlayOpacity: Number(e.target.value) })
                     }
-                    className="w-full accent-[#D4AF37]"
+                    className="w-full accent-[#FF3333]"
                   />
                 </div>
               )}
@@ -715,9 +715,9 @@ export function PageSectionEditor({
 
             {/* Stats List (if present or hero stats) */}
             {(activeSection.content.stats || activeSection.kind === "about-story" || activeSection.kind === "page-hero") && (
-              <div className="space-y-2 pt-2 border-t border-gold/10">
+              <div className="space-y-2 pt-2 border-t border-[#E0E0E0]">
                 <div className="flex items-center justify-between">
-                  <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147]">
+                  <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383]">
                     Stats / Highlight Pills ({(activeSection.content.stats ?? []).length})
                   </label>
                   <button
@@ -730,7 +730,7 @@ export function PageSectionEditor({
                         ],
                       })
                     }
-                    className="text-[10px] font-bold uppercase tracking-wider text-gold hover:text-[#1A1209]"
+                    className="text-[10px] font-bold uppercase tracking-wider text-[#FF3333] hover:text-[#000000]"
                   >
                     + Add Stat
                   </button>
@@ -746,7 +746,7 @@ export function PageSectionEditor({
                         updateContent({ stats: next });
                       }}
                       placeholder="Value"
-                      className="w-24 px-2.5 py-1.5 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px]"
+                      className="w-24 px-2.5 py-1.5 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px]"
                     />
                     <input
                       type="text"
@@ -757,7 +757,7 @@ export function PageSectionEditor({
                         updateContent({ stats: next });
                       }}
                       placeholder="Label"
-                      className="flex-1 px-2.5 py-1.5 text-xs bg-[#FAF7F2] border border-gold/25 rounded-[2px]"
+                      className="flex-1 px-2.5 py-1.5 text-xs bg-[#F2F2F2] border border-[#E0E0E0] rounded-[12px]"
                     />
                     <button
                       type="button"
@@ -782,9 +782,9 @@ export function PageSectionEditor({
               activeSection.kind === "about-pillars" ||
               activeSection.kind === "director-pillars" ||
               activeSection.kind === "custom-cards") && (
-              <div className="space-y-2 pt-2 border-t border-gold/10">
+              <div className="space-y-2 pt-2 border-t border-[#E0E0E0]">
                 <div className="flex items-center justify-between">
-                  <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147]">
+                  <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383]">
                     Cards ({(activeSection.content.cards ?? []).length})
                   </label>
                   <button
@@ -801,7 +801,7 @@ export function PageSectionEditor({
                         ],
                       })
                     }
-                    className="text-[10px] font-bold uppercase tracking-wider text-gold hover:text-[#1A1209]"
+                    className="text-[10px] font-bold uppercase tracking-wider text-[#FF3333] hover:text-[#000000]"
                   >
                     + Add Card
                   </button>
@@ -809,7 +809,7 @@ export function PageSectionEditor({
                 {(activeSection.content.cards ?? []).map((card, idx) => (
                   <div
                     key={idx}
-                    className="p-3 rounded-[2px] bg-[#FAF7F2] border border-gold/20 space-y-2"
+                    className="p-3 rounded-[12px] bg-[#F2F2F2] border border-[#E0E0E0] space-y-2"
                   >
                     <div className="flex items-center gap-2">
                       <select
@@ -822,7 +822,7 @@ export function PageSectionEditor({
                           };
                           updateContent({ cards: next });
                         }}
-                        className="px-2 py-1 text-xs bg-white border border-gold/25 rounded-[2px]"
+                        className="px-2 py-1 text-xs bg-white border border-[#E0E0E0] rounded-[12px]"
                       >
                         <option value="crown">Crown</option>
                         <option value="sparkles">Sparkles</option>
@@ -839,7 +839,7 @@ export function PageSectionEditor({
                           next[idx] = { ...next[idx], title: e.target.value };
                           updateContent({ cards: next });
                         }}
-                        className="flex-1 px-2.5 py-1 text-xs bg-white border border-gold/25 rounded-[2px]"
+                        className="flex-1 px-2.5 py-1 text-xs bg-white border border-[#E0E0E0] rounded-[12px]"
                       />
                       <button
                         type="button"
@@ -863,7 +863,7 @@ export function PageSectionEditor({
                         next[idx] = { ...next[idx], description: e.target.value };
                         updateContent({ cards: next });
                       }}
-                      className="w-full px-2.5 py-1 text-xs bg-white border border-gold/25 rounded-[2px]"
+                      className="w-full px-2.5 py-1 text-xs bg-white border border-[#E0E0E0] rounded-[12px]"
                     />
                   </div>
                 ))}
@@ -873,9 +873,9 @@ export function PageSectionEditor({
             {/* Custom Gallery Strip Items */}
             {(activeSection.content.mediaGallery ||
               activeSection.kind === "custom-gallery-strip") && (
-              <div className="space-y-2 pt-2 border-t border-gold/10">
+              <div className="space-y-2 pt-2 border-t border-[#E0E0E0]">
                 <div className="flex items-center justify-between">
-                  <label className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5147]">
+                  <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383]">
                     Photo Strip Items ({(activeSection.content.mediaGallery ?? []).length})
                   </label>
                   <button
@@ -888,7 +888,7 @@ export function PageSectionEditor({
                         ],
                       })
                     }
-                    className="text-[10px] font-bold uppercase tracking-wider text-gold hover:text-[#1A1209]"
+                    className="text-[10px] font-bold uppercase tracking-wider text-[#FF3333] hover:text-[#000000]"
                   >
                     + Add Photo
                   </button>
@@ -896,10 +896,10 @@ export function PageSectionEditor({
                 {(activeSection.content.mediaGallery ?? []).map((item, idx) => (
                   <div
                     key={idx}
-                    className="p-3 rounded-[2px] bg-[#FAF7F2] border border-gold/20 space-y-2"
+                    className="p-3 rounded-[12px] bg-[#F2F2F2] border border-[#E0E0E0] space-y-2"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase text-gold">
+                      <span className="text-[10px] font-bold uppercase text-[#FF3333]">
                         Photo #{idx + 1}
                       </span>
                       <button
@@ -934,7 +934,7 @@ export function PageSectionEditor({
                         next[idx] = { ...next[idx], caption: e.target.value };
                         updateContent({ mediaGallery: next });
                       }}
-                      className="w-full px-2.5 py-1 text-xs bg-white border border-gold/25 rounded-[2px]"
+                      className="w-full px-2.5 py-1 text-xs bg-white border border-[#E0E0E0] rounded-[12px]"
                     />
                   </div>
                 ))}
