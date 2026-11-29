@@ -23,7 +23,7 @@ export const CtaBanner: React.FC<{ section?: PageSectionConfig }> = ({ section }
   return (
     <Section variant="ivory" className="py-6 sm:py-10">
       <Container>
-        <div className="rounded-[20px] bg-[#F2F2F2] px-6 py-10 sm:p-14 text-center space-y-4">
+        <div className="twf-gold-rim-light rounded-[20px] bg-[#F2F2F2] px-6 py-10 sm:p-14 text-center space-y-4">
           <p className="font-serif text-[11px] uppercase tracking-[2px] text-[#8B8171]">
             {eyebrow}
           </p>

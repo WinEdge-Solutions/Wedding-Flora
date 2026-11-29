@@ -386,7 +386,7 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.92, y: 8 }}
                   transition={{ duration: 0.22 }}
-                  className="absolute bottom-5 left-5 sm:bottom-10 sm:left-10 z-20 w-[230px] sm:w-[250px] bg-[#000000] text-[#FFFFFF] rounded-[20px] p-3 shadow-2xl border border-white/10"
+                  className="twf-gold-rim absolute bottom-5 left-5 sm:bottom-10 sm:left-10 z-20 w-[230px] sm:w-[250px] bg-[#000000] text-[#FFFFFF] rounded-[20px] p-3 shadow-2xl border border-white/10"
                 >
                   <div className="relative aspect-[5/4] w-full rounded-[14px] overflow-hidden bg-neutral-900">
                     {matchingReel?.videoUrl ? (
@@ -451,7 +451,7 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
 
             {/* TWF Floating Right Black Drawer */}
             {drawerOpen && (
-              <div className="hidden md:flex flex-col absolute top-4 right-4 bottom-4 w-[285px] lg:w-[310px] rounded-[20px] bg-[#000000] text-[#FAFAFA] z-20 p-4 shadow-2xl">
+              <div className="twf-gold-rim hidden md:flex flex-col absolute top-4 right-4 bottom-4 w-[285px] lg:w-[310px] rounded-[20px] bg-[#000000] text-[#FAFAFA] z-20 p-4 shadow-2xl">
                 <div className="flex items-center justify-between pb-3 border-b border-white/10">
                   <h3 className="font-sans text-[15px] font-bold tracking-[0.3px] text-[#FAFAFA]">
                     Curated Sanctuaries

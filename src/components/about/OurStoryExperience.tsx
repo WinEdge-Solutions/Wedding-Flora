@@ -303,7 +303,7 @@ function CounterFilmStripsBlock() {
   ];
 
   const renderStrip = (images: string[], motionX: typeof topX, keyPrefix: string) => (
-    <div className="w-full bg-[#000000] rounded-[18px] py-3.5 sm:py-4 overflow-hidden">
+    <div className="twf-gold-rim w-full bg-[#000000] rounded-[18px] py-3.5 sm:py-4 overflow-hidden">
       <motion.div style={{ x: motionX }} className="w-max px-4 will-change-transform">
         <div className="flex items-center gap-5 pb-2.5">
           {FILM_SPROCKETS.map((n) => (

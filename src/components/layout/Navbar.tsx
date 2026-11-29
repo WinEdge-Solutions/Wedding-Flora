@@ -223,7 +223,7 @@ export const Navbar: React.FC = () => {
           <Link
             href="/"
             aria-label={`${cms.site.name} Home`}
-            className="w-[106px] h-[106px] rounded-full bg-[#000000] border border-white/10 flex flex-col items-center justify-center p-2 hover:border-[#F8E5C1]/50 hover:scale-[1.03] transition-all duration-300 ease-out"
+            className="twf-gold-rim w-[106px] h-[106px] rounded-full bg-[#000000] border border-white/10 flex flex-col items-center justify-center p-2 hover:scale-[1.03] transition-transform duration-300 ease-out"
           >
             <div className="relative w-12 h-12">
               <Image
@@ -346,7 +346,7 @@ export const Navbar: React.FC = () => {
 
         {/* Bottom Dark Glowing Story CTA Card */}
         <div className="pr-3.5 pt-2">
-          <div className="twf-sidebar-card rounded-[14px] p-4 text-center space-y-3 transition-transform duration-300 hover:scale-[1.01]">
+          <div className="twf-sidebar-card twf-gold-rim rounded-[14px] p-4 text-center space-y-3 transition-transform duration-300 hover:scale-[1.01]">
             <h4 className="font-serif text-[17px] leading-[22px] tracking-[1px] font-normal text-[#F8E5C1]">
               We&apos;d love to hear your story!
             </h4>
@@ -380,7 +380,7 @@ export const Navbar: React.FC = () => {
               style={{ top: flyout.top }}
               className="absolute left-full pl-2.5 z-50"
             >
-              <div className="w-[264px] rounded-[16px] bg-[#0B0B0B]/95 backdrop-blur-xl border border-white/15 p-3 shadow-[0_24px_60px_rgba(0,0,0,0.45)] space-y-2">
+              <div className="twf-gold-rim w-[264px] rounded-[16px] bg-[#0B0B0B]/95 backdrop-blur-xl p-3 shadow-[0_24px_60px_rgba(0,0,0,0.45)] space-y-2">
                 <div className="flex items-center justify-between px-2 pb-1.5 border-b border-white/10">
                   <span className="font-serif text-[12px] uppercase tracking-[2px] text-[#F8E5C1]">
                     {flyout.item.label}

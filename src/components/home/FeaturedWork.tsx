@@ -69,7 +69,7 @@ function TrailerCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.45, delay: index * 0.08 }}
-      className="group relative aspect-[52/53] w-full rounded-[20px] overflow-hidden bg-[#000000] cursor-pointer select-none"
+      className="twf-gold-rim group relative aspect-[52/53] w-full rounded-[20px] overflow-hidden bg-[#000000] cursor-pointer select-none"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onClick={() => onExpand(index)}

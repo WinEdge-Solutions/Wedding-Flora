@@ -121,7 +121,85 @@ h6 {
 
 .twf-sidebar-card {
   background: radial-gradient(circle at 50% 0%, rgba(248, 229, 193, 0.14) 0%, rgba(16, 15, 14, 0.96) 72%);
-  border: 1px solid rgba(248, 229, 193, 0.25);
+  border: 1px solid rgba(248, 229, 193, 0.14);
+}
+
+/* ─── Interactive Brushed Gold Rim Outline (TWF Hover Spotlight) ─── */
+@layer components {
+  :where(.twf-gold-rim, .twf-gold-rim-light) {
+    position: relative;
+  }
+
+  .twf-gold-rim,
+  .twf-gold-rim-light {
+    --mx: 50%;
+    --my: 0%;
+  }
+
+  .twf-gold-rim::before,
+  .twf-gold-rim-light::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 25;
+    transition: opacity 0.28s ease;
+  }
+
+  .twf-gold-rim::before {
+    background: radial-gradient(
+      210px circle at var(--mx) var(--my),
+      rgba(255, 240, 205, 1) 0%,
+      rgba(222, 184, 114, 0.85) 36%,
+      rgba(248, 229, 193, 0.16) 72%,
+      rgba(248, 229, 193, 0.04) 100%
+    );
+    opacity: 0.48;
+  }
+
+  .twf-gold-rim-light::before {
+    background: radial-gradient(
+      230px circle at var(--mx) var(--my),
+      rgba(196, 154, 78, 0.95) 0%,
+      rgba(218, 181, 112, 0.65) 42%,
+      rgba(196, 154, 78, 0.12) 76%,
+      transparent 100%
+    );
+    opacity: 0.3;
+  }
+
+  .twf-gold-rim::after,
+  .twf-gold-rim-light::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      240px circle at var(--mx) var(--my),
+      rgba(248, 229, 193, 0.14) 0%,
+      rgba(218, 181, 112, 0.04) 48%,
+      transparent 76%
+    );
+    opacity: 0;
+    pointer-events: none;
+    z-index: 15;
+    transition: opacity 0.3s ease;
+  }
+
+  .twf-gold-rim:hover::before,
+  .twf-gold-rim-light:hover::before {
+    opacity: 1;
+  }
+
+  .twf-gold-rim:hover::after,
+  .twf-gold-rim-light:hover::after {
+    opacity: 1;
+  }
 }
 
 /* ─── Dual-text vertical roll animation (TWF CTA pill) ─ */

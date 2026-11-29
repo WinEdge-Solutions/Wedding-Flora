@@ -189,7 +189,7 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-start">
             {/* Sticky Left Index */}
-            <aside className="hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-24 self-start space-y-6 rounded-[20px] bg-[#000000] text-[#FFFFFF] p-6">
+            <aside className="twf-gold-rim hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-24 self-start space-y-6 rounded-[20px] bg-[#000000] text-[#FFFFFF] p-6">
               <div className="space-y-3">
                 <h2 className="font-sans text-[11px] font-medium tracking-[0.22em] uppercase text-[#F8E5C1] pb-3 border-b border-[#FFFFFF]/15">
                   Eight Atelier Suites
@@ -439,7 +439,7 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
               </div>
 
               {/* Black Consultation Callout */}
-              <div className="bg-[#000000] text-[#FFFFFF] rounded-[20px] p-8 sm:p-14 text-center space-y-5">
+              <div className="twf-gold-rim bg-[#000000] text-[#FFFFFF] rounded-[20px] p-8 sm:p-14 text-center space-y-5">
                 <span className="font-sans text-[11px] uppercase tracking-[0.24em] text-[#FF3333] block">
                   Private Consultation
                 </span>

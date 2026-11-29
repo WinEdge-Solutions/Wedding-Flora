@@ -115,7 +115,7 @@ export const BlogGrid: React.FC<{ columns?: 2 | 3 }> = ({ columns = 3 }) => {
               <div className="space-y-3.5">
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="block relative aspect-[16/10] overflow-hidden rounded-[20px] bg-[#F2F2F2]"
+                  className="twf-gold-rim-light block relative aspect-[16/10] overflow-hidden rounded-[20px] bg-[#F2F2F2]"
                 >
                   <Image
                     src={post.coverImage}

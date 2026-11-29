@@ -14,7 +14,7 @@ export const Footer: React.FC = () => {
     <footer className="bg-[#FAFAFA] pt-8 pb-6 px-4 sm:px-6 lg:px-8 mt-auto">
       <div className="max-w-[1340px] mx-auto space-y-6">
         {/* ── TWF Rounded-20px Pre-Footer Cinema Montage & 3-Col Studio Overlay ── */}
-        <div className="relative rounded-[20px] overflow-hidden bg-[#000000] min-h-[380px] sm:min-h-[430px] flex flex-col justify-between p-6 sm:p-10 lg:p-12">
+        <div className="twf-gold-rim relative rounded-[20px] overflow-hidden bg-[#000000] min-h-[380px] sm:min-h-[430px] flex flex-col justify-between p-6 sm:p-10 lg:p-12">
           {/* Background Montage Video */}
           <video
             autoPlay

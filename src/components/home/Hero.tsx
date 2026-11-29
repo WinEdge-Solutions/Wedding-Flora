@@ -48,7 +48,7 @@ export const Hero: React.FC<{ section?: PageSectionConfig }> = ({ section }) => 
 
   return (
     <section className="px-4 sm:px-6 lg:px-8 pt-2 pb-6 bg-[#FAFAFA]">
-      <div className="max-w-[1340px] mx-auto relative rounded-[20px] overflow-hidden h-[70vh] min-h-[440px] sm:h-[580px] lg:h-[600px] bg-[#000000]">
+      <div className="twf-gold-rim max-w-[1340px] mx-auto relative rounded-[20px] overflow-hidden h-[70vh] min-h-[440px] sm:h-[580px] lg:h-[600px] bg-[#000000]">
         <Swiper
           modules={[Autoplay, Navigation, Pagination]}
           onSwiper={(sw) => {

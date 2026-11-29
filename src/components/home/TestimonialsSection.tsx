@@ -139,7 +139,7 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.4 }}
-                    className="relative aspect-[4/3] sm:aspect-[5/4] w-full rounded-[20px] overflow-hidden bg-[#F2F2F2]"
+                    className="twf-gold-rim-light relative aspect-[4/3] sm:aspect-[5/4] w-full rounded-[20px] overflow-hidden bg-[#F2F2F2]"
                   >
                     <Image
                       src={current.imageUrl}
@@ -184,7 +184,7 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
               >
                 <Link href={pillar.href} className="group space-y-4 text-left block">
-                  <div className="relative aspect-[4/5] w-full rounded-[20px] overflow-hidden bg-[#F2F2F2]">
+                  <div className="twf-gold-rim-light relative aspect-[4/5] w-full rounded-[20px] overflow-hidden bg-[#F2F2F2]">
                     <Image
                       src={pillar.image}
                       alt={pillar.title}

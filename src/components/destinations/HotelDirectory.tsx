@@ -125,7 +125,7 @@ export const HotelDirectory: React.FC<HotelDirectoryProps> = ({ cityName, hotels
                 className="group flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3.5">
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-[#F2F2F2]">
+                  <div className="twf-gold-rim-light relative aspect-[16/10] overflow-hidden rounded-[20px] bg-[#F2F2F2]">
                     <Image
                       src={hotel.image}
                       alt={`${hotel.name} - Wedding Venue in ${cityName}`}

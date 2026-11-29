@@ -105,7 +105,7 @@ export const ServicesOverview: React.FC<{ section?: PageSectionConfig }> = ({ se
                 </div>
 
                 {/* Foreground Square Botanical Sleeve */}
-                <div className="relative z-10 w-52 h-52 sm:w-64 sm:h-64 rounded-[16px] overflow-hidden bg-[#000000] shadow-[0_24px_48px_rgba(0,0,0,0.28)] flex items-center justify-center">
+                <div className="twf-gold-rim relative z-10 w-52 h-52 sm:w-64 sm:h-64 rounded-[16px] overflow-hidden bg-[#000000] shadow-[0_24px_48px_rgba(0,0,0,0.28)] flex items-center justify-center">
                   <Image
                     src="/images/service-varmala-mandap.jpg"
                     alt={cms.site.name}
@@ -146,7 +146,7 @@ export const ServicesOverview: React.FC<{ section?: PageSectionConfig }> = ({ se
                   href={`/services#${service.id}`}
                   className="group flex flex-col items-center text-center space-y-3"
                 >
-                  <div className="relative aspect-square w-full rounded-[18px] overflow-hidden bg-[#F2F2F2]">
+                  <div className="twf-gold-rim-light relative aspect-square w-full rounded-[18px] overflow-hidden bg-[#F2F2F2]">
                     <Image
                       src={service.imageUrl}
                       alt={service.title}

@@ -721,7 +721,7 @@ function renderSection(
               </div>
 
               <div className={`lg:col-span-5 space-y-8 ${formRight ? "lg:order-1" : "lg:order-2"}`}>
-                <div className="p-7 bg-[#000000] text-[#FFFFFF] rounded-[20px] space-y-4">
+                <div className="twf-gold-rim p-7 bg-[#000000] text-[#FFFFFF] rounded-[20px] space-y-4">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-[#FF3333]/20 flex items-center justify-center text-[#FF3333]">
                       <MessageCircle className="w-5 h-5" />

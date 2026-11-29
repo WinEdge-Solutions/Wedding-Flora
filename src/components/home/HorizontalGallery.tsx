@@ -201,7 +201,7 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
 
       {/* ── Band 7: #F2F2F2 Rounded-20px Split Showcase with YouTube Player & Tabs ── */}
       <Container>
-        <div className="rounded-[20px] bg-[#F2F2F2] p-5 sm:p-8 lg:p-12">
+        <div className="twf-gold-rim-light rounded-[20px] bg-[#F2F2F2] p-5 sm:p-8 lg:p-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-6">
               <div className="relative aspect-video w-full rounded-[16px] overflow-hidden bg-[#000000] shadow-lg group/player">
@@ -362,7 +362,7 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
         <div ref={filmSectionRef} className="space-y-6">
           <SectionHeading eyebrow={eyebrow} title={title} className="mb-4 sm:mb-6" />
 
-          <div className="relative w-full rounded-[20px] bg-[#000000] py-4 sm:py-6 overflow-hidden shadow-xl">
+          <div className="twf-gold-rim relative w-full rounded-[20px] bg-[#000000] py-4 sm:py-6 overflow-hidden shadow-xl">
             <motion.div style={{ x: stripX }} className="w-max will-change-transform px-4 sm:px-6">
               {/* Continuous Top 35mm White Film Perforations */}
               <div className="flex items-center gap-5 sm:gap-6 pb-3 sm:pb-4 px-2">

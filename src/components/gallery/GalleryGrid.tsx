@@ -110,7 +110,7 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
         className="group cursor-pointer space-y-3"
       >
         {/* TWF Landscape ~16:10 Rounded-14px Card */}
-        <div className="relative aspect-[16/10] w-full rounded-[14px] overflow-hidden bg-black">
+        <div className="twf-gold-rim relative aspect-[16/10] w-full rounded-[14px] overflow-hidden bg-black">
           <Image
             src={item.imageUrl}
             alt={item.alt}
