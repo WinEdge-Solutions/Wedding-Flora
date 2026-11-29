@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
@@ -59,41 +59,82 @@ const FEATURE_TABS = [
   },
 ] as const;
 
-const SPROCKETS = Array.from({ length: 34 }, (_, i) => i);
+const EXTRA_STRIP_PLATES = [
+  { imageUrl: "/images/hero/hero-slide-1.jpg", title: "Royal Courtyard Arrival", location: "Udaipur" },
+  { imageUrl: "/images/hero/hero-slide-2.jpg", title: "Vedic Mandap Dawn", location: "Jaipur" },
+  { imageUrl: "/images/hero/hero-slide-3.jpg", title: "Candlelit Dinner Table", location: "Jodhpur" },
+  { imageUrl: "/images/hero/hero-slide-4.jpg", title: "Palace Sangeet Stage", location: "Bikaner" },
+  { imageUrl: "/images/hero/hero-slide-5.jpg", title: "Botanical Jaimala", location: "Pushkar" },
+  { imageUrl: "/images/rituals/process-1.webp", title: "Morning Ritual Preparation", location: "Jaipur" },
+  { imageUrl: "/images/rituals/process-2.webp", title: "Handwoven Floral Garland", location: "Udaipur" },
+  { imageUrl: "/images/rituals/process-4.webp", title: "Sandstone Lanterns at Dusk", location: "Jodhpur" },
+  { imageUrl: "/images/rituals/process-5.webp", title: "Traditional Folk Ensemble", location: "Jaisalmer" },
+  { imageUrl: "/images/services/service-destination-management.webp", title: "Palace Hospitality Suite", location: "Ranthambore" },
+  { imageUrl: "/images/services/service-hotel-bookings.webp", title: "Full Heritage Estate Buyout", location: "Udaipur" },
+  { imageUrl: "/images/destinations/hotels/umaid-bhawan-palace-jodhpur.webp", title: "Umaid Bhawan Palace", location: "Jodhpur" },
+  { imageUrl: "/images/destinations/hotels/fairmont-jaipur.webp", title: "Fairmont Grand Courtyard", location: "Jaipur" },
+  { imageUrl: "/images/destinations/hotels/alila-fort-bishangarh.webp", title: "Alila Fort Bishangarh", location: "Jaipur" },
+];
+
+const SPROCKETS = Array.from({ length: 128 }, (_, i) => i);
 
 export function HorizontalGallery({ section }: { section?: PageSectionConfig }) {
   const cms = useCms();
   const c = section?.content;
   const youtubeChannel = cms.site.contact.youtube || "https://www.youtube.com/@weddingflora";
 
-  // Build at least 6 visual frames for a wide, edge-to-edge 35mm celluloid filmstrip
-  const basePanels = cms.collections.gallery.slice(0, Math.max(6, section?.itemLimit ?? 6));
-  const stripFrames =
-    basePanels.length >= 6
-      ? basePanels
-      : [...basePanels, ...basePanels, ...basePanels].slice(0, 6);
+  // Assemble a dense, long 24-photo reel strip with unique imagery
+  const stripFrames = useMemo(() => {
+    const seen = new Set<string>();
+    const combined: { id: string; imageUrl: string; title: string; location: string }[] = [];
+
+    for (const item of cms.collections.gallery) {
+      if (item.imageUrl && !seen.has(item.imageUrl)) {
+        seen.add(item.imageUrl);
+        combined.push({
+          id: item.id,
+          imageUrl: item.imageUrl,
+          title: item.title,
+          location: item.location,
+        });
+      }
+    }
+
+    EXTRA_STRIP_PLATES.forEach((plate, idx) => {
+      if (!seen.has(plate.imageUrl)) {
+        seen.add(plate.imageUrl);
+        combined.push({
+          id: `plate-${idx}`,
+          imageUrl: plate.imageUrl,
+          title: plate.title,
+          location: plate.location,
+        });
+      }
+    });
+
+    return combined.slice(0, 24);
+  }, [cms.collections.gallery]);
 
   const [activeFeatureIdx, setActiveFeatureIdx] = useState(0);
   const activeFeature = FEATURE_TABS[activeFeatureIdx] || FEATURE_TABS[0];
 
-  // Video / YouTube player state for Band 7
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [progressPct, setProgressPct] = useState(0);
 
-  // Scroll-scrubbed horizontal 35mm filmstrip track (Band 8)
+  // Scroll-scrubbed long horizontal 35mm filmstrip track (Band 8)
   const filmSectionRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: filmSectionRef,
     offset: ["start end", "end start"],
   });
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 95,
-    damping: 24,
+    stiffness: 90,
+    damping: 26,
     restDelta: 0.001,
   });
-  const stripX = useTransform(smoothProgress, [0, 1], ["4%", "-38%"]);
+  const stripX = useTransform(smoothProgress, [0, 1], ["3%", "-78%"]);
 
   const cmsEmbedUrl = activeFeatureIdx === 0 ? toYoutubeEmbedUrl(c?.videoUrl) : null;
 
@@ -138,7 +179,6 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
           transition={{ duration: 0.5 }}
           className="relative w-14 h-14 mx-auto flex items-center justify-center"
         >
-          {/* Rotating dashed stamp circle */}
           <div className="absolute inset-0 rounded-full border border-dashed border-[#000000]/35 animate-[spin_18s_linear_infinite]" />
           <Heart className="w-5 h-5 text-[#FF3333] fill-[#FF3333]" />
         </motion.div>
@@ -163,7 +203,6 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
       <Container>
         <div className="rounded-[20px] bg-[#F2F2F2] p-5 sm:p-8 lg:p-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left 50%: YouTube Embed (if configured) or Interactive YouTube-Styled Cinema Player */}
             <div className="lg:col-span-6">
               <div className="relative aspect-video w-full rounded-[16px] overflow-hidden bg-[#000000] shadow-lg group/player">
                 {cmsEmbedUrl ? (
@@ -197,14 +236,12 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
                       className="w-full h-full object-cover cursor-pointer"
                     />
 
-                    {/* Subtle Top Title Bar mimicking YouTube player chrome */}
                     <div className="absolute top-0 inset-x-0 p-3.5 bg-gradient-to-b from-black/75 to-transparent flex items-center justify-between text-white pointer-events-none">
                       <span className="text-xs sm:text-sm font-sans font-medium truncate">
                         {cms.site.name} · {activeFeature.label}
                       </span>
                     </div>
 
-                    {/* Centered Play Button when paused */}
                     {!isPlaying && (
                       <button
                         type="button"
@@ -216,9 +253,7 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
                       </button>
                     )}
 
-                    {/* Bottom Timeline Bar + YouTube Link Pill */}
                     <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent pt-6 pb-3 px-3.5 space-y-2">
-                      {/* Red Scrubber Line */}
                       <div className="w-full h-[3px] rounded-full bg-white/25 overflow-hidden">
                         <div
                           className="h-full bg-[#FF3333] transition-all duration-150"
@@ -246,7 +281,6 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
                           </button>
                         </div>
 
-                        {/* Direct YouTube Link matching TWF YouTube badge */}
                         <a
                           href={youtubeChannel}
                           target="_blank"
@@ -266,7 +300,6 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
               </div>
             </div>
 
-            {/* Right 50%: Two-Tone Headline + Bottom Pipe-Separated Tab Switcher */}
             <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
               <div className="space-y-3">
                 <p className="font-serif text-[11px] uppercase tracking-[2px] text-[#838383]">
@@ -299,7 +332,6 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
                 </div>
               </div>
 
-              {/* TWF Muted Tab Bar separated by subtle hairline dividers */}
               <div className="flex flex-wrap items-center gap-y-2 pt-4 border-t border-black/10">
                 {FEATURE_TABS.map((tab, i) => (
                   <React.Fragment key={tab.id}>
@@ -325,15 +357,15 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
         </div>
       </Container>
 
-      {/* ── Band 8: SCROLL-DRIVEN 35MM FILMSTRIP REEL PARALLAX EFFECT (TWF Signature) ── */}
+      {/* ── Band 8: LONG SCROLL-DRIVEN 35MM FILMSTRIP REEL PARALLAX (18 Unique Photos) ── */}
       <Container>
         <div ref={filmSectionRef} className="space-y-6">
           <SectionHeading eyebrow={eyebrow} title={title} className="mb-4 sm:mb-6" />
 
           <div className="relative w-full rounded-[20px] bg-[#000000] py-4 sm:py-6 overflow-hidden shadow-xl">
             <motion.div style={{ x: stripX }} className="w-max will-change-transform px-4 sm:px-6">
-              {/* Top 35mm White Film Perforations Moving With Track */}
-              <div className="flex items-center gap-5 sm:gap-7 pb-3 sm:pb-4 px-2">
+              {/* Continuous Top 35mm White Film Perforations */}
+              <div className="flex items-center gap-5 sm:gap-6 pb-3 sm:pb-4 px-2">
                 {SPROCKETS.map((n) => (
                   <span
                     key={`top-${n}`}
@@ -342,27 +374,27 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
                 ))}
               </div>
 
-              {/* Continuous Landscape Cinema Frames */}
-              <div className="flex items-center gap-4 sm:gap-6">
+              {/* Long Panoramic Row of 18 Unique Cinema Frames */}
+              <div className="flex items-center gap-4 sm:gap-5">
                 {stripFrames.map((item, idx) => (
                   <Link
                     key={`${item.id}-${idx}`}
                     href="/gallery"
-                    className="group relative w-[250px] sm:w-[370px] lg:w-[430px] aspect-[16/10] rounded-[12px] overflow-hidden bg-neutral-900 shrink-0"
+                    className="group relative w-[220px] sm:w-[300px] lg:w-[350px] aspect-[16/10] rounded-[12px] overflow-hidden bg-neutral-900 shrink-0"
                   >
                     <Image
                       src={item.imageUrl}
                       alt={item.title}
                       fill
-                      sizes="(max-width: 768px) 250px, 430px"
+                      sizes="(max-width: 768px) 220px, 350px"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="trailer-content-wrap absolute inset-0" />
-                    <div className="absolute bottom-3.5 left-4 right-4 text-left">
-                      <p className="font-serif text-[10px] uppercase tracking-[2px] text-[#FAFAFA]/80">
+                    <div className="absolute bottom-3 left-3.5 right-3.5 text-left">
+                      <p className="font-serif text-[9.5px] uppercase tracking-[2px] text-[#FAFAFA]/80">
                         {item.location}
                       </p>
-                      <h3 className="font-serif text-[14px] sm:text-[15px] uppercase tracking-[1px] text-[#FFFFFF] line-clamp-1">
+                      <h3 className="font-serif text-[13px] sm:text-[14px] uppercase tracking-[1px] text-[#FFFFFF] line-clamp-1">
                         {item.title}
                       </h3>
                     </div>
@@ -370,8 +402,8 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
                 ))}
               </div>
 
-              {/* Bottom 35mm White Film Perforations Moving With Track */}
-              <div className="flex items-center gap-5 sm:gap-7 pt-3 sm:pt-4 px-2">
+              {/* Continuous Bottom 35mm White Film Perforations */}
+              <div className="flex items-center gap-5 sm:gap-6 pt-3 sm:pt-4 px-2">
                 {SPROCKETS.map((n) => (
                   <span
                     key={`bot-${n}`}

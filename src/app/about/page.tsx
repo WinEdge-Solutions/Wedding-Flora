@@ -1,12 +1,12 @@
 import React from "react";
-import { DynamicSubpageView } from "@/components/cms/DynamicSubpageView";
+import { OurStoryExperience } from "@/components/about/OurStoryExperience";
 
 export const metadata = {
-  title: "About Us | Wedding Flora • The Wedding Planner",
+  title: "Our Story | Wedding Flora • The Wedding Planner",
   description:
-    "Discover the story, royal heritage philosophy, and floral artistry behind Wedding Flora — luxury Indian wedding planners across Udaipur, Jaipur, Jodhpur, and Delhi NCR.",
+    "Scroll through the 6-scene story of Wedding Flora — from Jaipur courtyard weddings and botanical craftsmanship to iconic Rajasthan palace celebrations.",
 };
 
 export default function AboutPage() {
-  return <DynamicSubpageView pageKey="about" />;
+  return <OurStoryExperience />;
 }
