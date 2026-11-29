@@ -31,6 +31,7 @@ export const siteConfig = {
     instagram: "https://www.instagram.com/weddingflora_theweddingplanner/",
     instagramHandle: "weddingflora_theweddingplanner",
     pinterest: "https://pinterest.com/weddingflora",
+    youtube: "https://www.youtube.com/@weddingflora", // TODO: replace with real client YouTube channel URL
     whatsapp: "https://wa.me/916367125514",
   },
   navItems: [

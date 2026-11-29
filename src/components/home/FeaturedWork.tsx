@@ -10,6 +10,7 @@ import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { GalleryItem } from "@/lib/content/gallery";
 import { useCms } from "@/components/cms/CmsProvider";
+import { toYoutubeEmbedUrl } from "@/lib/youtube";
 import type { PageSectionConfig } from "@/lib/cms/types";
 
 const FILTER_TABS = [
@@ -41,11 +42,15 @@ function TrailerCard({
   }, [isMuted]);
 
   const handleMouseEnter = () => {
-    if (item.videoUrl) videoRef.current?.play().catch(() => {});
+    if (item.videoUrl && !toYoutubeEmbedUrl(item.videoUrl)) {
+      videoRef.current?.play().catch(() => {});
+    }
   };
 
   const handleMouseLeave = () => {
-    if (item.videoUrl) videoRef.current?.pause();
+    if (item.videoUrl && !toYoutubeEmbedUrl(item.videoUrl)) {
+      videoRef.current?.pause();
+    }
   };
 
   const handleToggleMute = (e: React.MouseEvent) => {
@@ -56,14 +61,20 @@ function TrailerCard({
     setIsMuted(nextMuted);
   };
 
+  const isLocalVideo = Boolean(item.videoUrl && !toYoutubeEmbedUrl(item.videoUrl));
+
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.45, delay: index * 0.08 }}
       className="group relative aspect-[52/53] w-full rounded-[20px] overflow-hidden bg-[#000000] cursor-pointer select-none"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onClick={() => onExpand(index)}
     >
-      {item.videoUrl ? (
+      {isLocalVideo ? (
         <video
           ref={videoRef}
           src={item.videoUrl}
@@ -89,10 +100,10 @@ function TrailerCard({
       {/* TWF Exact Bottom Scrim Gradient */}
       <div className="trailer-content-wrap absolute inset-0 pointer-events-none" />
 
-      {/* Center Play Cue (subtle when paused) */}
+      {/* Center Play Cue */}
       {item.videoUrl && !isPlaying && (
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div className="w-12 h-12 rounded-full bg-black/45 text-white flex items-center justify-center backdrop-blur-sm border border-white/25 opacity-90 group-hover:opacity-0 transition-opacity">
+          <div className="w-12 h-12 rounded-full bg-black/45 text-white flex items-center justify-center backdrop-blur-sm border border-white/25 opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all">
             <Play size={16} className="fill-current ml-0.5" />
           </div>
         </div>
@@ -100,7 +111,7 @@ function TrailerCard({
 
       {/* Top Controls */}
       <div className="absolute top-4 right-4 z-10 flex items-center gap-2">
-        {item.videoUrl && (
+        {isLocalVideo && (
           <button
             type="button"
             onClick={handleToggleMute}
@@ -124,7 +135,7 @@ function TrailerCard({
           {item.title}
         </h3>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -146,6 +157,7 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
   }, [allGallery, activeTab, limit]);
 
   const activeTheaterItem = theaterIdx !== null ? visibleItems[theaterIdx] ?? null : null;
+  const theaterYoutubeEmbed = toYoutubeEmbedUrl(activeTheaterItem?.videoUrl);
 
   const stepTheater = useCallback(
     (delta: -1 | 1) => {
@@ -225,7 +237,7 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
         </div>
       </Container>
 
-      {/* Screening Theater Modal */}
+      {/* Screening Theater Modal (Supports both YouTube Embeds & Local Reels) */}
       <AnimatePresence>
         {activeTheaterItem && theaterIdx !== null && (
           <div
@@ -273,7 +285,15 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
               </div>
 
               <div className="relative w-full aspect-[16/9] max-h-[65vh] bg-black">
-                {activeTheaterItem.videoUrl ? (
+                {theaterYoutubeEmbed ? (
+                  <iframe
+                    src={theaterYoutubeEmbed}
+                    title={activeTheaterItem.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    className="w-full h-full border-0"
+                  />
+                ) : activeTheaterItem.videoUrl ? (
                   <video
                     key={activeTheaterItem.videoUrl}
                     src={activeTheaterItem.videoUrl}

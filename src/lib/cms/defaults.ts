@@ -54,6 +54,7 @@ export const DEFAULT_CMS_DATA: SiteCmsData = {
       instagram: siteConfig.contact.instagram,
       instagramHandle: siteConfig.contact.instagramHandle,
       pinterest: siteConfig.contact.pinterest,
+      youtube: siteConfig.contact.youtube,
       whatsapp: siteConfig.contact.whatsapp,
       whatsappDefaultMessage:
         "Hello Wedding Flora team! I would love to enquire about wedding planning and design for our upcoming celebration.",

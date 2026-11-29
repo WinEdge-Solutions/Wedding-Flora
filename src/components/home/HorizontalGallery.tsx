@@ -1,38 +1,38 @@
 "use client";
 
-import { useState } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { FreeMode, Pagination } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/free-mode";
-import "swiper/css/pagination";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useCms } from "@/components/cms/CmsProvider";
+import { toYoutubeEmbedUrl } from "@/lib/youtube";
 import type { PageSectionConfig } from "@/lib/cms/types";
+import { Play, Pause, Volume2, VolumeX, ExternalLink, Heart } from "lucide-react";
 
 const FEATURE_TABS = [
   {
     id: "udaipur",
-    label: "Taj Lake Palace",
+    label: "Lake Pichola",
     eyebrow: "WATERFRONT HERITAGE • UDAIPUR",
     titleBlack: "CURATED BUYOUTS AT",
     titleRed: "LAKE PICHOLA SANCTUARIES",
     desc: "Multi-day royal boat arrivals, floating lotus mandaps, and intimate candlelit courtyard dinners orchestrated across Udaipur's lakeside palaces.",
     image: "/images/reel-2-poster.jpg",
+    video: "/videos/reel-2.mp4",
     href: "/destinations/udaipur",
   },
   {
     id: "jaipur",
-    label: "Rambagh & Forts",
+    label: "Jaipur Palaces",
     eyebrow: "ARCHITECTURAL DECOR • JAIPUR",
     titleBlack: "DESIGNED FOR",
     titleRed: "PINK CITY FORTRESSES",
     desc: "Concert-grade sangeet stages, dawn flower auctions of scented mogra, and bespoke spatial scenography honoring Rajputana proportions.",
-    image: "/images/service-varmala-mandap.jpg",
+    image: "/images/hero-bg.jpg",
+    video: "/videos/hero-bg.mp4",
     href: "/destinations/jaipur",
   },
   {
@@ -40,9 +40,10 @@ const FEATURE_TABS = [
     label: "Umaid Bhawan",
     eyebrow: "ROYAL BARAAT & SUFI • JODHPUR",
     titleBlack: "CHOREOGRAPHED IN",
-    titleRed: "THE GOLDEN SANDSTONE CITADEL",
+    titleRed: "SANDSTONE CITADELS",
     desc: "Heritage rampart processions, curated folk ensembles, and unforgettable night productions beneath Mehrangarh's skyline.",
-    image: "/images/hero-royal-stage.jpg",
+    image: "/images/reel-1-poster.jpg",
+    video: "/videos/reel-1.mp4",
     href: "/destinations/jodhpur",
   },
   {
@@ -50,67 +51,222 @@ const FEATURE_TABS = [
     label: "Turnkey Hospitality",
     eyebrow: "WHITE-GLOVE CARE • PAN-INDIA",
     titleBlack: "SINGLE-POINT",
-    titleRed: "FAMILY & GUEST CONCIERGE",
+    titleRed: "FAMILY CONCIERGE",
     desc: "Airport tarmac welcomes, curated luxury fleets, multi-cuisine menus, and dedicated shadow directors present at every hour.",
-    image: "/images/service-crystal-reception.jpg",
+    image: "/images/reel-3-poster.jpg",
+    video: "/videos/reel-3.mp4",
     href: "/services",
   },
 ] as const;
 
+const SPROCKETS = Array.from({ length: 34 }, (_, i) => i);
+
 export function HorizontalGallery({ section }: { section?: PageSectionConfig }) {
   const cms = useCms();
   const c = section?.content;
-  const limit = section?.itemLimit ?? 6;
-  const panels = cms.collections.gallery.slice(0, limit);
+  const youtubeChannel = cms.site.contact.youtube || "https://www.youtube.com/@weddingflora";
+
+  // Build at least 6 visual frames for a wide, edge-to-edge 35mm celluloid filmstrip
+  const basePanels = cms.collections.gallery.slice(0, Math.max(6, section?.itemLimit ?? 6));
+  const stripFrames =
+    basePanels.length >= 6
+      ? basePanels
+      : [...basePanels, ...basePanels, ...basePanels].slice(0, 6);
+
   const [activeFeatureIdx, setActiveFeatureIdx] = useState(0);
   const activeFeature = FEATURE_TABS[activeFeatureIdx] || FEATURE_TABS[0];
+
+  // Video / YouTube player state for Band 7
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
+  const [progressPct, setProgressPct] = useState(0);
+
+  // Scroll-scrubbed horizontal 35mm filmstrip track (Band 8)
+  const filmSectionRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: filmSectionRef,
+    offset: ["start end", "end start"],
+  });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 95,
+    damping: 24,
+    restDelta: 0.001,
+  });
+  const stripX = useTransform(smoothProgress, [0, 1], ["4%", "-38%"]);
+
+  const cmsEmbedUrl = activeFeatureIdx === 0 ? toYoutubeEmbedUrl(c?.videoUrl) : null;
+
+  const togglePlay = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    if (el.paused) {
+      el.play().catch(() => {});
+      setIsPlaying(true);
+    } else {
+      el.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const toggleMute = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const el = videoRef.current;
+    if (!el) return;
+    const next = !isMuted;
+    el.muted = next;
+    setIsMuted(next);
+  };
+
+  const handleSelectTab = (idx: number) => {
+    setActiveFeatureIdx(idx);
+    setIsPlaying(false);
+    setProgressPct(0);
+  };
 
   const eyebrow = c?.eyebrow || "Real Wedding Productions Made By Real Curators";
   const title = c?.title || "We Curate Living Heirlooms";
 
   return (
     <Section variant="ivory" className="space-y-16 sm:space-y-24">
-      {/* ── Band 5: Calligraphic Script Quote Interlude (TWF Parisienne Style) ── */}
-      <Container size="narrow" className="text-center space-y-4">
-        <div className="relative w-12 h-12 mx-auto opacity-85">
-          <Image
-            src={cms.site.logoEmblemUrl || "/images/logo-emblem.png"}
-            alt={cms.site.name}
-            fill
-            className="object-contain"
-          />
-        </div>
-        <div className="space-y-1">
-          <p className="font-script text-[26px] sm:text-[30px] leading-[32px] tracking-[0.5px] text-[#000000]">
-            &ldquo;{c?.subtitle || "Nothing is ever lost to us as long as we remember it"}&rdquo;
+      {/* ── Band 6: Rotating Perforated Seal + Calligraphic Script Quote ── */}
+      <Container size="narrow" className="text-center space-y-5">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.5 }}
+          className="relative w-14 h-14 mx-auto flex items-center justify-center"
+        >
+          {/* Rotating dashed stamp circle */}
+          <div className="absolute inset-0 rounded-full border border-dashed border-[#000000]/35 animate-[spin_18s_linear_infinite]" />
+          <Heart className="w-5 h-5 text-[#FF3333] fill-[#FF3333]" />
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.55 }}
+          className="space-y-1"
+        >
+          <p className="font-script text-[26px] sm:text-[32px] leading-[36px] tracking-[0.5px] text-[#000000]">
+            &ldquo;{c?.subtitle || "Nothing is ever lost to us as long as we remember it."}&rdquo;
           </p>
-          <p className="font-script text-[22px] sm:text-[25px] leading-[26px] tracking-[0.5px] text-[#FF3333]">
+          <p className="font-script text-[22px] sm:text-[26px] leading-[28px] tracking-[0.5px] text-[#FF3333]">
             - {cms.site.name}
           </p>
-        </div>
+        </motion.div>
       </Container>
 
-      {/* ── Band 6: #F2F2F2 Rounded-20px Split Showcase Card (TWF Productions Layout) ── */}
+      {/* ── Band 7: #F2F2F2 Rounded-20px Split Showcase with YouTube Player & Tabs ── */}
       <Container>
-        <div className="rounded-[20px] bg-[#F2F2F2] p-6 sm:p-10 lg:p-12">
+        <div className="rounded-[20px] bg-[#F2F2F2] p-5 sm:p-8 lg:p-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left 50%: Clean 16:9 Showcase Frame */}
+            {/* Left 50%: YouTube Embed (if configured) or Interactive YouTube-Styled Cinema Player */}
             <div className="lg:col-span-6">
-              <Link
-                href={activeFeature.href}
-                className="block relative aspect-video w-full rounded-[16px] overflow-hidden bg-black group"
-              >
-                <Image
-                  src={activeFeature.image}
-                  alt={activeFeature.label}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </Link>
+              <div className="relative aspect-video w-full rounded-[16px] overflow-hidden bg-[#000000] shadow-lg group/player">
+                {cmsEmbedUrl ? (
+                  <iframe
+                    src={cmsEmbedUrl}
+                    title={`${cms.site.name} Showcase Film`}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    className="w-full h-full border-0"
+                  />
+                ) : (
+                  <>
+                    <video
+                      key={activeFeature.video}
+                      ref={videoRef}
+                      src={activeFeature.video}
+                      poster={activeFeature.image}
+                      muted={isMuted}
+                      loop
+                      playsInline
+                      preload="metadata"
+                      onTimeUpdate={(e) => {
+                        const v = e.currentTarget;
+                        if (v.duration > 0) {
+                          setProgressPct((v.currentTime / v.duration) * 100);
+                        }
+                      }}
+                      onPlay={() => setIsPlaying(true)}
+                      onPause={() => setIsPlaying(false)}
+                      onClick={togglePlay}
+                      className="w-full h-full object-cover cursor-pointer"
+                    />
+
+                    {/* Subtle Top Title Bar mimicking YouTube player chrome */}
+                    <div className="absolute top-0 inset-x-0 p-3.5 bg-gradient-to-b from-black/75 to-transparent flex items-center justify-between text-white pointer-events-none">
+                      <span className="text-xs sm:text-sm font-sans font-medium truncate">
+                        {cms.site.name} · {activeFeature.label}
+                      </span>
+                    </div>
+
+                    {/* Centered Play Button when paused */}
+                    {!isPlaying && (
+                      <button
+                        type="button"
+                        onClick={togglePlay}
+                        aria-label="Play showcase video"
+                        className="absolute inset-0 m-auto w-14 h-14 rounded-full bg-black/70 hover:bg-[#FF3333] text-white flex items-center justify-center transition-colors shadow-xl"
+                      >
+                        <Play size={22} className="fill-current ml-0.5" />
+                      </button>
+                    )}
+
+                    {/* Bottom Timeline Bar + YouTube Link Pill */}
+                    <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent pt-6 pb-3 px-3.5 space-y-2">
+                      {/* Red Scrubber Line */}
+                      <div className="w-full h-[3px] rounded-full bg-white/25 overflow-hidden">
+                        <div
+                          className="h-full bg-[#FF3333] transition-all duration-150"
+                          style={{ width: `${progressPct}%` }}
+                        />
+                      </div>
+
+                      <div className="flex items-center justify-between text-white">
+                        <div className="flex items-center gap-2.5">
+                          <button
+                            type="button"
+                            onClick={togglePlay}
+                            aria-label={isPlaying ? "Pause video" : "Play video"}
+                            className="p-1 hover:text-[#FF3333] transition-colors"
+                          >
+                            {isPlaying ? <Pause size={15} /> : <Play size={15} className="fill-current" />}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={toggleMute}
+                            aria-label={isMuted ? "Unmute video" : "Mute video"}
+                            className="p-1 hover:text-[#FF3333] transition-colors"
+                          >
+                            {isMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+                          </button>
+                        </div>
+
+                        {/* Direct YouTube Link matching TWF YouTube badge */}
+                        <a
+                          href={youtubeChannel}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-black/70 hover:bg-[#FF3333] text-white text-[11px] font-medium transition-colors"
+                        >
+                          <svg className="w-3.5 h-3.5 fill-current text-[#FF3333] group-hover/player:text-white" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                          </svg>
+                          <span>YouTube</span>
+                          <ExternalLink size={10} />
+                        </a>
+                      </div>
+                    </div>
+                  </>
+                )}
+              </div>
             </div>
 
-            {/* Right 50%: Two-Tone Split Headline + Bottom Tab Switcher */}
+            {/* Right 50%: Two-Tone Headline + Bottom Pipe-Separated Tab Switcher */}
             <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
               <div className="space-y-3">
                 <p className="font-serif text-[11px] uppercase tracking-[2px] text-[#838383]">
@@ -123,23 +279,45 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
                 <p className="font-sans text-xs sm:text-[13.5px] leading-[1.7] text-[#000000]/75 max-w-lg">
                   {activeFeature.desc}
                 </p>
+                <div className="pt-1 flex flex-wrap items-center gap-4">
+                  <Link
+                    href={activeFeature.href}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#000000] hover:text-[#FF3333] transition-colors"
+                  >
+                    <span>Explore {activeFeature.label}</span>
+                    <ExternalLink size={12} />
+                  </Link>
+                  <a
+                    href={youtubeChannel}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#838383] hover:text-[#FF3333] transition-colors"
+                  >
+                    <span>Watch on YouTube</span>
+                    <ExternalLink size={12} />
+                  </a>
+                </div>
               </div>
 
-              {/* TWF Muted Tab Bar (0.2 inactive opacity -> black active) */}
-              <div className="flex flex-wrap items-center gap-5 pt-4 border-t border-black/10">
+              {/* TWF Muted Tab Bar separated by subtle hairline dividers */}
+              <div className="flex flex-wrap items-center gap-y-2 pt-4 border-t border-black/10">
                 {FEATURE_TABS.map((tab, i) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveFeatureIdx(i)}
-                    className={`text-[13px] sm:text-[14px] font-medium tracking-[0.5px] transition-colors ${
-                      i === activeFeatureIdx
-                        ? "text-[#000000]"
-                        : "text-black/25 hover:text-black/65"
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
+                  <React.Fragment key={tab.id}>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectTab(i)}
+                      className={`text-[13px] sm:text-[14px] font-medium tracking-[0.5px] transition-colors ${
+                        i === activeFeatureIdx
+                          ? "text-[#000000]"
+                          : "text-black/25 hover:text-black/65"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                    {i < FEATURE_TABS.length - 1 && (
+                      <span className="mx-3 text-black/15 select-none">|</span>
+                    )}
+                  </React.Fragment>
                 ))}
               </div>
             </div>
@@ -147,36 +325,36 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
         </div>
       </Container>
 
-      {/* ── Band 7: Rounded-20px Dark 3-Panel Visual Filmstrip (TWF BTS Frame) ── */}
+      {/* ── Band 8: SCROLL-DRIVEN 35MM FILMSTRIP REEL PARALLAX EFFECT (TWF Signature) ── */}
       <Container>
-        <div className="space-y-6">
+        <div ref={filmSectionRef} className="space-y-6">
           <SectionHeading eyebrow={eyebrow} title={title} className="mb-4 sm:mb-6" />
 
-          <div className="rounded-[20px] bg-[#000000] p-4 sm:p-6">
-            <Swiper
-              modules={[FreeMode, Pagination]}
-              freeMode={{ enabled: true, sticky: false }}
-              grabCursor
-              spaceBetween={16}
-              slidesPerView={1.2}
-              breakpoints={{
-                640: { slidesPerView: 2.1, spaceBetween: 18 },
-                1024: { slidesPerView: 3, spaceBetween: 20 },
-              }}
-              pagination={{ clickable: true }}
-              className="wf-swiper-dark pb-10"
-            >
-              {panels.map((item) => (
-                <SwiperSlide key={item.id}>
+          <div className="relative w-full rounded-[20px] bg-[#000000] py-4 sm:py-6 overflow-hidden shadow-xl">
+            <motion.div style={{ x: stripX }} className="w-max will-change-transform px-4 sm:px-6">
+              {/* Top 35mm White Film Perforations Moving With Track */}
+              <div className="flex items-center gap-5 sm:gap-7 pb-3 sm:pb-4 px-2">
+                {SPROCKETS.map((n) => (
+                  <span
+                    key={`top-${n}`}
+                    className="w-4 h-3 sm:w-5 sm:h-3.5 rounded-[3px] bg-[#FAFAFA] shrink-0"
+                  />
+                ))}
+              </div>
+
+              {/* Continuous Landscape Cinema Frames */}
+              <div className="flex items-center gap-4 sm:gap-6">
+                {stripFrames.map((item, idx) => (
                   <Link
+                    key={`${item.id}-${idx}`}
                     href="/gallery"
-                    className="group block relative aspect-[16/10] w-full rounded-[12px] overflow-hidden bg-neutral-900"
+                    className="group relative w-[250px] sm:w-[370px] lg:w-[430px] aspect-[16/10] rounded-[12px] overflow-hidden bg-neutral-900 shrink-0"
                   >
                     <Image
                       src={item.imageUrl}
                       alt={item.title}
                       fill
-                      sizes="(max-width: 768px) 85vw, 33vw"
+                      sizes="(max-width: 768px) 250px, 430px"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="trailer-content-wrap absolute inset-0" />
@@ -184,14 +362,24 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
                       <p className="font-serif text-[10px] uppercase tracking-[2px] text-[#FAFAFA]/80">
                         {item.location}
                       </p>
-                      <h3 className="font-serif text-[15px] uppercase tracking-[1px] text-[#FFFFFF] line-clamp-1">
+                      <h3 className="font-serif text-[14px] sm:text-[15px] uppercase tracking-[1px] text-[#FFFFFF] line-clamp-1">
                         {item.title}
                       </h3>
                     </div>
                   </Link>
-                </SwiperSlide>
-              ))}
-            </Swiper>
+                ))}
+              </div>
+
+              {/* Bottom 35mm White Film Perforations Moving With Track */}
+              <div className="flex items-center gap-5 sm:gap-7 pt-3 sm:pt-4 px-2">
+                {SPROCKETS.map((n) => (
+                  <span
+                    key={`bot-${n}`}
+                    className="w-4 h-3 sm:w-5 sm:h-3.5 rounded-[3px] bg-[#FAFAFA] shrink-0"
+                  />
+                ))}
+              </div>
+            </motion.div>
           </div>
         </div>
       </Container>

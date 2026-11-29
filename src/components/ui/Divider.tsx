@@ -1,35 +1,65 @@
-import React from "react";
+"use client";
+
+import React, { useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 
 interface DividerProps {
   className?: string;
   variant?: "gold" | "ornamental";
 }
 
+// Graceful TWF-style curved loop + hand-drawn red heart path across full width
+const HEART_THREAD_PATH =
+  "M -20 92 C 110 92, 220 72, 295 66 C 345 62, 372 48, 362 34 C 350 18, 326 30, 336 52 C 348 76, 420 82, 515 74 C 578 68, 616 74, 646 82 C 668 88, 686 96, 694 106 C 699 95, 720 68, 726 44 C 733 18, 706 6, 684 20 C 666 32, 672 52, 678 58 C 662 42, 638 30, 620 44 C 600 60, 618 90, 678 106 C 728 118, 770 86, 865 78 C 990 68, 1100 84, 1220 80";
+
 export const Divider: React.FC<DividerProps> = ({
   className = "",
   variant = "gold",
 }) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start 92%", "end 36%"],
+  });
+  const pathLength = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
   if (variant === "gold") {
     return <hr className={`border-t border-[#E0E0E0] my-6 ${className}`} />;
   }
 
   return (
     <div
-      className={`w-full flex items-center justify-center my-6 sm:my-10 ${className}`}
+      ref={containerRef}
+      className={`w-full overflow-hidden flex items-center justify-center my-4 sm:my-8 ${className}`}
       role="separator"
       aria-orientation="horizontal"
     >
       <svg
-        viewBox="0 0 800 32"
-        className="w-full max-w-2xl h-6 overflow-visible"
+        viewBox="0 0 1200 130"
+        className="w-full h-16 sm:h-24 overflow-visible"
         fill="none"
+        preserveAspectRatio="none"
         aria-hidden="true"
       >
         <path
-          d="M0 18 H372 C382 18 386 6 393 6 C398 6 400 12 400 15 C400 12 402 6 407 6 C414 6 418 18 400 26 C388 21 391 18 428 18 H800"
+          d={HEART_THREAD_PATH}
           stroke="#FF3333"
-          strokeWidth="1.25"
+          strokeOpacity={0.14}
+          strokeWidth="1.5"
           strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <motion.path
+          d={HEART_THREAD_PATH}
+          stroke="#FF3333"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          style={{ pathLength }}
         />
       </svg>
     </div>

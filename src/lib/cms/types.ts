@@ -74,6 +74,7 @@ export interface CmsSiteConfig {
     instagram: string;
     instagramHandle: string;
     pinterest: string;
+    youtube?: string;
     whatsapp: string;
     whatsappDefaultMessage: string;
     consultationHours: string;

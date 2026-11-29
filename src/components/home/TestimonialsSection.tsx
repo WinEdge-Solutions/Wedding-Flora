@@ -63,17 +63,37 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
 
   return (
     <Section variant="ivory" className="space-y-20 sm:space-y-28">
-      {/* ── Band 8: Notes of Gratitude 50/50 Split Carousel (TWF Style) ── */}
+      {/* ── Band 9: Notes of Gratitude 50/50 Split Carousel (TWF Style) ── */}
       <Container>
-        <div className="space-y-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55 }}
+          className="space-y-8"
+        >
           <SectionHeading
             eyebrow={c?.eyebrow || "Here's what our couples have to say"}
             title={c?.title || "Notes of Gratitude"}
-            className="mb-4 sm:mb-6"
+            className="mb-2 sm:mb-4"
           />
 
-          <div className="relative flex items-center">
-            {/* Left Slider Arrow */}
+          {/* TWF Inverted Top Dot Pagination (#222222 40px pill) */}
+          <div className="flex items-center justify-center gap-2">
+            {testimonialsList.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                aria-label={`View quote by ${item.couple}`}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  idx === safeIdx ? "w-10 bg-[#222222]" : "w-1.5 bg-[#222222]/40 hover:bg-[#222222]/70"
+                }`}
+              />
+            ))}
+          </div>
+
+          <div className="relative flex items-center pt-2">
             <button
               type="button"
               onClick={handlePrev}
@@ -84,7 +104,7 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
             </button>
 
             <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              {/* Left 50%: Centered Roslindale-Style Quote */}
+              {/* Left 50%: Centered Quote */}
               <div className="lg:col-span-6 order-2 lg:order-1 flex flex-col items-center text-center px-2 sm:px-6">
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -133,7 +153,6 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
               </div>
             </div>
 
-            {/* Right Slider Arrow */}
             <button
               type="button"
               onClick={handleNext}
@@ -143,25 +162,10 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
               <ChevronRight size={28} strokeWidth={1.25} />
             </button>
           </div>
-
-          {/* TWF Inverted Dot Pagination (#222222 40px pill) */}
-          <div className="flex items-center justify-center gap-2 pt-2">
-            {testimonialsList.map((item, idx) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setActiveIndex(idx)}
-                aria-label={`View quote by ${item.couple}`}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  idx === safeIdx ? "w-10 bg-[#222222]" : "w-1.5 bg-[#222222]/40 hover:bg-[#222222]/70"
-                }`}
-              />
-            ))}
-          </div>
-        </div>
+        </motion.div>
       </Container>
 
-      {/* ── Band 9: Why Wedding Flora? (3 Equal Vertical Portrait Columns) ── */}
+      {/* ── Band 10: Why Wedding Flora? (3 Equal Vertical Portrait Columns) ── */}
       <Container>
         <div className="space-y-10">
           <SectionHeading
@@ -171,29 +175,37 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            {WHY_PILLARS.map((pillar) => (
-              <Link key={pillar.title} href={pillar.href} className="group space-y-4 text-left block">
-                <div className="relative aspect-[4/5] w-full rounded-[20px] overflow-hidden bg-[#F2F2F2]">
-                  <Image
-                    src={pillar.image}
-                    alt={pillar.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-                <div className="space-y-1.5 px-1">
-                  <p className="font-serif text-[13px] uppercase tracking-[1.5px] text-[#8B8171]">
-                    {pillar.eyebrow}
-                  </p>
-                  <h3 className="font-serif text-[18px] uppercase tracking-[2px] text-[#000000] group-hover:text-[#FF3333] transition-colors">
-                    {pillar.title}
-                  </h3>
-                  <p className="font-sans font-light text-[11px] leading-[16px] tracking-[1px] text-[#000000]/60">
-                    {pillar.desc}
-                  </p>
-                </div>
-              </Link>
+            {WHY_PILLARS.map((pillar, idx) => (
+              <motion.div
+                key={pillar.title}
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5, delay: idx * 0.08 }}
+              >
+                <Link href={pillar.href} className="group space-y-4 text-left block">
+                  <div className="relative aspect-[4/5] w-full rounded-[20px] overflow-hidden bg-[#F2F2F2]">
+                    <Image
+                      src={pillar.image}
+                      alt={pillar.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="space-y-1.5 px-1">
+                    <p className="font-serif text-[13px] uppercase tracking-[1.5px] text-[#8B8171]">
+                      {pillar.eyebrow}
+                    </p>
+                    <h3 className="font-serif text-[18px] uppercase tracking-[2px] text-[#000000] group-hover:text-[#FF3333] transition-colors">
+                      {pillar.title}
+                    </h3>
+                    <p className="font-sans font-light text-[11px] leading-[16px] tracking-[1px] text-[#000000]/60">
+                      {pillar.desc}
+                    </p>
+                  </div>
+                </Link>
+              </motion.div>
             ))}
           </div>
         </div>

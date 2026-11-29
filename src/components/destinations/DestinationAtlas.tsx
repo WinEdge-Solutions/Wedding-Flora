@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import { geoOrthographic, geoPath, geoGraticule10 } from "d3-geo";
 import { feature } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
@@ -60,7 +61,7 @@ function HeartMarker({ active }: { active: boolean }) {
       fill="#FF3333"
       stroke="#FFFFFF"
       strokeWidth={active ? 1.5 : 0.9}
-      transform={active ? "scale(1.35)" : "scale(1)"}
+      transform={active ? "scale(1.4)" : "scale(1)"}
       style={{ transition: "transform 0.2s ease" }}
     />
   );
@@ -75,10 +76,12 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
   const [selectedId, setSelectedId] = useState<string>(destinations[1]?.id || destinations[0]?.id || "udaipur");
   const [camera, setCamera] = useState<GlobeCamera>(CAM_GLOBAL);
   const [drawerOpen, setDrawerOpen] = useState(true);
-  const [showPopup, setShowPopup] = useState(true);
+  const [showPopup, setShowPopup] = useState(false);
+  const [showZoomHint, setShowZoomHint] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
 
   const animRef = useRef<number | null>(null);
+  const hintTimerRef = useRef<number | null>(null);
   const dragStartRef = useRef<{ x: number; y: number; cam: GlobeCamera } | null>(null);
 
   const selectedCity: DestinationCity =
@@ -116,6 +119,7 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
   useEffect(() => {
     return () => {
       if (animRef.current) cancelAnimationFrame(animRef.current);
+      if (hintTimerRef.current) window.clearTimeout(hintTimerRef.current);
     };
   }, []);
 
@@ -130,6 +134,24 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
         scale: Math.max(camera.scale, 1300),
       });
     }
+  };
+
+  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (e.ctrlKey || e.metaKey) {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.15 : 0.87;
+      setCamera((prev) => ({
+        ...prev,
+        scale: Math.max(220, Math.min(3400, prev.scale * factor)),
+      }));
+      setShowZoomHint(false);
+      return;
+    }
+
+    // Do not trap page scroll — show subtle Ctrl + scroll overlay hint matching TWF
+    setShowZoomHint(true);
+    if (hintTimerRef.current) window.clearTimeout(hintTimerRef.current);
+    hintTimerRef.current = window.setTimeout(() => setShowZoomHint(false), 1200);
   };
 
   const handlePointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
@@ -197,9 +219,12 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
           />
 
           {/* TWF Pure White Framed Rounded-20px Interactive 3D Globe */}
-          <div className="relative rounded-[20px] border border-[#E0E0E0] bg-[#FFFFFF] h-[540px] sm:h-[630px] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.03)]">
+          <div
+            onWheel={handleWheel}
+            className="relative rounded-[20px] border border-[#E0E0E0] bg-[#FFFFFF] h-[540px] sm:h-[630px] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.03)]"
+          >
             {/* Corner Map Controls */}
-            <div className="absolute top-4 left-4 z-20 flex items-center gap-2">
+            <div className="absolute top-4 left-4 z-20 flex items-center gap-2 opacity-85 hover:opacity-100 transition-opacity">
               <button
                 type="button"
                 onClick={() => flyToCamera({ ...camera, scale: Math.min(3400, camera.scale * 1.45) })}
@@ -246,6 +271,23 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
               </button>
             )}
 
+            {/* TWF Centered "Use ctrl + scroll to zoom" Overlay Guard */}
+            <AnimatePresence>
+              {showZoomHint && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="absolute inset-0 z-30 bg-black/45 backdrop-blur-[1.5px] flex items-center justify-center pointer-events-none"
+                >
+                  <span className="font-sans text-lg sm:text-2xl text-white font-normal tracking-wide">
+                    Use ctrl + scroll to zoom
+                  </span>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
             {/* SVG 3D Orthographic Spherical Globe */}
             <svg
               viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
@@ -259,50 +301,41 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
               role="img"
               aria-label="Interactive Wedding Destinations 3D Globe"
             >
-              {/* Globe Sphere Ocean */}
-              <path
-                d={spherePath}
-                fill="#F7F8FA"
-                stroke="#E0E0E0"
-                strokeWidth={1.2}
-              />
+              <defs>
+                <radialGradient id="wfGlobeGrad" cx="42%" cy="38%" r="58%">
+                  <stop offset="0%" stopColor="#FFFFFF" />
+                  <stop offset="68%" stopColor="#F5F5F5" />
+                  <stop offset="100%" stopColor="#E9E9E9" />
+                </radialGradient>
+              </defs>
 
-              {/* Subtle Graticule Lat/Lng Lines */}
-              <path
-                d={gratPath}
-                fill="none"
-                stroke="rgba(0, 0, 0, 0.04)"
-                strokeWidth={0.6}
-              />
+              {/* Soft sphere sea */}
+              <path d={spherePath} fill="url(#wfGlobeGrad)" stroke="#E4E4E4" strokeWidth={1} />
+              <path d={gratPath} fill="none" stroke="#EBEBEB" strokeWidth={0.5} />
 
-              {/* Pale-Grey World Continents */}
-              {otherPaths.map((d, idx) => (
-                <path
-                  key={`c-${idx}`}
-                  d={d}
-                  fill="#E4E5E8"
-                  stroke="#CFD1D6"
-                  strokeWidth={0.6}
-                />
-              ))}
+              {/* Countries — soft archival pale grey matching TWF Mapbox light fog */}
+              <g>
+                {otherPaths.map((d, i) => (
+                  <path key={i} d={d} fill="#EAEAEA" stroke="#FAFAFA" strokeWidth={0.6} />
+                ))}
+                {indiaPaths.map((d, i) => (
+                  <path key={`in-${i}`} d={d} fill="#E0DFDC" stroke="#FFFFFF" strokeWidth={0.85} />
+                ))}
+              </g>
 
-              {/* Slightly Richer Neutral Grey for India */}
-              {indiaPaths.map((d, idx) => (
-                <path
-                  key={`in-${idx}`}
-                  d={d}
-                  fill="#D6D8DE"
-                  stroke="#B6B9C2"
-                  strokeWidth={0.9}
-                />
-              ))}
-
-              {/* Extra Global Heart Pins */}
-              {EXTRA_GLOBAL_PINS.map((gp) => {
-                const pt = genPointVisible(projection, camera.rotLng, camera.rotLat, gp.lng, gp.lat);
+              {/* Extra ambient world markers */}
+              {EXTRA_GLOBAL_PINS.map((pin) => {
+                const pt = genPointVisible(projection, camera.rotLng, camera.rotLat, pin.lng, pin.lat);
                 if (!pt) return null;
                 return (
-                  <g key={gp.id} transform={`translate(${pt[0]}, ${pt[1]})`} className="opacity-75">
+                  <g
+                    key={pin.id}
+                    data-pin="true"
+                    transform={`translate(${pt[0]}, ${pt[1]})`}
+                    onClick={() => flyToCamera({ rotLng: -pin.lng, rotLat: -pin.lat, scale: 620 })}
+                    className="cursor-pointer opacity-85 hover:opacity-100"
+                  >
+                    <circle r={12} fill="transparent" />
                     <HeartMarker active={false} />
                   </g>
                 );
@@ -344,57 +377,76 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
               })}
             </svg>
 
-            {/* TWF White Floating Pin Popup Card (Bottom-Left) */}
-            {showPopup && (
-              <div className="absolute bottom-4 left-4 z-20 w-[260px] sm:w-[290px] bg-[#FFFFFF] rounded-[16px] border border-[#E0E0E0] shadow-[0_14px_40px_rgba(0,0,0,0.12)] overflow-hidden">
-                <button
-                  type="button"
-                  onClick={() => setShowPopup(false)}
-                  aria-label="Close pin popup"
-                  className="absolute top-2.5 right-2.5 z-10 w-6 h-6 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-[#FF3333]"
+            {/* TWF Centered-Left Dark Framed Floating Pin Card */}
+            <AnimatePresence mode="wait">
+              {showPopup && (
+                <motion.div
+                  key={selectedCity.id}
+                  initial={{ opacity: 0, scale: 0.92, y: 8 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.92, y: 8 }}
+                  transition={{ duration: 0.22 }}
+                  className="absolute bottom-5 left-5 sm:bottom-10 sm:left-10 z-20 w-[230px] sm:w-[250px] bg-[#000000] text-[#FFFFFF] rounded-[20px] p-3 shadow-2xl border border-white/10"
                 >
-                  <X size={12} />
-                </button>
-                <div className="relative aspect-[16/10] w-full bg-black">
-                  {matchingReel?.videoUrl ? (
-                    <video
-                      key={matchingReel.videoUrl}
-                      src={matchingReel.videoUrl}
-                      poster={matchingReel.imageUrl}
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <Image
-                      src={selectedCity.imageUrl}
-                      alt={selectedCity.name}
-                      fill
-                      sizes="290px"
-                      className="object-cover"
-                    />
-                  )}
-                </div>
-                <div className="p-3.5 space-y-2">
-                  <div>
-                    <h4 className="font-serif text-[15px] uppercase tracking-[1px] text-[#000000] leading-tight">
-                      {selectedCity.name}
-                    </h4>
-                    <p className="font-sans text-[11px] text-[#838383]">
-                      {selectedCity.hotels.length} Palaces &amp; Estates · {selectedCity.bestSeason}
-                    </p>
+                  <div className="relative aspect-[5/4] w-full rounded-[14px] overflow-hidden bg-neutral-900">
+                    {matchingReel?.videoUrl ? (
+                      <video
+                        key={matchingReel.videoUrl}
+                        src={matchingReel.videoUrl}
+                        poster={matchingReel.imageUrl}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <Image
+                        src={selectedCity.imageUrl}
+                        alt={selectedCity.name}
+                        fill
+                        sizes="250px"
+                        className="object-cover"
+                      />
+                    )}
                   </div>
-                  <Link
-                    href={`/destinations/${selectedCity.id}`}
-                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-[#E0E0E0] hover:border-[#000000] hover:bg-[#000000] hover:text-white text-[11px] font-medium text-[#000000] transition-colors"
-                  >
-                    <span>View Destination</span>
-                    <ArrowRight size={11} />
-                  </Link>
-                </div>
-              </div>
+                  <div className="pt-3 pb-1 px-1 text-center space-y-1.5">
+                    <div>
+                      <h4 className="font-serif text-[15px] uppercase tracking-[1.5px] text-[#FFFFFF] leading-tight">
+                        {selectedCity.name}
+                      </h4>
+                      <p className="font-sans text-[11px] text-[#838383]">
+                        {selectedCity.hotels.length} Palaces &amp; Estates
+                      </p>
+                    </div>
+                    <Link
+                      href={`/destinations/${selectedCity.id}`}
+                      className="wf-roll-btn w-full py-1.5 px-4 rounded-full bg-[#FFFFFF] text-[#000000] hover:bg-[#FF3333] hover:text-[#FFFFFF] text-[11px] font-medium transition-colors"
+                    >
+                      <span className="wf-roll-inner">
+                        <span>
+                          View Venues <ArrowRight size={11} />
+                        </span>
+                        <span>
+                          View Venues <ArrowRight size={11} />
+                        </span>
+                      </span>
+                    </Link>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {/* Bottom-Left Map Canvas Close Pill (matches TWF black X circle) */}
+            {showPopup && (
+              <button
+                type="button"
+                onClick={() => setShowPopup(false)}
+                aria-label="Dismiss destination preview"
+                className="hidden sm:flex absolute bottom-4 right-[330px] z-20 w-8 h-8 rounded-full bg-[#000000] text-white hover:bg-[#FF3333] items-center justify-center shadow-lg transition-colors"
+              >
+                <X size={14} />
+              </button>
             )}
 
             {/* TWF Floating Right Black Drawer */}
