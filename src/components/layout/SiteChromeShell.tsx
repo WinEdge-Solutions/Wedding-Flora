@@ -9,6 +9,8 @@ import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
 export function SiteChromeShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAdminRoute = pathname.startsWith("/admin");
+  const showTopUtilityBar =
+    pathname.startsWith("/services") || pathname.startsWith("/destinations");
 
   useEffect(() => {
     const onPointerMove = (e: PointerEvent) => {
@@ -31,7 +33,7 @@ export function SiteChromeShell({ children }: { children: React.ReactNode }) {
     <div className="flex flex-col lg:flex-row min-h-screen w-full bg-[#FAFAFA]">
       <Navbar />
       <div className="flex-1 min-w-0 flex flex-col bg-[#FAFAFA] relative z-10">
-        <TopUtilityBar />
+        {showTopUtilityBar && <TopUtilityBar />}
         <div className="flex-1">{children}</div>
         <Footer />
       </div>
