@@ -141,6 +141,28 @@ export interface PillarCardItem {
   icon: "crown" | "sparkles" | "heart" | "compass" | "award" | "shield";
 }
 
+export interface HeroSlideItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  caption: string;
+  videoUrl: string;
+  imageUrl: string;
+  href: string;
+}
+
+export interface ShowcaseTabItem {
+  id: string;
+  label: string;
+  eyebrow: string;
+  titleBlack: string;
+  titleRed: string;
+  desc: string;
+  image: string;
+  video: string;
+  href: string;
+}
+
 export interface PageSectionConfig {
   id: string;
   kind: BuiltinSectionKind;
@@ -175,7 +197,9 @@ export interface PageSectionConfig {
     overlayOpacity?: number;
     stats?: StatItem[];
     cards?: PillarCardItem[];
-    mediaGallery?: { url: string; caption: string }[];
+    heroSlides?: HeroSlideItem[];
+    showcaseTabs?: ShowcaseTabItem[];
+    mediaGallery?: { url: string; caption: string; location?: string }[];
     extraNote?: string;
   };
 }

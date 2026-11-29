@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -10,15 +10,11 @@ import { DEFAULT_CMS_DATA } from "@/lib/cms/defaults";
 import type { MediaAssetItem, PageKey, SiteCmsData } from "@/lib/cms/types";
 import { PageSectionEditor } from "@/components/admin/PageSectionEditor";
 import { CollectionsEditor } from "@/components/admin/CollectionsEditor";
-import {
-  GlobalSiteEditor,
-  ThemeDesignEditor,
-} from "@/components/admin/GlobalBrandAndThemeEditor";
+import { GlobalSiteEditor } from "@/components/admin/GlobalBrandAndThemeEditor";
 import { MediaPickerModal } from "@/components/admin/MediaPickerModal";
 import {
   ArrowRight,
   CheckCircle2,
-  Database,
   ExternalLink,
   Globe,
   Image as ImageIcon,
@@ -26,11 +22,8 @@ import {
   Layout,
   Loader2,
   LogOut,
-  Monitor,
-  Palette,
   RotateCcw,
   Save,
-  Smartphone,
   Sparkles,
   Upload,
 } from "lucide-react";
@@ -39,9 +32,7 @@ type StudioTab =
   | "pages"
   | "collections"
   | "media"
-  | "global"
-  | "theme"
-  | "setup";
+  | "global";
 
 interface AdminStudioWorkspaceProps {
   initialPublished: SiteCmsData;
@@ -70,45 +61,14 @@ export function AdminStudioWorkspace({
   adminEmail,
 }: AdminStudioWorkspaceProps) {
   const router = useRouter();
-  const iframeRef = useRef<HTMLIFrameElement>(null);
 
   const [cms, setCms] = useState<SiteCmsData>(initialDraft ?? initialPublished);
   const [publishedSnapshot, setPublishedSnapshot] = useState<SiteCmsData>(initialPublished);
   const [activeTab, setActiveTab] = useState<StudioTab>("pages");
   const [activePage, setActivePage] = useState<PageKey>("home");
-  const [previewDevice, setPreviewDevice] = useState<"desktop" | "mobile">("desktop");
-  const [showPreview, setShowPreview] = useState(true);
-  const [previewReady, setPreviewReady] = useState(false);
   const [saving, setSaving] = useState<"draft" | "publish" | "reset" | null>(null);
   const [toast, setToast] = useState<{ type: "ok" | "err"; msg: string } | null>(null);
   const [mediaModalOpen, setMediaModalOpen] = useState(false);
-
-  // Sync live draft data to the preview iframe whenever cms updates
-  useEffect(() => {
-    const win = iframeRef.current?.contentWindow;
-    if (!win || !previewReady) return;
-    win.postMessage(
-      { type: "WF_CMS_PREVIEW_UPDATE", data: cms },
-      window.location.origin
-    );
-  }, [cms, previewReady]);
-
-  // Listen for iframe ready ping
-  useEffect(() => {
-    const onMsg = (e: MessageEvent) => {
-      if (e.origin !== window.location.origin) return;
-      const payload = e.data as { type?: string } | null;
-      if (payload?.type === "WF_CMS_PREVIEW_READY") {
-        setPreviewReady(true);
-        iframeRef.current?.contentWindow?.postMessage(
-          { type: "WF_CMS_PREVIEW_UPDATE", data: cms },
-          window.location.origin
-        );
-      }
-    };
-    window.addEventListener("message", onMsg);
-    return () => window.removeEventListener("message", onMsg);
-  }, [cms]);
 
   const showNotice = (type: "ok" | "err", msg: string) => {
     setToast({ type, msg });
@@ -148,7 +108,7 @@ export function AdminStudioWorkspace({
   const handleReset = async () => {
     if (
       !confirm(
-        "Reset all pages, collections, navigation, and theme colors back to Wedding Flora factory defaults?"
+        "Reset all pages, collections, and site settings back to Wedding Flora factory defaults?"
       )
     ) {
       return;
@@ -190,7 +150,7 @@ export function AdminStudioWorkspace({
     router.refresh();
   };
 
-  const previewRoute =
+  const livePageUrl =
     activeTab === "pages"
       ? cms.pages[activePage].route
       : "/";
@@ -223,7 +183,7 @@ export function AdminStudioWorkspace({
 
             <div className="lg:text-center space-y-1">
               <span className="text-[10px] uppercase tracking-[1.5px] text-[#F8E5C1] block">
-                {storageMode === "supabase" ? "Supabase Live" : "Local Dev Mode"}
+                {storageMode === "supabase" ? "Cloud Sync Live" : "Local Studio"}
               </span>
               {adminEmail && (
                 <p className="text-[10px] text-white/50 truncate max-w-[180px]">{adminEmail}</p>
@@ -239,8 +199,6 @@ export function AdminStudioWorkspace({
                 { id: "collections", label: "Collections & Lists", icon: <Layers size={15} /> },
                 { id: "media", label: "Media Library", icon: <ImageIcon size={15} /> },
                 { id: "global", label: "Brand, Nav & Footer", icon: <Globe size={15} /> },
-                { id: "theme", label: "Theme & Design", icon: <Palette size={15} /> },
-                { id: "setup", label: "Supabase & Setup", icon: <Database size={15} /> },
               ] as const
             ).map((item) => {
               const active = activeTab === item.id;
@@ -335,11 +293,7 @@ export function AdminStudioWorkspace({
                   ? "Collections & Inventories"
                   : activeTab === "media"
                     ? "Visual Media Archive"
-                    : activeTab === "global"
-                      ? "Brand, Nav & Contact"
-                      : activeTab === "theme"
-                        ? "Theme Tokens & Layout"
-                        : "Cloud Integration Status"}
+                    : "Brand, Nav & Contact"}
             </h1>
 
             {hasUnsavedChanges && (
@@ -350,49 +304,8 @@ export function AdminStudioWorkspace({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {/* Device Preview Switcher */}
-            <div className="hidden xl:flex items-center rounded-full bg-[#E8E8E8] p-1 gap-1">
-              <button
-                type="button"
-                onClick={() => {
-                  setShowPreview(true);
-                  setPreviewDevice("desktop");
-                }}
-                className={`px-3 py-1 rounded-full text-xs flex items-center gap-1.5 transition-colors ${
-                  showPreview && previewDevice === "desktop"
-                    ? "bg-[#000000] text-white"
-                    : "text-[#000000]/70 hover:text-[#000000]"
-                }`}
-              >
-                <Monitor size={12} />
-                <span>Desktop</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setShowPreview(true);
-                  setPreviewDevice("mobile");
-                }}
-                className={`px-3 py-1 rounded-full text-xs flex items-center gap-1.5 transition-colors ${
-                  showPreview && previewDevice === "mobile"
-                    ? "bg-[#000000] text-white"
-                    : "text-[#000000]/70 hover:text-[#000000]"
-                }`}
-              >
-                <Smartphone size={12} />
-                <span>Mobile</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setShowPreview((prev) => !prev)}
-                className="px-2.5 py-1 rounded-full text-[11px] font-medium text-[#838383] hover:text-[#000000]"
-              >
-                {showPreview ? "Hide" : "Show"}
-              </button>
-            </div>
-
             <a
-              href={previewRoute}
+              href={livePageUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="px-3.5 py-1.5 rounded-full bg-[#FFFFFF] border border-[#E0E0E0] hover:border-[#000000] text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
@@ -459,13 +372,9 @@ export function AdminStudioWorkspace({
           </div>
         </header>
 
-        {/* Split Editor + Live Iframe Body */}
-        <div className="flex-1 flex flex-col xl:flex-row min-h-0">
-          <section
-            className={`flex-1 overflow-y-auto p-4 sm:p-6 ${
-              showPreview ? "xl:max-w-[54%]" : ""
-            }`}
-          >
+        {/* Editor Body — Full Width */}
+        <div className="flex-1 flex flex-col min-h-0">
+          <section className="flex-1 overflow-y-auto p-4 sm:p-6">
             {/* Mobile page pills */}
             {activeTab === "pages" && (
               <div className="lg:hidden mb-4 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
@@ -488,6 +397,7 @@ export function AdminStudioWorkspace({
 
             {activeTab === "pages" && (
               <PageSectionEditor
+                key={activePage}
                 page={cms.pages[activePage]}
                 onChange={(updatedPage) =>
                   setCms((prev) => ({
@@ -527,7 +437,7 @@ export function AdminStudioWorkspace({
                     <span>Open Media Browser &amp; Uploader</span>
                   </button>
                 </div>
-                <MediaQuickGallery />
+                <MediaQuickGallery refreshTrigger={mediaModalOpen} onCopy={(url) => showNotice("ok", `Copied URL: ${url}`)} />
               </div>
             )}
 
@@ -537,46 +447,7 @@ export function AdminStudioWorkspace({
                 onChange={(nextSite) => setCms((prev) => ({ ...prev, site: nextSite }))}
               />
             )}
-
-            {activeTab === "theme" && (
-              <ThemeDesignEditor
-                theme={cms.theme}
-                onChange={(nextTheme) => setCms((prev) => ({ ...prev, theme: nextTheme }))}
-              />
-            )}
-
-            {activeTab === "setup" && <SupabaseSetupPanel storageMode={storageMode} />}
           </section>
-
-          {/* Right Live Split-Screen Preview */}
-          {showPreview && (
-            <aside className="hidden xl:flex flex-col flex-1 border-l border-[#E0E0E0] bg-[#F2F2F2] p-5 items-center justify-start">
-              <div className="w-full flex items-center justify-between mb-3 px-1">
-                <span className="text-[11px] font-medium uppercase tracking-[1.5px] text-[#838383]">
-                  Live Preview: {previewRoute} ({previewDevice})
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#000000] text-[#F8E5C1] text-[10px] font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#FF3333] animate-pulse" />
-                  {previewReady ? "Synced" : "Connecting..."}
-                </span>
-              </div>
-              <div
-                className={`twf-gold-rim bg-white overflow-hidden transition-all duration-300 h-[calc(100vh-120px)] shadow-2xl ${
-                  previewDevice === "mobile"
-                    ? "w-[390px] rounded-[28px] border-[6px] border-[#000000]"
-                    : "w-full rounded-[20px] border border-[#E0E0E0]"
-                }`}
-              >
-                <iframe
-                  ref={iframeRef}
-                  key={previewRoute}
-                  src={`${previewRoute}?cmsPreview=1`}
-                  title="Wedding Flora Live Preview"
-                  className="w-full h-full border-0"
-                />
-              </div>
-            </aside>
-          )}
         </div>
       </div>
 
@@ -608,19 +479,32 @@ export function AdminStudioWorkspace({
   );
 }
 
-function MediaQuickGallery() {
+function MediaQuickGallery({
+  refreshTrigger,
+  onCopy,
+}: {
+  refreshTrigger: boolean;
+  onCopy: (url: string) => void;
+}) {
   const [assets, setAssets] = useState<MediaAssetItem[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (refreshTrigger) return;
+    let active = true;
     fetch("/api/cms/media")
       .then((r) => r.json())
       .then((json: { assets?: MediaAssetItem[] }) => {
-        setAssets(json.assets ?? []);
+        if (active) setAssets(json.assets ?? []);
       })
       .catch(() => {})
-      .finally(() => setLoading(false));
-  }, []);
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [refreshTrigger]);
 
   if (loading) {
     return <p className="text-xs text-[#838383] py-6">Loading media assets...</p>;
@@ -628,69 +512,39 @@ function MediaQuickGallery() {
 
   return (
     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-      {assets.slice(0, 24).map((asset) => (
+      {assets.slice(0, 32).map((asset) => (
         <div
           key={asset.url}
-          className="border border-[#E0E0E0] rounded-[14px] overflow-hidden bg-[#FAFAFA]"
+          className="group border border-[#E0E0E0] hover:border-[#000000] rounded-[14px] overflow-hidden bg-[#FAFAFA] transition-colors"
         >
           <div className="relative aspect-[4/3] bg-[#000000]">
             {asset.type === "video" ? (
-              <video src={asset.url} muted className="w-full h-full object-cover" />
+              <video src={asset.url} muted playsInline preload="metadata" className="w-full h-full object-cover" />
             ) : (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={asset.url} alt={asset.name} className="w-full h-full object-cover" />
             )}
           </div>
-          <div className="p-2.5">
-            <p className="text-[11px] font-medium truncate text-[#000000]">{asset.name}</p>
-            <p className="text-[10px] text-[#838383] truncate">{asset.url}</p>
+          <div className="p-2.5 flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-[11px] font-medium truncate text-[#000000]">{asset.name}</p>
+              <p className="text-[10px] text-[#838383] truncate">{asset.url}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                if (typeof navigator !== "undefined" && navigator.clipboard) {
+                  void navigator.clipboard.writeText(asset.url);
+                  onCopy(asset.url);
+                }
+              }}
+              className="px-2.5 py-1 rounded-full bg-[#000000] hover:bg-[#FF3333] text-white text-[10px] font-medium shrink-0 transition-colors"
+            >
+              Copy
+            </button>
           </div>
         </div>
       ))}
-    </div>
-  );
-}
-
-function SupabaseSetupPanel({
-  storageMode,
-}: {
-  storageMode: "supabase" | "local-dev" | "unconfigured";
-}) {
-  const cloudinaryReady = Boolean(process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME);
-
-  return (
-    <div className="twf-gold-rim-light bg-[#FFFFFF] border border-[#E0E0E0] rounded-[20px] p-6 space-y-4 text-xs leading-relaxed">
-      <h3 className="font-serif text-xl font-light uppercase tracking-[1.5px] text-[#000000] border-b border-[#E0E0E0] pb-3">
-        Supabase &amp; Cloudinary Production Setup
-      </h3>
-      <div className="flex flex-wrap gap-3">
-        <span className="px-3.5 py-1.5 rounded-full bg-[#F2F2F2] text-[#000000]">
-          CMS Database:{" "}
-          <strong className="uppercase text-[#FF3333]">{storageMode}</strong>
-        </span>
-        <span className="px-3.5 py-1.5 rounded-full bg-[#F2F2F2] text-[#000000]">
-          Media CDN:{" "}
-          <strong className="uppercase text-[#FF3333]">
-            {cloudinaryReady ? "Cloudinary Direct CDN" : "Supabase / Local"}
-          </strong>
-        </span>
-      </div>
-      <ol className="list-decimal pl-5 space-y-2 text-[#838383]">
-        <li>
-          Open your Supabase project <strong>SQL Editor</strong>, paste{" "}
-          <code>supabase/schema.sql</code>, and click <strong>Run</strong>.
-        </li>
-        <li>
-          Ensure <code>NEXT_PUBLIC_SUPABASE_URL</code>,{" "}
-          <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code>, <code>SUPABASE_SERVICE_ROLE_KEY</code>,{" "}
-          <code>NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME</code>,{" "}
-          <code>NEXT_PUBLIC_CLOUDINARY_API_KEY</code>, and{" "}
-          <code>CLOUDINARY_API_SECRET</code> are configured in Environment Variables.
-        </li>
-        <li>
-          Sign in at <code>/admin/login</code> using an authorized admin allowlist email.
-        </li>
-      </ol>
     </div>
   );
 }

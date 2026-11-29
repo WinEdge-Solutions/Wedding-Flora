@@ -5,10 +5,12 @@ import { MediaField } from "@/components/admin/MediaPickerModal";
 import type {
   BuiltinSectionKind,
   CmsPageConfig,
+  HeroSlideItem,
   PageSectionConfig,
   PillarCardItem,
   SectionBgVariant,
   SectionLayoutVariant,
+  ShowcaseTabItem,
 } from "@/lib/cms/types";
 import {
   ArrowDown,
@@ -713,6 +715,287 @@ export function PageSectionEditor({
               )}
             </div>
 
+            {/* Home Hero Multi-Video Slideshow Editor */}
+            {activeSection.kind === "home-hero" && (
+              <div className="space-y-3 pt-3 border-t border-[#E0E0E0]">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <label className="text-[11px] font-semibold uppercase tracking-wider text-[#000000] block">
+                      Hero Video Slideshow ({(activeSection.content.heroSlides ?? []).length} slides)
+                    </label>
+                    <p className="text-[10px] text-[#838383]">
+                      Upload multiple videos and customize each slide&apos;s heading, subtitle, caption, and link.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const nextSlide: HeroSlideItem = {
+                        id: `hero-slide-${Date.now()}`,
+                        title: "New Celebration Film",
+                        subtitle: "Udaipur • Season 2025",
+                        caption: "An intimate destination celebration curated by Wedding Flora.",
+                        videoUrl: "/videos/hero-bg.mp4",
+                        imageUrl: "/images/hero-bg.jpg",
+                        href: "/celebrations",
+                      };
+                      updateContent({
+                        heroSlides: [...(activeSection.content.heroSlides ?? []), nextSlide],
+                      });
+                    }}
+                    className="px-3 py-1.5 rounded-full bg-[#000000] hover:bg-[#FF3333] text-white text-[10px] font-semibold uppercase tracking-wider transition-colors inline-flex items-center gap-1"
+                  >
+                    <Plus size={12} />
+                    <span>Add Video Slide</span>
+                  </button>
+                </div>
+
+                {(activeSection.content.heroSlides ?? []).map((slide, idx) => {
+                  const slides = activeSection.content.heroSlides ?? [];
+                  const updateSlide = (patch: Partial<HeroSlideItem>) => {
+                    const next = [...slides];
+                    next[idx] = { ...next[idx], ...patch };
+                    updateContent({ heroSlides: next });
+                  };
+                  const moveSlide = (delta: -1 | 1) => {
+                    const target = idx + delta;
+                    if (target < 0 || target >= slides.length) return;
+                    const next = [...slides];
+                    const [moved] = next.splice(idx, 1);
+                    next.splice(target, 0, moved);
+                    updateContent({ heroSlides: next });
+                  };
+                  return (
+                    <div
+                      key={slide.id || idx}
+                      className="p-3.5 rounded-[14px] bg-[#F2F2F2] border border-[#E0E0E0] space-y-2.5"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF3333]">
+                          Slide #{idx + 1}
+                        </span>
+                        <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => moveSlide(-1)}
+                            disabled={idx === 0}
+                            className="p-1 rounded hover:bg-white disabled:opacity-30"
+                            title="Move Up"
+                          >
+                            <ArrowUp size={12} />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => moveSlide(1)}
+                            disabled={idx === slides.length - 1}
+                            className="p-1 rounded hover:bg-white disabled:opacity-30"
+                            title="Move Down"
+                          >
+                            <ArrowDown size={12} />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              updateContent({
+                                heroSlides: slides.filter((_, i) => i !== idx),
+                              })
+                            }
+                            className="p-1 text-red-600 hover:bg-red-50 rounded"
+                            title="Remove Slide"
+                          >
+                            <Trash2 size={13} />
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div className="space-y-1">
+                          <label className="text-[10px] font-semibold uppercase tracking-wider text-[#838383] block">
+                            Slide Heading
+                          </label>
+                          <input
+                            type="text"
+                            value={slide.title}
+                            onChange={(e) => updateSlide({ title: e.target.value })}
+                            className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#E0E0E0] rounded-[10px]"
+                          />
+                        </div>
+                        <div className="space-y-1">
+                          <label className="text-[10px] font-semibold uppercase tracking-wider text-[#838383] block">
+                            Location / Eyebrow
+                          </label>
+                          <input
+                            type="text"
+                            value={slide.subtitle}
+                            onChange={(e) => updateSlide({ subtitle: e.target.value })}
+                            className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#E0E0E0] rounded-[10px]"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="space-y-1">
+                        <label className="text-[10px] font-semibold uppercase tracking-wider text-[#838383] block">
+                          Slide Caption
+                        </label>
+                        <textarea
+                          rows={2}
+                          value={slide.caption}
+                          onChange={(e) => updateSlide({ caption: e.target.value })}
+                          className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#E0E0E0] rounded-[10px]"
+                        />
+                      </div>
+
+                      <MediaField
+                        label="Slide Video (MP4 / WEBM / MOV)"
+                        value={slide.videoUrl}
+                        onChange={(val) => updateSlide({ videoUrl: val })}
+                        acceptType="video"
+                      />
+                      <MediaField
+                        label="Slide Poster Image"
+                        value={slide.imageUrl}
+                        onChange={(val) => updateSlide({ imageUrl: val })}
+                        acceptType="image"
+                      />
+
+                      <div className="space-y-1">
+                        <label className="text-[10px] font-semibold uppercase tracking-wider text-[#838383] block">
+                          Destination Link
+                        </label>
+                        <input
+                          type="text"
+                          value={slide.href}
+                          onChange={(e) => updateSlide({ href: e.target.value })}
+                          placeholder="/celebrations"
+                          className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#E0E0E0] rounded-[10px]"
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Home Showcase Tabs Editor (Band 7) */}
+            {activeSection.kind === "home-horizontal-gallery" && (
+              <div className="space-y-3 pt-3 border-t border-[#E0E0E0]">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <label className="text-[11px] font-semibold uppercase tracking-wider text-[#000000] block">
+                      Showcase Tabs ({(activeSection.content.showcaseTabs ?? []).length})
+                    </label>
+                    <p className="text-[10px] text-[#838383]">
+                      Customize the tabbed video showcase above the 35mm filmstrip reel.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const nextTab: ShowcaseTabItem = {
+                        id: `tab-${Date.now()}`,
+                        label: "New Destination",
+                        eyebrow: "SIGNATURE CURATION",
+                        titleBlack: "DESIGNED FOR",
+                        titleRed: "TIMELESS CELEBRATIONS",
+                        desc: "Describe this curated wedding experience.",
+                        image: "/images/hero-bg.jpg",
+                        video: "/videos/hero-bg.mp4",
+                        href: "/services",
+                      };
+                      updateContent({
+                        showcaseTabs: [...(activeSection.content.showcaseTabs ?? []), nextTab],
+                      });
+                    }}
+                    className="px-3 py-1.5 rounded-full bg-[#000000] hover:bg-[#FF3333] text-white text-[10px] font-semibold uppercase tracking-wider transition-colors inline-flex items-center gap-1"
+                  >
+                    <Plus size={12} />
+                    <span>Add Tab</span>
+                  </button>
+                </div>
+
+                {(activeSection.content.showcaseTabs ?? []).map((tab, idx) => {
+                  const tabs = activeSection.content.showcaseTabs ?? [];
+                  const updateTab = (patch: Partial<ShowcaseTabItem>) => {
+                    const next = [...tabs];
+                    next[idx] = { ...next[idx], ...patch };
+                    updateContent({ showcaseTabs: next });
+                  };
+                  return (
+                    <div
+                      key={tab.id || idx}
+                      className="p-3.5 rounded-[14px] bg-[#F2F2F2] border border-[#E0E0E0] space-y-2"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF3333]">
+                          Tab #{idx + 1}: {tab.label}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            updateContent({
+                              showcaseTabs: tabs.filter((_, i) => i !== idx),
+                            })
+                          }
+                          className="p-1 text-red-600 hover:bg-red-50 rounded"
+                        >
+                          <Trash2 size={13} />
+                        </button>
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input
+                          type="text"
+                          value={tab.label}
+                          onChange={(e) => updateTab({ label: e.target.value })}
+                          placeholder="Tab Button Label"
+                          className="px-2.5 py-1.5 text-xs bg-white border border-[#E0E0E0] rounded-[10px]"
+                        />
+                        <input
+                          type="text"
+                          value={tab.eyebrow}
+                          onChange={(e) => updateTab({ eyebrow: e.target.value })}
+                          placeholder="Eyebrow"
+                          className="px-2.5 py-1.5 text-xs bg-white border border-[#E0E0E0] rounded-[10px]"
+                        />
+                        <input
+                          type="text"
+                          value={tab.titleBlack}
+                          onChange={(e) => updateTab({ titleBlack: e.target.value })}
+                          placeholder="Heading (Black)"
+                          className="px-2.5 py-1.5 text-xs bg-white border border-[#E0E0E0] rounded-[10px]"
+                        />
+                        <input
+                          type="text"
+                          value={tab.titleRed}
+                          onChange={(e) => updateTab({ titleRed: e.target.value })}
+                          placeholder="Heading (Red Accent)"
+                          className="px-2.5 py-1.5 text-xs bg-white border border-[#E0E0E0] rounded-[10px]"
+                        />
+                      </div>
+                      <textarea
+                        rows={2}
+                        value={tab.desc}
+                        onChange={(e) => updateTab({ desc: e.target.value })}
+                        placeholder="Description"
+                        className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#E0E0E0] rounded-[10px]"
+                      />
+                      <MediaField
+                        label="Tab Video"
+                        value={tab.video}
+                        onChange={(val) => updateTab({ video: val })}
+                        acceptType="video"
+                      />
+                      <MediaField
+                        label="Tab Poster Image"
+                        value={tab.image}
+                        onChange={(val) => updateTab({ image: val })}
+                        acceptType="image"
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
             {/* Stats List (if present or hero stats) */}
             {(activeSection.content.stats || activeSection.kind === "about-story" || activeSection.kind === "page-hero") && (
               <div className="space-y-2 pt-2 border-t border-[#E0E0E0]">
@@ -870,13 +1153,16 @@ export function PageSectionEditor({
               </div>
             )}
 
-            {/* Custom Gallery Strip Items */}
+            {/* Custom Gallery Strip & 35mm Reel Strip Items */}
             {(activeSection.content.mediaGallery ||
-              activeSection.kind === "custom-gallery-strip") && (
+              activeSection.kind === "custom-gallery-strip" ||
+              activeSection.kind === "home-horizontal-gallery") && (
               <div className="space-y-2 pt-2 border-t border-[#E0E0E0]">
                 <div className="flex items-center justify-between">
                   <label className="text-[11px] font-semibold uppercase tracking-wider text-[#838383]">
-                    Photo Strip Items ({(activeSection.content.mediaGallery ?? []).length})
+                    {activeSection.kind === "home-horizontal-gallery"
+                      ? `35mm Reel Strip Photos (${(activeSection.content.mediaGallery ?? []).length})`
+                      : `Photo Strip Items (${(activeSection.content.mediaGallery ?? []).length})`}
                   </label>
                   <button
                     type="button"
@@ -884,7 +1170,11 @@ export function PageSectionEditor({
                       updateContent({
                         mediaGallery: [
                           ...(activeSection.content.mediaGallery ?? []),
-                          { url: "/images/hero-bg.jpg", caption: "Royal Celebration" },
+                          {
+                            url: "/images/hero-bg.jpg",
+                            caption: "Royal Celebration",
+                            location: "Udaipur",
+                          },
                         ],
                       })
                     }
@@ -925,17 +1215,30 @@ export function PageSectionEditor({
                         updateContent({ mediaGallery: next });
                       }}
                     />
-                    <input
-                      type="text"
-                      value={item.caption}
-                      placeholder="Caption"
-                      onChange={(e) => {
-                        const next = [...(activeSection.content.mediaGallery ?? [])];
-                        next[idx] = { ...next[idx], caption: e.target.value };
-                        updateContent({ mediaGallery: next });
-                      }}
-                      className="w-full px-2.5 py-1 text-xs bg-white border border-[#E0E0E0] rounded-[12px]"
-                    />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <input
+                        type="text"
+                        value={item.caption}
+                        placeholder="Heading / Caption"
+                        onChange={(e) => {
+                          const next = [...(activeSection.content.mediaGallery ?? [])];
+                          next[idx] = { ...next[idx], caption: e.target.value };
+                          updateContent({ mediaGallery: next });
+                        }}
+                        className="w-full px-2.5 py-1 text-xs bg-white border border-[#E0E0E0] rounded-[12px]"
+                      />
+                      <input
+                        type="text"
+                        value={item.location ?? ""}
+                        placeholder="Location (e.g. Udaipur)"
+                        onChange={(e) => {
+                          const next = [...(activeSection.content.mediaGallery ?? [])];
+                          next[idx] = { ...next[idx], location: e.target.value };
+                          updateContent({ mediaGallery: next });
+                        }}
+                        className="w-full px-2.5 py-1 text-xs bg-white border border-[#E0E0E0] rounded-[12px]"
+                      />
+                    </div>
                   </div>
                 ))}
               </div>

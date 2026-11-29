@@ -88,6 +88,20 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
     const seen = new Set<string>();
     const combined: { id: string; imageUrl: string; title: string; location: string }[] = [];
 
+    if (c?.mediaGallery && c.mediaGallery.length > 0) {
+      c.mediaGallery.forEach((item, idx) => {
+        if (item.url && !seen.has(item.url)) {
+          seen.add(item.url);
+          combined.push({
+            id: `cms-reel-${idx}`,
+            imageUrl: item.url,
+            title: item.caption || "Royal Celebration",
+            location: item.location || "Rajasthan",
+          });
+        }
+      });
+    }
+
     for (const item of cms.collections.gallery) {
       if (item.imageUrl && !seen.has(item.imageUrl)) {
         seen.add(item.imageUrl);
@@ -100,23 +114,27 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
       }
     }
 
-    EXTRA_STRIP_PLATES.forEach((plate, idx) => {
-      if (!seen.has(plate.imageUrl)) {
-        seen.add(plate.imageUrl);
-        combined.push({
-          id: `plate-${idx}`,
-          imageUrl: plate.imageUrl,
-          title: plate.title,
-          location: plate.location,
-        });
-      }
-    });
+    if (combined.length < 10) {
+      EXTRA_STRIP_PLATES.forEach((plate, idx) => {
+        if (!seen.has(plate.imageUrl)) {
+          seen.add(plate.imageUrl);
+          combined.push({
+            id: `plate-${idx}`,
+            imageUrl: plate.imageUrl,
+            title: plate.title,
+            location: plate.location,
+          });
+        }
+      });
+    }
 
     return combined.slice(0, 24);
-  }, [cms.collections.gallery]);
+  }, [c, cms.collections.gallery]);
 
+  const featureTabs =
+    c?.showcaseTabs && c.showcaseTabs.length > 0 ? c.showcaseTabs : FEATURE_TABS;
   const [activeFeatureIdx, setActiveFeatureIdx] = useState(0);
-  const activeFeature = FEATURE_TABS[activeFeatureIdx] || FEATURE_TABS[0];
+  const activeFeature = featureTabs[activeFeatureIdx] || featureTabs[0];
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -333,7 +351,7 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
               </div>
 
               <div className="flex flex-wrap items-center gap-y-2 pt-4 border-t border-black/10">
-                {FEATURE_TABS.map((tab, i) => (
+                {featureTabs.map((tab, i) => (
                   <React.Fragment key={tab.id}>
                     <button
                       type="button"
@@ -346,7 +364,7 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
                     >
                       {tab.label}
                     </button>
-                    {i < FEATURE_TABS.length - 1 && (
+                    {i < featureTabs.length - 1 && (
                       <span className="mx-3 text-black/15 select-none">|</span>
                     )}
                   </React.Fragment>

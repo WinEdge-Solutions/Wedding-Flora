@@ -123,7 +123,7 @@ export function MediaPickerModal({
 
           const optimizedUrl = uploadJson.secure_url.includes("/upload/f_auto")
             ? uploadJson.secure_url
-            : uploadJson.secure_url.replace("/upload/", "/upload/f_auto,q_auto/");
+            : uploadJson.secure_url.replace("/upload/", "/upload/f_auto,q_auto:best/");
 
           const asset: MediaAssetItem = {
             name: file.name,
@@ -135,6 +135,12 @@ export function MediaPickerModal({
           };
           setAssets((prev) => [asset, ...prev]);
         } else {
+          if (file.size > 4.2 * 1024 * 1024) {
+            setError(
+              `"${file.name}" is ${(file.size / (1024 * 1024)).toFixed(1)} MB. Without Cloudinary CDN, server uploads are limited to ~4 MB.`
+            );
+            continue;
+          }
           const form = new FormData();
           form.append("file", file);
           const res = await fetch("/api/cms/media", { method: "POST", body: form });

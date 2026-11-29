@@ -30,21 +30,32 @@ export const Hero: React.FC<{ section?: PageSectionConfig }> = ({ section }) => 
     href: c?.primaryCtaHref || "/gallery/videos",
   };
 
-  const slides = [
-    primaryHeroSlide,
-    ...videoSlides
-      .filter((s) => s.videoUrl && s.videoUrl !== primaryHeroSlide.videoUrl)
-      .slice(0, 3)
-      .map((s) => ({
-        id: s.id,
-        title: s.title,
-        location: `${s.location} • ${s.year}`,
-        caption: s.caption || "Curated destination celebration by Wedding Flora.",
-        videoUrl: s.videoUrl || "/videos/hero-bg.mp4",
-        imageUrl: s.imageUrl,
-        href: "/celebrations",
-      })),
-  ];
+  const slides =
+    c?.heroSlides && c.heroSlides.length > 0
+      ? c.heroSlides.map((s) => ({
+          id: s.id,
+          title: s.title,
+          location: s.subtitle,
+          caption: s.caption,
+          videoUrl: s.videoUrl || "/videos/hero-bg.mp4",
+          imageUrl: s.imageUrl || "/images/hero-bg.jpg",
+          href: s.href || "/celebrations",
+        }))
+      : [
+          primaryHeroSlide,
+          ...videoSlides
+            .filter((s) => s.videoUrl && s.videoUrl !== primaryHeroSlide.videoUrl)
+            .slice(0, 3)
+            .map((s) => ({
+              id: s.id,
+              title: s.title,
+              location: `${s.location} • ${s.year}`,
+              caption: s.caption || "Curated destination celebration by Wedding Flora.",
+              videoUrl: s.videoUrl || "/videos/hero-bg.mp4",
+              imageUrl: s.imageUrl,
+              href: "/celebrations",
+            })),
+        ];
 
   return (
     <section className="px-4 sm:px-6 lg:px-8 pt-2 pb-6 bg-[#FAFAFA]">
@@ -63,6 +74,8 @@ export const Hero: React.FC<{ section?: PageSectionConfig }> = ({ section }) => 
           {slides.map((slide, idx) => (
             <SwiperSlide key={slide.id} className="relative w-full h-full">
               <video
+                key={slide.videoUrl}
+                src={slide.videoUrl}
                 autoPlay
                 loop
                 muted
@@ -70,9 +83,7 @@ export const Hero: React.FC<{ section?: PageSectionConfig }> = ({ section }) => 
                 poster={slide.imageUrl}
                 preload={idx === 0 ? "auto" : "metadata"}
                 className="absolute inset-0 w-full h-full object-cover object-center"
-              >
-                <source src={slide.videoUrl} type="video/mp4" />
-              </video>
+              />
 
               {/* Soft Top-Left & Bottom Gradients for Typography Clarity */}
               <div className="absolute inset-0 bg-gradient-to-br from-black/70 via-black/25 to-black/60 pointer-events-none" />

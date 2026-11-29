@@ -32,12 +32,13 @@ export function signCloudinaryParams(params: Record<string, string | number>): s
 }
 
 /**
- * Injects Cloudinary auto-format & auto-quality transformations (f_auto,q_auto)
- * into delivery URLs so photos and 4K wedding reels load as fast as possible.
+ * Injects Cloudinary auto-format with best quality (f_auto,q_auto:best)
+ * so photos and 4K wedding reels are served in modern formats (AVIF/WebP)
+ * without any visible quality degradation.
  */
 export function toOptimizedCloudinaryUrl(secureUrl: string): string {
   if (!secureUrl.includes("/upload/")) return secureUrl;
   if (secureUrl.includes("/upload/f_auto")) return secureUrl;
-  return secureUrl.replace("/upload/", "/upload/f_auto,q_auto/");
+  return secureUrl.replace("/upload/", "/upload/f_auto,q_auto:best/");
 }
 
