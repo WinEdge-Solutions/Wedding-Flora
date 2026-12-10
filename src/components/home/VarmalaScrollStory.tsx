@@ -131,9 +131,9 @@ export function VarmalaScrollStory() {
   // Act 2 (0.18-0.48): Placing varmala on each other + petal shower
   // Act 3 (0.46-0.74): Smooth zoom-out & upward tilt into starry night sky, tracking skyshot
   // Act 4 (0.72-0.92): Skyshot bursts in stars -> (0.88-1.00) white-gold flash to pure white + logo
-  const coupleScale = useTransform(smoothProgress, [0, 0.25], [1, 1.07]);
-  const exchangeOpacity = useTransform(smoothProgress, [0.16, 0.28], [0, 1]);
-  const exchangeScale = useTransform(smoothProgress, [0.16, 0.48], [1.06, 1.0]);
+  const coupleScale = useTransform(smoothProgress, [0, 0.46], [1, 1.06]);
+  const exchangeOpacity = useTransform(smoothProgress, [0.14, 0.3], [0, 1]);
+  const exchangeScale = coupleScale;
   const customVideoOpacity = useTransform(smoothProgress, [0.14, 0.24], [0, 1]);
 
   // Camera zoom-out + downward pan of the mandap stage (camera tilts up to follow skyshot)
