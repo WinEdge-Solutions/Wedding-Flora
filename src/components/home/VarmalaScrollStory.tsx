@@ -105,7 +105,10 @@ export function VarmalaScrollStory() {
 
   const heroSection = cms.pages.home.sections.find((s) => s.kind === "home-hero");
   const primarySlide = heroSection?.content.heroSlides?.[0];
-  const varmalaVideoUrl = primarySlide?.videoUrl || "/videos/reel-1.mp4";
+  const varmalaVideoUrl =
+    primarySlide?.videoUrl && primarySlide.videoUrl !== "/videos/hero-bg.mp4"
+      ? primarySlide.videoUrl
+      : "/videos/reel-1.mp4";
   const coupleImageUrl = "/images/hero/varmala-couple.jpg";
 
   const { scrollYProgress } = useScroll({
@@ -309,9 +312,9 @@ export function VarmalaScrollStory() {
     <section
       ref={containerRef}
       aria-label="Varmala and Skyshot Scroll Story"
-      className="relative h-[340vh] bg-[#FAFAFA] px-4 sm:px-6 lg:px-8 pt-2 pb-6"
+      className="relative h-[340vh] w-full bg-[#07060A]"
     >
-      <div className="sticky top-3 sm:top-5 h-[calc(100vh-1.5rem)] sm:h-[calc(100vh-2.5rem)] max-w-[1340px] mx-auto rounded-[20px] overflow-hidden bg-[#07060A] twf-gold-rim shadow-2xl">
+      <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#07060A]">
         {/* Night Sky Gradient Backdrop (fades in during zoom-out) */}
         <motion.div
           style={{ opacity: nightSkyOpacity }}
