@@ -42,28 +42,28 @@ function createStars(count: number): Star[] {
     const r3 = ((seed * 13 + 37) % 233280) / 233280;
     stars.push({
       x: r1,
-      y: r2 * 0.82,
-      r: 0.7 + r3 * 1.7,
+      y: r2 * 0.88,
+      r: 0.6 + r3 * 1.9,
       phase: r1 * Math.PI * 2,
-      speed: 0.8 + r2 * 1.8,
+      speed: 0.9 + r2 * 2.1,
     });
   }
   return stars;
 }
 
 function createBurstParticles(count: number): BurstParticle[] {
-  const palette = ["#F8E5C1", "#FFD88A", "#FFFFFF", "#FF3333", "#F7E3B8"];
+  const palette = ["#FFF6DC", "#F8E5C1", "#FFD57E", "#FF3333", "#FFFFFF"];
   const particles: BurstParticle[] = [];
   for (let i = 0; i < count; i++) {
     const seed = (i * 7919 + 104729) % 233280;
     const r1 = seed / 233280;
     const r2 = ((seed * 11 + 29) % 233280) / 233280;
-    const ring = i % 3;
+    const ring = i % 4;
     particles.push({
-      angle: (i / count) * Math.PI * 2 + (r1 - 0.5) * 0.14,
-      speed: (ring === 0 ? 0.95 : ring === 1 ? 0.68 : 0.42) * (0.78 + r2 * 0.42),
+      angle: (i / count) * Math.PI * 2 + (r1 - 0.5) * 0.12,
+      speed: (ring === 0 ? 1.0 : ring === 1 ? 0.76 : ring === 2 ? 0.52 : 0.3) * (0.8 + r2 * 0.4),
       ring,
-      size: ring === 0 ? 2.4 : ring === 1 ? 1.9 : 1.4,
+      size: ring === 0 ? 2.6 : ring === 1 ? 2.1 : 1.5,
       color: palette[i % palette.length],
       twinkleOffset: r1 * Math.PI * 2,
     });
@@ -79,7 +79,7 @@ function createPetals(count: number): FallingPetal[] {
     const r1 = seed / 233280;
     const r2 = ((seed * 5 + 19) % 233280) / 233280;
     petals.push({
-      x: 0.15 + r1 * 0.7,
+      x: 0.12 + r1 * 0.76,
       delay: r2 * 0.35,
       speed: 0.7 + r1 * 0.8,
       sway: 14 + r2 * 26,
@@ -91,9 +91,9 @@ function createPetals(count: number): FallingPetal[] {
   return petals;
 }
 
-const STARS = createStars(150);
-const BURST_PARTICLES = createBurstParticles(110);
-const PETALS = createPetals(26);
+const STARS = createStars(220);
+const BURST_PARTICLES = createBurstParticles(140);
+const PETALS = createPetals(28);
 
 export function VarmalaScrollStory() {
   const cms = useCms();
@@ -105,11 +105,16 @@ export function VarmalaScrollStory() {
 
   const heroSection = cms.pages.home.sections.find((s) => s.kind === "home-hero");
   const primarySlide = heroSection?.content.heroSlides?.[0];
-  const varmalaVideoUrl =
-    primarySlide?.videoUrl && primarySlide.videoUrl !== "/videos/hero-bg.mp4"
+  // Only scrub a video if the admin explicitly uploaded a custom hero video (not the generic default)
+  const customVideoUrl =
+    primarySlide?.videoUrl &&
+    primarySlide.videoUrl !== "/videos/hero-bg.mp4" &&
+    primarySlide.videoUrl !== "/videos/reel-1.mp4"
       ? primarySlide.videoUrl
-      : "/videos/reel-1.mp4";
+      : null;
+
   const coupleImageUrl = "/images/hero/varmala-couple.jpg";
+  const exchangeImageUrl = "/images/hero/varmala-exchange.jpg";
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -117,53 +122,56 @@ export function VarmalaScrollStory() {
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 110,
+    stiffness: 115,
     damping: 28,
     restDelta: 0.0005,
   });
 
-  // Video & couple stage transforms:
-  // 0.00 -> 0.22: couple portrait
-  // 0.22 -> 0.56: varmala exchange video
-  // 0.56 -> 0.80: dramatic zoom-out & downward pan as camera motion-tracks the skyshot upward
-  // 0.80 -> 1.00: skyshot bursts in the starry night sky
-  const coupleOpacity = useTransform(smoothProgress, [0, 0.14, 0.28], [1, 1, 0]);
-  const coupleScale = useTransform(smoothProgress, [0, 0.28], [1, 1.08]);
-  const videoOpacity = useTransform(smoothProgress, [0.12, 0.26, 0.85, 1], [0, 1, 0.65, 0.3]);
+  // Act 1 (0.00-0.20): Couple holding varmala
+  // Act 2 (0.18-0.48): Placing varmala on each other + petal shower
+  // Act 3 (0.46-0.74): Smooth zoom-out & upward tilt into starry night sky, tracking skyshot
+  // Act 4 (0.72-0.92): Skyshot bursts in stars -> (0.88-1.00) white-gold flash to pure white + logo
+  const coupleScale = useTransform(smoothProgress, [0, 0.25], [1, 1.07]);
+  const exchangeOpacity = useTransform(smoothProgress, [0.16, 0.28], [0, 1]);
+  const exchangeScale = useTransform(smoothProgress, [0.16, 0.48], [1.06, 1.0]);
+  const customVideoOpacity = useTransform(smoothProgress, [0.14, 0.24], [0, 1]);
 
-  const stageScale = useTransform(smoothProgress, [0, 0.24, 0.55, 0.82, 1], [1.02, 1.05, 1.0, 0.56, 0.42]);
-  const stageY = useTransform(smoothProgress, [0, 0.55, 0.82, 1], ["0%", "0%", "28%", "40%"]);
-  const stageBorderRadius = useTransform(smoothProgress, [0.52, 0.72], ["0px", "20px"]);
+  // Camera zoom-out + downward pan of the mandap stage (camera tilts up to follow skyshot)
+  const stageScale = useTransform(smoothProgress, [0, 0.45, 0.72, 0.88], [1, 1.02, 0.68, 0.52]);
+  const stageY = useTransform(smoothProgress, [0, 0.45, 0.75, 0.9], ["0%", "0%", "42%", "64%"]);
+  const stageOpacity = useTransform(smoothProgress, [0.46, 0.74, 0.88], [1, 0.55, 0]);
 
-  const nightSkyOpacity = useTransform(smoothProgress, [0.46, 0.68], [0, 1]);
-  const petalsOpacity = useTransform(smoothProgress, [0.22, 0.34, 0.54, 0.64], [0, 0.95, 0.95, 0]);
+  const nightSkyOpacity = useTransform(smoothProgress, [0.42, 0.62, 0.88, 0.95], [0, 1, 1, 0]);
+  const petalsOpacity = useTransform(smoothProgress, [0.18, 0.28, 0.44, 0.54], [0, 0.95, 0.95, 0]);
 
-  const act1Opacity = useTransform(smoothProgress, [0, 0.14, 0.24], [1, 1, 0]);
-  const act2Opacity = useTransform(smoothProgress, [0.24, 0.33, 0.5, 0.58], [0, 1, 1, 0]);
-  const act3Opacity = useTransform(smoothProgress, [0.58, 0.66, 0.76, 0.82], [0, 1, 1, 0]);
-  const act4Opacity = useTransform(smoothProgress, [0.8, 0.89, 1], [0, 1, 1]);
+  const act1Opacity = useTransform(smoothProgress, [0, 0.14, 0.22], [1, 1, 0]);
+  const act2Opacity = useTransform(smoothProgress, [0.22, 0.3, 0.43, 0.5], [0, 1, 1, 0]);
+  const act3Opacity = useTransform(smoothProgress, [0.5, 0.58, 0.69, 0.76], [0, 1, 1, 0]);
+  const act4Opacity = useTransform(smoothProgress, [0.74, 0.81, 0.87, 0.92], [0, 1, 1, 0]);
 
-  // Scrub video playback & update chapter indicator with scroll
+  // White-screen finale + Wedding Flora logo reveal
+  const whiteScreenOpacity = useTransform(smoothProgress, [0.87, 0.94, 1], [0, 1, 1]);
+  const logoRevealOpacity = useTransform(smoothProgress, [0.91, 0.97, 1], [0, 1, 1]);
+  const logoRevealScale = useTransform(smoothProgress, [0.91, 0.98], [0.92, 1]);
+
   useMotionValueEvent(smoothProgress, "change", (p) => {
     progressValueRef.current = p;
 
-    if (p < 0.23) setChapter(0);
-    else if (p < 0.56) setChapter(1);
-    else if (p < 0.78) setChapter(2);
+    if (p < 0.2) setChapter(0);
+    else if (p < 0.48) setChapter(1);
+    else if (p < 0.73) setChapter(2);
     else setChapter(3);
 
     const video = videoRef.current;
-    if (video && Number.isFinite(video.duration) && video.duration > 0) {
-      // Map scroll 0.16..0.60 across the varmala exchange window of the video
-      const norm = Math.max(0, Math.min(1, (p - 0.16) / 0.44));
-      const targetTime = norm * Math.min(video.duration, 10);
+    if (customVideoUrl && video && Number.isFinite(video.duration) && video.duration > 0) {
+      const norm = Math.max(0, Math.min(1, (p - 0.12) / 0.78));
+      const targetTime = norm * video.duration;
       if (Math.abs(video.currentTime - targetTime) > 0.04) {
         video.currentTime = targetTime;
       }
     }
   });
 
-  // Render crisp retina starfield, skyshot motion-track trail, and firework burst
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -192,105 +200,106 @@ export function VarmalaScrollStory() {
 
       ctx.clearRect(0, 0, w, h);
 
-      // Night sky visibility ramps up during zoom-out (0.48 -> 0.70)
-      const skyAlpha = Math.max(0, Math.min(1, (p - 0.46) / 0.24));
+      // Fade out canvas cleanly as the white screen takes over (0.88 -> 0.94)
+      const whiteFade = p > 0.87 ? Math.max(0, 1 - (p - 0.87) / 0.07) : 1;
+
+      // 1. Twinkling Starry Night Sky (0.42 -> 0.94)
+      const skyAlpha = Math.max(0, Math.min(1, (p - 0.42) / 0.2)) * whiteFade;
       if (skyAlpha > 0.01) {
-        // 1. Twinkling Stars (with subtle upward camera pan parallax)
-        const panOffset = Math.max(0, p - 0.55) * 35;
+        const panOffset = Math.max(0, p - 0.45) * 48;
         for (const s of STARS) {
-          const twinkle = 0.45 + 0.55 * Math.sin(t * s.speed + s.phase);
-          ctx.fillStyle = `rgba(255, 250, 238, ${skyAlpha * twinkle * 0.9})`;
+          const twinkle = 0.42 + 0.58 * Math.sin(t * s.speed + s.phase);
+          ctx.fillStyle = `rgba(255, 250, 238, ${skyAlpha * twinkle * 0.95})`;
           ctx.beginPath();
           ctx.arc(s.x * w, s.y * h + panOffset, s.r, 0, Math.PI * 2);
           ctx.fill();
         }
       }
 
-      // 2. Skyshot Rocket Launch & Motion-Track Arc (0.54 -> 0.78)
-      if (p >= 0.53 && p <= 0.80) {
-        const fly = Math.max(0, Math.min(1, (p - 0.54) / 0.23));
-        const easedFly = 1 - Math.pow(1 - fly, 2.2);
+      // 2. Skyshot Rocket Launch & Camera Motion-Track Arc (0.48 -> 0.74)
+      if (p >= 0.47 && p <= 0.76) {
+        const fly = Math.max(0, Math.min(1, (p - 0.48) / 0.25));
+        const easedFly = 1 - Math.pow(1 - fly, 2.1);
 
         const startX = w * 0.5;
-        const startY = h * 0.76;
-        const endX = w * 0.53;
-        const endY = h * 0.29;
+        const startY = h * 0.84;
+        const endX = w * 0.52;
+        const endY = h * 0.32;
 
-        const rocketX = startX + (endX - startX) * easedFly + Math.sin(easedFly * Math.PI) * (w * 0.025);
+        const rocketX =
+          startX + (endX - startX) * easedFly + Math.sin(easedFly * Math.PI) * (w * 0.025);
         const rocketY = startY + (endY - startY) * easedFly;
 
-        // Glowing ember trail behind rocket
-        const trailSteps = 22;
+        // Tapered golden-crimson spark trail
+        const trailSteps = 28;
         for (let i = 0; i < trailSteps; i++) {
           const back = i / trailSteps;
-          const tp = Math.max(0, easedFly - back * 0.24);
+          const tp = Math.max(0, easedFly - back * 0.28);
           const tx = startX + (endX - startX) * tp + Math.sin(tp * Math.PI) * (w * 0.025);
           const ty = startY + (endY - startY) * tp;
-          const alpha = (1 - back) * (1 - Math.max(0, (p - 0.75) / 0.05)) * 0.85;
-          ctx.fillStyle = i % 3 === 0 ? `rgba(255, 51, 51, ${alpha})` : `rgba(248, 229, 193, ${alpha})`;
+          const alpha = (1 - back) * (1 - Math.max(0, (p - 0.71) / 0.05)) * 0.9;
+          ctx.fillStyle =
+            i % 4 === 0 ? `rgba(255, 51, 51, ${alpha})` : `rgba(248, 229, 193, ${alpha})`;
           ctx.beginPath();
-          ctx.arc(tx, ty, (1 - back) * 3.2 + 0.6, 0, Math.PI * 2);
+          ctx.arc(tx, ty, (1 - back) * 3.5 + 0.6, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        // Rocket head glow
-        if (p < 0.77) {
-          const grad = ctx.createRadialGradient(rocketX, rocketY, 1, rocketX, rocketY, 26);
+        // Rocket core glow
+        if (p < 0.73) {
+          const grad = ctx.createRadialGradient(rocketX, rocketY, 1, rocketX, rocketY, 32);
           grad.addColorStop(0, "rgba(255, 255, 255, 1)");
-          grad.addColorStop(0.35, "rgba(248, 229, 193, 0.85)");
+          grad.addColorStop(0.35, "rgba(248, 229, 193, 0.9)");
           grad.addColorStop(1, "rgba(248, 229, 193, 0)");
           ctx.fillStyle = grad;
           ctx.beginPath();
-          ctx.arc(rocketX, rocketY, 26, 0, Math.PI * 2);
+          ctx.arc(rocketX, rocketY, 32, 0, Math.PI * 2);
           ctx.fill();
         }
       }
 
-      // 3. Skyshot Burst in Starry Night Sky (0.76 -> 1.00)
-      if (p >= 0.75) {
-        const burstP = Math.max(0, Math.min(1, (p - 0.76) / 0.24));
-        const easedBurst = 1 - Math.pow(1 - burstP, 2.6);
-        const cx = w * 0.53;
-        const cy = h * 0.29;
-        const maxRadius = Math.min(w, h) * 0.34;
+      // 3. Grand Skyshot Burst in Starry Night Sky (0.72 -> 0.92)
+      if (p >= 0.71 && whiteFade > 0.01) {
+        const burstP = Math.max(0, Math.min(1, (p - 0.72) / 0.2));
+        const easedBurst = 1 - Math.pow(1 - burstP, 2.5);
+        const cx = w * 0.52;
+        const cy = h * 0.32;
+        const maxRadius = Math.min(w, h) * 0.42;
 
-        // Initial core flash
-        const flashAlpha = Math.max(0, 1 - burstP * 3.2);
+        // Luminous shockwave & flash
+        const flashAlpha = Math.max(0, 1 - burstP * 2.6) * whiteFade;
         if (flashAlpha > 0) {
-          const flash = ctx.createRadialGradient(cx, cy, 2, cx, cy, maxRadius * 0.55);
-          flash.addColorStop(0, `rgba(255, 252, 240, ${flashAlpha})`);
-          flash.addColorStop(0.4, `rgba(248, 229, 193, ${flashAlpha * 0.6})`);
+          const flash = ctx.createRadialGradient(cx, cy, 2, cx, cy, maxRadius * 0.65);
+          flash.addColorStop(0, `rgba(255, 253, 245, ${flashAlpha})`);
+          flash.addColorStop(0.45, `rgba(248, 229, 193, ${flashAlpha * 0.65})`);
           flash.addColorStop(1, "rgba(248, 229, 193, 0)");
           ctx.fillStyle = flash;
           ctx.beginPath();
-          ctx.arc(cx, cy, maxRadius * 0.55, 0, Math.PI * 2);
+          ctx.arc(cx, cy, maxRadius * 0.65, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        // Expanding multi-ring chrysanthemum trails + gravity droop
-        const fadeOut = burstP > 0.78 ? Math.max(0.25, 1 - (burstP - 0.78) * 2.2) : 1;
-        const gravity = burstP * burstP * 38;
-
+        const gravity = burstP * burstP * 42;
         for (const pt of BURST_PARTICLES) {
           const dist = easedBurst * maxRadius * pt.speed;
           const px = cx + Math.cos(pt.angle) * dist;
           const py = cy + Math.sin(pt.angle) * dist + gravity;
 
-          const tailDist = Math.max(0, (easedBurst - 0.14) * maxRadius * pt.speed);
+          const tailDist = Math.max(0, (easedBurst - 0.15) * maxRadius * pt.speed);
           const tx = cx + Math.cos(pt.angle) * tailDist;
           const ty = cy + Math.sin(pt.angle) * tailDist + gravity * 0.65;
 
-          const twinkle = 0.7 + 0.3 * Math.sin(t * 7 + pt.twinkleOffset);
+          const twinkle = 0.7 + 0.3 * Math.sin(t * 8 + pt.twinkleOffset);
           ctx.strokeStyle = pt.color;
-          ctx.globalAlpha = fadeOut * twinkle * 0.85;
-          ctx.lineWidth = pt.size * 0.8;
+          ctx.globalAlpha = whiteFade * twinkle * 0.88;
+          ctx.lineWidth = pt.size * 0.85;
           ctx.beginPath();
           ctx.moveTo(tx, ty);
           ctx.lineTo(px, py);
           ctx.stroke();
 
           ctx.fillStyle = pt.color;
-          ctx.globalAlpha = fadeOut * twinkle;
+          ctx.globalAlpha = whiteFade * twinkle;
           ctx.beginPath();
           ctx.arc(px, py, pt.size, 0, Math.PI * 2);
           ctx.fill();
@@ -312,40 +321,27 @@ export function VarmalaScrollStory() {
     <section
       ref={containerRef}
       aria-label="Varmala and Skyshot Scroll Story"
-      className="relative h-[340vh] w-full bg-[#07060A]"
+      className="relative h-[360vh] w-full bg-[#07060A]"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#07060A]">
-        {/* Night Sky Gradient Backdrop (fades in during zoom-out) */}
+        {/* Deep Starry Night Sky Backdrop */}
         <motion.div
           style={{ opacity: nightSkyOpacity }}
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_25%,#14172B_0%,#080914_52%,#020205_100%)] pointer-events-none"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_28%,#181B34_0%,#090A16_52%,#020205_100%)] pointer-events-none"
         />
 
-        {/* Zooming & Motion-Tracking Couple / Varmala Stage */}
+        {/* Zooming & Panning Mandap Stage */}
         <motion.div
           style={{
             scale: stageScale,
             y: stageY,
-            borderRadius: stageBorderRadius,
+            opacity: stageOpacity,
           }}
-          className="absolute inset-0 overflow-hidden origin-center will-change-transform shadow-2xl"
+          className="absolute inset-0 overflow-hidden origin-center will-change-transform"
         >
-          {/* Varmala Video Layer (scrubbed by scroll) */}
-          <motion.div style={{ opacity: videoOpacity }} className="absolute inset-0">
-            <video
-              ref={videoRef}
-              src={varmalaVideoUrl}
-              poster={coupleImageUrl}
-              muted
-              playsInline
-              preload="auto"
-              className="w-full h-full object-cover object-center"
-            />
-          </motion.div>
-
-          {/* Landing Couple Portrait (visible immediately at scroll = 0) */}
+          {/* Frame 1: Couple Holding Varmala (visible immediately on landing) */}
           <motion.div
-            style={{ opacity: coupleOpacity, scale: coupleScale }}
+            style={{ scale: coupleScale }}
             className="absolute inset-0 will-change-transform"
           >
             <Image
@@ -358,11 +354,43 @@ export function VarmalaScrollStory() {
             />
           </motion.div>
 
-          {/* Warm Palace Scrim */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/55 pointer-events-none" />
+          {/* Frame 2: Couple Placing Varmala on Each Other (crossfades in on scroll) */}
+          {!customVideoUrl && (
+            <motion.div
+              style={{ opacity: exchangeOpacity, scale: exchangeScale }}
+              className="absolute inset-0 will-change-transform"
+            >
+              <Image
+                src={exchangeImageUrl}
+                alt="Bride and groom exchanging rose and jasmine varmala garlands amidst falling petals"
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover object-center"
+              />
+            </motion.div>
+          )}
+
+          {/* Optional Custom Uploaded Video (if admin uploads a bespoke Varmala-to-Skyshot video) */}
+          {customVideoUrl && (
+            <motion.div style={{ opacity: customVideoOpacity }} className="absolute inset-0">
+              <video
+                ref={videoRef}
+                src={customVideoUrl}
+                poster={coupleImageUrl}
+                muted
+                playsInline
+                preload="auto"
+                className="w-full h-full object-cover object-center"
+              />
+            </motion.div>
+          )}
+
+          {/* Soft atmospheric top/bottom gradient so zoom-out melts seamlessly into night sky */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#05050C]/85 via-transparent to-[#05050C]/70 pointer-events-none" />
         </motion.div>
 
-        {/* Varmala Floral Petal Shower Overlay during Act 2 */}
+        {/* Varmala Floral Petal Shower Overlay */}
         <motion.div
           style={{ opacity: petalsOpacity }}
           className="absolute inset-0 pointer-events-none overflow-hidden"
@@ -387,7 +415,7 @@ export function VarmalaScrollStory() {
                 height: petal.size * 0.65,
                 backgroundColor: petal.color,
               }}
-              className="absolute -top-6 rounded-full opacity-80 blur-[0.3px]"
+              className="absolute -top-6 rounded-full opacity-85 blur-[0.2px]"
             />
           ))}
         </motion.div>
@@ -398,9 +426,31 @@ export function VarmalaScrollStory() {
           className="absolute inset-0 w-full h-full pointer-events-none z-10"
         />
 
+        {/* Pure White Screen + Wedding Flora Logo Finale */}
+        <motion.div
+          style={{ opacity: whiteScreenOpacity }}
+          className="absolute inset-0 z-20 bg-[#FAFAFA] flex flex-col items-center justify-center p-6 pointer-events-none"
+        >
+          <motion.div
+            style={{ opacity: logoRevealOpacity, scale: logoRevealScale }}
+            className="flex flex-col items-center text-center space-y-4"
+          >
+            <div className="relative w-36 h-36 sm:w-44 sm:h-44">
+              <Image
+                src={cms.site.logoFullUrl || "/images/logo.png"}
+                alt={`${cms.site.name} Crest`}
+                fill
+                className="object-contain"
+              />
+            </div>
+            <p className="font-script text-2xl sm:text-3xl text-[#000000]">
+              {cms.site.tagline || "Timeless Indian Wedding Design"}
+            </p>
+          </motion.div>
+        </motion.div>
+
         {/* Editorial Typography Overlays */}
-        <div className="relative z-20 h-full flex flex-col justify-between p-6 sm:p-10 lg:p-14 pointer-events-none">
-          {/* Top-Left Story Header */}
+        <div className="relative z-30 h-full flex flex-col justify-between p-6 sm:p-10 lg:p-14 pointer-events-none">
           <div className="max-w-xl relative min-h-[120px]">
             <motion.div style={{ opacity: act1Opacity }} className="space-y-2.5">
               <p className="font-serif text-[11px] sm:text-[12px] uppercase tracking-[2.5px] text-[#F8E5C1]">
@@ -440,22 +490,17 @@ export function VarmalaScrollStory() {
                 Following The Golden Skyshot
               </h2>
             </motion.div>
+
+            <motion.div
+              style={{ opacity: act4Opacity }}
+              className="absolute top-0 left-0 space-y-2"
+            >
+              <p className="font-script text-[28px] sm:text-[38px] leading-tight text-[#F8E5C1]">
+                Written in the Stars
+              </p>
+            </motion.div>
           </div>
 
-          {/* Center-Bottom Finale Reveal during Starry Burst */}
-          <motion.div
-            style={{ opacity: act4Opacity }}
-            className="text-center max-w-2xl mx-auto space-y-2 pb-6"
-          >
-            <p className="font-script text-[30px] sm:text-[42px] leading-tight text-[#F8E5C1] drop-shadow-[0_2px_18px_rgba(248,229,193,0.45)]">
-              Written in the Stars
-            </p>
-            <p className="font-display text-lg sm:text-2xl font-light uppercase tracking-[3.5px] text-[#FFFFFF]">
-              Wedding Flora • Royal Celebrations
-            </p>
-          </motion.div>
-
-          {/* Bottom Bar: Scroll Prompt + Chapter Progress */}
           <div className="flex items-center justify-between gap-4">
             <motion.div
               style={{ opacity: act1Opacity }}
@@ -465,7 +510,10 @@ export function VarmalaScrollStory() {
               <ChevronDown size={14} className="text-[#F8E5C1] animate-bounce" />
             </motion.div>
 
-            <div className="ml-auto flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[10px] uppercase tracking-[1.5px] text-[#FAFAFA]/80">
+            <motion.div
+              style={{ opacity: useTransform(smoothProgress, [0, 0.88, 0.94], [1, 1, 0]) }}
+              className="ml-auto flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[10px] uppercase tracking-[1.5px] text-[#FAFAFA]/80"
+            >
               <Sparkles size={11} className="text-[#F8E5C1]" />
               <span>
                 {chapter === 0
@@ -476,7 +524,7 @@ export function VarmalaScrollStory() {
                       ? "03 · Skyshot"
                       : "04 · Starburst"}
               </span>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>
