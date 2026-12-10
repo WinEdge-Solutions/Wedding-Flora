@@ -3,6 +3,7 @@
 import React from "react";
 import { usePageConfig } from "@/components/cms/CmsProvider";
 import { Hero } from "@/components/home/Hero";
+import { VarmalaScrollStory } from "@/components/home/VarmalaScrollStory";
 import { ServicesOverview } from "@/components/home/ServicesOverview";
 import { FeaturedWork } from "@/components/home/FeaturedWork";
 import { HorizontalGallery } from "@/components/home/HorizontalGallery";
@@ -20,6 +21,7 @@ export function DynamicHomeView() {
 
   return (
     <main>
+      <VarmalaScrollStory />
       {pageConfig.sections
         .filter((sec) => sec.visible)
         .map((section) => {
