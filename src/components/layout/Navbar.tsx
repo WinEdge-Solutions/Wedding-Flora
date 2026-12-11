@@ -56,11 +56,11 @@ export const Navbar: React.FC = () => {
     };
 
     const onScroll = () => {
-      // Fallback check based on scrollY vs 460vh - 100vh = 360vh
-      const threshold = window.innerHeight * 3.15;
+      // Fallback check based on scrollY vs 520vh - 100vh = 420vh
+      const threshold = window.innerHeight * 3.68;
       if (window.scrollY >= threshold) {
         setHomeNavVisible(true);
-      } else if (window.scrollY < window.innerHeight * 2.85) {
+      } else if (window.scrollY < window.innerHeight * 3.4) {
         setHomeNavVisible(false);
       }
     };

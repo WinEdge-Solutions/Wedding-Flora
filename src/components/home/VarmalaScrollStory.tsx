@@ -6,44 +6,55 @@ import gsap from "gsap";
 import { ChevronDown } from "lucide-react";
 import { useLenis } from "@/components/layout/SiteChromeShell";
 
-const TOTAL_FRAMES = 192;
+const TOTAL_FRAMES = 188;
 
 function getFrameUrl(index: number): string {
   const num = String(Math.max(1, Math.min(TOTAL_FRAMES, index + 1))).padStart(3, "0");
   return `/frames/varmala/frame_${num}.webp`;
 }
 
-function drawImageCover(
+type FrameSource = ImageBitmap | HTMLImageElement;
+
+function getSourceDimensions(src: FrameSource): { w: number; h: number } {
+  if (typeof ImageBitmap !== "undefined" && src instanceof ImageBitmap) {
+    return { w: src.width || 1920, h: src.height || 1080 };
+  }
+  const img = src as HTMLImageElement;
+  return { w: img.naturalWidth || 1920, h: img.naturalHeight || 1080 };
+}
+
+function drawFrameCover(
   ctx: CanvasRenderingContext2D,
-  img: HTMLImageElement,
+  src: FrameSource,
   cw: number,
   ch: number
 ) {
-  const iw = img.naturalWidth || 1920;
-  const ih = img.naturalHeight || 1080;
+  const { w: iw, h: ih } = getSourceDimensions(src);
   const scale = Math.max(cw / iw, ch / ih);
   const dw = iw * scale;
   const dh = ih * scale;
   const dx = (cw - dw) * 0.5;
   const dy = (ch - dh) * 0.5;
-  ctx.drawImage(img, dx, dy, dw, dh);
+  ctx.drawImage(src, dx, dy, dw, dh);
 }
 
 export function VarmalaScrollStory() {
   const lenis = useLenis();
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const framesRef = useRef<(HTMLImageElement | null)[]>(
+  const framesRef = useRef<(FrameSource | null)[]>(
     Array.from({ length: TOTAL_FRAMES }, () => null)
   );
   const loadedRef = useRef<boolean[]>(Array.from({ length: TOTAL_FRAMES }, () => false));
   const lastNavStateRef = useRef(false);
+  const lastHintStateRef = useRef(true);
   const [showPrompt, setShowPrompt] = useState(true);
 
-  // Progressive keyframe-first preloader so frame 0 + coarse scrub frames decode immediately,
-  // followed smoothly by every intermediate frame at full 1080p quality
+  // Preload & pre-decode all 188 frames into GPU ImageBitmaps (start & end frames first!)
   useEffect(() => {
     let cancelled = false;
+    const frames = framesRef.current;
+    const loaded = loadedRef.current;
     const priorityOrder: number[] = [];
     const seen = new Set<number>();
 
@@ -55,8 +66,9 @@ export function VarmalaScrollStory() {
     };
 
     pushIdx(0);
-    for (let i = 0; i < TOTAL_FRAMES; i += 12) pushIdx(i);
-    for (let i = 0; i < TOTAL_FRAMES; i += 4) pushIdx(i);
+    pushIdx(TOTAL_FRAMES - 1);
+    for (let i = 0; i < TOTAL_FRAMES; i += 10) pushIdx(i);
+    for (let i = 0; i < TOTAL_FRAMES; i += 3) pushIdx(i);
     for (let i = 0; i < TOTAL_FRAMES; i++) pushIdx(i);
 
     let cursor = 0;
@@ -68,10 +80,23 @@ export function VarmalaScrollStory() {
       const img = new window.Image();
       img.decoding = "async";
       img.src = getFrameUrl(idx);
-      img.onload = () => {
+      img.onload = async () => {
         if (cancelled) return;
-        framesRef.current[idx] = img;
-        loadedRef.current[idx] = true;
+        try {
+          if (typeof createImageBitmap === "function") {
+            const bitmap = await createImageBitmap(img);
+            if (cancelled) {
+              bitmap.close();
+              return;
+            }
+            frames[idx] = bitmap;
+          } else {
+            frames[idx] = img;
+          }
+        } catch {
+          frames[idx] = img;
+        }
+        loaded[idx] = true;
         loadNext();
       };
       img.onerror = () => {
@@ -85,10 +110,15 @@ export function VarmalaScrollStory() {
 
     return () => {
       cancelled = true;
+      for (const item of frames) {
+        if (item && typeof ImageBitmap !== "undefined" && item instanceof ImageBitmap) {
+          item.close();
+        }
+      }
     };
   }, []);
 
-  // Unified Lenis + GSAP ticker render loop with sub-frame blending for ultra-smooth playback
+  // Unified Lenis + GSAP ticker render loop with GPU ImageBitmap crossfade
   useEffect(() => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
@@ -98,6 +128,7 @@ export function VarmalaScrollStory() {
 
     let cw = 0;
     let ch = 0;
+    let lastDrawnFloat = -1;
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -107,12 +138,13 @@ export function VarmalaScrollStory() {
       canvas.width = Math.max(1, Math.floor(cw * dpr));
       canvas.height = Math.max(1, Math.floor(ch * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      lastDrawnFloat = -1;
     };
 
     resize();
     window.addEventListener("resize", resize);
 
-    const findNearestLoaded = (target: number): HTMLImageElement | null => {
+    const findNearestLoaded = (target: number): FrameSource | null => {
       if (loadedRef.current[target]) return framesRef.current[target];
       for (let d = 1; d < TOTAL_FRAMES; d++) {
         if (target - d >= 0 && loadedRef.current[target - d]) {
@@ -127,7 +159,6 @@ export function VarmalaScrollStory() {
 
     let targetProgress = 0;
     let smoothedProgress = 0;
-    let lastDrawnFloat = -1;
 
     const readProgress = () => {
       const rect = container.getBoundingClientRect();
@@ -137,19 +168,21 @@ export function VarmalaScrollStory() {
 
     readProgress();
 
-    // Update target progress directly on Lenis smooth scroll ticks
     const unsubscribeLenis = lenis ? lenis.on("scroll", readProgress) : undefined;
     window.addEventListener("scroll", readProgress, { passive: true });
 
     const renderTick = () => {
       readProgress();
-      smoothedProgress += (targetProgress - smoothedProgress) * 0.24;
+      smoothedProgress += (targetProgress - smoothedProgress) * 0.14;
       if (Math.abs(targetProgress - smoothedProgress) < 0.0001) {
         smoothedProgress = targetProgress;
       }
 
       const showHint = smoothedProgress < 0.04;
-      setShowPrompt(showHint);
+      if (showHint !== lastHintStateRef.current) {
+        lastHintStateRef.current = showHint;
+        setShowPrompt(showHint);
+      }
 
       const navVisible = smoothedProgress >= 0.88;
       if (navVisible !== lastNavStateRef.current) {
@@ -160,20 +193,20 @@ export function VarmalaScrollStory() {
       }
 
       const frameFloat = smoothedProgress * (TOTAL_FRAMES - 1);
-      if (Math.abs(frameFloat - lastDrawnFloat) > 0.002 || lastDrawnFloat < 0) {
+      if (Math.abs(frameFloat - lastDrawnFloat) > 0.0015 || lastDrawnFloat < 0) {
         const idxA = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.floor(frameFloat)));
         const idxB = Math.min(TOTAL_FRAMES - 1, idxA + 1);
         const blend = frameFloat - idxA;
 
-        const imgA = findNearestLoaded(idxA);
-        const imgB = loadedRef.current[idxB] ? framesRef.current[idxB] : null;
+        const srcA = findNearestLoaded(idxA);
+        const srcB = loadedRef.current[idxB] ? framesRef.current[idxB] : null;
 
-        if (imgA) {
+        if (srcA) {
           ctx.globalAlpha = 1;
-          drawImageCover(ctx, imgA, cw, ch);
-          if (imgB && imgB !== imgA && blend > 0.02) {
+          drawFrameCover(ctx, srcA, cw, ch);
+          if (srcB && srcB !== srcA && blend > 0.015) {
             ctx.globalAlpha = blend;
-            drawImageCover(ctx, imgB, cw, ch);
+            drawFrameCover(ctx, srcB, cw, ch);
             ctx.globalAlpha = 1;
           }
           lastDrawnFloat = frameFloat;
@@ -195,10 +228,10 @@ export function VarmalaScrollStory() {
     <section
       ref={containerRef}
       aria-label="Wedding Flora Varmala Scroll Experience"
-      className="relative h-[460vh] w-full bg-[#000000]"
+      className="relative h-[520vh] w-full bg-[#FAF6F0]"
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#000000]">
-        {/* Instant first-paint backdrop image before frame 0 decodes into canvas */}
+      <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#FAF6F0]">
+        {/* Instant first-paint backdrop image before frame 0 draws onto canvas */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/frames/varmala/frame_001.webp"
@@ -206,7 +239,7 @@ export function VarmalaScrollStory() {
           className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
         />
 
-        {/* High-DPI 120fps Canvas Frame Renderer synced with Lenis */}
+        {/* High-DPI GPU-Bitmap Canvas Frame Renderer synced with Lenis */}
         <canvas
           ref={canvasRef}
           className="relative z-10 w-full h-full block"
