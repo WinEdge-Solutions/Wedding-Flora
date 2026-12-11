@@ -1,92 +1,87 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useSpring } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 
 export function VarmalaScrollStory() {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const targetTimeRef = useRef(0);
-  const currentTimeRef = useRef(0);
-  const durationRef = useRef(0);
+  const pendingTimeRef = useRef<number | null>(null);
+  const isSeekingRef = useRef(false);
+  const lastNavStateRef = useRef(false);
   const [showPrompt, setShowPrompt] = useState(true);
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
-
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 140,
-    damping: 30,
-    restDelta: 0.0004,
-  });
-
-  // Update target video timestamp + notify top navbar when scroll reaches the end
-  useEffect(() => {
-    const unsubscribe = smoothProgress.on("change", (p) => {
-      const clamped = Math.max(0, Math.min(1, p));
-      setShowPrompt(clamped < 0.05);
-
-      if (durationRef.current > 0) {
-        targetTimeRef.current = clamped * durationRef.current;
-      }
-
-      window.dispatchEvent(
-        new CustomEvent("wf-varmala-progress", { detail: { progress: clamped } })
-      );
-    });
-    return () => unsubscribe();
-  }, [smoothProgress]);
-
-  // Continuous 60fps lerped forward & backward scrubbing loop
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    const container = containerRef.current;
+    if (!video || !container) return;
 
-    const handleLoadedMetadata = () => {
-      if (Number.isFinite(video.duration) && video.duration > 0) {
-        durationRef.current = video.duration;
-        const p = Math.max(0, Math.min(1, smoothProgress.get()));
-        targetTimeRef.current = p * video.duration;
-        currentTimeRef.current = targetTimeRef.current;
-        video.currentTime = currentTimeRef.current;
+    const seekTo = (targetTime: number) => {
+      if (isSeekingRef.current) {
+        pendingTimeRef.current = targetTime;
+        return;
       }
+      if (Math.abs(video.currentTime - targetTime) < 0.008) return;
+      isSeekingRef.current = true;
+      video.currentTime = targetTime;
     };
 
-    if (video.readyState >= 1) {
-      handleLoadedMetadata();
-    } else {
-      video.addEventListener("loadedmetadata", handleLoadedMetadata);
-    }
-
-    let rafId = 0;
-    const tick = () => {
-      if (durationRef.current > 0) {
-        const diff = targetTimeRef.current - currentTimeRef.current;
-        currentTimeRef.current += diff * 0.2;
-
-        if (!video.seeking && Math.abs(video.currentTime - currentTimeRef.current) > 0.012) {
-          video.currentTime = Math.max(0, Math.min(durationRef.current, currentTimeRef.current));
+    const handleSeeked = () => {
+      isSeekingRef.current = false;
+      if (pendingTimeRef.current !== null) {
+        const next = pendingTimeRef.current;
+        pendingTimeRef.current = null;
+        if (Math.abs(video.currentTime - next) >= 0.008) {
+          isSeekingRef.current = true;
+          video.currentTime = next;
         }
       }
-      rafId = requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(tick);
+    video.addEventListener("seeked", handleSeeked);
+
+    let rafId = 0;
+    let lastProgress = -1;
+
+    const syncFrame = () => {
+      const rect = container.getBoundingClientRect();
+      const scrollable = Math.max(1, container.offsetHeight - window.innerHeight);
+      const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
+
+      if (Math.abs(progress - lastProgress) > 0.0005) {
+        lastProgress = progress;
+        setShowPrompt(progress < 0.05);
+
+        const navVisible = progress >= 0.88;
+        if (navVisible !== lastNavStateRef.current) {
+          lastNavStateRef.current = navVisible;
+          window.dispatchEvent(
+            new CustomEvent("wf-varmala-progress", { detail: { progress } })
+          );
+        }
+
+        if (Number.isFinite(video.duration) && video.duration > 0) {
+          seekTo(progress * video.duration);
+        }
+      }
+
+      rafId = requestAnimationFrame(syncFrame);
+    };
+
+    rafId = requestAnimationFrame(syncFrame);
 
     return () => {
       cancelAnimationFrame(rafId);
-      video.removeEventListener("loadedmetadata", handleLoadedMetadata);
+      video.removeEventListener("seeked", handleSeeked);
     };
-  }, [smoothProgress]);
+  }, []);
 
   return (
     <section
       ref={containerRef}
       aria-label="Wedding Flora Varmala Scroll Experience"
-      className="relative h-[380vh] w-full bg-[#000000]"
+      className="relative h-[420vh] w-full bg-[#000000]"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#000000]">
         <video
