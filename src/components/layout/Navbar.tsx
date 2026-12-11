@@ -42,35 +42,47 @@ export const Navbar: React.FC = () => {
   const cms = useCms();
 
   const isHome = pathname === "/";
-  // Hidden on Home while scrolling through the Varmala video; appears once user reaches >= 88% of the video
+  // Hidden on Home while scrolling through the Varmala video; on desktop reveals only once video finishes (>= 98.5%)
   const [homeNavVisible, setHomeNavVisible] = useState(false);
 
   useEffect(() => {
     if (!isHome) return;
 
     const onProgress = (e: Event) => {
-      const detail = (e as CustomEvent<{ progress?: number }>).detail;
+      const detail = (e as CustomEvent<{ progress?: number; visible?: boolean }>).detail;
+      if (typeof detail?.visible === "boolean") {
+        setHomeNavVisible(detail.visible);
+        return;
+      }
       if (typeof detail?.progress === "number") {
-        setHomeNavVisible(detail.progress >= 0.88);
+        const threshold = window.innerWidth >= 768 ? 0.985 : 0.9;
+        setHomeNavVisible(detail.progress >= threshold);
       }
     };
 
-    const onScroll = () => {
-      // Fallback check based on scrollY vs 520vh - 100vh = 420vh
-      const threshold = window.innerHeight * 3.68;
-      if (window.scrollY >= threshold) {
+    const syncPastStory = () => {
+      const storyEl = document.getElementById("varmala-scroll-story");
+      if (storyEl) {
+        const rect = storyEl.getBoundingClientRect();
+        // Only force show via DOM scroll fallback once scrolled completely past the sticky story container
+        if (rect.bottom <= window.innerHeight - 8) {
+          setHomeNavVisible(true);
+        }
+        return;
+      }
+      const isDesktop = window.innerWidth >= 768;
+      const ratio = isDesktop ? 0.985 : 0.9;
+      if (window.scrollY >= window.innerHeight * 4.2 * ratio) {
         setHomeNavVisible(true);
-      } else if (window.scrollY < window.innerHeight * 3.4) {
-        setHomeNavVisible(false);
       }
     };
 
-    onScroll();
+    syncPastStory();
     window.addEventListener("wf-varmala-progress", onProgress);
-    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", syncPastStory, { passive: true });
     return () => {
       window.removeEventListener("wf-varmala-progress", onProgress);
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", syncPastStory);
     };
   }, [isHome]);
 

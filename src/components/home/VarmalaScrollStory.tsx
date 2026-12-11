@@ -11,6 +11,7 @@ const FRAME_CONFIGS = {
     dir: "/frames/varmala",
     count: 188,
     finaleMin: 151,
+    navThreshold: 0.985,
     fallbackW: 1920,
     fallbackH: 1080,
   },
@@ -18,6 +19,7 @@ const FRAME_CONFIGS = {
     dir: "/frames/varmala-mobile",
     count: 187,
     finaleMin: 134,
+    navThreshold: 0.9,
     fallbackW: 1080,
     fallbackH: 1920,
   },
@@ -224,6 +226,16 @@ export function VarmalaScrollStory() {
     };
 
     readProgress();
+    smoothedProgress = targetProgress;
+
+    // Emit initial nav visibility cleanly on mount if already past the scroll video
+    const initialNavVisible = smoothedProgress >= cfg.navThreshold;
+    lastNavStateRef.current = initialNavVisible;
+    window.dispatchEvent(
+      new CustomEvent("wf-varmala-progress", {
+        detail: { progress: smoothedProgress, visible: initialNavVisible },
+      })
+    );
 
     const unsubscribeLenis = lenis ? lenis.on("scroll", readProgress) : undefined;
     window.addEventListener("scroll", readProgress, { passive: true });
@@ -251,11 +263,13 @@ export function VarmalaScrollStory() {
         setPastMidpoint(isEndPhase);
       }
 
-      const navVisible = smoothedProgress >= 0.88;
+      const navVisible = smoothedProgress >= cfg.navThreshold;
       if (navVisible !== lastNavStateRef.current) {
         lastNavStateRef.current = navVisible;
         window.dispatchEvent(
-          new CustomEvent("wf-varmala-progress", { detail: { progress: smoothedProgress } })
+          new CustomEvent("wf-varmala-progress", {
+            detail: { progress: smoothedProgress, visible: navVisible },
+          })
         );
       }
 
@@ -293,6 +307,7 @@ export function VarmalaScrollStory() {
 
   return (
     <section
+      id="varmala-scroll-story"
       ref={containerRef}
       aria-label="Wedding Flora Varmala Scroll Experience"
       className="relative h-[520vh] w-full bg-[#FAF6F0]"
