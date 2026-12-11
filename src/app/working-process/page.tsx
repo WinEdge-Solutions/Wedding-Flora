@@ -1,10 +1,18 @@
 import React from "react";
+import type { Metadata } from "next";
 import { DynamicSubpageView } from "@/components/cms/DynamicSubpageView";
 
-export const metadata = {
-  title: "Our Working Process & Royal Wedding Planning | Wedding Flora",
+export const metadata: Metadata = {
+  title: "Our 7-Step Wedding Planning Process & Ceremonies | Wedding Flora",
   description:
-    "Explore Wedding Flora's proven 7-step royal working process and the sacred Indian wedding ceremonies we curate — from discovery and palace procurement to 3D floral scenography and royal day-of showtime.",
+    "See how Wedding Flora plans your destination wedding in 7 clear steps—from venue site visits, 3D decor renders, and transparent budgets to Haldi, Mehendi, Sangeet, and Vedic Pheras across Udaipur & Jaipur.",
+  keywords: [
+    "Indian wedding planning process",
+    "destination wedding checklist India",
+    "wedding planning steps Udaipur Jaipur",
+    "Haldi Mehendi Sangeet Pheras planner",
+    "Indian wedding ritual planner",
+  ],
 };
 
 export default function WorkingProcessPage() {

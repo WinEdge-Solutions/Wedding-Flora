@@ -666,9 +666,9 @@ export const DEFAULT_CMS_DATA: SiteCmsData = {
       key: "workingProcess",
       label: "Working Process",
       route: "/working-process",
-      seoTitle: "Our Working Process & Royal Wedding Planning | Wedding Flora",
+      seoTitle: "Our 7-Step Wedding Planning Process & Ceremonies | Wedding Flora",
       seoDescription:
-        "Explore Wedding Flora's proven 7-step royal working process and the sacred Indian wedding ceremonies we curate.",
+        "See how Wedding Flora plans your destination wedding in 7 clear steps—from venue site visits, 3D decor renders, and transparent budgets to Haldi, Mehendi, Sangeet, and Vedic Pheras across Udaipur & Jaipur.",
       sections: [
         {
           id: "process-hero",
@@ -678,11 +678,11 @@ export const DEFAULT_CMS_DATA: SiteCmsData = {
           bgVariant: "stationery",
           layout: "centered",
           content: {
-            eyebrow: "Proven Methodology & Royal Curation",
+            eyebrow: "Step-by-Step Wedding Planning · Calm & Transparent",
             title: "Our Working Process",
             subtitle:
-              "Inspired by centuries of aristocratic heritage, we deliver seamless palace wedding productions through our signature 7-step working process and reverent ceremonial curation.",
-            showCrest: true,
+              "From your first conversation and palace visits in Rajasthan to live day-of coordination, follow our simple 7-step journey designed so your family enjoys every ceremony.",
+            showCrest: false,
             showDivider: true,
             showQuickJump: true,
           },
@@ -695,8 +695,8 @@ export const DEFAULT_CMS_DATA: SiteCmsData = {
           bgVariant: "ivory",
           layout: "default",
           content: {
-            eyebrow: "Turnkey Methodology",
-            title: "The 7-Step Working Process",
+            eyebrow: "How We Plan Together",
+            title: "Seven Calm Steps to Wedding Day",
           },
         },
         {
@@ -708,7 +708,7 @@ export const DEFAULT_CMS_DATA: SiteCmsData = {
           layout: "grid-2",
           columns: 2,
           content: {
-            eyebrow: "Vedic & Cultural Curation",
+            eyebrow: "Indian Wedding Ceremonies",
             title: "Sacred Ceremonies We Curate",
           },
         },
@@ -720,8 +720,8 @@ export const DEFAULT_CMS_DATA: SiteCmsData = {
           bgVariant: "ivory",
           layout: "default",
           content: {
-            eyebrow: "Guidance & Clarity",
-            title: "Process & Timing FAQ",
+            eyebrow: "Helpful Answers",
+            title: "Common Wedding Planning Questions",
           },
         },
         {
@@ -732,13 +732,13 @@ export const DEFAULT_CMS_DATA: SiteCmsData = {
           bgVariant: "cream",
           layout: "centered",
           content: {
-            eyebrow: "Begin Your Royal Journey",
-            title: "Ready to Begin Your Working Process with Wedding Flora?",
+            eyebrow: "Start Your Wedding Conversation",
+            title: "Ready to Plan Your Wedding With Confidence?",
             subtitle:
-              "Connect with our principal directors in Jaipur to schedule your private consultation, inspect palace dates, and receive a bespoke proposal tailored to your vision.",
-            primaryCtaLabel: "Schedule Private Consultation",
+              "Chat with our planning team in Jaipur to explore ideal palace dates, review our 7-step roadmap, and get a transparent proposal.",
+            primaryCtaLabel: "Book Free Consultation",
             primaryCtaHref: "/contact",
-            secondaryCtaLabel: "Instant WhatsApp Concierge",
+            secondaryCtaLabel: "Message on WhatsApp",
             secondaryCtaHref: siteConfig.contact.whatsapp,
           },
         },

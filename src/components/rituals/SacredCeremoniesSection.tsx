@@ -25,62 +25,74 @@ export const SacredCeremoniesSection: React.FC<{ section?: PageSectionConfig }> 
   return (
     <div className="space-y-12 sm:space-y-16">
       <div className="text-center max-w-3xl mx-auto space-y-3">
-        <p className="font-sans text-[11px] uppercase tracking-[0.24em] text-[#8B8171] font-medium">
-          {c?.eyebrow || "Cultural & Vedic Curation"}
+        <p className="font-engraved text-[11px] uppercase tracking-[0.26em] text-[#8B8171]">
+          {c?.eyebrow || "Indian Wedding Ceremonies"}
         </p>
-        <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light uppercase tracking-[3px] text-[#000000] leading-tight">
+        <h2 className="font-editorial text-3xl sm:text-5xl font-normal text-[#000000] leading-tight">
           {c?.title || "Sacred Ceremonies We Curate"}
         </h2>
-        <p className="font-sans text-sm sm:text-base text-[#838383] leading-[1.75]">
+        <p className="font-body-lato text-sm sm:text-base text-[#525252] leading-[1.8] font-light">
           {c?.subtitle ||
-            "Each ceremony holds generations of sentiment. We stage and orchestrate every gathering with authenticity, poise, and spatial harmony."}
+            "Every ritual carries family memories and warm emotion. We stage each ceremony with natural floral beauty, respectful timing, and zero stress."}
         </p>
       </div>
 
       <div className={`grid ${gridColsClass} gap-6 sm:gap-8`}>
         {sacredRitualsList.map((ritual, idx) => (
-          <div
+          <article
             key={ritual.id}
-            className="group flex flex-col justify-between space-y-5 rounded-[20px] bg-[#F2F2F2] p-5 transition-colors hover:bg-[#EAEAEA]"
+            className="twf-gold-rim-light group flex flex-col justify-between space-y-5 rounded-[20px] bg-[#FFFFFF] border border-[#EAEAEA] p-5 sm:p-6 shadow-[0_8px_24px_rgba(0,0,0,0.03)]"
           >
             <div className="space-y-4">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-[#000000]">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[16px] bg-[#F2F2F2]">
                 <Image
                   src={ritual.image}
-                  alt={`${ritual.title} - Indian Wedding Ceremony`}
+                  alt={`${ritual.title} — Indian Wedding Ceremony Decor`}
                   fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  unoptimized
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 45vw"
+                  className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                   loading="lazy"
                 />
+                <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/75 backdrop-blur-md text-[10px] font-engraved uppercase tracking-[0.18em] text-[#F8E5C1]">
+                  0{idx + 1}
+                </div>
               </div>
 
               <div className="space-y-2.5">
-                <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-[#FF3333] font-medium">
-                  <span>Ceremony 0{idx + 1}</span>
-                  <span className="font-script text-sm normal-case tracking-normal text-[#8B8171]">
+                <div className="flex items-center justify-between gap-2 text-[10px]">
+                  <span className="font-engraved uppercase tracking-[0.22em] text-[#FF3333]">
+                    Ceremony 0{idx + 1}
+                  </span>
+                  <span className="font-script text-base text-[#8B8171]">
                     {ritual.hindiTitle}
                   </span>
                 </div>
 
-                <h3 className="font-serif text-xl sm:text-2xl font-light uppercase tracking-[1px] text-[#000000] group-hover:text-[#FF3333] transition-colors leading-snug">
+                <h3 className="font-editorial text-2xl sm:text-[26px] font-normal text-[#000000] group-hover:text-[#FF3333] transition-colors leading-snug">
                   {ritual.title}
                 </h3>
 
-                <p className="text-xs font-serif italic text-[#8B8171]">
+                <p className="font-editorial italic text-xs sm:text-sm text-[#8B8171]">
                   &ldquo;{ritual.significance}&rdquo;
                 </p>
 
-                <p className="text-xs sm:text-sm text-[#838383] line-clamp-3 leading-relaxed">
+                <p className="font-body-lato text-xs sm:text-[13.5px] text-[#404040] leading-relaxed font-light">
                   {ritual.description}
                 </p>
 
-                <div className="space-y-1 pt-2 border-t border-[#E0E0E0] text-xs text-[#838383]">
-                  <p className="line-clamp-1">
-                    <span className="text-[#000000] font-medium">Mood:</span> {ritual.decorVibe}
+                <div className="space-y-1 pt-3 border-t border-[#EAEAEA] text-xs font-body-lato text-[#555555]">
+                  <p>
+                    <span className="font-engraved text-[10px] uppercase tracking-[0.14em] text-[#000000]">
+                      Decor Feel:{" "}
+                    </span>
+                    {ritual.decorVibe}
                   </p>
                   <p>
-                    <span className="text-[#000000] font-medium">Duration:</span> {ritual.duration}
+                    <span className="font-engraved text-[10px] uppercase tracking-[0.14em] text-[#000000]">
+                      Usual Timing:{" "}
+                    </span>
+                    {ritual.duration}
                   </p>
                 </div>
               </div>
@@ -89,13 +101,13 @@ export const SacredCeremoniesSection: React.FC<{ section?: PageSectionConfig }> 
             <div>
               <Link
                 href={`/contact?package=custom-bespoke&ritual=${ritual.id}`}
-                className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] font-medium text-[#000000] hover:text-[#FF3333] transition-colors"
+                className="font-engraved inline-flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.18em] font-medium text-[#000000] hover:text-[#FF3333] transition-colors"
               >
-                <span>Curate This Gathering</span>
+                <span>Plan This Ceremony</span>
                 <ArrowRight size={13} />
               </Link>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </div>

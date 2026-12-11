@@ -89,6 +89,33 @@ export function mergeCmsData(partial: unknown): SiteCmsData {
     merged.pages.services = DEFAULT_CMS_DATA.pages.services;
   }
 
+  // Upgrade legacy Working Process defaults to curated Pinterest photos & plain-English copy
+  if (
+    Array.isArray(merged.collections.processSteps) &&
+    merged.collections.processSteps.some((s) => s.image === "/images/rituals/process-1.webp")
+  ) {
+    merged.collections.processSteps = DEFAULT_CMS_DATA.collections.processSteps;
+  }
+  if (
+    Array.isArray(merged.collections.sacredRituals) &&
+    merged.collections.sacredRituals.some(
+      (r) => r.image === "/images/services/service-space-management.webp"
+    )
+  ) {
+    merged.collections.sacredRituals = DEFAULT_CMS_DATA.collections.sacredRituals;
+  }
+  if (
+    Array.isArray(merged.collections.ritualFaqs) &&
+    merged.collections.ritualFaqs[0]?.question ===
+      "How do you align traditional Vedic rituals with luxury hotel logistics?"
+  ) {
+    merged.collections.ritualFaqs = DEFAULT_CMS_DATA.collections.ritualFaqs;
+  }
+  const processHero = merged.pages.workingProcess?.sections?.[0];
+  if (processHero?.content?.eyebrow === "Proven Methodology & Royal Curation") {
+    merged.pages.workingProcess = DEFAULT_CMS_DATA.pages.workingProcess;
+  }
+
   return merged;
 }
 

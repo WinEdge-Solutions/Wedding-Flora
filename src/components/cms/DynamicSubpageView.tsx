@@ -110,27 +110,27 @@ function renderSection(
           {c.showQuickJump && pageKey === "workingProcess" && (
             <nav
               aria-label="Working Process Quick Jump"
-              className="sticky top-[56px] lg:top-0 z-30 bg-[#FAFAFA]/95 backdrop-blur-md border-b border-[#E0E0E0] py-3 overflow-x-auto no-scrollbar"
+              className="sticky top-[74px] lg:top-[116px] z-30 bg-[#FAFAFA]/95 backdrop-blur-md border-b border-[#E5E5E5] py-3 overflow-x-auto no-scrollbar"
             >
               <Container>
                 <div className="flex items-center justify-start sm:justify-center gap-3 min-w-max px-2">
                   <a
                     href="#working-process"
-                    className="px-4 py-1.5 rounded-full bg-[#F2F2F2] hover:bg-[#000000] hover:text-[#FFFFFF] text-xs font-medium text-[#000000] transition-colors whitespace-nowrap"
+                    className="px-4 py-1.5 rounded-full bg-[#F2F2F2] hover:bg-[#000000] hover:text-[#F8E5C1] text-[11px] font-engraved uppercase tracking-[0.14em] text-[#000000] transition-colors whitespace-nowrap"
                   >
-                    7-Step Methodology
+                    7 Planning Steps
                   </a>
                   <a
                     href="#sacred-ceremonies"
-                    className="px-4 py-1.5 rounded-full bg-[#F2F2F2] hover:bg-[#000000] hover:text-[#FFFFFF] text-xs font-medium text-[#000000] transition-colors whitespace-nowrap"
+                    className="px-4 py-1.5 rounded-full bg-[#F2F2F2] hover:bg-[#000000] hover:text-[#F8E5C1] text-[11px] font-engraved uppercase tracking-[0.14em] text-[#000000] transition-colors whitespace-nowrap"
                   >
-                    Sacred Ceremonies
+                    Wedding Ceremonies
                   </a>
                   <a
                     href="#faqs"
-                    className="px-4 py-1.5 rounded-full bg-[#F2F2F2] hover:bg-[#000000] hover:text-[#FFFFFF] text-xs font-medium text-[#000000] transition-colors whitespace-nowrap"
+                    className="px-4 py-1.5 rounded-full bg-[#F2F2F2] hover:bg-[#000000] hover:text-[#F8E5C1] text-[11px] font-engraved uppercase tracking-[0.14em] text-[#000000] transition-colors whitespace-nowrap"
                   >
-                    Process FAQ
+                    Planning FAQs
                   </a>
                 </div>
               </Container>

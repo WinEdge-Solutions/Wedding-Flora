@@ -18,15 +18,16 @@ export const RitualsFaqSection: React.FC<{ section?: PageSectionConfig }> = ({ s
 
   return (
     <div className="max-w-3xl mx-auto space-y-8">
-      <div className="text-center space-y-2">
-        <p className="font-serif text-[11px] uppercase tracking-[2px] text-[#8B8171]">
-          {c?.eyebrow || "Guidance & Timelines"}
+      <div className="text-center space-y-2.5">
+        <p className="font-engraved text-[11px] uppercase tracking-[0.24em] text-[#8B8171]">
+          {c?.eyebrow || "Helpful Answers"}
         </p>
-        <h2 className="font-display text-2xl sm:text-[34px] font-light uppercase tracking-[3px] text-[#000000]">
-          {c?.title || "Frequently Asked Questions"}
+        <h2 className="font-editorial text-3xl sm:text-4xl font-normal text-[#000000]">
+          {c?.title || "Common Wedding Planning Questions"}
         </h2>
-        <p className="text-xs sm:text-sm text-[#838383]">
-          {c?.subtitle || "Notes on our planning approach, ceremony curation, and destination timelines."}
+        <p className="font-body-lato text-xs sm:text-sm text-[#525252] font-light">
+          {c?.subtitle ||
+            "Quick, honest notes on timings, Vedic rituals, palace rules, and when to begin planning."}
         </p>
       </div>
 
@@ -37,12 +38,12 @@ export const RitualsFaqSection: React.FC<{ section?: PageSectionConfig }> = ({ s
           return (
             <div
               key={index}
-              className="rounded-[16px] bg-[#F2F2F2] overflow-hidden"
+              className="rounded-[16px] bg-[#FFFFFF] border border-[#EAEAEA] overflow-hidden"
             >
               <button
                 type="button"
                 onClick={() => toggle(index)}
-                className="w-full flex items-center justify-between p-5 text-left text-sm sm:text-base font-serif font-normal text-[#000000] hover:text-[#FF3333] transition-colors gap-4"
+                className="w-full flex items-center justify-between p-5 text-left text-base sm:text-lg font-editorial font-normal text-[#000000] hover:text-[#FF3333] transition-colors gap-4"
                 aria-expanded={isOpen}
               >
                 <span>{faq.question}</span>
@@ -62,7 +63,7 @@ export const RitualsFaqSection: React.FC<{ section?: PageSectionConfig }> = ({ s
                     transition={{ duration: 0.25 }}
                     className="overflow-hidden"
                   >
-                    <div className="px-5 pb-5 text-xs sm:text-sm text-[#838383] font-sans leading-relaxed">
+                    <div className="px-5 pb-5 text-xs sm:text-[14px] text-[#525252] font-body-lato font-light leading-[1.75]">
                       {faq.answer}
                     </div>
                   </motion.div>
