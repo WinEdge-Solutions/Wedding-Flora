@@ -1,31 +1,59 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useCms } from "@/components/cms/CmsProvider";
 import { ArrowRight, Mail, Phone, MapPin, MessageCircle, Globe } from "lucide-react";
 
 export const Footer: React.FC = () => {
   const cms = useCms();
+  const footerRef = useRef<HTMLElement | null>(null);
+  const [showVideo, setShowVideo] = useState(false);
   const currentYear = new Date().getFullYear();
   const youtubeUrl = cms.site.contact.youtube || "https://www.youtube.com/@weddingflora";
 
+  useEffect(() => {
+    const el = footerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShowVideo(true);
+        }
+      },
+      { rootMargin: "300px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <footer className="bg-[#FAFAFA] pt-8 pb-6 px-4 sm:px-6 lg:px-8 mt-auto">
+    <footer ref={footerRef} className="bg-[#FAFAFA] pt-8 pb-6 px-4 sm:px-6 lg:px-8 mt-auto">
       <div className="max-w-[1340px] mx-auto space-y-6">
         {/* ── TWF Rounded-20px Pre-Footer Cinema Montage & 3-Col Studio Overlay ── */}
         <div className="twf-gold-rim relative rounded-[20px] overflow-hidden bg-[#000000] min-h-[380px] sm:min-h-[430px] flex flex-col justify-between p-6 sm:p-10 lg:p-12">
-          {/* Background Montage Video */}
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            poster="/images/hero-bg.jpg"
-            className="absolute inset-0 w-full h-full object-cover opacity-55 pointer-events-none"
-          >
-            <source src="/videos/hero-bg.mp4" type="video/mp4" />
-          </video>
+          {/* Background Montage Video (lazy-activated when scrolled near footer to protect mobile RAM) */}
+          <Image
+            src="/images/hero-bg.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover opacity-55 pointer-events-none"
+          />
+          {showVideo && (
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              poster="/images/hero-bg.jpg"
+              className="absolute inset-0 w-full h-full object-cover opacity-55 pointer-events-none"
+            >
+              <source src="/videos/hero-bg.mp4" type="video/mp4" />
+            </video>
+          )}
           <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/45 to-black/90 pointer-events-none" />
 
           {/* Top Illuminated Script Wordmark + Centered White Enquire Pill */}

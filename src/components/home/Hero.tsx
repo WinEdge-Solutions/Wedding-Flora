@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import type { Swiper as SwiperInstance } from "swiper";
@@ -14,8 +15,21 @@ import type { PageSectionConfig } from "@/lib/cms/types";
 export const Hero: React.FC<{ section?: PageSectionConfig }> = ({ section }) => {
   const cms = useCms();
   const c = section?.content;
+  const sectionRef = useRef<HTMLElement | null>(null);
   const swiperRef = useRef<SwiperInstance | null>(null);
-  const [, setActiveSlide] = useState(0);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isInView, setIsInView] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { rootMargin: "250px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const videoSlides = cms.collections.gallery.filter((g) => Boolean(g.videoUrl));
   const primaryHeroSlide = {
@@ -58,7 +72,7 @@ export const Hero: React.FC<{ section?: PageSectionConfig }> = ({ section }) => 
         ];
 
   return (
-    <section className="px-4 sm:px-6 lg:px-8 pt-2 pb-6 bg-[#FAFAFA]">
+    <section ref={sectionRef} className="px-4 sm:px-6 lg:px-8 pt-2 pb-6 bg-[#FAFAFA]">
       <div className="twf-gold-rim max-w-[1340px] mx-auto relative rounded-[20px] overflow-hidden h-[70vh] min-h-[440px] sm:h-[580px] lg:h-[600px] bg-[#000000]">
         <Swiper
           modules={[Autoplay, Navigation, Pagination]}
@@ -73,17 +87,27 @@ export const Hero: React.FC<{ section?: PageSectionConfig }> = ({ section }) => 
         >
           {slides.map((slide, idx) => (
             <SwiperSlide key={slide.id} className="relative w-full h-full">
-              <video
-                key={slide.videoUrl}
-                src={slide.videoUrl}
-                autoPlay
-                loop
-                muted
-                playsInline
-                poster={slide.imageUrl}
-                preload={idx === 0 ? "auto" : "metadata"}
-                className="absolute inset-0 w-full h-full object-cover object-center"
-              />
+              {isInView && idx === activeSlide ? (
+                <video
+                  key={slide.videoUrl}
+                  src={slide.videoUrl}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  poster={slide.imageUrl}
+                  preload="metadata"
+                  className="absolute inset-0 w-full h-full object-cover object-center"
+                />
+              ) : (
+                <Image
+                  src={slide.imageUrl || "/images/hero-bg.jpg"}
+                  alt={slide.title}
+                  fill
+                  sizes="100vw"
+                  className="object-cover object-center"
+                />
+              )}
 
               {/* Soft Top-Left & Bottom Gradients for Typography Clarity */}
               <div className="absolute inset-0 bg-gradient-to-br from-black/70 via-black/25 to-black/60 pointer-events-none" />

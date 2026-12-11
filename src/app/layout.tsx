@@ -86,9 +86,6 @@ export default async function RootLayout({
       style={cssVars}
       className={`${cormorant.variable} ${jakarta.variable} ${parisienne.variable} ${playfair.variable} ${cinzel.variable} ${lato.variable}`}
     >
-      <head>
-        <link rel="preload" href="/videos/hero-bg.mp4" as="video" type="video/mp4" />
-      </head>
       <body
         className="font-sans min-h-screen flex flex-col selection:bg-[#FF3333] selection:text-[#FAFAFA] relative"
         style={{

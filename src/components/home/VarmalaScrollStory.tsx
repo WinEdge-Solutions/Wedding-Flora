@@ -12,16 +12,22 @@ const FRAME_CONFIGS = {
     count: 188,
     finaleMin: 151,
     navThreshold: 0.985,
+    maxBitmaps: 40,
+    windowRadius: 15,
+    maxDpr: 2,
     fallbackW: 1920,
     fallbackH: 1080,
   },
   mobile: {
     dir: "/frames/varmala-mobile",
-    count: 187,
-    finaleMin: 134,
+    count: 117,
+    finaleMin: 84,
     navThreshold: 0.9,
-    fallbackW: 1080,
-    fallbackH: 1920,
+    maxBitmaps: 18,
+    windowRadius: 7,
+    maxDpr: 1.5,
+    fallbackW: 648,
+    fallbackH: 1152,
   },
 } as const;
 
@@ -87,29 +93,133 @@ export function VarmalaScrollStory() {
 
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const framesRef = useRef<(FrameSource | null)[]>([]);
-  const loadedRef = useRef<boolean[]>([]);
+  // Layer 1: Lightweight compressed WebP blobs (~4.8MB on mobile), fetched progressively
+  const blobsRef = useRef<(Blob | null)[]>([]);
+  // Layer 2: Strictly bounded sliding GPU ImageBitmap cache so mobile VRAM stays < ~50MB
+  const bitmapsRef = useRef<Map<number, FrameSource>>(new Map());
+  const decodingRef = useRef<Set<number>>(new Set());
+  const centerIdxRef = useRef<number>(0);
+
   const lastNavStateRef = useRef(false);
   const lastHintStateRef = useRef(true);
   const lastEndPhaseRef = useRef(false);
   const [showPrompt, setShowPrompt] = useState(true);
   const [pastMidpoint, setPastMidpoint] = useState(false);
 
-  // Preload & pre-decode all frames for the active viewport (mobile vs desktop)
+  // Bounded sliding-window preloader & decoder synced to scroll position
   useEffect(() => {
     if (!variant) return;
     const cfg = FRAME_CONFIGS[variant];
     const total = cfg.count;
+    const isPinned = (idx: number) => idx === 0 || idx === total - 1;
 
     let cancelled = false;
-    const frames: (FrameSource | null)[] = Array.from({ length: total }, () => null);
-    const loaded: boolean[] = Array.from({ length: total }, () => false);
-    framesRef.current = frames;
-    loadedRef.current = loaded;
+    const blobs: (Blob | null)[] = Array.from({ length: total }, () => null);
+    blobsRef.current = blobs;
+    const bitmaps = new Map<number, FrameSource>();
+    bitmapsRef.current = bitmaps;
+    const decoding = new Set<number>();
+    decodingRef.current = decoding;
+    let activeDecodeCount = 0;
 
+    const closeFrame = (src: FrameSource) => {
+      if (typeof ImageBitmap !== "undefined" && src instanceof ImageBitmap) {
+        src.close();
+      }
+    };
+
+    const evictIfNeeded = (centerIdx: number) => {
+      while (bitmaps.size >= cfg.maxBitmaps) {
+        let farthestKey: number | null = null;
+        let farthestDist = -1;
+        for (const k of bitmaps.keys()) {
+          if (isPinned(k)) continue;
+          const dist = Math.abs(k - centerIdx);
+          if (dist > farthestDist) {
+            farthestDist = dist;
+            farthestKey = k;
+          }
+        }
+        if (farthestKey === null) break;
+        const stale = bitmaps.get(farthestKey);
+        bitmaps.delete(farthestKey);
+        if (stale) closeFrame(stale);
+      }
+    };
+
+    const decodeIndex = async (idx: number) => {
+      if (cancelled || idx < 0 || idx >= total) return;
+      if (bitmaps.has(idx) || decoding.has(idx)) return;
+      const blob = blobs[idx];
+      if (!blob) return;
+
+      decoding.add(idx);
+      activeDecodeCount++;
+      try {
+        let src: FrameSource;
+        if (typeof createImageBitmap === "function") {
+          src = await createImageBitmap(blob);
+        } else {
+          const objUrl = URL.createObjectURL(blob);
+          src = await new Promise<HTMLImageElement>((resolve, reject) => {
+            const img = new window.Image();
+            img.onload = () => {
+              URL.revokeObjectURL(objUrl);
+              resolve(img);
+            };
+            img.onerror = (err) => {
+              URL.revokeObjectURL(objUrl);
+              reject(err);
+            };
+            img.src = objUrl;
+          });
+        }
+
+        if (cancelled) {
+          closeFrame(src);
+          return;
+        }
+
+        // Skip inserting stale decode that fell far behind rapid scroll
+        if (!isPinned(idx) && Math.abs(idx - centerIdxRef.current) > cfg.windowRadius + 6) {
+          closeFrame(src);
+          return;
+        }
+
+        evictIfNeeded(centerIdxRef.current);
+        bitmaps.set(idx, src);
+      } catch {
+        // Silently ignore transient decode error; fallback frame keeps canvas smooth
+      } finally {
+        decoding.delete(idx);
+        activeDecodeCount--;
+        if (!cancelled) pumpDecodeWindow();
+      }
+    };
+
+    const pumpDecodeWindow = () => {
+      if (cancelled) return;
+      const maxConcurrent = variant === "mobile" ? 2 : 3;
+      if (activeDecodeCount >= maxConcurrent) return;
+
+      const center = centerIdxRef.current;
+      const candidates: number[] = [0, total - 1];
+      for (let d = 0; d <= cfg.windowRadius; d++) {
+        if (center + d < total) candidates.push(center + d);
+        if (d > 0 && center - d >= 0) candidates.push(center - d);
+      }
+
+      for (const idx of candidates) {
+        if (activeDecodeCount >= maxConcurrent) break;
+        if (!bitmaps.has(idx) && !decoding.has(idx) && blobs[idx]) {
+          void decodeIndex(idx);
+        }
+      }
+    };
+
+    const controller = new AbortController();
     const priorityOrder: number[] = [];
     const seen = new Set<number>();
-
     const pushIdx = (i: number) => {
       if (i >= 0 && i < total && !seen.has(i)) {
         seen.add(i);
@@ -119,59 +229,56 @@ export function VarmalaScrollStory() {
 
     pushIdx(0);
     pushIdx(total - 1);
-    pushIdx(total - 10);
-    for (let i = 0; i < total; i += 10) pushIdx(i);
-    for (let i = 0; i < total; i += 3) pushIdx(i);
+    pushIdx(total - 5);
+    for (let i = 0; i < total; i += 8) pushIdx(i);
+    for (let i = 0; i < total; i += 2) pushIdx(i);
     for (let i = 0; i < total; i++) pushIdx(i);
 
     let cursor = 0;
-    const CONCURRENCY = 6;
+    const FETCH_CONCURRENCY = variant === "mobile" ? 4 : 6;
 
-    const loadNext = () => {
-      if (cancelled || cursor >= priorityOrder.length) return;
-      const idx = priorityOrder[cursor++];
-      const img = new window.Image();
-      img.decoding = "async";
-      img.src = getFrameUrl(cfg.dir, total, idx);
-      img.onload = async () => {
-        if (cancelled) return;
+    const fetchNext = async () => {
+      while (!cancelled && cursor < priorityOrder.length) {
+        const idx = priorityOrder[cursor++];
         try {
-          if (typeof createImageBitmap === "function") {
-            const bitmap = await createImageBitmap(img);
-            if (cancelled) {
-              bitmap.close();
-              return;
-            }
-            frames[idx] = bitmap;
-          } else {
-            frames[idx] = img;
+          const res = await fetch(getFrameUrl(cfg.dir, total, idx), {
+            signal: controller.signal,
+            cache: "force-cache",
+          });
+          if (!res.ok) continue;
+          const blob = await res.blob();
+          if (cancelled) return;
+          blobs[idx] = blob;
+          if (isPinned(idx) || Math.abs(idx - centerIdxRef.current) <= cfg.windowRadius + 2) {
+            pumpDecodeWindow();
           }
         } catch {
-          frames[idx] = img;
-        }
-        loaded[idx] = true;
-        loadNext();
-      };
-      img.onerror = () => {
-        if (!cancelled) loadNext();
-      };
-    };
-
-    for (let w = 0; w < CONCURRENCY; w++) {
-      loadNext();
-    }
-
-    return () => {
-      cancelled = true;
-      for (const item of frames) {
-        if (item && typeof ImageBitmap !== "undefined" && item instanceof ImageBitmap) {
-          item.close();
+          if (cancelled) return;
         }
       }
     };
+
+    for (let w = 0; w < FETCH_CONCURRENCY; w++) {
+      void fetchNext();
+    }
+
+    const onCenterChanged = () => pumpDecodeWindow();
+    window.addEventListener("wf-varmala-decode", onCenterChanged);
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+      window.removeEventListener("wf-varmala-decode", onCenterChanged);
+      for (const src of bitmaps.values()) {
+        closeFrame(src);
+      }
+      bitmaps.clear();
+      decoding.clear();
+      blobsRef.current = [];
+    };
   }, [variant]);
 
-  // Unified Lenis + GSAP ticker render loop with frame-rate-independent smoothing
+  // Unified Lenis + GSAP ticker render loop with bounded frame lookup
   useEffect(() => {
     if (!variant) return;
     const cfg = FRAME_CONFIGS[variant];
@@ -186,14 +293,19 @@ export function VarmalaScrollStory() {
     let cw = 0;
     let ch = 0;
     let lastDrawnFloat = -1;
+    let lastWindowKey = -1;
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, cfg.maxDpr);
+      const nextW = Math.max(1, Math.floor(rect.width * dpr));
+      const nextH = Math.max(1, Math.floor(rect.height * dpr));
       cw = rect.width;
       ch = rect.height;
-      canvas.width = Math.max(1, Math.floor(cw * dpr));
-      canvas.height = Math.max(1, Math.floor(ch * dpr));
+      if (canvas.width !== nextW || canvas.height !== nextH) {
+        canvas.width = nextW;
+        canvas.height = nextH;
+      }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       lastDrawnFloat = -1;
     };
@@ -202,15 +314,20 @@ export function VarmalaScrollStory() {
     window.addEventListener("resize", resize);
 
     const findNearestLoaded = (target: number): FrameSource | null => {
-      if (loadedRef.current[target]) return framesRef.current[target];
-      // Prevent end-of-scroll finale frames from ever falling back to couple frames
+      const bitmaps = bitmapsRef.current;
+      const direct = bitmaps.get(target);
+      if (direct) return direct;
+
+      // Prevent end-of-scroll finale frames from falling back to dark ceremony frames
       const minBound = target >= cfg.finaleMin ? cfg.finaleMin : 0;
       for (let d = 1; d < total; d++) {
-        if (target - d >= minBound && loadedRef.current[target - d]) {
-          return framesRef.current[target - d];
+        if (target - d >= minBound) {
+          const prev = bitmaps.get(target - d);
+          if (prev) return prev;
         }
-        if (target + d < total && loadedRef.current[target + d]) {
-          return framesRef.current[target + d];
+        if (target + d < total) {
+          const next = bitmaps.get(target + d);
+          if (next) return next;
         }
       }
       return null;
@@ -228,6 +345,10 @@ export function VarmalaScrollStory() {
     readProgress();
     smoothedProgress = targetProgress;
 
+    const initialCenter = Math.min(total - 1, Math.max(0, Math.round(smoothedProgress * (total - 1))));
+    centerIdxRef.current = initialCenter;
+    window.dispatchEvent(new Event("wf-varmala-decode"));
+
     // Emit initial nav visibility cleanly on mount if already past the scroll video
     const initialNavVisible = smoothedProgress >= cfg.navThreshold;
     lastNavStateRef.current = initialNavVisible;
@@ -243,7 +364,6 @@ export function VarmalaScrollStory() {
     const renderTick = (_time: number, deltaTime: number) => {
       readProgress();
 
-      // Frame-rate-independent exponential smoothing (consistent across 60Hz/120Hz/144Hz)
       const dt = Math.min(0.05, Math.max(0.001, (deltaTime || 16.67) * 0.001));
       const alpha = 1 - Math.exp(-11 * dt);
       smoothedProgress += (targetProgress - smoothedProgress) * alpha;
@@ -274,13 +394,20 @@ export function VarmalaScrollStory() {
       }
 
       const frameFloat = smoothedProgress * (total - 1);
+      const centerIdx = Math.min(total - 1, Math.max(0, Math.round(frameFloat)));
+      centerIdxRef.current = centerIdx;
+      if (centerIdx !== lastWindowKey) {
+        lastWindowKey = centerIdx;
+        window.dispatchEvent(new Event("wf-varmala-decode"));
+      }
+
       if (Math.abs(frameFloat - lastDrawnFloat) > 0.0012 || lastDrawnFloat < 0) {
         const idxA = Math.min(total - 1, Math.max(0, Math.floor(frameFloat)));
         const idxB = Math.min(total - 1, idxA + 1);
         const blend = frameFloat - idxA;
 
         const srcA = findNearestLoaded(idxA);
-        const srcB = loadedRef.current[idxB] ? framesRef.current[idxB] : null;
+        const srcB = bitmapsRef.current.get(idxB) ?? null;
 
         if (srcA) {
           ctx.globalAlpha = 1;
@@ -328,7 +455,7 @@ export function VarmalaScrollStory() {
         <img
           src={
             pastMidpoint
-              ? "/frames/varmala-mobile/frame_187.webp"
+              ? "/frames/varmala-mobile/frame_117.webp"
               : "/frames/varmala-mobile/frame_001.webp"
           }
           alt={
