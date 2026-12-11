@@ -1,37 +1,43 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
+import gsap from "gsap";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
 
+let activeLenis: Lenis | null = null;
+const lenisListeners = new Set<() => void>();
+
+function setActiveLenis(instance: Lenis | null) {
+  activeLenis = instance;
+  lenisListeners.forEach((cb) => cb());
+}
+
+function subscribeLenis(cb: () => void) {
+  lenisListeners.add(cb);
+  return () => {
+    lenisListeners.delete(cb);
+  };
+}
+
+function getLenisSnapshot(): Lenis | null {
+  return activeLenis;
+}
+
+function getLenisServerSnapshot(): Lenis | null {
+  return null;
+}
+
+export function useLenis(): Lenis | null {
+  return useSyncExternalStore(subscribeLenis, getLenisSnapshot, getLenisServerSnapshot);
+}
+
 export function SiteChromeShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAdminRoute = pathname.startsWith("/admin");
-
-  useEffect(() => {
-    if (isAdminRoute) return;
-    const lenis = new Lenis({
-      lerp: 0.08,
-      smoothWheel: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.4,
-    });
-
-    let rafId = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    };
-    rafId = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
-    };
-  }, [isAdminRoute]);
 
   useEffect(() => {
     const onPointerMove = (e: PointerEvent) => {
@@ -45,6 +51,32 @@ export function SiteChromeShell({ children }: { children: React.ReactNode }) {
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     return () => window.removeEventListener("pointermove", onPointerMove);
   }, []);
+
+  useEffect(() => {
+    if (isAdminRoute) return;
+
+    const lenis = new Lenis({
+      lerp: 0.065,
+      smoothWheel: true,
+      wheelMultiplier: 0.78,
+      touchMultiplier: 1.35,
+    });
+
+    setActiveLenis(lenis);
+
+    // Sync Lenis directly to GSAP's unified 60/120fps ticker
+    const tick = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(tick);
+      lenis.destroy();
+      setActiveLenis(null);
+    };
+  }, [isAdminRoute]);
 
   if (isAdminRoute) {
     return <div className="flex-1 min-h-screen relative z-10">{children}</div>;
