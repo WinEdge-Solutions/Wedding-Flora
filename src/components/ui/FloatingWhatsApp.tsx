@@ -12,11 +12,9 @@ interface OverlayRect {
   size: number;
 }
 
-// Exact center of the bottom-right sparkle on the 1920x1080 source frame
-const SOURCE_W = 1920;
-const SOURCE_H = 1080;
-const SPARKLE_X = 1740;
-const SPARKLE_Y = 900;
+// Exact bottom-right sparkle centers per source video variant
+const DESKTOP_SOURCE = { w: 1920, h: 1080, sx: 1740, sy: 900 };
+const MOBILE_SOURCE = { w: 1080, h: 1920, sx: 900, sy: 1738 };
 
 export const FloatingWhatsApp: React.FC = () => {
   const cms = useCms();
@@ -37,19 +35,24 @@ export const FloatingWhatsApp: React.FC = () => {
       // Match canvas bounding box (documentElement.clientWidth excludes scrollbar)
       const vw = document.documentElement.clientWidth || window.innerWidth;
       const vh = window.innerHeight;
-      const scale = Math.max(vw / SOURCE_W, vh / SOURCE_H);
-      const dx = (vw - SOURCE_W * scale) * 0.5;
-      const dy = (vh - SOURCE_H * scale) * 0.5;
+      const isMobile = vw < 768;
+      const src = isMobile ? MOBILE_SOURCE : DESKTOP_SOURCE;
 
-      const cx = dx + SPARKLE_X * scale;
-      const cy = dy + SPARKLE_Y * scale;
-      const size = Math.max(60, Math.min(96, Math.round(94 * scale)));
+      const scale = Math.max(vw / src.w, vh / src.h);
+      const dx = (vw - src.w * scale) * 0.5;
+      const dy = (vh - src.h * scale) * 0.5;
+
+      const cx = dx + src.sx * scale;
+      const cy = dy + src.sy * scale;
+      const size = isMobile
+        ? Math.max(44, Math.min(72, Math.round(96 * scale)))
+        : Math.max(60, Math.min(96, Math.round(94 * scale)));
 
       const visibleInViewport =
         cx > size * 0.4 &&
-        cx < vw - size * 0.25 &&
+        cx < vw - size * 0.2 &&
         cy > size * 0.4 &&
-        cy < vh - size * 0.25;
+        cy < vh - size * 0.2;
 
       if (visibleInViewport) {
         setSpot({

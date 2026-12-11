@@ -1,35 +1,72 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ChevronDown } from "lucide-react";
 import { useLenis } from "@/components/layout/SiteChromeShell";
 
-const TOTAL_FRAMES = 188;
+const FRAME_CONFIGS = {
+  desktop: {
+    dir: "/frames/varmala",
+    count: 188,
+    finaleMin: 151,
+    fallbackW: 1920,
+    fallbackH: 1080,
+  },
+  mobile: {
+    dir: "/frames/varmala-mobile",
+    count: 187,
+    finaleMin: 134,
+    fallbackW: 1080,
+    fallbackH: 1920,
+  },
+} as const;
 
-function getFrameUrl(index: number): string {
-  const num = String(Math.max(1, Math.min(TOTAL_FRAMES, index + 1))).padStart(3, "0");
-  return `/frames/varmala/frame_${num}.webp`;
+type VariantKey = keyof typeof FRAME_CONFIGS;
+
+function subscribeViewport(cb: () => void) {
+  const mql = window.matchMedia("(max-width: 767px)");
+  mql.addEventListener("change", cb);
+  return () => mql.removeEventListener("change", cb);
+}
+
+function getVariantSnapshot(): VariantKey {
+  return window.matchMedia("(max-width: 767px)").matches ? "mobile" : "desktop";
+}
+
+function getVariantServerSnapshot(): VariantKey | null {
+  return null;
+}
+
+function getFrameUrl(dir: string, count: number, index: number): string {
+  const num = String(Math.max(1, Math.min(count, index + 1))).padStart(3, "0");
+  return `${dir}/frame_${num}.webp`;
 }
 
 type FrameSource = ImageBitmap | HTMLImageElement;
 
-function getSourceDimensions(src: FrameSource): { w: number; h: number } {
+function getSourceDimensions(
+  src: FrameSource,
+  fallbackW: number,
+  fallbackH: number
+): { w: number; h: number } {
   if (typeof ImageBitmap !== "undefined" && src instanceof ImageBitmap) {
-    return { w: src.width || 1920, h: src.height || 1080 };
+    return { w: src.width || fallbackW, h: src.height || fallbackH };
   }
   const img = src as HTMLImageElement;
-  return { w: img.naturalWidth || 1920, h: img.naturalHeight || 1080 };
+  return { w: img.naturalWidth || fallbackW, h: img.naturalHeight || fallbackH };
 }
 
 function drawFrameCover(
   ctx: CanvasRenderingContext2D,
   src: FrameSource,
   cw: number,
-  ch: number
+  ch: number,
+  fallbackW: number,
+  fallbackH: number
 ) {
-  const { w: iw, h: ih } = getSourceDimensions(src);
+  const { w: iw, h: ih } = getSourceDimensions(src, fallbackW, fallbackH);
   const scale = Math.max(cw / iw, ch / ih);
   const dw = iw * scale;
   const dh = ih * scale;
@@ -40,39 +77,50 @@ function drawFrameCover(
 
 export function VarmalaScrollStory() {
   const lenis = useLenis();
+  const variant = useSyncExternalStore(
+    subscribeViewport,
+    getVariantSnapshot,
+    getVariantServerSnapshot
+  );
+
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const framesRef = useRef<(FrameSource | null)[]>(
-    Array.from({ length: TOTAL_FRAMES }, () => null)
-  );
-  const loadedRef = useRef<boolean[]>(Array.from({ length: TOTAL_FRAMES }, () => false));
+  const framesRef = useRef<(FrameSource | null)[]>([]);
+  const loadedRef = useRef<boolean[]>([]);
   const lastNavStateRef = useRef(false);
   const lastHintStateRef = useRef(true);
   const lastEndPhaseRef = useRef(false);
   const [showPrompt, setShowPrompt] = useState(true);
   const [pastMidpoint, setPastMidpoint] = useState(false);
 
-  // Preload & pre-decode all 188 frames into GPU ImageBitmaps (start & end frames first!)
+  // Preload & pre-decode all frames for the active viewport (mobile vs desktop)
   useEffect(() => {
+    if (!variant) return;
+    const cfg = FRAME_CONFIGS[variant];
+    const total = cfg.count;
+
     let cancelled = false;
-    const frames = framesRef.current;
-    const loaded = loadedRef.current;
+    const frames: (FrameSource | null)[] = Array.from({ length: total }, () => null);
+    const loaded: boolean[] = Array.from({ length: total }, () => false);
+    framesRef.current = frames;
+    loadedRef.current = loaded;
+
     const priorityOrder: number[] = [];
     const seen = new Set<number>();
 
     const pushIdx = (i: number) => {
-      if (i >= 0 && i < TOTAL_FRAMES && !seen.has(i)) {
+      if (i >= 0 && i < total && !seen.has(i)) {
         seen.add(i);
         priorityOrder.push(i);
       }
     };
 
     pushIdx(0);
-    pushIdx(TOTAL_FRAMES - 1);
-    pushIdx(TOTAL_FRAMES - 10);
-    for (let i = 0; i < TOTAL_FRAMES; i += 10) pushIdx(i);
-    for (let i = 0; i < TOTAL_FRAMES; i += 3) pushIdx(i);
-    for (let i = 0; i < TOTAL_FRAMES; i++) pushIdx(i);
+    pushIdx(total - 1);
+    pushIdx(total - 10);
+    for (let i = 0; i < total; i += 10) pushIdx(i);
+    for (let i = 0; i < total; i += 3) pushIdx(i);
+    for (let i = 0; i < total; i++) pushIdx(i);
 
     let cursor = 0;
     const CONCURRENCY = 6;
@@ -82,7 +130,7 @@ export function VarmalaScrollStory() {
       const idx = priorityOrder[cursor++];
       const img = new window.Image();
       img.decoding = "async";
-      img.src = getFrameUrl(idx);
+      img.src = getFrameUrl(cfg.dir, total, idx);
       img.onload = async () => {
         if (cancelled) return;
         try {
@@ -119,10 +167,14 @@ export function VarmalaScrollStory() {
         }
       }
     };
-  }, []);
+  }, [variant]);
 
   // Unified Lenis + GSAP ticker render loop with frame-rate-independent smoothing
   useEffect(() => {
+    if (!variant) return;
+    const cfg = FRAME_CONFIGS[variant];
+    const total = cfg.count;
+
     const container = containerRef.current;
     const canvas = canvasRef.current;
     if (!container || !canvas) return;
@@ -150,12 +202,12 @@ export function VarmalaScrollStory() {
     const findNearestLoaded = (target: number): FrameSource | null => {
       if (loadedRef.current[target]) return framesRef.current[target];
       // Prevent end-of-scroll finale frames from ever falling back to couple frames
-      const minBound = target >= 151 ? 151 : 0;
-      for (let d = 1; d < TOTAL_FRAMES; d++) {
+      const minBound = target >= cfg.finaleMin ? cfg.finaleMin : 0;
+      for (let d = 1; d < total; d++) {
         if (target - d >= minBound && loadedRef.current[target - d]) {
           return framesRef.current[target - d];
         }
-        if (target + d < TOTAL_FRAMES && loadedRef.current[target + d]) {
+        if (target + d < total && loadedRef.current[target + d]) {
           return framesRef.current[target + d];
         }
       }
@@ -207,10 +259,10 @@ export function VarmalaScrollStory() {
         );
       }
 
-      const frameFloat = smoothedProgress * (TOTAL_FRAMES - 1);
+      const frameFloat = smoothedProgress * (total - 1);
       if (Math.abs(frameFloat - lastDrawnFloat) > 0.0012 || lastDrawnFloat < 0) {
-        const idxA = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.floor(frameFloat)));
-        const idxB = Math.min(TOTAL_FRAMES - 1, idxA + 1);
+        const idxA = Math.min(total - 1, Math.max(0, Math.floor(frameFloat)));
+        const idxB = Math.min(total - 1, idxA + 1);
         const blend = frameFloat - idxA;
 
         const srcA = findNearestLoaded(idxA);
@@ -218,10 +270,10 @@ export function VarmalaScrollStory() {
 
         if (srcA) {
           ctx.globalAlpha = 1;
-          drawFrameCover(ctx, srcA, cw, ch);
+          drawFrameCover(ctx, srcA, cw, ch, cfg.fallbackW, cfg.fallbackH);
           if (srcB && srcB !== srcA && blend > 0.015) {
             ctx.globalAlpha = blend;
-            drawFrameCover(ctx, srcB, cw, ch);
+            drawFrameCover(ctx, srcB, cw, ch, cfg.fallbackW, cfg.fallbackH);
             ctx.globalAlpha = 1;
           }
           lastDrawnFloat = frameFloat;
@@ -237,7 +289,7 @@ export function VarmalaScrollStory() {
       window.removeEventListener("scroll", readProgress);
       window.removeEventListener("resize", resize);
     };
-  }, [lenis]);
+  }, [lenis, variant]);
 
   return (
     <section
@@ -246,7 +298,7 @@ export function VarmalaScrollStory() {
       className="relative h-[520vh] w-full bg-[#FAF6F0]"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#FAF6F0]">
-        {/* Phase-matched backdrop guarantees end of scroll never reveals starting frame */}
+        {/* Phase-matched responsive backdrops guarantee crisp start/end frames on both mobile & desktop */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={pastMidpoint ? "/frames/varmala/frame_188.webp" : "/frames/varmala/frame_001.webp"}
@@ -255,7 +307,21 @@ export function VarmalaScrollStory() {
               ? "Wedding Flora Brand Emblem Finale"
               : "Royal Indian bride and groom varmala ceremony"
           }
-          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+          className="hidden md:block absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={
+            pastMidpoint
+              ? "/frames/varmala-mobile/frame_187.webp"
+              : "/frames/varmala-mobile/frame_001.webp"
+          }
+          alt={
+            pastMidpoint
+              ? "Wedding Flora Brand Emblem Finale"
+              : "Royal Indian bride and groom varmala ceremony"
+          }
+          className="block md:hidden absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
         />
 
         {/* High-DPI GPU-Bitmap Canvas Frame Renderer synced with Lenis */}
@@ -265,7 +331,7 @@ export function VarmalaScrollStory() {
         <motion.div
           animate={{ opacity: showPrompt ? 1 : 0, y: showPrompt ? 0 : 10 }}
           transition={{ duration: 0.35 }}
-          className="pointer-events-none absolute bottom-8 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-[#FAFAFA] text-[11px] uppercase tracking-[2px]"
+          className="pointer-events-none absolute bottom-7 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-black/60 backdrop-blur-md border border-white/25 text-[#FAFAFA] font-engraved font-bold text-[10px] uppercase tracking-[0.2em] whitespace-nowrap"
         >
           <span>Scroll to experience</span>
           <ChevronDown size={14} className="text-[#F8E5C1] animate-bounce" />
