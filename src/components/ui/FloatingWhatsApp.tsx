@@ -12,7 +12,7 @@ interface OverlayRect {
   size: number;
 }
 
-// Source position of the bottom-right sparkle on the 1920x1080 video sequence
+// Exact center of the bottom-right sparkle on the 1920x1080 source frame
 const SOURCE_W = 1920;
 const SOURCE_H = 1080;
 const SPARKLE_X = 1740;
@@ -23,7 +23,6 @@ export const FloatingWhatsApp: React.FC = () => {
   const pathname = usePathname();
   const isHome = pathname === "/";
 
-  const [inVideoZone, setInVideoZone] = useState(true);
   const [spot, setSpot] = useState<OverlayRect>({
     active: false,
     left: 0,
@@ -34,15 +33,9 @@ export const FloatingWhatsApp: React.FC = () => {
   useEffect(() => {
     if (!isHome) return;
 
-    const onProgress = (e: Event) => {
-      const detail = (e as CustomEvent<{ progress?: number }>).detail;
-      if (typeof detail?.progress === "number") {
-        setInVideoZone(detail.progress < 0.78);
-      }
-    };
-
     const computePosition = () => {
-      const vw = window.innerWidth;
+      // Match canvas bounding box (documentElement.clientWidth excludes scrollbar)
+      const vw = document.documentElement.clientWidth || window.innerWidth;
       const vh = window.innerHeight;
       const scale = Math.max(vw / SOURCE_W, vh / SOURCE_H);
       const dx = (vw - SOURCE_W * scale) * 0.5;
@@ -50,13 +43,13 @@ export const FloatingWhatsApp: React.FC = () => {
 
       const cx = dx + SPARKLE_X * scale;
       const cy = dy + SPARKLE_Y * scale;
-      const size = Math.max(54, Math.min(86, Math.round(82 * scale)));
+      const size = Math.max(60, Math.min(96, Math.round(94 * scale)));
 
       const visibleInViewport =
-        cx > size * 0.5 &&
-        cx < vw - size * 0.35 &&
-        cy > size * 0.5 &&
-        cy < vh - size * 0.35;
+        cx > size * 0.4 &&
+        cx < vw - size * 0.25 &&
+        cy > size * 0.4 &&
+        cy < vh - size * 0.25;
 
       if (visibleInViewport) {
         setSpot({
@@ -72,16 +65,14 @@ export const FloatingWhatsApp: React.FC = () => {
 
     const rafId = requestAnimationFrame(computePosition);
     window.addEventListener("resize", computePosition);
-    window.addEventListener("wf-varmala-progress", onProgress);
 
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", computePosition);
-      window.removeEventListener("wf-varmala-progress", onProgress);
     };
   }, [isHome]);
 
-  const pinOverSparkle = isHome && inVideoZone && spot.active;
+  const pinOverSparkle = isHome && spot.active;
 
   return (
     <aside
@@ -96,7 +87,7 @@ export const FloatingWhatsApp: React.FC = () => {
             }
           : undefined
       }
-      className={`fixed z-50 pointer-events-auto transition-all duration-300 ${
+      className={`fixed z-50 pointer-events-auto ${
         pinOverSparkle ? "" : "bottom-5 right-5 sm:bottom-6 sm:right-6 w-14 h-14 sm:w-16 sm:h-16"
       }`}
     >
@@ -105,13 +96,13 @@ export const FloatingWhatsApp: React.FC = () => {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Chat with ${cms.site.name} on WhatsApp`}
-        className="group relative flex items-center justify-center w-full h-full rounded-full shadow-[0_6px_24px_rgba(37,211,102,0.45)] hover:shadow-[0_8px_32px_rgba(37,211,102,0.65)] hover:scale-110 active:scale-95 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#25D366]"
+        className="group relative flex items-center justify-center w-full h-full rounded-full shadow-[0_6px_24px_rgba(37,211,102,0.45)] hover:shadow-[0_8px_32px_rgba(37,211,102,0.65)] hover:scale-110 active:scale-95 transition-transform duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#25D366]"
       >
         <Image
           src="/images/whatsapp.webp"
           alt="WhatsApp Concierge"
-          width={86}
-          height={86}
+          width={96}
+          height={96}
           className="w-full h-full object-contain select-none"
           priority
         />
