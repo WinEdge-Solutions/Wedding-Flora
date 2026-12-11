@@ -13,70 +13,66 @@ import { useCms } from "@/components/cms/CmsProvider";
 import type { PageSectionConfig } from "@/lib/cms/types";
 import {
   ArrowRight,
+  Check,
   PhoneCall,
   MessageCircle,
   ChevronRight,
   ChevronLeft,
+  Sparkles,
 } from "lucide-react";
 
 const defaultEditorialSlides = [
   {
-    image: "/images/service-varmala-mandap.jpg",
-    title: "Vedic Mandap Under Starlit Aravali Skies",
-    subtitle: "Seasonal floral geometry composed at dawn around sacred fire staging",
-    venue: "Udaipur Waterfront Palace",
+    image: "/images/services/pinterest-slide-mandap.jpg",
+    title: "Bespoke Mandaps Under Open Skies",
+    subtitle: "Fresh botanical domes, jasmine strings, and sunlit sacred fire staging",
+    venue: "Floral Scenography · Pinterest Curated",
   },
   {
-    image: "/images/service-sangeet-dance.jpg",
-    title: "Concert-Grade Sangeet Productions",
-    subtitle: "Architectural acoustics, warm stage wash lighting, and seamless transitions",
-    venue: "Jaipur Heritage Fortress",
+    image: "/images/services/pinterest-slide-sangeet.jpg",
+    title: "Courtyard Sangeet Nights Under Fairy Lights",
+    subtitle: "Starlit canopies, glowing crystal chandeliers, and warm dance floors",
+    venue: "Palace Courtyards · Rajasthan",
   },
   {
-    image: "/images/destinations/hotels/rambagh-palace.webp",
-    title: "Full Palace Buyouts & Estates",
-    subtitle: "Turnkey venue acquisition, private room blocks, and airport transfers",
-    venue: "Rambagh Palace, Jaipur",
+    image: "/images/services/pinterest-slide-couple.jpg",
+    title: "Timeless Candid Wedding Portraits",
+    subtitle: "Intimate unscripted storytelling paired with 4K cinema films",
+    venue: "Photography & BTS Reels",
   },
   {
-    image: "/images/service-crystal-reception.jpg",
-    title: "Candlelit Reception Scenography",
-    subtitle: "Handcrafted glassware, linen tablescapes, and synchronized white-glove dining",
-    venue: "Jodhpur Sandstone Haveli",
-  },
-  {
-    image: "/images/destinations/hotels/fairmont-jaipur.webp",
-    title: "Grand Courtyard Celebrations",
-    subtitle: "Traditional Baraat processions, folk ensembles, and intimate evening galas",
-    venue: "Fairmont, Jaipur",
+    image: "/images/services/pinterest-slide-welcome.jpg",
+    title: "Warm Traditional Guest Welcomes",
+    subtitle: "Refreshing arrival drinks, jasmine garlands, and 24/7 concierge desks",
+    venue: "Atithi Devo Bhava Hospitality",
   },
 ];
 
 const processSteps = [
   {
     step: "01",
-    title: "Discovery & Vision Alignment",
-    desc: "We listen closely to your family traditions, preferred season, and aesthetic sensibilities.",
+    title: "Listen & Plan",
+    desc: "We learn your family traditions, ideal season, guest count, and wedding vision.",
   },
   {
     step: "02",
-    title: "Venue Procurement",
-    desc: "Direct commercial sourcing of heritage palaces and exclusive buyout sanctuaries.",
+    title: "Book the Venue",
+    desc: "We inspect properties in person and secure honest buyout contracts for you.",
   },
   {
     step: "03",
-    title: "Spatial & Floral Design",
-    desc: "Bespoke 3D architectural moodboards, candlelit acoustics, and fresh seasonal botanicals.",
+    title: "Design Every Mood",
+    desc: "You review 3D decor renders, flower palettes, and lighting before anything is built.",
   },
   {
     step: "04",
-    title: "Curation & Production",
-    desc: "Coordinating sound engineering, culinary menus, hospitality desks, and artist bookings.",
+    title: "Coordinate Vendors",
+    desc: "Artists, sound, hospitality, hampers, and photographers align under one master plan.",
   },
   {
     step: "05",
-    title: "Unhurried Day-Of Execution",
-    desc: "Dedicated directors quietly managing every cue so your family stays fully present.",
+    title: "Enjoy Stress-Free",
+    desc: "Our on-site directors run every cue quietly so your family lives in the moment.",
   },
 ];
 
@@ -84,10 +80,7 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
   const cms = useCms();
   const servicesData = cms.collections.services;
   const operationalPillars = cms.collections.operationalPillars;
-  const editorialSlides =
-    cms.collections.editorialSlides.length > 0
-      ? cms.collections.editorialSlides
-      : defaultEditorialSlides;
+  const editorialSlides = defaultEditorialSlides;
   const c = section?.content;
 
   const [activeServiceId, setActiveServiceId] = useState<string>(
@@ -119,51 +112,56 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
     setActiveServiceId(id);
     const element = document.getElementById(id);
     if (element) {
-      const offsetPosition = element.getBoundingClientRect().top + window.pageYOffset - 92;
+      const offsetPosition = element.getBoundingClientRect().top + window.pageYOffset - 124;
       window.scrollTo({ top: offsetPosition, behavior: "smooth" });
     }
   };
 
   return (
     <div className="w-full bg-[#FAFAFA] text-[#000000]">
-      {/* Top Hero */}
-      <section className="relative py-16 sm:py-24 overflow-hidden bg-[#FAFAFA] border-b border-[#E0E0E0]">
+      {/* ── Editorial Hero Banner with Multi-Font Stationery Hierarchy ── */}
+      <section className="relative py-16 sm:py-24 overflow-hidden bg-[#FAFAFA] border-b border-[#E5E5E5]">
         <Container className="relative z-10 text-center">
           <div className="max-w-3xl mx-auto space-y-5">
-            <p className="font-sans text-[11px] uppercase tracking-[0.24em] text-[#8B8171] font-medium">
-              {c?.eyebrow || "Turnkey Wedding Architecture & Management"}
+            <p className="font-engraved text-[11px] sm:text-xs uppercase tracking-[0.28em] text-[#8B8171]">
+              {c?.eyebrow || "End-to-End Indian Wedding Planning · Est. Jaipur & Udaipur"}
             </p>
 
-            <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-light uppercase tracking-[3px] text-[#000000] leading-[1.12]">
-              {c?.title || "Full-Service Wedding Atelier"}
+            <h1 className="font-editorial text-4xl sm:text-6xl lg:text-[64px] font-normal text-[#000000] leading-[1.08] tracking-[-0.01em]">
+              Thoughtful Weddings,{" "}
+              <span className="italic font-normal text-[#FF3333]">Effortlessly Managed.</span>
             </h1>
 
-            <p className="font-script text-2xl sm:text-4xl text-[#FF3333] max-w-2xl mx-auto leading-relaxed">
-              &ldquo;{c?.quoteText || "While you soak in every fleeting moment, we quietly hold everything else together."}&rdquo;
+            <p className="font-script text-2xl sm:text-[34px] text-[#8B8171] max-w-2xl mx-auto leading-relaxed pt-1">
+              &ldquo;{c?.quoteText || "Be a relaxed guest at your own celebration while we handle every detail."}&rdquo;
             </p>
 
-            <p className="font-sans text-sm sm:text-base text-[#838383] leading-[1.75] max-w-2xl mx-auto">
+            <p className="font-body-lato text-sm sm:text-base text-[#525252] leading-[1.8] max-w-2xl mx-auto font-light">
               {c?.subtitle ||
-                "We operate on a singular turnkey mandate — serving as your dedicated architectural, hospitality, and logistical team from first site inspection to final farewell."}
+                "From booking royal palaces in Udaipur and designing floral mandaps to welcoming every guest at the airport, Wedding Flora manages all eight pillars of your wedding under one calm roof."}
             </p>
 
-            <div className="pt-3 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-[11px] font-sans uppercase tracking-[0.18em] text-[#838383]">
-              <span>Single Point Mandate</span>
-              <span className="text-[#FF3333]">·</span>
-              <span>Dedicated Shadow Brigade</span>
-              <span className="text-[#FF3333]">·</span>
-              <span>Rajasthan &amp; Destination Estates</span>
+            <div className="pt-4 flex flex-wrap items-center justify-center gap-3 text-[11px] font-engraved uppercase tracking-[0.16em] text-[#000000]">
+              <span className="px-4 py-1.5 rounded-full bg-[#F2F2F2] border border-[#E5E5E5]">
+                8 Complete Services
+              </span>
+              <span className="px-4 py-1.5 rounded-full bg-[#F2F2F2] border border-[#E5E5E5]">
+                Jaipur · Udaipur · Jodhpur · Goa
+              </span>
+              <span className="px-4 py-1.5 rounded-full bg-[#000000] text-[#F8E5C1]">
+                Single Point of Contact
+              </span>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* Mobile Sticky Services Quick-Scroller */}
+      {/* ── Mobile Sticky Service Tabs ── */}
       <nav
-        aria-label="Services Navigation"
-        className="lg:hidden sticky top-[58px] z-30 bg-[#FAFAFA]/95 backdrop-blur-md border-b border-[#E0E0E0] py-3 overflow-x-auto no-scrollbar"
+        aria-label="Wedding Services Quick Navigation"
+        className="lg:hidden sticky top-[74px] z-30 bg-[#FAFAFA]/95 backdrop-blur-md border-b border-[#E5E5E5] py-3 overflow-x-auto no-scrollbar"
       >
-        <div className="flex items-center gap-3 px-4 min-w-max">
+        <div className="flex items-center gap-2.5 px-4 min-w-max">
           {servicesData.map((s, idx) => {
             const isActive = activeServiceId === s.id;
             return (
@@ -171,31 +169,32 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                 key={s.id}
                 type="button"
                 onClick={() => scrollToService(s.id)}
-                className={`px-4 py-1.5 rounded-full text-[11px] whitespace-nowrap transition-colors uppercase tracking-[0.12em] ${
+                className={`px-4 py-1.5 rounded-full text-[11px] font-engraved whitespace-nowrap transition-colors uppercase tracking-[0.12em] ${
                   isActive
-                    ? "bg-[#000000] text-[#FFFFFF] font-medium"
-                    : "bg-[#F2F2F2] text-[#838383]"
+                    ? "bg-[#000000] text-[#F8E5C1] font-medium"
+                    : "bg-[#F2F2F2] text-[#666666]"
                 }`}
               >
-                0{idx + 1}. {s.title}
+                0{idx + 1} · {s.title}
               </button>
             );
           })}
         </div>
       </nav>
 
-      {/* Two-Column Editorial Layout */}
-      <div className="py-12 sm:py-16 lg:py-24">
+      {/* ── Main Two-Column Atelier Content ── */}
+      <div className="py-12 sm:py-16 lg:py-20">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-start">
-            {/* Sticky Left Index */}
-            <aside className="twf-gold-rim hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-24 self-start space-y-6 rounded-[20px] bg-[#000000] text-[#FFFFFF] p-6">
+            {/* Sticky Left Index Sidebar */}
+            <aside className="twf-gold-rim hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-32 self-start space-y-6 rounded-[20px] bg-[#000000] text-[#FFFFFF] p-6">
               <div className="space-y-3">
-                <h2 className="font-sans text-[11px] font-medium tracking-[0.22em] uppercase text-[#F8E5C1] pb-3 border-b border-[#FFFFFF]/15">
-                  Eight Atelier Suites
+                <h2 className="font-engraved text-[11px] font-medium tracking-[0.22em] uppercase text-[#F8E5C1] pb-3 border-b border-[#FFFFFF]/15 flex items-center gap-2">
+                  <Sparkles size={12} className="text-[#FF3333]" />
+                  <span>Wedding Services Menu</span>
                 </h2>
 
-                <ul className="space-y-1 font-sans text-xs">
+                <ul className="space-y-1 font-body-lato text-xs">
                   {servicesData.map((s, idx) => {
                     const isActive = activeServiceId === s.id;
                     return (
@@ -203,14 +202,18 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                         <button
                           type="button"
                           onClick={() => scrollToService(s.id)}
-                          className={`w-full text-left py-2 px-3 rounded-lg transition-colors flex items-baseline gap-2.5 ${
+                          className={`w-full text-left py-2.5 px-3 rounded-xl transition-colors flex items-baseline gap-2.5 ${
                             isActive
-                              ? "bg-[#FAFAFA] text-[#000000] font-medium"
-                              : "text-[#FFFFFF]/70 hover:text-[#FFFFFF] hover:bg-[#FFFFFF]/10"
+                              ? "bg-[#FAFAFA] text-[#000000] font-bold"
+                              : "text-[#FFFFFF]/75 hover:text-[#FFFFFF] hover:bg-[#FFFFFF]/10"
                           }`}
                         >
-                          <span className={`text-[10px] font-serif italic ${isActive ? "text-[#FF3333]" : "text-[#F8E5C1]"}`}>
-                            {idx < 9 ? `0${idx + 1}` : idx + 1}
+                          <span
+                            className={`text-[10px] font-engraved ${
+                              isActive ? "text-[#FF3333]" : "text-[#F8E5C1]"
+                            }`}
+                          >
+                            0{idx + 1}
                           </span>
                           <span className="truncate">{s.title}</span>
                         </button>
@@ -221,25 +224,25 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
               </div>
 
               <div className="pt-4 border-t border-[#FFFFFF]/15 space-y-3">
-                <p className="text-[10px] uppercase font-medium tracking-[0.22em] text-[#F8E5C1]">
-                  Direct Concierge
+                <p className="font-engraved text-[10px] uppercase tracking-[0.22em] text-[#F8E5C1]">
+                  Speak With Our Planners
                 </p>
-                <p className="text-xs text-[#FFFFFF]/65 leading-relaxed">
-                  Consult privately with our principal wedding architects.
+                <p className="font-body-lato text-xs text-[#FFFFFF]/70 leading-relaxed">
+                  Share your dates and guest count for a tailored planning proposal.
                 </p>
                 <div className="space-y-2 pt-1">
                   <a
                     href={cms.site.contact.whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-2.5 px-4 rounded-full bg-[#FF3333] text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#000000] transition-colors flex items-center justify-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em]"
+                    className="w-full py-2.5 px-4 rounded-full bg-[#FF3333] text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#000000] transition-colors flex items-center justify-center gap-2 text-[11px] font-engraved uppercase tracking-[0.14em]"
                   >
                     <MessageCircle className="w-3.5 h-3.5" />
                     <span>WhatsApp Concierge</span>
                   </a>
                   <a
                     href={`tel:${cms.site.contact.phone.replace(/[^0-9+]/g, "")}`}
-                    className="w-full py-2 px-4 rounded-full border border-[#FFFFFF]/25 text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#000000] transition-colors flex items-center justify-center gap-2 text-[11px]"
+                    className="w-full py-2 px-4 rounded-full border border-[#FFFFFF]/25 text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#000000] transition-colors flex items-center justify-center gap-2 text-[11px] font-body-lato"
                   >
                     <PhoneCall className="w-3.5 h-3.5 text-[#FF3333]" />
                     <span>{cms.site.contact.phone}</span>
@@ -248,42 +251,44 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
               </div>
             </aside>
 
-            {/* Right Main Editorial Content */}
+            {/* Right Editorial Showcase & Services */}
             <main className="lg:col-span-8 xl:col-span-9 space-y-16 sm:space-y-20">
-              {/* Operational Pillars */}
-              <div className="space-y-8 border-b border-[#E0E0E0] pb-12">
-                <div className="space-y-3 max-w-2xl">
-                  <span className="text-[11px] font-sans uppercase tracking-[0.22em] text-[#8B8171] font-medium block">
-                    Turnkey Ethos
-                  </span>
-                  <h2 className="font-serif text-3xl sm:text-4xl font-light uppercase tracking-[2px] text-[#000000] leading-tight">
-                    Be an Honored Guest at Your Own Celebration
-                  </h2>
-                  <p className="font-sans text-sm sm:text-base text-[#838383] leading-relaxed">
-                    Multi-day celebrations span dozens of specialists, heritage permissions, and hundreds of arriving guests. We hold every logistical thread quietly behind the scenes.
-                  </p>
+              {/* Visual Moodboard Carousel */}
+              <section aria-label="Curated Wedding Inspiration Highlights" className="space-y-4">
+                <div className="flex flex-wrap items-end justify-between gap-4">
+                  <div className="space-y-1">
+                    <span className="font-engraved text-[10.5px] uppercase tracking-[0.24em] text-[#8B8171] block">
+                      Real Atmosphere &amp; Details
+                    </span>
+                    <h2 className="font-editorial text-2xl sm:text-3xl font-normal text-[#000000]">
+                      What Every Celebration Feels Like
+                    </h2>
+                  </div>
+
+                  <div className="flex items-center gap-2.5 text-xs text-[#838383]">
+                    <span className="font-engraved tracking-[0.22em] text-[11px] text-[#000000]">
+                      0{currentSlide + 1} / 0{editorialSlides.length}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => swiperRef.current?.slidePrev()}
+                      className="w-9 h-9 rounded-full border border-[#E0E0E0] hover:border-[#000000] hover:bg-[#000000] hover:text-[#FFFFFF] text-[#000000] flex items-center justify-center transition-colors"
+                      aria-label="Previous wedding inspiration slide"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => swiperRef.current?.slideNext()}
+                      className="w-9 h-9 rounded-full border border-[#E0E0E0] hover:border-[#000000] hover:bg-[#000000] hover:text-[#FFFFFF] text-[#000000] flex items-center justify-center transition-colors"
+                      aria-label="Next wedding inspiration slide"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 pt-2">
-                  {operationalPillars.map((pillar, pIdx) => (
-                    <div key={pIdx} className="rounded-[20px] bg-[#F2F2F2] p-6 space-y-2">
-                      <span className="text-[11px] font-serif italic text-[#FF3333] block">
-                        0{pIdx + 1}
-                      </span>
-                      <h4 className="font-serif text-lg font-light uppercase tracking-[1px] text-[#000000]">
-                        {pillar.title}
-                      </h4>
-                      <p className="font-sans text-xs text-[#838383] leading-relaxed">
-                        {pillar.description}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Swiper Visual Showcase */}
-              <div className="space-y-4">
-                <div className="relative rounded-[20px] overflow-hidden bg-[#000000]">
+                <div className="twf-gold-rim-light relative rounded-[20px] overflow-hidden bg-[#000000]">
                   <Swiper
                     modules={[Autoplay, Pagination]}
                     onSwiper={(sw) => {
@@ -296,23 +301,24 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                   >
                     {editorialSlides.map((slide, i) => (
                       <SwiperSlide key={i}>
-                        <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full">
+                        <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full">
                           <Image
                             src={slide.image}
                             alt={slide.title}
                             fill
-                            className="object-cover"
+                            unoptimized
+                            className="object-cover object-center"
                             priority={i === 0}
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/85 via-[#000000]/25 to-transparent" />
-                          <div className="absolute bottom-5 left-5 right-5 sm:bottom-8 sm:left-8 text-[#FFFFFF] max-w-xl space-y-1">
-                            <span className="text-[10px] font-sans uppercase tracking-[0.22em] text-[#F8E5C1] block">
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/85 via-[#000000]/20 to-transparent" />
+                          <div className="absolute bottom-6 left-6 right-6 sm:bottom-8 sm:left-8 text-[#FFFFFF] max-w-xl space-y-1.5">
+                            <span className="font-engraved text-[10px] uppercase tracking-[0.24em] text-[#F8E5C1] block">
                               {slide.venue}
                             </span>
-                            <h3 className="font-serif text-xl sm:text-3xl font-light uppercase tracking-[1.5px]">
+                            <h3 className="font-editorial text-2xl sm:text-4xl font-normal leading-tight">
                               {slide.title}
                             </h3>
-                            <p className="font-sans text-xs sm:text-sm text-[#FFFFFF]/75 hidden sm:block">
+                            <p className="font-body-lato text-xs sm:text-sm text-[#FFFFFF]/85 hidden sm:block font-light">
                               {slide.subtitle}
                             </p>
                           </div>
@@ -321,87 +327,80 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                     ))}
                   </Swiper>
                 </div>
+              </section>
 
-                <div className="flex items-center justify-between text-xs text-[#838383]">
-                  <span className="uppercase tracking-[0.22em] text-[10.5px]">
-                    0{currentSlide + 1} / 0{editorialSlides.length}
-                  </span>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => swiperRef.current?.slidePrev()}
-                      className="w-9 h-9 rounded-full border border-[#E0E0E0] hover:border-[#000000] hover:bg-[#000000] hover:text-[#FFFFFF] text-[#000000] flex items-center justify-center transition-colors"
-                      aria-label="Previous slide"
-                    >
-                      <ChevronLeft className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => swiperRef.current?.slideNext()}
-                      className="w-9 h-9 rounded-full border border-[#E0E0E0] hover:border-[#000000] hover:bg-[#000000] hover:text-[#FFFFFF] text-[#000000] flex items-center justify-center transition-colors"
-                      aria-label="Next slide"
-                    >
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              {/* Comprehensive Service Modules */}
-              <div className="space-y-12 sm:space-y-16">
+              {/* 8 Curated Service Modules with Natural Portrait Pinterest Photography */}
+              <section aria-label="Full Service Breakdown" className="space-y-10 sm:space-y-14">
                 {servicesData.map((service, index) => {
                   const isEven = index % 2 === 1;
                   return (
                     <article
                       key={service.id}
                       id={service.id}
-                      className="rounded-[20px] bg-[#F2F2F2] p-6 sm:p-10 scroll-mt-28"
+                      className="twf-gold-rim-light rounded-[20px] bg-[#FFFFFF] border border-[#EAEAEA] p-5 sm:p-8 lg:p-10 scroll-mt-32 shadow-[0_10px_30px_rgba(0,0,0,0.03)]"
                     >
                       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                        <div className={`lg:col-span-7 ${isEven ? "lg:order-2" : "lg:order-1"}`}>
-                          <div className="relative aspect-[16/10] rounded-[20px] overflow-hidden bg-[#000000] group/img">
+                        {/* Pinterest Portrait Photo Frame */}
+                        <div className={`lg:col-span-5 ${isEven ? "lg:order-2" : "lg:order-1"}`}>
+                          <div className="relative aspect-[4/5] w-full rounded-[16px] overflow-hidden bg-[#F2F2F2] group/img">
                             <Image
                               src={service.imageUrl}
-                              alt={service.title}
+                              alt={`${service.title} — ${service.tagline}`}
                               fill
+                              unoptimized
+                              sizes="(max-width: 1024px) 100vw, 420px"
                               className="object-cover object-center transition-transform duration-700 group-hover/img:scale-[1.03]"
                             />
+                            <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/75 backdrop-blur-md text-[10px] font-engraved uppercase tracking-[0.18em] text-[#F8E5C1]">
+                              0{index + 1} / 0{servicesData.length}
+                            </div>
                           </div>
                         </div>
 
-                        <div className={`lg:col-span-5 space-y-4 ${isEven ? "lg:order-1" : "lg:order-2"}`}>
-                          <div>
-                            <span className="text-[11px] font-sans uppercase tracking-[0.22em] text-[#FF3333] font-medium block mb-1">
-                              Suite 0{index + 1} · {service.tagline}
+                        {/* Clear SEO-Friendly Story & Deliverables */}
+                        <div className={`lg:col-span-7 space-y-4 ${isEven ? "lg:order-1" : "lg:order-2"}`}>
+                          <div className="space-y-1.5">
+                            <span className="font-engraved text-[10.5px] uppercase tracking-[0.22em] text-[#FF3333] block">
+                              Service 0{index + 1}
                             </span>
-                            <h3 className="font-serif text-2xl sm:text-3xl font-light uppercase tracking-[1.5px] text-[#000000] leading-snug">
+                            <h3 className="font-editorial text-2xl sm:text-4xl font-normal text-[#000000] leading-[1.15]">
                               {service.title}
                             </h3>
+                            <p className="font-editorial italic text-sm sm:text-base text-[#8B8171]">
+                              {service.tagline}
+                            </p>
                           </div>
 
-                          <p className="font-sans text-xs sm:text-sm text-[#838383] leading-relaxed">
+                          <p className="font-body-lato text-sm sm:text-[15px] text-[#404040] leading-[1.75] font-light">
                             {service.description}
                           </p>
 
-                          <ul className="space-y-2 pt-2 border-t border-[#E0E0E0]">
-                            {service.features.map((feat, fIdx) => (
-                              <li
-                                key={fIdx}
-                                className="flex items-start gap-2.5 text-xs text-[#000000]/80 leading-relaxed"
-                              >
-                                <span className="text-[#FF3333] font-bold shrink-0">—</span>
-                                <span>{feat}</span>
-                              </li>
-                            ))}
-                          </ul>
+                          <div className="pt-3 border-t border-[#EAEAEA] space-y-2.5">
+                            <p className="font-engraved text-[10px] uppercase tracking-[0.2em] text-[#838383]">
+                              What&apos;s Included
+                            </p>
+                            <ul className="space-y-2">
+                              {service.features.map((feat, fIdx) => (
+                                <li
+                                  key={fIdx}
+                                  className="font-body-lato flex items-start gap-2.5 text-xs sm:text-[13.5px] text-[#1A1A1A] leading-relaxed"
+                                >
+                                  <Check className="w-4 h-4 text-[#FF3333] shrink-0 mt-0.5" />
+                                  <span>{feat}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
 
-                          <div className="pt-2">
+                          <div className="pt-3">
                             <Button
                               href={`/contact?service=${service.id}`}
                               variant="outline"
                               size="sm"
                             >
-                              <span>Enquire for {service.title}</span>
+                              <span className="font-engraved tracking-[0.1em] text-[11px]">
+                                Book {service.title}
+                              </span>
                               <ArrowRight className="w-3.5 h-3.5 ml-2" />
                             </Button>
                           </div>
@@ -410,44 +409,83 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                     </article>
                   );
                 })}
-              </div>
+              </section>
 
-              {/* 5-Step Process Roadmap */}
-              <div className="border-t border-[#E0E0E0] pt-12 space-y-8">
-                <div className="space-y-2 max-w-xl">
-                  <span className="text-[11px] uppercase tracking-[0.22em] text-[#8B8171] font-medium block">
-                    The Process
+              {/* Core Promises */}
+              <section aria-label="Our Planning Guarantees" className="border-t border-[#E5E5E5] pt-12 space-y-7">
+                <div className="space-y-2 max-w-2xl">
+                  <span className="font-engraved text-[11px] uppercase tracking-[0.22em] text-[#8B8171] block">
+                    Peace of Mind Guarantee
                   </span>
-                  <h3 className="font-serif text-3xl font-light uppercase tracking-[2px] text-[#000000]">
-                    How Every Season Unfolds
-                  </h3>
+                  <h2 className="font-editorial text-3xl sm:text-4xl font-normal text-[#000000] leading-tight">
+                    Why Families Trust Wedding Flora
+                  </h2>
+                  <p className="font-body-lato text-sm sm:text-base text-[#525252] leading-relaxed font-light">
+                    Hosting hundreds of loved ones across multiple events takes calm coordination. Here is how we protect your time, budget, and peace of mind.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                  {operationalPillars.map((pillar, pIdx) => (
+                    <div
+                      key={pIdx}
+                      className="rounded-[20px] bg-[#F2F2F2] p-6 space-y-2.5 border border-[#E8E8E8]"
+                    >
+                      <span className="font-engraved text-xs text-[#FF3333] block">
+                        0{pIdx + 1}
+                      </span>
+                      <h3 className="font-editorial text-xl font-medium text-[#000000]">
+                        {pillar.title}
+                      </h3>
+                      <p className="font-body-lato text-xs sm:text-[13px] text-[#555555] leading-relaxed font-light">
+                        {pillar.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              {/* 5-Step Journey */}
+              <section aria-label="Wedding Planning Journey" className="border-t border-[#E5E5E5] pt-12 space-y-7">
+                <div className="space-y-2 max-w-xl">
+                  <span className="font-engraved text-[11px] uppercase tracking-[0.22em] text-[#8B8171] block">
+                    Simple 5-Step Process
+                  </span>
+                  <h2 className="font-editorial text-3xl font-normal text-[#000000]">
+                    From First Call to Vidaai
+                  </h2>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
                   {processSteps.map((s, idx) => (
-                    <div key={idx} className="rounded-[20px] bg-[#F2F2F2] p-5 space-y-2">
-                      <span className="font-serif italic text-xl text-[#FF3333] block">
+                    <div
+                      key={idx}
+                      className="rounded-[20px] bg-[#FFFFFF] border border-[#EAEAEA] p-5 space-y-2"
+                    >
+                      <span className="font-editorial italic text-2xl text-[#FF3333] block">
                         {s.step}
                       </span>
-                      <h4 className="font-serif text-base font-medium text-[#000000]">
+                      <h3 className="font-editorial text-base font-semibold text-[#000000]">
                         {s.title}
-                      </h4>
-                      <p className="font-sans text-xs text-[#838383] leading-relaxed">{s.desc}</p>
+                      </h3>
+                      <p className="font-body-lato text-xs text-[#555555] leading-relaxed font-light">
+                        {s.desc}
+                      </p>
                     </div>
                   ))}
                 </div>
-              </div>
+              </section>
 
               {/* Black Consultation Callout */}
-              <div className="twf-gold-rim bg-[#000000] text-[#FFFFFF] rounded-[20px] p-8 sm:p-14 text-center space-y-5">
-                <span className="font-sans text-[11px] uppercase tracking-[0.24em] text-[#FF3333] block">
-                  Private Consultation
+              <section className="twf-gold-rim bg-[#000000] text-[#FFFFFF] rounded-[20px] p-8 sm:p-14 text-center space-y-5">
+                <span className="font-engraved text-[11px] uppercase tracking-[0.24em] text-[#F8E5C1] block">
+                  Start Your Wedding Conversation
                 </span>
-                <h3 className="font-serif text-3xl sm:text-4xl font-light uppercase tracking-[3px] text-[#F8E5C1] leading-tight">
-                  Let&apos;s Talk About Your Wedding
-                </h3>
-                <p className="font-sans text-sm text-[#FFFFFF]/75 max-w-xl mx-auto leading-relaxed">
-                  Share your envisioned season, venue preferences, and guest scale for a personal consultation with our directors.
+                <h2 className="font-editorial text-3xl sm:text-5xl font-normal text-[#FFFFFF] leading-tight">
+                  Let&apos;s Plan Your <span className="italic text-[#F8E5C1]">Dream Celebration</span>
+                </h2>
+                <p className="font-body-lato text-sm sm:text-base text-[#FFFFFF]/75 max-w-xl mx-auto leading-relaxed font-light">
+                  Tell us your tentative wedding dates, favorite cities, and guest count—and receive a clear, friendly planning roadmap from our directors.
                 </p>
                 <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
                   <Button
@@ -456,19 +494,19 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                     size="lg"
                     className="!bg-[#FF3333] !text-[#FFFFFF] !border-[#FF3333] hover:!bg-[#FFFFFF] hover:!text-[#000000]"
                   >
-                    Schedule Consultation
+                    Book Free Consultation
                   </Button>
                   <a
                     href={cms.site.contact.whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-medium text-[#FFFFFF] hover:text-[#000000] hover:bg-[#FFFFFF] transition-colors py-3 px-7 rounded-full border border-[#FFFFFF]/25"
+                    className="inline-flex items-center gap-2 text-xs font-engraved uppercase tracking-[0.16em] text-[#FFFFFF] hover:text-[#000000] hover:bg-[#FFFFFF] transition-colors py-3 px-7 rounded-full border border-[#FFFFFF]/25"
                   >
                     <MessageCircle className="w-4 h-4 text-[#FF3333]" />
-                    <span>WhatsApp Concierge</span>
+                    <span>Message on WhatsApp</span>
                   </a>
                 </div>
-              </div>
+              </section>
             </main>
           </div>
         </Container>

@@ -1,10 +1,11 @@
 import React from "react";
+import type { Metadata } from "next";
 import { DynamicSubpageView } from "@/components/cms/DynamicSubpageView";
 
-export const metadata = {
-  title: "Full-Service Wedding Planners | Wedding Flora",
+export const metadata: Metadata = {
+  title: "Full-Service Wedding Atelier & Turnkey Planning | Wedding Flora",
   description:
-    "Turnkey luxury wedding planning, palace procurement, architectural 3D floral scenography, and white-glove event management across Udaipur, Jaipur, Jodhpur, Goa, and global destinations.",
+    "Complete wedding planning, palace venue sourcing, floral mandap design, Sangeet stage production, 24/7 guest concierge, hampers, and candid 4K photography across Jaipur, Udaipur, Jodhpur & Goa.",
 };
 
 export default function FullServicePage() {

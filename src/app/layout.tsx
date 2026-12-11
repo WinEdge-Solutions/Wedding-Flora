@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Parisienne, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Cinzel,
+  Cormorant_Garamond,
+  Lato,
+  Parisienne,
+  Playfair_Display,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import "./globals.css";
 import { getPublishedCmsData } from "@/lib/cms/server";
 import { buildThemeCssVars } from "@/lib/cms/theme";
@@ -25,6 +32,28 @@ const parisienne = Parisienne({
   subsets: ["latin"],
   weight: ["400"],
   variable: "--font-parisienne",
+  display: "swap",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
+const cinzel = Cinzel({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-cinzel",
+  display: "swap",
+});
+
+const lato = Lato({
+  subsets: ["latin"],
+  weight: ["300", "400", "700"],
+  variable: "--font-lato",
   display: "swap",
 });
 
@@ -55,7 +84,7 @@ export default async function RootLayout({
     <html
       lang="en"
       style={cssVars}
-      className={`${cormorant.variable} ${jakarta.variable} ${parisienne.variable}`}
+      className={`${cormorant.variable} ${jakarta.variable} ${parisienne.variable} ${playfair.variable} ${cinzel.variable} ${lato.variable}`}
     >
       <head>
         <link rel="preload" href="/videos/hero-bg.mp4" as="video" type="video/mp4" />

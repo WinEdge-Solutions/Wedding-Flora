@@ -106,7 +106,19 @@ h6 {
 }
 
 .font-script {
-  font-family: var(--font-script);
+  font-family: var(--font-script), var(--font-parisienne), 'Parisienne', cursive;
+}
+
+.font-editorial {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+.font-engraved {
+  font-family: var(--font-cinzel), Georgia, serif;
+}
+
+.font-body-lato {
+  font-family: var(--font-lato), var(--font-sans), sans-serif;
 }
 
 ::selection {

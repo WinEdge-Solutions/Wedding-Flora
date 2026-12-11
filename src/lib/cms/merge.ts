@@ -62,6 +62,33 @@ export function mergeCmsData(partial: unknown): SiteCmsData {
     merged.site.logoFullUrl = "/images/logo-transparent.png";
   }
 
+  // Upgrade legacy service defaults to curated Pinterest imagery & plain-English copy
+  const legacyServiceImages = new Set([
+    "/images/hero-royal-stage.jpg",
+    "/images/destinations/hotels/rambagh-palace.webp",
+    "/images/services/service-space-management.webp",
+    "/images/services/service-hotel-bookings.webp",
+    "/images/service-sangeet-dance.jpg",
+    "/images/destinations/hotels/le-meridien-jaipur-resort-spa.webp",
+    "/images/services/service-social-gatherings.webp",
+    "/images/service-crystal-reception.jpg",
+  ]);
+  if (
+    Array.isArray(merged.collections.services) &&
+    merged.collections.services.some((s) => legacyServiceImages.has(s.imageUrl))
+  ) {
+    merged.collections.services = DEFAULT_CMS_DATA.collections.services;
+    merged.collections.operationalPillars = DEFAULT_CMS_DATA.collections.operationalPillars;
+  }
+
+  const servicesHero = merged.pages.services?.sections?.[0];
+  if (
+    servicesHero?.content?.eyebrow ===
+    "Turnkey Palatial Production & Bespoke Curation"
+  ) {
+    merged.pages.services = DEFAULT_CMS_DATA.pages.services;
+  }
+
   return merged;
 }
 
