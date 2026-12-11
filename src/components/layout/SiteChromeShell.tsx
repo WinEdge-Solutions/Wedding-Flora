@@ -56,10 +56,10 @@ export function SiteChromeShell({ children }: { children: React.ReactNode }) {
     if (isAdminRoute) return;
 
     const lenis = new Lenis({
-      lerp: 0.045,
+      lerp: 0.05,
       smoothWheel: true,
-      wheelMultiplier: 0.65,
-      touchMultiplier: 1.25,
+      wheelMultiplier: 0.7,
+      touchMultiplier: 1.3,
     });
 
     setActiveLenis(lenis);

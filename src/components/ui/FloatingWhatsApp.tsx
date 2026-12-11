@@ -10,7 +10,7 @@ export const FloatingWhatsApp: React.FC = () => {
   return (
     <aside
       aria-label="WhatsApp Concierge"
-      className="fixed bottom-2.5 right-2.5 sm:bottom-3 sm:right-3 z-50 pointer-events-auto"
+      className="fixed bottom-3.5 right-10 sm:bottom-4 sm:right-12 z-50 pointer-events-auto"
     >
       <a
         href={cms.site.contact.whatsapp}

@@ -48,6 +48,20 @@ export function mergeCmsData(partial: unknown): SiteCmsData {
     }
   }
 
+  // Enforce the unified transparent Wedding Flora logo across any legacy persisted DB values
+  const legacyLogoPaths = new Set([
+    "",
+    "/images/logo.png",
+    "/images/logo-emblem.png",
+    "/images/logo-original.jpg",
+  ]);
+  if (legacyLogoPaths.has(merged.site.logoEmblemUrl)) {
+    merged.site.logoEmblemUrl = "/images/logo-transparent.png";
+  }
+  if (legacyLogoPaths.has(merged.site.logoFullUrl)) {
+    merged.site.logoFullUrl = "/images/logo-transparent.png";
+  }
+
   return merged;
 }
 

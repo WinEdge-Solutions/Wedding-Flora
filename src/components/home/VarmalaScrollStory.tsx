@@ -48,7 +48,9 @@ export function VarmalaScrollStory() {
   const loadedRef = useRef<boolean[]>(Array.from({ length: TOTAL_FRAMES }, () => false));
   const lastNavStateRef = useRef(false);
   const lastHintStateRef = useRef(true);
+  const lastEndPhaseRef = useRef(false);
   const [showPrompt, setShowPrompt] = useState(true);
+  const [pastMidpoint, setPastMidpoint] = useState(false);
 
   // Preload & pre-decode all 188 frames into GPU ImageBitmaps (start & end frames first!)
   useEffect(() => {
@@ -67,6 +69,7 @@ export function VarmalaScrollStory() {
 
     pushIdx(0);
     pushIdx(TOTAL_FRAMES - 1);
+    pushIdx(TOTAL_FRAMES - 10);
     for (let i = 0; i < TOTAL_FRAMES; i += 10) pushIdx(i);
     for (let i = 0; i < TOTAL_FRAMES; i += 3) pushIdx(i);
     for (let i = 0; i < TOTAL_FRAMES; i++) pushIdx(i);
@@ -118,7 +121,7 @@ export function VarmalaScrollStory() {
     };
   }, []);
 
-  // Unified Lenis + GSAP ticker render loop with GPU ImageBitmap crossfade
+  // Unified Lenis + GSAP ticker render loop with frame-rate-independent smoothing
   useEffect(() => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
@@ -146,8 +149,10 @@ export function VarmalaScrollStory() {
 
     const findNearestLoaded = (target: number): FrameSource | null => {
       if (loadedRef.current[target]) return framesRef.current[target];
+      // Prevent end-of-scroll finale frames from ever falling back to couple frames
+      const minBound = target >= 151 ? 151 : 0;
       for (let d = 1; d < TOTAL_FRAMES; d++) {
-        if (target - d >= 0 && loadedRef.current[target - d]) {
+        if (target - d >= minBound && loadedRef.current[target - d]) {
           return framesRef.current[target - d];
         }
         if (target + d < TOTAL_FRAMES && loadedRef.current[target + d]) {
@@ -171,9 +176,13 @@ export function VarmalaScrollStory() {
     const unsubscribeLenis = lenis ? lenis.on("scroll", readProgress) : undefined;
     window.addEventListener("scroll", readProgress, { passive: true });
 
-    const renderTick = () => {
+    const renderTick = (_time: number, deltaTime: number) => {
       readProgress();
-      smoothedProgress += (targetProgress - smoothedProgress) * 0.14;
+
+      // Frame-rate-independent exponential smoothing (consistent across 60Hz/120Hz/144Hz)
+      const dt = Math.min(0.05, Math.max(0.001, (deltaTime || 16.67) * 0.001));
+      const alpha = 1 - Math.exp(-11 * dt);
+      smoothedProgress += (targetProgress - smoothedProgress) * alpha;
       if (Math.abs(targetProgress - smoothedProgress) < 0.0001) {
         smoothedProgress = targetProgress;
       }
@@ -182,6 +191,12 @@ export function VarmalaScrollStory() {
       if (showHint !== lastHintStateRef.current) {
         lastHintStateRef.current = showHint;
         setShowPrompt(showHint);
+      }
+
+      const isEndPhase = smoothedProgress >= 0.8;
+      if (isEndPhase !== lastEndPhaseRef.current) {
+        lastEndPhaseRef.current = isEndPhase;
+        setPastMidpoint(isEndPhase);
       }
 
       const navVisible = smoothedProgress >= 0.88;
@@ -193,7 +208,7 @@ export function VarmalaScrollStory() {
       }
 
       const frameFloat = smoothedProgress * (TOTAL_FRAMES - 1);
-      if (Math.abs(frameFloat - lastDrawnFloat) > 0.0015 || lastDrawnFloat < 0) {
+      if (Math.abs(frameFloat - lastDrawnFloat) > 0.0012 || lastDrawnFloat < 0) {
         const idxA = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.floor(frameFloat)));
         const idxB = Math.min(TOTAL_FRAMES - 1, idxA + 1);
         const blend = frameFloat - idxA;
@@ -231,19 +246,20 @@ export function VarmalaScrollStory() {
       className="relative h-[520vh] w-full bg-[#FAF6F0]"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#FAF6F0]">
-        {/* Instant first-paint backdrop image before frame 0 draws onto canvas */}
+        {/* Phase-matched backdrop guarantees end of scroll never reveals starting frame */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/frames/varmala/frame_001.webp"
-          alt="Royal Indian bride and groom varmala ceremony"
+          src={pastMidpoint ? "/frames/varmala/frame_188.webp" : "/frames/varmala/frame_001.webp"}
+          alt={
+            pastMidpoint
+              ? "Wedding Flora Brand Emblem Finale"
+              : "Royal Indian bride and groom varmala ceremony"
+          }
           className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
         />
 
         {/* High-DPI GPU-Bitmap Canvas Frame Renderer synced with Lenis */}
-        <canvas
-          ref={canvasRef}
-          className="relative z-10 w-full h-full block"
-        />
+        <canvas ref={canvasRef} className="relative z-10 w-full h-full block" />
 
         {/* Minimal scroll hint at scroll = 0 */}
         <motion.div

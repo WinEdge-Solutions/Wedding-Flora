@@ -96,7 +96,14 @@ export const Navbar: React.FC = () => {
     }, 150);
   };
 
-  const logoSrc = cms.site.logoFullUrl || "/images/logo-transparent.png";
+  const rawLogo = cms.site.logoFullUrl;
+  const logoSrc =
+    !rawLogo ||
+    rawLogo === "/images/logo.png" ||
+    rawLogo === "/images/logo-emblem.png" ||
+    rawLogo === "/images/logo-original.jpg"
+      ? "/images/logo-transparent.png"
+      : rawLogo;
 
   return (
     <header
@@ -119,11 +126,11 @@ export const Navbar: React.FC = () => {
             <Image
               src={logoSrc}
               alt={cms.site.name}
-              width={260}
-              height={98}
+              width={320}
+              height={120}
               priority
               unoptimized
-              className="h-12 sm:h-14 w-auto object-contain"
+              className="h-14 sm:h-16 w-auto object-contain"
             />
           </Link>
 
