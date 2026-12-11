@@ -43,7 +43,7 @@ export const DEFAULT_CMS_DATA: SiteCmsData = {
     tagline: siteConfig.tagline,
     description: siteConfig.description,
     logoEmblemUrl: "/images/logo-emblem.png",
-    logoFullUrl: "/images/logo.png",
+    logoFullUrl: "/images/logo-transparent.png",
     contact: {
       email: siteConfig.contact.email,
       phone: siteConfig.contact.phone,

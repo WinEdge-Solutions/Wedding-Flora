@@ -4,24 +4,10 @@ import React, { useState, useCallback, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import type { NavItem, NavSubItem } from "@/lib/site";
 import { useCms } from "@/components/cms/CmsProvider";
-import {
-  Menu,
-  X,
-  ChevronDown,
-  Search,
-  ArrowRight,
-  Home,
-  Info,
-  Briefcase,
-  MapPin,
-  Compass,
-  Film,
-  Heart,
-  BookOpen,
-} from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 
 const EASE_LUXE = [0.22, 1, 0.36, 1] as const;
 
@@ -30,32 +16,6 @@ function getSubItems(item: NavItem): NavSubItem[] {
     return item.groups.flatMap((g) => g.items);
   }
   return item.children ?? [];
-}
-
-function SidebarIcon({ href, active }: { href: string; active: boolean }) {
-  const cls = `w-4 h-4 shrink-0 transition-colors duration-300 ${
-    active ? "text-[#FF3333]" : "text-current"
-  }`;
-  switch (href) {
-    case "/":
-      return <Home className={cls} />;
-    case "/about":
-      return <Info className={cls} />;
-    case "/services":
-      return <Briefcase className={cls} />;
-    case "/destinations":
-      return <MapPin className={cls} />;
-    case "/working-process":
-      return <Compass className={cls} />;
-    case "/gallery":
-      return <Film className={cls} />;
-    case "/celebrations":
-      return <Heart className={cls} />;
-    case "/blog":
-      return <BookOpen className={cls} />;
-    default:
-      return <Compass className={cls} />;
-  }
 }
 
 function isRouteActive(item: NavItem, pathname: string): boolean {
@@ -70,271 +30,185 @@ function isRouteActive(item: NavItem, pathname: string): boolean {
 }
 
 export function TopUtilityBar() {
-  const cms = useCms();
-  const router = useRouter();
-  const [query, setQuery] = useState("");
-
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    const trimmed = query.trim().toLowerCase();
-    if (!trimmed) {
-      router.push("/gallery");
-      return;
-    }
-    const destMatch = cms.collections.destinations.find((d) =>
-      d.name.toLowerCase().includes(trimmed)
-    );
-    if (destMatch) {
-      router.push(`/destinations/${destMatch.id}`);
-      return;
-    }
-    router.push("/gallery");
-  };
-
-  return (
-    <div className="hidden lg:flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 pt-3 pb-2 bg-[#FAFAFA]">
-      <form onSubmit={handleSearch} className="relative flex-1 min-w-0">
-        <Search className="w-4 h-4 text-[#838383] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-        <input
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search a destination, film or celebration here"
-          aria-label="Search celebrations or destinations"
-          className="w-full h-[40px] pl-11 pr-11 rounded-full bg-[#E1E1E1] border border-[#CCCCCC] text-[14px] font-medium text-[#2E2E2E] placeholder-[#2E2E2E]/65 focus:outline-none focus:border-[#000000] transition-colors duration-200"
-        />
-        <button
-          type="submit"
-          aria-label="Submit search"
-          className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#2E2E2E]/60 hover:text-[#000000] transition-colors duration-200"
-        >
-          <ArrowRight size={15} />
-        </button>
-      </form>
-
-      <div className="flex items-center gap-2.5 shrink-0">
-        <Link
-          href="/working-process#faqs"
-          className="inline-flex items-center justify-center h-[40px] px-5 rounded-full bg-[#000000] text-[#FAFAFA] hover:bg-[#222222] text-[14px] tracking-[0.5px] transition-colors duration-200"
-        >
-          FAQs
-        </Link>
-
-        {cms.site.navbar.showEnquireCta && (
-          <Link
-            href={cms.site.navbar.enquireHref || "/contact"}
-            className="wf-roll-btn h-[40px] px-6 rounded-full bg-[#FF3333] text-[#FAFAFA] text-[14px] tracking-[0.5px] hover:bg-[#e62929] transition-colors duration-200"
-          >
-            <span className="wf-roll-inner">
-              <span>
-                {cms.site.navbar.enquireLabel || "Enquire"} <ArrowRight size={14} />
-              </span>
-              <span>
-                {cms.site.navbar.enquireLabel || "Enquire"} <ArrowRight size={14} />
-              </span>
-            </span>
-          </Link>
-        )}
-      </div>
-    </div>
-  );
-}
-
-interface FlyoutState {
-  item: NavItem;
-  top: number;
+  return null;
 }
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [openSubKey, setOpenSubKey] = useState<string | null>(null);
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
-  const [flyout, setFlyout] = useState<FlyoutState | null>(null);
-
-  const asideRef = useRef<HTMLElement>(null);
+  const [openMobileSub, setOpenMobileSub] = useState<string | null>(null);
   const closeTimerRef = useRef<number | null>(null);
   const pathname = usePathname();
   const cms = useCms();
 
+  const isHome = pathname === "/";
+  // Hidden on Home while scrolling through the Varmala video; appears once user reaches >= 88% of the video
+  const [homeNavVisible, setHomeNavVisible] = useState(false);
+
+  useEffect(() => {
+    if (!isHome) return;
+
+    const onProgress = (e: Event) => {
+      const detail = (e as CustomEvent<{ progress?: number }>).detail;
+      if (typeof detail?.progress === "number") {
+        setHomeNavVisible(detail.progress >= 0.88);
+      }
+    };
+
+    const onScroll = () => {
+      // Fallback check based on scrollY vs 380vh - 100vh = 280vh
+      const threshold = window.innerHeight * 2.45;
+      if (window.scrollY >= threshold) {
+        setHomeNavVisible(true);
+      } else if (window.scrollY < window.innerHeight * 2.2) {
+        setHomeNavVisible(false);
+      }
+    };
+
+    onScroll();
+    window.addEventListener("wf-varmala-progress", onProgress);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("wf-varmala-progress", onProgress);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [isHome]);
+
+  const isVisible = !isHome || homeNavVisible;
+
   const navItems = cms.site.navbar.items.filter((item) => item.visible !== false);
   const closeMobileMenu = useCallback(() => setMobileMenuOpen(false), []);
 
-  const clearCloseTimer = useCallback(() => {
+  const handleOpenDropdown = (href: string) => {
     if (closeTimerRef.current) {
       window.clearTimeout(closeTimerRef.current);
       closeTimerRef.current = null;
     }
-  }, []);
-
-  const scheduleFlyoutClose = useCallback(() => {
-    clearCloseTimer();
-    closeTimerRef.current = window.setTimeout(() => {
-      setFlyout(null);
-      setHoveredKey(null);
-    }, 120);
-  }, [clearCloseTimer]);
-
-  const handleItemMouseEnter = (item: NavItem, rowEl: HTMLDivElement) => {
-    clearCloseTimer();
-    setHoveredKey(item.label);
-
-    const subItems = getSubItems(item);
-    if (subItems.length === 0 || !asideRef.current) {
-      setFlyout(null);
-      return;
-    }
-
-    const asideRect = asideRef.current.getBoundingClientRect();
-    const rowRect = rowEl.getBoundingClientRect();
-    const estimatedHeight = Math.min(380, subItems.length * 48 + 56);
-    const maxTop = Math.max(12, window.innerHeight - estimatedHeight - 16);
-    const clampedTop = Math.max(16, Math.min(rowRect.top - asideRect.top, maxTop));
-
-    setFlyout({ item, top: clampedTop });
+    setHoveredKey(href);
   };
 
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setFlyout(null);
-        setHoveredKey(null);
-        setMobileMenuOpen(false);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      clearCloseTimer();
-    };
-  }, [clearCloseTimer]);
+  const handleScheduleClose = () => {
+    if (closeTimerRef.current) {
+      window.clearTimeout(closeTimerRef.current);
+    }
+    closeTimerRef.current = window.setTimeout(() => {
+      setHoveredKey(null);
+    }, 150);
+  };
 
-  const flyoutSubItems = flyout ? getSubItems(flyout.item) : [];
+  const logoSrc = cms.site.logoFullUrl || "/images/logo-transparent.png";
 
   return (
-    <>
-      {/* ── DESKTOP FIXED LEFT VERTICAL BLACK SIDEBAR (.sc-navbar) ── */}
-      <aside
-        ref={asideRef}
-        onMouseLeave={scheduleFlyoutClose}
-        className="hidden lg:flex lg:flex-col lg:justify-between lg:w-[196px] xl:w-[204px] shrink-0 bg-[#000000] text-[#FFFFFF] sticky top-0 h-screen py-5 pl-3.5 z-40 select-none"
-      >
-        {/* Top Circular Logo Badge */}
-        <div className="pr-3.5 flex flex-col items-center">
+    <header
+      className={`${
+        isHome ? "fixed top-0 inset-x-0" : "sticky top-0"
+      } z-50 bg-[#FFFFFF]/95 backdrop-blur-xl border-b border-[#EAEAEA] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        isVisible
+          ? "opacity-100 translate-y-0 pointer-events-auto"
+          : "opacity-0 -translate-y-full pointer-events-none"
+      }`}
+    >
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-8 pt-3.5 pb-2.5 flex flex-col items-center">
+        {/* Top Row: Centered Enhanced Transparent Brand Logo + Mobile Menu Trigger */}
+        <div className="w-full relative flex items-center justify-center">
           <Link
             href="/"
             aria-label={`${cms.site.name} Home`}
-            className="twf-gold-rim w-[106px] h-[106px] rounded-full bg-[#000000] border border-white/10 flex flex-col items-center justify-center p-2 hover:scale-[1.03] transition-transform duration-300 ease-out"
+            className="inline-flex items-center justify-center transition-opacity hover:opacity-85"
           >
-            <div className="relative w-12 h-12">
-              <Image
-                src={cms.site.logoEmblemUrl || "/images/logo-emblem.png"}
-                alt={`${cms.site.name} Logo`}
-                fill
-                className="object-contain"
-                priority
-              />
-            </div>
-            <span className="font-serif text-[11px] tracking-[0.08em] text-[#FAFAFA] mt-1 leading-none text-center">
-              {cms.site.name}
-            </span>
+            <Image
+              src={logoSrc}
+              alt={cms.site.name}
+              width={260}
+              height={98}
+              priority
+              unoptimized
+              className="h-12 sm:h-14 w-auto object-contain"
+            />
           </Link>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            className="lg:hidden absolute right-0 top-1/2 -translate-y-1/2 p-2 text-[#1A1A1A] hover:text-[#FF3333] transition-colors"
+          >
+            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
         </div>
 
-        {/* Navigation Links with Spring Folder-Tab & Hover Ghost Pill */}
+        {/* Desktop Row 2: Centered Airy Horizontal Nav Links with Active Black Underline */}
         <nav
-          aria-label="Primary Navigation"
-          className="flex-1 overflow-y-auto no-scrollbar py-4 space-y-1"
+          aria-label="Primary navigation"
+          className="hidden lg:flex items-center justify-center gap-7 xl:gap-10 mt-2.5"
         >
           {navItems.map((item) => {
             const active = isRouteActive(item, pathname);
             const subItems = getSubItems(item);
             const hasSub = subItems.length > 0;
-            const isExpanded = openSubKey === item.label;
-            const isHovered = hoveredKey === item.label;
+            const isHovered = hoveredKey === item.href;
 
             return (
               <div
-                key={item.label}
-                onMouseEnter={(e) => handleItemMouseEnter(item, e.currentTarget)}
+                key={item.href}
                 className="relative"
+                onMouseEnter={() => hasSub && handleOpenDropdown(item.href)}
+                onMouseLeave={handleScheduleClose}
               >
-                <div className="relative flex items-center">
-                  {/* Gliding Active Folder-Tab Pill */}
+                <Link
+                  href={item.href}
+                  className={`relative inline-flex items-center gap-1 pb-2 text-[13.5px] tracking-[0.04em] transition-colors duration-200 ${
+                    active
+                      ? "text-[#000000] font-medium"
+                      : "text-[#3A3A3A] hover:text-[#000000] font-normal"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {hasSub && (
+                    <ChevronDown
+                      size={12}
+                      className={`transition-transform duration-200 ${
+                        isHovered ? "rotate-180 text-[#000000]" : "text-[#838383]"
+                      }`}
+                    />
+                  )}
                   {active && (
                     <motion.span
-                      layoutId="sidebar-active-tab"
-                      transition={{ type: "spring", stiffness: 380, damping: 32, mass: 0.85 }}
-                      className="absolute inset-0 bg-[#FAFAFA] rounded-l-[10px] pointer-events-none"
+                      layoutId="top-nav-underline"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#000000]"
                     />
                   )}
+                </Link>
 
-                  {/* Gliding Translucent Hover Pill for Inactive Items */}
-                  {!active && isHovered && (
-                    <motion.span
-                      layoutId="sidebar-hover-pill"
-                      transition={{ type: "spring", stiffness: 420, damping: 34, mass: 0.7 }}
-                      className="absolute inset-y-0 left-0 right-3.5 bg-white/10 rounded-l-[10px] pointer-events-none"
-                    />
-                  )}
-
-                  <Link
-                    href={item.href}
-                    onClick={() => setFlyout(null)}
-                    className={`relative z-10 flex-1 h-[40px] px-3.5 flex items-center gap-2.5 text-[12px] tracking-[0.5px] transition-colors duration-200 ${
-                      active
-                        ? "text-[#000000] font-medium"
-                        : "text-[#FFFFFF] hover:text-[#F8E5C1] mr-3.5"
-                    }`}
-                  >
-                    <SidebarIcon href={item.href} active={active} />
-                    <span className="truncate">{item.label}</span>
-                  </Link>
-
-                  {hasSub && (
-                    <button
-                      type="button"
-                      onClick={() => setOpenSubKey(isExpanded ? null : item.label)}
-                      aria-label={`Expand ${item.label}`}
-                      aria-expanded={isExpanded}
-                      className={`relative z-10 p-1.5 mr-2 rounded transition-colors duration-200 ${
-                        active ? "text-[#000000]" : "text-white/50 hover:text-white"
-                      }`}
-                    >
-                      <ChevronDown
-                        size={12}
-                        className={`transition-transform duration-300 ease-out ${
-                          isExpanded ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
-                  )}
-                </div>
-
-                {/* Smooth Inline Expand Accordion */}
-                <AnimatePresence initial={false}>
-                  {hasSub && isExpanded && (
+                {/* Smooth Floating Dropdown */}
+                <AnimatePresence>
+                  {hasSub && isHovered && (
                     <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.28, ease: EASE_LUXE }}
-                      className="overflow-hidden"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 4 }}
+                      transition={{ duration: 0.18, ease: EASE_LUXE }}
+                      className="absolute left-1/2 -translate-x-1/2 top-full pt-2 z-50"
                     >
-                      <div className="pl-9 pr-3 py-1.5 space-y-1">
-                        {subItems.map((sub) => (
-                          <Link
-                            key={sub.href}
-                            href={sub.href}
-                            onClick={() => setFlyout(null)}
-                            className={`block py-1 text-[11px] truncate transition-all duration-200 hover:translate-x-1 ${
-                              pathname === sub.href
-                                ? "text-[#FF3333] font-medium"
-                                : "text-white/65 hover:text-[#F8E5C1]"
-                            }`}
-                          >
-                            {sub.label}
-                          </Link>
-                        ))}
+                      <div className="min-w-[210px] rounded-[14px] bg-white/98 backdrop-blur-xl border border-[#E5E5E5] shadow-[0_14px_34px_rgba(0,0,0,0.08)] py-2 px-1.5">
+                        {subItems.map((sub) => {
+                          const subActive = pathname === sub.href;
+                          return (
+                            <Link
+                              key={sub.href}
+                              href={sub.href}
+                              onClick={() => setHoveredKey(null)}
+                              className={`block px-3.5 py-2 rounded-[10px] text-[12.5px] transition-colors ${
+                                subActive
+                                  ? "bg-[#F4F4F4] text-[#000000] font-medium"
+                                  : "text-[#444444] hover:bg-[#FAFAFA] hover:text-[#000000]"
+                              }`}
+                            >
+                              {sub.label}
+                            </Link>
+                          );
+                        })}
                       </div>
                     </motion.div>
                   )}
@@ -342,240 +216,105 @@ export const Navbar: React.FC = () => {
               </div>
             );
           })}
-        </nav>
 
-        {/* Bottom Dark Glowing Story CTA Card */}
-        <div className="pr-3.5 pt-2">
-          <div className="twf-sidebar-card twf-gold-rim rounded-[14px] p-4 text-center space-y-3 transition-transform duration-300 hover:scale-[1.01]">
-            <h4 className="font-serif text-[17px] leading-[22px] tracking-[1px] font-normal text-[#F8E5C1]">
-              We&apos;d love to hear your story!
-            </h4>
+          {cms.site.navbar.showEnquireCta && (
             <Link
               href={cms.site.navbar.enquireHref || "/contact"}
-              className="wf-roll-btn w-full h-[38px] rounded-full bg-[#FF3333] text-[#FAFAFA] text-[13.5px] font-normal hover:bg-[#e62929] transition-colors"
+              className={`relative pb-2 text-[13.5px] tracking-[0.04em] transition-colors ${
+                pathname === (cms.site.navbar.enquireHref || "/contact")
+                  ? "text-[#000000] font-medium"
+                  : "text-[#3A3A3A] hover:text-[#000000] font-normal"
+              }`}
             >
-              <span className="wf-roll-inner">
-                <span>
-                  Enquire <ArrowRight size={13} />
-                </span>
-                <span>
-                  Enquire <ArrowRight size={13} />
-                </span>
-              </span>
+              <span>{cms.site.navbar.enquireLabel || "Enquire"}</span>
+              {pathname === (cms.site.navbar.enquireHref || "/contact") && (
+                <motion.span
+                  layoutId="top-nav-underline"
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#000000]"
+                />
+              )}
             </Link>
-          </div>
-        </div>
+          )}
+        </nav>
+      </div>
 
-        {/* Smooth Floating Hover Dropdown Panel (Rendered outside nav scroll container to avoid clipping) */}
-        <AnimatePresence>
-          {flyout && flyoutSubItems.length > 0 && (
-            <motion.div
-              key={flyout.item.label}
-              initial={{ opacity: 0, x: -10, scale: 0.97 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              exit={{ opacity: 0, x: -8, scale: 0.98 }}
-              transition={{ duration: 0.22, ease: EASE_LUXE }}
-              onMouseEnter={clearCloseTimer}
-              onMouseLeave={scheduleFlyoutClose}
-              style={{ top: flyout.top }}
-              className="absolute left-full pl-2.5 z-50"
-            >
-              <div className="twf-gold-rim w-[264px] rounded-[16px] bg-[#0B0B0B]/95 backdrop-blur-xl p-3 shadow-[0_24px_60px_rgba(0,0,0,0.45)] space-y-2">
-                <div className="flex items-center justify-between px-2 pb-1.5 border-b border-white/10">
-                  <span className="font-serif text-[12px] uppercase tracking-[2px] text-[#F8E5C1]">
-                    {flyout.item.label}
-                  </span>
-                  <Link
-                    href={flyout.item.href}
-                    onClick={() => setFlyout(null)}
-                    className="text-[10px] uppercase tracking-[1px] text-white/55 hover:text-[#FF3333] transition-colors inline-flex items-center gap-1"
-                  >
-                    <span>View All</span>
-                    <ArrowRight size={10} />
-                  </Link>
-                </div>
+      {/* Mobile Navigation Drawer */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25, ease: EASE_LUXE }}
+            className="lg:hidden overflow-hidden bg-white border-t border-[#EAEAEA]"
+          >
+            <nav className="px-5 py-4 space-y-1 max-h-[75vh] overflow-y-auto">
+              {navItems.map((item) => {
+                const active = isRouteActive(item, pathname);
+                const subItems = getSubItems(item);
+                const hasSub = subItems.length > 0;
+                const expanded = openMobileSub === item.href;
 
-                <div className="max-h-[300px] overflow-y-auto no-scrollbar space-y-0.5">
-                  {flyoutSubItems.map((sub) => {
-                    const subActive = pathname === sub.href;
-                    return (
+                return (
+                  <div key={item.href} className="border-b border-[#F2F2F2] last:border-b-0 py-1">
+                    <div className="flex items-center justify-between">
                       <Link
-                        key={sub.href}
-                        href={sub.href}
-                        onClick={() => setFlyout(null)}
-                        className={`group flex flex-col px-2.5 py-2 rounded-[10px] transition-all duration-200 hover:translate-x-1 ${
-                          subActive
-                            ? "bg-white/12 text-[#FF3333]"
-                            : "text-white/85 hover:bg-white/10 hover:text-[#F8E5C1]"
+                        href={item.href}
+                        onClick={closeMobileMenu}
+                        className={`py-2 text-sm tracking-[0.03em] ${
+                          active ? "text-[#000000] font-semibold" : "text-[#3A3A3A]"
                         }`}
                       >
-                        <span className="text-[12px] font-medium leading-snug flex items-center justify-between gap-2">
-                          <span className="truncate">{sub.label}</span>
-                          <ArrowRight
-                            size={11}
-                            className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shrink-0 text-[#FF3333]"
-                          />
-                        </span>
-                        {sub.description && (
-                          <span className="text-[10.5px] text-white/45 group-hover:text-white/65 line-clamp-1 mt-0.5 transition-colors duration-200">
-                            {sub.description}
-                          </span>
-                        )}
+                        {item.label}
                       </Link>
-                    );
-                  })}
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </aside>
-
-      {/* ── MOBILE TOP BLACK BAR & FULL OVERLAY DRAWER (< lg) ── */}
-      <header className="lg:hidden sticky top-0 z-50 w-full bg-[#000000] text-[#FFFFFF]">
-        <div className="flex items-center justify-between px-4 py-2.5">
-          <Link href="/" className="flex items-center gap-2.5" aria-label="Wedding Flora Home">
-            <div className="relative w-9 h-9 shrink-0">
-              <Image
-                src={cms.site.logoEmblemUrl || "/images/logo-emblem.png"}
-                alt={`${cms.site.name} Logo`}
-                fill
-                className="object-contain"
-                priority
-              />
-            </div>
-            {cms.site.navbar.showBrandTextMobile && (
-              <span className="font-serif text-lg text-[#FAFAFA] tracking-wide">
-                {cms.site.name}
-              </span>
-            )}
-          </Link>
-
-          <div className="flex items-center gap-2.5">
-            {cms.site.navbar.showEnquireCta && (
-              <Link
-                href={cms.site.navbar.enquireHref || "/contact"}
-                className="px-4 py-1.5 rounded-full bg-[#FF3333] text-[#FAFAFA] text-xs font-medium inline-flex items-center gap-1 transition-colors hover:bg-[#e62929]"
-              >
-                <span>{cms.site.navbar.enquireLabel || "Enquire"}</span>
-                <ArrowRight size={12} />
-              </Link>
-            )}
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="p-2 text-white hover:text-[#FF3333] transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
-              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={mobileMenuOpen}
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                {mobileMenuOpen ? (
-                  <motion.span
-                    key="close"
-                    initial={{ rotate: -90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: 90, opacity: 0 }}
-                    transition={{ duration: 0.18 }}
-                  >
-                    <X size={22} />
-                  </motion.span>
-                ) : (
-                  <motion.span
-                    key="menu"
-                    initial={{ rotate: 90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: -90, opacity: 0 }}
-                    transition={{ duration: 0.18 }}
-                  >
-                    <Menu size={22} />
-                  </motion.span>
-                )}
-              </AnimatePresence>
-            </button>
-          </div>
-        </div>
-
-        <AnimatePresence initial={false}>
-          {mobileMenuOpen && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3, ease: EASE_LUXE }}
-              className="bg-[#000000] border-t border-white/10 max-h-[calc(100dvh-60px)] overflow-y-auto px-4 pt-3 pb-6"
-            >
-              <nav aria-label="Mobile Navigation" className="space-y-1">
-                {navItems.map((item) => {
-                  const active = isRouteActive(item, pathname);
-                  const subItems = getSubItems(item);
-                  const hasSub = subItems.length > 0;
-                  const expanded = openSubKey === item.label;
-
-                  return (
-                    <div key={item.label} className="space-y-1">
-                      <div className="flex items-center justify-between">
-                        <Link
-                          href={item.href}
-                          onClick={closeMobileMenu}
-                          className={`flex-1 py-3 px-3 rounded-[10px] flex items-center gap-3 text-sm transition-colors duration-200 ${
-                            active
-                              ? "bg-[#FAFAFA] text-[#000000] font-medium"
-                              : "text-white hover:text-[#F8E5C1]"
-                          }`}
+                      {hasSub && (
+                        <button
+                          type="button"
+                          onClick={() => setOpenMobileSub(expanded ? null : item.href)}
+                          className="p-2 text-[#838383]"
+                          aria-label={`Toggle ${item.label} submenu`}
                         >
-                          <SidebarIcon href={item.href} active={active} />
-                          <span>{item.label}</span>
-                        </Link>
-                        {hasSub && (
-                          <button
-                            type="button"
-                            onClick={() => setOpenSubKey(expanded ? null : item.label)}
-                            className="p-3 text-white/70 hover:text-white transition-colors"
-                            aria-label={`Toggle ${item.label} links`}
-                            aria-expanded={expanded}
-                          >
-                            <ChevronDown
-                              size={16}
-                              className={`transition-transform duration-300 ease-out ${
-                                expanded ? "rotate-180" : ""
-                              }`}
-                            />
-                          </button>
-                        )}
-                      </div>
-
-                      <AnimatePresence initial={false}>
-                        {hasSub && expanded && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.25, ease: EASE_LUXE }}
-                            className="overflow-hidden"
-                          >
-                            <div className="pl-10 pb-2 space-y-1">
-                              {subItems.map((sub) => (
-                                <Link
-                                  key={sub.href}
-                                  href={sub.href}
-                                  onClick={closeMobileMenu}
-                                  className="block py-1.5 text-xs text-white/75 hover:text-[#FF3333] transition-colors"
-                                >
-                                  {sub.label}
-                                </Link>
-                              ))}
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
+                          <ChevronDown
+                            size={15}
+                            className={`transition-transform ${expanded ? "rotate-180" : ""}`}
+                          />
+                        </button>
+                      )}
                     </div>
-                  );
-                })}
-              </nav>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </header>
-    </>
+                    {hasSub && expanded && (
+                      <div className="pl-4 pb-2 space-y-1">
+                        {subItems.map((sub) => (
+                          <Link
+                            key={sub.href}
+                            href={sub.href}
+                            onClick={closeMobileMenu}
+                            className="block py-1.5 text-xs text-[#666666] hover:text-[#000000]"
+                          >
+                            {sub.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+
+              {cms.site.navbar.showEnquireCta && (
+                <div className="pt-3">
+                  <Link
+                    href={cms.site.navbar.enquireHref || "/contact"}
+                    onClick={closeMobileMenu}
+                    className="block w-full text-center py-2.5 rounded-full bg-[#000000] text-white text-xs uppercase tracking-[1.5px]"
+                  >
+                    {cms.site.navbar.enquireLabel || "Enquire"}
+                  </Link>
+                </div>
+              )}
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 };
