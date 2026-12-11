@@ -31,7 +31,7 @@ export const Button: React.FC<ButtonProps> = ({
   ...rest
 }) => {
   const baseClasses =
-    "relative inline-flex items-center justify-center font-sans tracking-[0.5px] text-sm font-normal transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF3333] focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none rounded-full";
+    "relative inline-flex items-center justify-center font-sans tracking-[0.4px] text-sm font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF3333] focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none rounded-full";
 
   const variantClasses = {
     primary:

@@ -705,8 +705,8 @@ export const DEFAULT_CMS_DATA: SiteCmsData = {
           name: "Sacred Ceremonies We Curate",
           visible: true,
           bgVariant: "cream",
-          layout: "grid-2",
-          columns: 2,
+          layout: "grid-4",
+          columns: 4,
           content: {
             eyebrow: "Indian Wedding Ceremonies",
             title: "Sacred Ceremonies We Curate",

@@ -81,6 +81,59 @@ function renderSection(
 
   switch (section.kind) {
     case "page-hero":
+      if (pageKey === "workingProcess") {
+        return (
+          <section className="relative py-8 sm:py-11 bg-[#FAFAFA] border-b border-[#E5E5E5]">
+            <Container className="text-center">
+              <div className="max-w-3xl mx-auto space-y-2.5">
+                {c.eyebrow && (
+                  <p className="font-engraved font-bold text-[10.5px] sm:text-xs uppercase tracking-[0.24em] text-[#736755]">
+                    {c.eyebrow}
+                  </p>
+                )}
+
+                <h1 className="font-editorial font-bold text-3xl sm:text-5xl lg:text-[52px] text-[#000000] leading-[1.08] tracking-tight">
+                  {c.title || "Our Working Process"}{" "}
+                  <span className="italic font-bold text-[#FF3333]">&amp; Ceremonies</span>
+                </h1>
+
+                {c.subtitle && (
+                  <p className="font-body-lato font-normal text-sm sm:text-[15px] text-[#262626] leading-relaxed max-w-2xl mx-auto">
+                    {c.subtitle}
+                  </p>
+                )}
+
+                {c.showQuickJump && (
+                  <nav
+                    aria-label="Working Process Quick Jump"
+                    className="pt-2 flex flex-wrap items-center justify-center gap-2"
+                  >
+                    <a
+                      href="#working-process"
+                      className="px-3.5 py-1.5 rounded-full bg-[#000000] text-[#F8E5C1] hover:bg-[#FF3333] hover:text-[#FFFFFF] text-[10px] font-engraved font-bold uppercase tracking-[0.14em] transition-colors whitespace-nowrap"
+                    >
+                      7 Planning Steps
+                    </a>
+                    <a
+                      href="#sacred-ceremonies"
+                      className="px-3.5 py-1.5 rounded-full bg-[#EFEFEF] border border-[#DFDFDF] hover:bg-[#000000] hover:text-[#F8E5C1] text-[10px] font-engraved font-bold uppercase tracking-[0.14em] text-[#000000] transition-colors whitespace-nowrap"
+                    >
+                      Wedding Ceremonies
+                    </a>
+                    <a
+                      href="#faqs"
+                      className="px-3.5 py-1.5 rounded-full bg-[#EFEFEF] border border-[#DFDFDF] hover:bg-[#000000] hover:text-[#F8E5C1] text-[10px] font-engraved font-bold uppercase tracking-[0.14em] text-[#000000] transition-colors whitespace-nowrap"
+                    >
+                      Planning FAQs
+                    </a>
+                  </nav>
+                )}
+              </div>
+            </Container>
+          </section>
+        );
+      }
+
       return (
         <>
           <PageHeroBlock section={section} />
@@ -103,35 +156,6 @@ function renderSection(
                       {city.name}
                     </a>
                   ))}
-                </div>
-              </Container>
-            </nav>
-          )}
-          {c.showQuickJump && pageKey === "workingProcess" && (
-            <nav
-              aria-label="Working Process Quick Jump"
-              className="sticky top-[74px] lg:top-[116px] z-30 bg-[#FAFAFA]/95 backdrop-blur-md border-b border-[#E5E5E5] py-3 overflow-x-auto no-scrollbar"
-            >
-              <Container>
-                <div className="flex items-center justify-start sm:justify-center gap-3 min-w-max px-2">
-                  <a
-                    href="#working-process"
-                    className="px-4 py-1.5 rounded-full bg-[#F2F2F2] hover:bg-[#000000] hover:text-[#F8E5C1] text-[11px] font-engraved uppercase tracking-[0.14em] text-[#000000] transition-colors whitespace-nowrap"
-                  >
-                    7 Planning Steps
-                  </a>
-                  <a
-                    href="#sacred-ceremonies"
-                    className="px-4 py-1.5 rounded-full bg-[#F2F2F2] hover:bg-[#000000] hover:text-[#F8E5C1] text-[11px] font-engraved uppercase tracking-[0.14em] text-[#000000] transition-colors whitespace-nowrap"
-                  >
-                    Wedding Ceremonies
-                  </a>
-                  <a
-                    href="#faqs"
-                    className="px-4 py-1.5 rounded-full bg-[#F2F2F2] hover:bg-[#000000] hover:text-[#F8E5C1] text-[11px] font-engraved uppercase tracking-[0.14em] text-[#000000] transition-colors whitespace-nowrap"
-                  >
-                    Planning FAQs
-                  </a>
                 </div>
               </Container>
             </nav>
@@ -489,8 +513,8 @@ function renderSection(
 
     case "process-steps":
       return (
-        <section id="working-process" className="scroll-mt-32">
-          <Section variant={section.bgVariant}>
+        <section id="working-process" className="scroll-mt-28">
+          <Section variant={section.bgVariant} className="!py-8 sm:!py-10 lg:!py-12">
             <Container>
               <PlanningProcessSection section={section} />
             </Container>
@@ -500,8 +524,8 @@ function renderSection(
 
     case "process-rituals":
       return (
-        <section id="sacred-ceremonies" className="scroll-mt-32">
-          <Section variant={section.bgVariant}>
+        <section id="sacred-ceremonies" className="scroll-mt-28">
+          <Section variant={section.bgVariant} className="!py-8 sm:!py-10 lg:!py-12">
             <Container>
               <SacredCeremoniesSection section={section} />
             </Container>
@@ -511,8 +535,8 @@ function renderSection(
 
     case "process-faqs":
       return (
-        <section id="faqs" className="scroll-mt-32">
-          <Section variant={section.bgVariant}>
+        <section id="faqs" className="scroll-mt-28">
+          <Section variant={section.bgVariant} className="!py-8 sm:!py-10 lg:!py-12">
             <Container>
               <RitualsFaqSection section={section} />
             </Container>

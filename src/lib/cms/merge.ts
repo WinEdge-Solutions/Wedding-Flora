@@ -115,6 +115,18 @@ export function mergeCmsData(partial: unknown): SiteCmsData {
   if (processHero?.content?.eyebrow === "Proven Methodology & Royal Curation") {
     merged.pages.workingProcess = DEFAULT_CMS_DATA.pages.workingProcess;
   }
+  const ritualsSection = merged.pages.workingProcess?.sections?.find(
+    (s) => s.id === "process-rituals"
+  );
+  if (
+    ritualsSection &&
+    ritualsSection.layout === "grid-2" &&
+    ritualsSection.columns === 2 &&
+    ritualsSection.content?.title === "Sacred Ceremonies We Curate"
+  ) {
+    ritualsSection.layout = "grid-4";
+    ritualsSection.columns = 4;
+  }
 
   return merged;
 }

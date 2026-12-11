@@ -105,30 +105,30 @@ export function PageCtaBlock({ section }: { section: PageSectionConfig }) {
   const c = section.content;
 
   return (
-    <Section variant="ivory" className="py-6 sm:py-10">
+    <Section variant="ivory" className="!py-6 sm:!py-8 lg:!py-9">
       <Container>
-        <div className="rounded-[20px] bg-[#F2F2F2] px-6 py-10 sm:p-14 text-center space-y-4">
+        <div className="twf-gold-rim-light rounded-[18px] bg-[#F2F2F2] border border-[#E5E5E5] px-5 py-7 sm:p-9 text-center space-y-3">
           {c.eyebrow && (
-            <p className="font-serif text-[11px] uppercase tracking-[2px] text-[#8B8171]">
+            <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.22em] text-[#736755]">
               {c.eyebrow}
             </p>
           )}
 
           {c.title && (
-            <h2 className="font-display text-2xl sm:text-[34px] font-light uppercase tracking-[3px] text-[#000000]">
+            <h2 className="font-editorial font-bold text-2xl sm:text-[34px] text-[#000000] leading-tight">
               {c.title}{" "}
-              {c.titleHighlight && <span className="text-[#FF3333]">{c.titleHighlight}</span>}
+              {c.titleHighlight && <span className="italic text-[#FF3333]">{c.titleHighlight}</span>}
             </h2>
           )}
 
           {c.subtitle && (
-            <p className="font-sans text-xs sm:text-sm text-[#838383] max-w-xl mx-auto leading-relaxed">
+            <p className="font-body-lato font-normal text-xs sm:text-sm text-[#262626] max-w-xl mx-auto leading-relaxed">
               {c.subtitle}
             </p>
           )}
 
           {(c.primaryCtaLabel || c.secondaryCtaLabel) && (
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <div className="pt-1 flex flex-col sm:flex-row items-center justify-center gap-3">
               {c.primaryCtaLabel && c.primaryCtaHref && (
                 <Button href={c.primaryCtaHref} variant="primary" size="md">
                   {c.primaryCtaLabel}

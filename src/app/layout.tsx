@@ -37,7 +37,7 @@ const parisienne = Parisienne({
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700", "800"],
   style: ["normal", "italic"],
   variable: "--font-playfair",
   display: "swap",
@@ -45,14 +45,14 @@ const playfair = Playfair_Display({
 
 const cinzel = Cinzel({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-cinzel",
   display: "swap",
 });
 
 const lato = Lato({
   subsets: ["latin"],
-  weight: ["300", "400", "700"],
+  weight: ["300", "400", "700", "900"],
   variable: "--font-lato",
   display: "swap",
 });
