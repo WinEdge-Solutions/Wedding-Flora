@@ -149,10 +149,12 @@ export function VarmalaScrollStory() {
   const act3Opacity = useTransform(smoothProgress, [0.5, 0.58, 0.69, 0.76], [0, 1, 1, 0]);
   const act4Opacity = useTransform(smoothProgress, [0.74, 0.81, 0.87, 0.92], [0, 1, 1, 0]);
 
-  // White-screen finale + Wedding Flora logo reveal
-  const whiteScreenOpacity = useTransform(smoothProgress, [0.87, 0.94, 1], [0, 1, 1]);
-  const logoRevealOpacity = useTransform(smoothProgress, [0.91, 0.97, 1], [0, 1, 1]);
-  const logoRevealScale = useTransform(smoothProgress, [0.91, 0.98], [0.92, 1]);
+  // White-screen finale + Wedding Flora logo reveal (flower emblem first, then alphabets)
+  const whiteScreenOpacity = useTransform(smoothProgress, [0.87, 0.93, 1], [0, 1, 1]);
+  const flowerOpacity = useTransform(smoothProgress, [0.91, 0.95, 1], [0, 1, 1]);
+  const flowerScale = useTransform(smoothProgress, [0.91, 0.96], [0.82, 1]);
+  const lettersOpacity = useTransform(smoothProgress, [0.94, 0.985, 1], [0, 1, 1]);
+  const lettersY = useTransform(smoothProgress, [0.94, 0.985], [14, 0]);
 
   useMotionValueEvent(smoothProgress, "change", (p) => {
     progressValueRef.current = p;
@@ -426,27 +428,38 @@ export function VarmalaScrollStory() {
           className="absolute inset-0 w-full h-full pointer-events-none z-10"
         />
 
-        {/* Pure White Screen + Wedding Flora Logo Finale */}
+        {/* Pure White Screen + Wedding Flora Logo Finale (Flower first, then Alphabets) */}
         <motion.div
           style={{ opacity: whiteScreenOpacity }}
-          className="absolute inset-0 z-20 bg-[#FAFAFA] flex flex-col items-center justify-center p-6 pointer-events-none"
+          className="absolute inset-0 z-20 bg-[#FFFFFF] flex flex-col items-center justify-center p-6 pointer-events-none"
         >
-          <motion.div
-            style={{ opacity: logoRevealOpacity, scale: logoRevealScale }}
-            className="flex flex-col items-center text-center space-y-4"
-          >
-            <div className="relative w-36 h-36 sm:w-44 sm:h-44">
+          <div className="flex flex-col items-center text-center space-y-4">
+            <motion.div
+              style={{ opacity: flowerOpacity, scale: flowerScale }}
+              className="relative w-28 h-28 sm:w-36 sm:h-36 will-change-transform"
+            >
               <Image
-                src={cms.site.logoFullUrl || "/images/logo.png"}
-                alt={`${cms.site.name} Crest`}
+                src={cms.site.logoEmblemUrl || "/images/logo-emblem.png"}
+                alt={`${cms.site.name} Flower Emblem`}
                 fill
+                unoptimized
+                quality={100}
                 className="object-contain"
               />
-            </div>
-            <p className="font-script text-2xl sm:text-3xl text-[#000000]">
-              {cms.site.tagline || "Timeless Indian Wedding Design"}
-            </p>
-          </motion.div>
+            </motion.div>
+
+            <motion.div
+              style={{ opacity: lettersOpacity, y: lettersY }}
+              className="space-y-1.5 will-change-transform"
+            >
+              <p className="font-display text-2xl sm:text-4xl font-light uppercase tracking-[0.28em] text-[#000000]">
+                {cms.site.name}
+              </p>
+              <p className="font-script text-xl sm:text-2xl text-[#8B8171]">
+                {cms.site.tagline || "Timeless Indian Wedding Design"}
+              </p>
+            </motion.div>
+          </div>
         </motion.div>
 
         {/* Editorial Typography Overlays */}
