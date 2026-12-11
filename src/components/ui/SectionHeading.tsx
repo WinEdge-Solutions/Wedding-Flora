@@ -23,11 +23,11 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   const alignClass = align === "center" ? "text-center mx-auto" : "text-left";
 
   return (
-    <div className={`max-w-3xl mb-8 sm:mb-10 ${alignClass} ${className}`}>
+    <div className={`max-w-3xl mb-6 sm:mb-8 ${alignClass} ${className}`}>
       {eyebrow && (
         <p
-          className={`font-serif text-[11px] sm:text-[12px] uppercase tracking-[2px] font-normal mb-2 ${
-            light ? "text-[#FAFAFA]/80" : "text-[#000000]"
+          className={`font-engraved font-bold text-[10.5px] sm:text-[11px] uppercase tracking-[0.22em] mb-1.5 ${
+            light ? "text-[#F8E5C1]" : "text-[#736755]"
           }`}
         >
           {eyebrow}
@@ -35,7 +35,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
       )}
 
       <h2
-        className={`font-display text-2xl sm:text-[34px] font-light uppercase tracking-[3px] sm:tracking-[4px] leading-[1.2] ${
+        className={`font-editorial font-bold text-2xl sm:text-4xl leading-tight tracking-tight ${
           light ? "text-[#FAFAFA]" : "text-[#000000]"
         }`}
       >
@@ -44,14 +44,14 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
 
       {withDivider && (
         <div className={align === "left" ? "flex justify-start" : "flex justify-center"}>
-          <Divider variant="gold" className="w-16 my-4" />
+          <Divider variant="gold" className="w-16 my-3" />
         </div>
       )}
 
       {subtitle && (
         <p
-          className={`font-sans text-xs sm:text-[14px] font-normal leading-[1.65] mt-2.5 tracking-[0.5px] ${
-            light ? "text-[#FAFAFA]/70" : "text-[#838383]"
+          className={`font-body-lato font-normal text-xs sm:text-[14.5px] leading-relaxed mt-2 ${
+            light ? "text-[#E5E5E5]" : "text-[#262626]"
           }`}
         >
           {subtitle}

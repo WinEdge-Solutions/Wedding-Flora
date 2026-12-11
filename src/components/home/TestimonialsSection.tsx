@@ -113,16 +113,16 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -12 }}
                     transition={{ duration: 0.35 }}
-                    className="space-y-6 max-w-md mx-auto"
+                    className="space-y-4 max-w-md mx-auto"
                   >
-                    <blockquote className="font-serif text-[18px] sm:text-[20px] leading-[26px] tracking-[1.5px] font-normal text-[#000000]">
+                    <blockquote className="font-editorial font-bold italic text-[18px] sm:text-[21px] leading-relaxed text-[#000000]">
                       &ldquo;{current.quote}&rdquo;
                     </blockquote>
                     <div className="space-y-0.5">
-                      <p className="font-serif text-[14px] uppercase tracking-[2px] text-[#000000]">
+                      <p className="font-engraved font-bold text-[12px] uppercase tracking-[0.2em] text-[#000000]">
                         {current.couple}
                       </p>
-                      <p className="font-sans font-light text-[12px] capitalize tracking-[2px] text-[#000000]">
+                      <p className="font-body-lato font-bold text-[12px] tracking-[0.06em] text-[#6E6352]">
                         {current.venue} · {current.location}
                       </p>
                     </div>
@@ -193,14 +193,14 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
-                  <div className="space-y-1.5 px-1">
-                    <p className="font-serif text-[13px] uppercase tracking-[1.5px] text-[#8B8171]">
+                  <div className="space-y-1 px-1">
+                    <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#736755]">
                       {pillar.eyebrow}
                     </p>
-                    <h3 className="font-serif text-[18px] uppercase tracking-[2px] text-[#000000] group-hover:text-[#FF3333] transition-colors">
+                    <h3 className="font-editorial font-bold text-xl text-[#000000] group-hover:text-[#FF3333] transition-colors leading-snug">
                       {pillar.title}
                     </h3>
-                    <p className="font-sans font-light text-[11px] leading-[16px] tracking-[1px] text-[#000000]/60">
+                    <p className="font-body-lato font-normal text-[12.5px] leading-snug text-[#262626]">
                       {pillar.desc}
                     </p>
                   </div>

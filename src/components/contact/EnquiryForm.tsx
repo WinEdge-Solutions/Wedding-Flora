@@ -7,10 +7,10 @@ import { CheckCircle2, MessageCircle, ArrowRight } from "lucide-react";
 import { InstagramIcon } from "@/components/ui/InstagramIcon";
 
 const fieldClass =
-  "w-full px-4 py-3 rounded-[14px] bg-[#FFFFFF] border border-[#E0E0E0] text-[#000000] placeholder-[#838383] text-sm focus:outline-none focus:border-[#000000] transition-colors";
+  "w-full px-4 py-2.5 rounded-[12px] bg-[#FFFFFF] border border-[#D4D4D4] font-body-lato font-normal text-[#000000] placeholder-[#666666] text-sm focus:outline-none focus:border-[#000000] transition-colors";
 
 const labelClass =
-  "text-[11px] uppercase tracking-[1.5px] text-[#000000] font-medium block";
+  "font-engraved font-bold text-[10px] uppercase tracking-[0.16em] text-[#000000] block";
 
 export const EnquiryForm: React.FC = () => {
   const searchParams = useSearchParams();
@@ -59,14 +59,14 @@ export const EnquiryForm: React.FC = () => {
           <CheckCircle2 className="w-6 h-6" />
         </div>
 
-        <div className="space-y-2">
-          <span className="text-[11px] uppercase tracking-[2px] text-[#FF3333] font-medium block">
+        <div className="space-y-1.5">
+          <span className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#FF3333] block">
             Enquiry Received
           </span>
-          <h3 className="font-display text-3xl uppercase tracking-[2px] font-light text-[#000000]">
+          <h3 className="font-editorial font-bold text-3xl text-[#000000]">
             Thank You, {formData.fullName || "Dear Family"}
           </h3>
-          <p className="font-sans text-sm text-[#838383] max-w-md mx-auto leading-relaxed">
+          <p className="font-body-lato font-normal text-sm text-[#262626] max-w-md mx-auto leading-relaxed">
             Our principal planning directors have received your story and will reach out personally within 24 hours.
           </p>
         </div>
@@ -76,7 +76,7 @@ export const EnquiryForm: React.FC = () => {
             href={`${siteConfig.contact.whatsapp}?text=${whatsappMessage}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#000000] text-[#FAFAFA] text-xs tracking-[0.5px] hover:bg-[#FF3333] transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#000000] text-[#FAFAFA] font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] hover:bg-[#FF3333] transition-colors"
           >
             <MessageCircle className="w-4 h-4" />
             <span>Continue on WhatsApp</span>
@@ -99,16 +99,16 @@ export const EnquiryForm: React.FC = () => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="p-6 sm:p-10 rounded-[20px] bg-[#F2F2F2] space-y-6"
+      className="twf-gold-rim-light p-5 sm:p-8 rounded-[18px] bg-[#F2F2F2] border border-[#E5E5E5] space-y-5"
     >
-      <div className="space-y-1.5 border-b border-black/10 pb-4">
-        <span className="text-[11px] uppercase tracking-[2px] text-[#FF3333] font-medium block">
+      <div className="space-y-1 border-b border-black/10 pb-3.5">
+        <span className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#FF3333] block">
           Private Consultation Request
         </span>
-        <h3 className="font-display text-2xl sm:text-3xl font-light uppercase tracking-[2px] text-[#000000]">
+        <h3 className="font-editorial font-bold text-2xl sm:text-3xl text-[#000000]">
           Share Your Celebration Story
         </h3>
-        <p className="text-xs sm:text-sm text-[#838383]">
+        <p className="font-body-lato font-normal text-xs sm:text-sm text-[#262626]">
           Tell us about your preferred season, location, and scale to schedule a private session.
         </p>
 
@@ -280,13 +280,13 @@ export const EnquiryForm: React.FC = () => {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full py-3.5 rounded-full bg-[#FF3333] hover:bg-[#e62929] text-[#FAFAFA] text-sm tracking-[0.5px] font-normal transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-50"
+        className="w-full py-3 rounded-full bg-[#FF3333] hover:bg-[#e62929] text-[#FAFAFA] font-engraved font-bold text-[11.5px] uppercase tracking-[0.14em] transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-50"
       >
         <span>{isSubmitting ? "Sending Enquiry..." : "Enquire Now"}</span>
         <ArrowRight size={15} />
       </button>
 
-      <p className="text-[11px] text-[#838383] text-center">
+      <p className="font-body-lato font-semibold text-[11px] text-[#525252] text-center">
         Handled confidentially by our principal directors.
       </p>
     </form>

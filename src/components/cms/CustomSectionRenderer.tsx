@@ -44,18 +44,18 @@ export function PageHeroBlock({ section }: { section: PageSectionConfig }) {
           )}
 
           {c.eyebrow && (
-            <p className="font-serif text-[11px] sm:text-[12px] uppercase tracking-[2px] text-[#000000]">
+            <p className="font-engraved font-bold text-[10.5px] sm:text-xs uppercase tracking-[0.22em] text-[#736755]">
               {c.eyebrow}
             </p>
           )}
 
           {c.title && (
-            <h1 className="font-display text-3xl sm:text-[42px] font-light uppercase tracking-[3px] sm:tracking-[4px] leading-[1.2] text-[#000000]">
+            <h1 className="font-editorial font-bold text-3xl sm:text-5xl leading-[1.1] tracking-tight text-[#000000]">
               {c.title}{" "}
               {c.titleHighlight && (
                 <>
                   <br className="hidden sm:block" />
-                  <span className="text-[#FF3333]">{c.titleHighlight}</span>
+                  <span className="italic font-bold text-[#FF3333]">{c.titleHighlight}</span>
                 </>
               )}
               {c.titleSuffix ? ` ${c.titleSuffix}` : ""}
@@ -70,7 +70,7 @@ export function PageHeroBlock({ section }: { section: PageSectionConfig }) {
 
           {c.subtitle && (
             <p
-              className={`font-sans text-xs sm:text-[14px] text-[#838383] leading-[1.7] max-w-2xl ${
+              className={`font-body-lato font-normal text-sm sm:text-[15px] text-[#262626] leading-relaxed max-w-2xl ${
                 isLeft ? "" : "mx-auto"
               }`}
             >
@@ -80,17 +80,17 @@ export function PageHeroBlock({ section }: { section: PageSectionConfig }) {
 
           {c.stats && c.stats.length > 0 && (
             <div
-              className={`pt-4 flex flex-wrap items-center gap-3 text-xs ${
+              className={`pt-3 flex flex-wrap items-center gap-2.5 text-xs ${
                 isLeft ? "justify-start" : "justify-center"
               }`}
             >
               {c.stats.map((stat, idx) => (
                 <div
                   key={idx}
-                  className="px-4 py-1.5 rounded-full bg-[#F2F2F2] text-[#000000] flex items-center gap-2"
+                  className="px-3.5 py-1.5 rounded-full bg-[#EFEFEF] border border-[#E0E0E0] text-[#000000] flex items-center gap-2"
                 >
-                  <span className="font-medium text-[#FF3333]">{stat.value}</span>
-                  <span className="text-[#838383]">{stat.label}</span>
+                  <span className="font-engraved font-bold text-[#FF3333]">{stat.value}</span>
+                  <span className="font-body-lato font-bold text-[#262626]">{stat.label}</span>
                 </div>
               ))}
             </div>
@@ -161,24 +161,24 @@ export function CustomSectionRenderer({ section }: { section: PageSectionConfig 
     return (
       <Section variant="ivory">
         <Container size="narrow" className={section.layout === "left-aligned" ? "text-left" : "text-center"}>
-          <div className="rounded-[20px] bg-[#F2F2F2] p-8 sm:p-12 space-y-4">
+          <div className="rounded-[18px] bg-[#F2F2F2] border border-[#E5E5E5] p-6 sm:p-10 space-y-3.5">
             {c.eyebrow && (
-              <p className="font-serif text-[11px] uppercase tracking-[2px] text-[#8B8171]">
+              <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.22em] text-[#736755]">
                 {c.eyebrow}
               </p>
             )}
             {c.title && (
-              <h2 className="font-display text-2xl sm:text-[34px] font-light uppercase tracking-[3px] text-[#000000]">
+              <h2 className="font-editorial font-bold text-2xl sm:text-4xl text-[#000000] leading-tight">
                 {c.title}
               </h2>
             )}
             {c.subtitle && (
-              <p className="font-sans text-xs sm:text-sm text-[#838383] leading-relaxed max-w-2xl mx-auto">
+              <p className="font-body-lato font-normal text-xs sm:text-sm text-[#262626] leading-relaxed max-w-2xl mx-auto">
                 {c.subtitle}
               </p>
             )}
             {c.paragraphs?.map((p, idx) => (
-              <p key={idx} className="font-sans text-xs sm:text-sm text-[#838383] leading-relaxed max-w-2xl mx-auto">
+              <p key={idx} className="font-body-lato font-normal text-xs sm:text-sm text-[#262626] leading-relaxed max-w-2xl mx-auto">
                 {p}
               </p>
             ))}
@@ -207,7 +207,7 @@ export function CustomSectionRenderer({ section }: { section: PageSectionConfig 
     return (
       <Section variant="ivory">
         <Container>
-          <div className="rounded-[20px] bg-[#F2F2F2] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="rounded-[18px] bg-[#F2F2F2] border border-[#E5E5E5] p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
             <div className={`lg:col-span-6 ${mediaRight ? "lg:order-2" : "lg:order-1"}`}>
               <div className="relative aspect-[16/10] rounded-[16px] overflow-hidden bg-black">
                 {c.videoUrl ? (
@@ -229,20 +229,20 @@ export function CustomSectionRenderer({ section }: { section: PageSectionConfig 
               </div>
             </div>
 
-            <div className={`lg:col-span-6 space-y-4 ${mediaRight ? "lg:order-1" : "lg:order-2"}`}>
+            <div className={`lg:col-span-6 space-y-3 ${mediaRight ? "lg:order-1" : "lg:order-2"}`}>
               {c.eyebrow && (
-                <p className="font-serif text-[11px] uppercase tracking-[2px] text-[#8B8171]">
+                <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.22em] text-[#736755]">
                   {c.eyebrow}
                 </p>
               )}
               {c.title && (
-                <h2 className="font-display text-2xl sm:text-[30px] font-light uppercase tracking-[3px] text-[#000000]">
+                <h2 className="font-editorial font-bold text-2xl sm:text-3xl text-[#000000] leading-tight">
                   {c.title}
                 </h2>
               )}
-              {c.subtitle && <p className="font-sans text-xs sm:text-sm text-[#838383]">{c.subtitle}</p>}
+              {c.subtitle && <p className="font-body-lato font-normal text-xs sm:text-sm text-[#262626]">{c.subtitle}</p>}
               {c.paragraphs?.map((p, idx) => (
-                <p key={idx} className="font-sans text-xs sm:text-sm text-[#838383]">
+                <p key={idx} className="font-body-lato font-normal text-xs sm:text-sm text-[#262626]">
                   {p}
                 </p>
               ))}
@@ -265,24 +265,24 @@ export function CustomSectionRenderer({ section }: { section: PageSectionConfig 
     return (
       <Section variant="ivory">
         <Container>
-          <div className="space-y-8">
-            <div className="text-center max-w-2xl mx-auto space-y-2">
+          <div className="space-y-6">
+            <div className="text-center max-w-2xl mx-auto space-y-1.5">
               {c.eyebrow && (
-                <p className="font-serif text-[11px] uppercase tracking-[2px] text-[#8B8171]">
+                <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.22em] text-[#736755]">
                   {c.eyebrow}
                 </p>
               )}
               {c.title && (
-                <h2 className="font-display text-2xl sm:text-[34px] font-light uppercase tracking-[3px] text-[#000000]">
+                <h2 className="font-editorial font-bold text-2xl sm:text-4xl text-[#000000]">
                   {c.title}
                 </h2>
               )}
             </div>
 
-            <div className={`grid ${gridColClass} gap-6`}>
+            <div className={`grid ${gridColClass} gap-5`}>
               {items.map((item, idx) => (
-                <div key={idx} className="space-y-2">
-                  <div className="relative aspect-[16/10] rounded-[20px] overflow-hidden bg-[#F2F2F2]">
+                <div key={idx} className="space-y-1.5">
+                  <div className="relative aspect-[16/10] rounded-[16px] overflow-hidden bg-[#F2F2F2]">
                     <Image
                       src={item.url}
                       alt={item.caption || `Gallery visual ${idx + 1}`}
@@ -290,7 +290,7 @@ export function CustomSectionRenderer({ section }: { section: PageSectionConfig 
                       className="object-cover"
                     />
                   </div>
-                  {item.caption && <p className="text-xs text-[#838383]">{item.caption}</p>}
+                  {item.caption && <p className="font-body-lato font-semibold text-xs text-[#262626]">{item.caption}</p>}
                 </div>
               ))}
             </div>
@@ -304,30 +304,30 @@ export function CustomSectionRenderer({ section }: { section: PageSectionConfig 
   return (
     <Section variant="ivory">
       <Container>
-        <div className="space-y-8">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
+        <div className="space-y-6">
+          <div className="text-center max-w-2xl mx-auto space-y-1.5">
             {c.eyebrow && (
-              <p className="font-serif text-[11px] uppercase tracking-[2px] text-[#8B8171]">
+              <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.22em] text-[#736755]">
                 {c.eyebrow}
               </p>
             )}
             {c.title && (
-              <h2 className="font-display text-2xl sm:text-[34px] font-light uppercase tracking-[3px] text-[#000000]">
+              <h2 className="font-editorial font-bold text-2xl sm:text-4xl text-[#000000]">
                 {c.title}
               </h2>
             )}
           </div>
 
-          <div className={`grid ${gridColClass} gap-6`}>
+          <div className={`grid ${gridColClass} gap-5`}>
             {(c.cards ?? []).map((card, idx) => (
-              <div key={idx} className="p-6 rounded-[20px] bg-[#F2F2F2] space-y-3">
+              <div key={idx} className="p-5 rounded-[16px] bg-[#F2F2F2] border border-[#E5E5E5] space-y-2.5">
                 <div className="flex items-center gap-2.5">
                   {PILLAR_ICONS[card.icon] ?? PILLAR_ICONS.sparkles}
-                  <h3 className="font-serif text-lg uppercase tracking-[1px] text-[#000000]">
+                  <h3 className="font-editorial font-bold text-lg text-[#000000]">
                     {card.title}
                   </h3>
                 </div>
-                <p className="font-sans text-xs sm:text-sm text-[#838383] leading-relaxed">
+                <p className="font-body-lato font-normal text-xs sm:text-[13px] text-[#262626] leading-relaxed">
                   {card.description}
                 </p>
               </div>
@@ -335,10 +335,10 @@ export function CustomSectionRenderer({ section }: { section: PageSectionConfig 
           </div>
 
           {c.primaryCtaLabel && c.primaryCtaHref && (
-            <div className="text-center pt-2">
+            <div className="text-center pt-1">
               <Link
                 href={c.primaryCtaHref}
-                className="inline-flex items-center px-6 py-2.5 rounded-full bg-[#000000] text-[#FAFAFA] hover:bg-[#FF3333] text-xs tracking-[0.5px] transition-colors"
+                className="inline-flex items-center px-6 py-2.5 rounded-full bg-[#000000] text-[#FAFAFA] hover:bg-[#FF3333] font-engraved font-bold text-[11px] uppercase tracking-[0.14em] transition-colors"
               >
                 {c.primaryCtaLabel}
               </Link>

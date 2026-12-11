@@ -126,12 +126,12 @@ function TrailerCard({
         </span>
       </div>
 
-      {/* Bottom-Left TWF Uppercase Metadata */}
+      {/* Bottom-Left Uppercase Metadata */}
       <div className="absolute bottom-5 left-5 right-5 z-10 text-left space-y-1">
-        <p className="font-serif font-extralight text-[13px] sm:text-[14px] uppercase tracking-[2px] text-[#FAFAFA] leading-tight">
+        <p className="font-engraved font-bold text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#F8E5C1] leading-tight">
           {item.location} · {item.year}
         </p>
-        <h3 className="font-serif font-extralight text-[20px] sm:text-[23px] uppercase tracking-[1px] text-[#FFFFFF] leading-[26px]">
+        <h3 className="font-editorial font-bold text-xl sm:text-[22px] text-[#FFFFFF] leading-tight">
           {item.title}
         </h3>
       </div>
@@ -199,10 +199,10 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-5 py-2 rounded-full text-xs sm:text-[13px] tracking-[0.5px] transition-colors border ${
+                  className={`px-4 py-1.5 rounded-full font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] transition-colors border ${
                     isActive
                       ? "bg-[#FF3333] border-[#FF3333] text-[#FAFAFA]"
-                      : "bg-transparent border-[#E0E0E0] text-[#222222] hover:border-[#000000]"
+                      : "bg-transparent border-[#DCDCDC] text-[#171717] hover:border-[#000000]"
                   }`}
                 >
                   {tab.label}
@@ -222,7 +222,7 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
           <div className="text-center pt-2">
             <Link
               href={c?.primaryCtaHref || "/celebrations"}
-              className="wf-roll-btn px-7 py-2.5 rounded-full bg-[#000000] text-[#FAFAFA] hover:bg-[#FF3333] text-[14px] tracking-[0.5px] transition-colors"
+              className="wf-roll-btn px-7 py-2.5 rounded-full bg-[#000000] text-[#FAFAFA] hover:bg-[#FF3333] font-engraved font-bold text-[11px] uppercase tracking-[0.15em] transition-colors"
             >
               <span className="wf-roll-inner">
                 <span>
@@ -253,7 +253,7 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
               onClick={(e) => e.stopPropagation()}
             >
               <div className="px-6 py-3.5 border-b border-white/10 flex items-center justify-between text-xs text-white">
-                <span className="uppercase tracking-[2px] text-[11px] text-[#F8E5C1]">
+                <span className="font-engraved font-bold uppercase tracking-[0.2em] text-[10.5px] text-[#F8E5C1]">
                   Screening · 0{theaterIdx + 1} / 0{visibleItems.length}
                 </span>
                 <div className="flex items-center gap-2">
@@ -315,17 +315,17 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
 
               <div className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10">
                 <div className="space-y-1">
-                  <p className="text-[11px] uppercase tracking-[2px] text-[#838383]">
+                  <p className="font-engraved font-bold text-[10px] uppercase tracking-[0.2em] text-[#F8E5C1]">
                     {activeTheaterItem.location} · {activeTheaterItem.year}
                   </p>
-                  <h3 className="font-serif text-xl sm:text-2xl uppercase tracking-[1px] text-white">
+                  <h3 className="font-editorial font-bold text-xl sm:text-2xl text-white">
                     {activeTheaterItem.title}
                   </h3>
                 </div>
 
                 <Link
                   href={`/contact?inspiration=${encodeURIComponent(activeTheaterItem.title)}`}
-                  className="px-6 py-2.5 rounded-full bg-[#FF3333] text-[#FAFAFA] text-xs tracking-[0.5px] hover:bg-[#e62929] inline-flex items-center gap-1.5 shrink-0"
+                  className="px-6 py-2.5 rounded-full bg-[#FF3333] text-[#FAFAFA] font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] hover:bg-[#e62929] inline-flex items-center gap-1.5 shrink-0"
                 >
                   <span>Enquire About This Vision</span>
                   <ArrowRight size={13} />

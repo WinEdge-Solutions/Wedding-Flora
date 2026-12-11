@@ -54,12 +54,12 @@ export default async function CityDestinationPage({
           <div className="flex items-center justify-between text-xs">
             <Link
               href="/destinations"
-              className="inline-flex items-center gap-1.5 text-[#000000] hover:text-[#FF3333] font-medium transition-colors"
+              className="inline-flex items-center gap-1.5 text-[#000000] hover:text-[#FF3333] font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] transition-colors"
             >
               <ArrowLeft size={14} className="text-[#FF3333]" />
               <span>All Destinations</span>
             </Link>
-            <span className="text-[11px] uppercase tracking-[0.2em] text-[#8B8171] font-medium">
+            <span className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.18em] text-[#736755]">
               {destination.region} · {destination.name}
             </span>
           </div>
@@ -67,30 +67,30 @@ export default async function CityDestinationPage({
       </div>
 
       {/* City Hero */}
-      <section className="relative py-16 sm:py-24 bg-[#FAFAFA]">
+      <section className="relative py-10 sm:py-14 bg-[#FAFAFA] border-b border-[#E5E5E5]">
         <Container className="text-center">
-          <div className="max-w-3xl mx-auto space-y-4">
-            <p className="font-sans text-[11px] uppercase tracking-[0.24em] text-[#8B8171] font-medium">
+          <div className="max-w-3xl mx-auto space-y-3">
+            <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.22em] text-[#736755]">
               Destination Profile · {destination.region}
             </p>
 
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light uppercase tracking-[3px] text-[#000000] leading-[1.12]">
+            <h1 className="font-editorial font-bold text-4xl sm:text-5xl lg:text-6xl text-[#000000] leading-tight">
               {destination.name}
             </h1>
 
-            <p className="text-base font-script text-[#FF3333] text-2xl sm:text-3xl">
+            <p className="font-script font-bold text-[#FF3333] text-2xl sm:text-3xl">
               {destination.tagline}
             </p>
 
-            <Divider variant="gold" className="w-16 mx-auto my-3" />
+            <Divider variant="gold" className="w-16 mx-auto my-2" />
 
-            <p className="font-sans text-sm sm:text-base text-[#838383] leading-relaxed max-w-2xl mx-auto">
+            <p className="font-body-lato font-normal text-sm sm:text-[15px] text-[#262626] leading-relaxed max-w-2xl mx-auto">
               {destination.description}
             </p>
 
-            <div className="pt-4 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs text-[#838383]">
+            <div className="pt-2 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs font-body-lato font-bold text-[#262626]">
               <span>
-                <strong className="font-serif text-lg text-[#000000] font-normal mr-1.5">
+                <strong className="font-editorial font-bold text-lg text-[#FF3333] mr-1.5">
                   {destination.hotels.length}
                 </strong>
                 Curated Estates
@@ -105,11 +105,11 @@ export default async function CityDestinationPage({
       </section>
 
       {/* City Overview */}
-      <Section variant="ivory">
+      <Section variant="ivory" className="!py-8 sm:!py-10">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center rounded-[20px] bg-[#F2F2F2] p-6 sm:p-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center rounded-[18px] bg-[#F2F2F2] border border-[#E5E5E5] p-5 sm:p-8">
             <div className="lg:col-span-6">
-              <div className="relative aspect-[4/3] rounded-[20px] overflow-hidden bg-[#000000] group">
+              <div className="relative aspect-[4/3] rounded-[16px] overflow-hidden bg-[#000000] group">
                 <Image
                   src={destination.imageUrl}
                   alt={`${destination.name} Wedding Sanctuary`}
@@ -120,26 +120,26 @@ export default async function CityDestinationPage({
               </div>
             </div>
 
-            <div className="lg:col-span-6 space-y-5">
-              <div className="space-y-1.5">
-                <span className="text-[11px] uppercase tracking-[0.22em] text-[#8B8171] font-medium block">
+            <div className="lg:col-span-6 space-y-4">
+              <div className="space-y-1">
+                <span className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#736755] block">
                   Hosting in {destination.name}
                 </span>
-                <h2 className="font-serif text-3xl sm:text-4xl font-light uppercase tracking-[2px] text-[#000000]">
+                <h2 className="font-editorial font-bold text-2xl sm:text-4xl text-[#000000] leading-tight">
                   Architecture, Heritage &amp; Seamless Care
                 </h2>
               </div>
 
-              <p className="font-sans text-sm sm:text-base text-[#838383] leading-relaxed">
+              <p className="font-body-lato font-normal text-sm sm:text-[15px] text-[#262626] leading-relaxed">
                 Our production, floral, and hospitality directors manage every dimension of multi-day celebrations across {destination.name}. Whether securing a full palace buyout or crafting an intimate courtyard dinner, our direct partnerships ensure calm precision.
               </p>
 
-              <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#E0E0E0]">
+              <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#E0E0E0]">
                 <div>
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#8B8171] block">
+                  <span className="font-engraved font-bold text-[10px] uppercase tracking-[0.18em] text-[#736755] block">
                     Envisioning {destination.name}?
                   </span>
-                  <span className="font-serif italic text-lg text-[#000000]">
+                  <span className="font-editorial font-bold italic text-lg text-[#000000]">
                     Check Venue Availability &amp; Custom Proposals
                   </span>
                 </div>
@@ -160,13 +160,13 @@ export default async function CityDestinationPage({
       </Section>
 
       {/* Bottom CTA */}
-      <Section variant="ivory" className="text-center">
+      <Section variant="ivory" className="text-center !py-8 sm:!py-10">
         <Container>
-          <div className="rounded-[20px] bg-[#000000] text-[#FFFFFF] px-6 py-12 sm:p-16 space-y-5">
-            <h3 className="font-serif text-3xl sm:text-4xl font-light uppercase tracking-[3px] text-[#F8E5C1]">
+          <div className="twf-gold-rim rounded-[18px] bg-[#000000] text-[#FFFFFF] px-6 py-8 sm:p-12 space-y-4">
+            <h3 className="font-editorial font-bold text-2xl sm:text-4xl text-[#F8E5C1]">
               Begin Planning in {destination.name}
             </h3>
-            <p className="font-sans text-sm sm:text-base text-[#FFFFFF]/75 max-w-xl mx-auto leading-relaxed">
+            <p className="font-body-lato font-normal text-sm sm:text-[15px] text-[#E5E5E5] max-w-xl mx-auto leading-relaxed">
               Our principal directors arrange private site inspections, estate negotiations, and bespoke design concepts for families hosting in {destination.name}.
             </p>
             <div className="pt-2 flex flex-col sm:flex-row justify-center gap-4">

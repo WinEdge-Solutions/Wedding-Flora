@@ -193,14 +193,14 @@ export const InstagramShowcase: React.FC = () => {
           </div>
         ) : (
           <div className="p-6 sm:p-10 space-y-8 bg-[#FAFAFA]">
-            <div className="text-center max-w-xl mx-auto space-y-2">
-              <span className="text-[11px] uppercase tracking-[0.22em] text-[#FF3333] font-medium block">
+            <div className="text-center max-w-xl mx-auto space-y-1.5">
+              <span className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.22em] text-[#FF3333] block">
                 Celebration Archives
               </span>
-              <h4 className="font-serif text-2xl sm:text-3xl font-light uppercase tracking-[2px] text-[#000000]">
+              <h4 className="font-editorial font-bold text-2xl sm:text-3xl text-[#000000]">
                 Watch Signature Wedding Reels
               </h4>
-              <p className="text-xs text-[#838383]">
+              <p className="font-body-lato font-normal text-xs sm:text-sm text-[#262626]">
                 Filmed across heritage palaces and desert courtyards in Udaipur, Jaipur, and Jodhpur.
               </p>
             </div>
@@ -248,16 +248,16 @@ export const InstagramShowcase: React.FC = () => {
                       preload="auto"
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#000000]/80 backdrop-blur-md text-[10px] font-medium text-[#F8E5C1] uppercase tracking-wider">
+                    <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#000000]/80 backdrop-blur-md font-engraved font-bold text-[9.5px] text-[#F8E5C1] uppercase tracking-[0.14em]">
                       {reel.title}
                     </div>
                   </div>
 
                   <div className="p-4 space-y-2.5 flex-1 flex flex-col justify-between">
-                    <p className="text-xs text-[#838383] leading-relaxed line-clamp-3">
+                    <p className="font-body-lato font-normal text-xs text-[#262626] leading-relaxed line-clamp-3">
                       {reel.desc}
                     </p>
-                    <div className="pt-2.5 border-t border-[#E0E0E0] flex items-center justify-between text-xs font-medium text-[#000000]">
+                    <div className="pt-2.5 border-t border-[#E0E0E0] flex items-center justify-between text-xs font-body-lato font-bold text-[#000000]">
                       <span className="flex items-center gap-1.5 text-[#FF3333]">
                         <Heart className="w-3.5 h-3.5 fill-current" /> {reel.likes}
                       </span>
@@ -265,7 +265,7 @@ export const InstagramShowcase: React.FC = () => {
                         href={profileUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[11px] text-[#000000] hover:text-[#FF3333] transition-colors flex items-center gap-1"
+                        className="font-engraved font-bold text-[10px] uppercase tracking-[0.12em] text-[#000000] hover:text-[#FF3333] transition-colors flex items-center gap-1"
                       >
                         <span>Watch on App</span>
                         <ExternalLink className="w-3 h-3" />
@@ -305,7 +305,7 @@ export const InstagramShowcase: React.FC = () => {
             href={profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FF3333] hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#000000] font-sans text-xs font-medium transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FF3333] hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#000000] font-engraved font-bold text-[10.5px] uppercase tracking-[0.12em] transition-colors"
           >
             <InstagramIcon className="w-3.5 h-3.5" />
             <span>Follow on Instagram</span>

@@ -15,9 +15,9 @@
   --color-emblem: #2E2E2E;
   --color-warmgrey: #838383;
 
-  --font-display: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
-  --font-serif: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
-  --font-sans: var(--font-jakarta), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-lato), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-script: var(--font-parisienne), 'Parisienne', cursive;
 
   --radius-xs: 10px;
@@ -71,10 +71,10 @@ html {
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans);
+  font-family: var(--font-lato), var(--font-sans), sans-serif;
   font-size: 14px;
-  line-height: 1.5;
-  letter-spacing: 0.03em;
+  line-height: 1.55;
+  letter-spacing: 0.015em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -89,7 +89,8 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-display);
+  font-family: var(--font-playfair), Georgia, serif;
+  font-weight: 700;
   text-wrap: balance;
 }
 

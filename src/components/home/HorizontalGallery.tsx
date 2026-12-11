@@ -318,22 +318,22 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
               </div>
             </div>
 
-            <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
-              <div className="space-y-3">
-                <p className="font-serif text-[11px] uppercase tracking-[2px] text-[#838383]">
+            <div className="lg:col-span-6 flex flex-col justify-between space-y-5">
+              <div className="space-y-2.5">
+                <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.22em] text-[#736755]">
                   {activeFeature.eyebrow}
                 </p>
-                <h2 className="font-display text-2xl sm:text-[32px] font-light uppercase tracking-[3px] leading-[1.2] text-[#000000]">
+                <h2 className="font-editorial font-bold text-2xl sm:text-[34px] leading-tight text-[#000000]">
                   {activeFeature.titleBlack}{" "}
-                  <span className="text-[#FF3333] block sm:inline">{activeFeature.titleRed}</span>
+                  <span className="italic font-bold text-[#FF3333] block sm:inline">{activeFeature.titleRed}</span>
                 </h2>
-                <p className="font-sans text-xs sm:text-[13.5px] leading-[1.7] text-[#000000]/75 max-w-lg">
+                <p className="font-body-lato font-normal text-[13.5px] sm:text-[14.5px] leading-relaxed text-[#262626] max-w-lg">
                   {activeFeature.desc}
                 </p>
                 <div className="pt-1 flex flex-wrap items-center gap-4">
                   <Link
                     href={activeFeature.href}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#000000] hover:text-[#FF3333] transition-colors"
+                    className="inline-flex items-center gap-1.5 font-engraved font-bold text-[11px] uppercase tracking-[0.14em] text-[#000000] hover:text-[#FF3333] transition-colors"
                   >
                     <span>Explore {activeFeature.label}</span>
                     <ExternalLink size={12} />
@@ -342,7 +342,7 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
                     href={youtubeChannel}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#838383] hover:text-[#FF3333] transition-colors"
+                    className="inline-flex items-center gap-1.5 font-engraved font-bold text-[11px] uppercase tracking-[0.14em] text-[#6E6352] hover:text-[#FF3333] transition-colors"
                   >
                     <span>Watch on YouTube</span>
                     <ExternalLink size={12} />
@@ -356,10 +356,10 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
                     <button
                       type="button"
                       onClick={() => handleSelectTab(i)}
-                      className={`text-[13px] sm:text-[14px] font-medium tracking-[0.5px] transition-colors ${
+                      className={`font-body-lato text-[13px] sm:text-[14px] font-bold tracking-[0.4px] transition-colors ${
                         i === activeFeatureIdx
                           ? "text-[#000000]"
-                          : "text-black/25 hover:text-black/65"
+                          : "text-black/35 hover:text-black/75"
                       }`}
                     >
                       {tab.label}
@@ -409,10 +409,10 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
                     />
                     <div className="trailer-content-wrap absolute inset-0" />
                     <div className="absolute bottom-3 left-3.5 right-3.5 text-left">
-                      <p className="font-serif text-[9.5px] uppercase tracking-[2px] text-[#FAFAFA]/80">
+                      <p className="font-engraved font-bold text-[9.5px] uppercase tracking-[0.18em] text-[#F8E5C1]">
                         {item.location}
                       </p>
-                      <h3 className="font-serif text-[13px] sm:text-[14px] uppercase tracking-[1px] text-[#FFFFFF] line-clamp-1">
+                      <h3 className="font-editorial font-bold text-[14px] sm:text-[15px] text-[#FFFFFF] line-clamp-1">
                         {item.title}
                       </h3>
                     </div>

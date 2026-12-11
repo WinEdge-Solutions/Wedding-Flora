@@ -121,7 +121,7 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
           />
 
           {idx === 0 && (
-            <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#F8E5C1] text-[#000000] text-[10px] font-medium tracking-[0.5px]">
+            <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#F8E5C1] text-[#000000] font-engraved font-bold text-[9.5px] uppercase tracking-[0.14em]">
               Featured
             </span>
           )}
@@ -145,10 +145,10 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
         </div>
 
         <div className="space-y-0.5 text-left px-0.5">
-          <p className="font-sans text-[11px] uppercase tracking-[1.5px] text-[#838383]">
+          <p className="font-engraved font-bold text-[10px] uppercase tracking-[0.18em] text-[#736755]">
             {item.year} • {item.location}
           </p>
-          <h3 className="font-serif text-[19px] uppercase tracking-[1px] font-light text-[#000000] group-hover:text-[#FF3333] transition-colors leading-snug line-clamp-1">
+          <h3 className="font-editorial font-bold text-lg text-[#000000] group-hover:text-[#FF3333] transition-colors leading-snug line-clamp-1">
             {item.title}
           </h3>
         </div>
@@ -157,11 +157,11 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
   };
 
   return (
-    <div className="space-y-12">
-      {/* Mode Switcher Bar & TWF Pills */}
-      <div className="space-y-5 text-center">
+    <div className="space-y-10">
+      {/* Mode Switcher Bar & Pills */}
+      <div className="space-y-4 text-center">
         {!mode && (
-          <div className="flex flex-wrap items-center justify-center gap-2.5">
+          <div className="flex flex-wrap items-center justify-center gap-2">
             {(["all", "photos", "videos"] as const).map((m) => (
               <button
                 key={m}
@@ -170,10 +170,10 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
                   setSelectedMode(m);
                   setActiveCategory("ALL");
                 }}
-                className={`px-5 py-2 rounded-full text-xs tracking-[0.5px] border transition-colors ${
+                className={`px-4 py-1.5 rounded-full font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] border transition-colors ${
                   currentMode === m
                     ? "bg-[#000000] border-[#000000] text-[#FAFAFA]"
-                    : "border-[#E0E0E0] text-[#222222] hover:border-[#000000]"
+                    : "border-[#D4D4D4] text-[#171717] hover:border-[#000000]"
                 }`}
               >
                 {m === "all" ? "All Archives" : m === "photos" ? "Photographs" : "Wedding Films"}
@@ -183,7 +183,7 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
         )}
 
         {categories.length > 1 && (
-          <div className="flex flex-wrap items-center justify-center gap-2.5">
+          <div className="flex flex-wrap items-center justify-center gap-2">
             {categories.map((cat) => {
               const count =
                 cat.id === "ALL"
@@ -197,10 +197,10 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
                   key={cat.id}
                   type="button"
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`px-5 py-2 rounded-full text-xs tracking-[0.5px] border transition-colors ${
+                  className={`px-4 py-1.5 rounded-full font-engraved font-bold text-[10.5px] uppercase tracking-[0.12em] border transition-colors ${
                     active
                       ? "bg-[#FF3333] border-[#FF3333] text-[#FAFAFA]"
-                      : "border-[#E0E0E0] text-[#222222] hover:border-[#000000]"
+                      : "border-[#D4D4D4] text-[#171717] hover:border-[#000000]"
                   }`}
                 >
                   {cat.label} ({count})
@@ -211,19 +211,19 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
         )}
       </div>
 
-      {/* Category Swimlanes (TWF /twf-films orientation) OR Filtered Grid */}
+      {/* Category Swimlanes OR Filtered Grid */}
       {swimlanes ? (
-        <div className="space-y-14">
+        <div className="space-y-10">
           {swimlanes.map((lane) => (
-            <div key={lane.key} className="space-y-5">
+            <div key={lane.key} className="space-y-4">
               <div className="flex items-center justify-between gap-4">
-                <h2 className="font-display text-2xl sm:text-[28px] font-light uppercase tracking-[3px] text-[#000000]">
+                <h2 className="font-editorial font-bold text-2xl sm:text-3xl text-[#000000]">
                   {lane.title}
                 </h2>
                 <button
                   type="button"
                   onClick={() => setActiveCategory(lane.key)}
-                  className="px-5 py-1.5 rounded-full bg-[#000000] text-[#FAFAFA] hover:bg-[#FF3333] text-xs tracking-[0.5px] transition-colors shrink-0"
+                  className="px-4 py-1.5 rounded-full bg-[#000000] text-[#FAFAFA] hover:bg-[#FF3333] font-engraved font-bold text-[10px] uppercase tracking-[0.14em] transition-colors shrink-0"
                 >
                   view all
                 </button>
@@ -256,7 +256,7 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
               onClick={(e) => e.stopPropagation()}
             >
               <div className="px-6 py-3.5 border-b border-white/10 flex items-center justify-between text-xs text-white">
-                <span className="uppercase tracking-[2px] text-[11px] text-[#F8E5C1]">
+                <span className="font-engraved font-bold uppercase tracking-[0.2em] text-[10.5px] text-[#F8E5C1]">
                   {activeItem.videoUrl ? "Film Screening" : "Archive Frame"} ·{" "}
                   {activeLightboxIdx + 1} / {finalItems.length}
                 </span>
@@ -317,20 +317,20 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
 
               <div className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10">
                 <div className="space-y-1 max-w-xl">
-                  <span className="text-[11px] uppercase tracking-[2px] text-[#838383] block">
+                  <span className="font-engraved font-bold text-[10px] uppercase tracking-[0.2em] text-[#F8E5C1] block">
                     {activeItem.location} · {activeItem.year}
                   </span>
-                  <h3 className="font-serif text-2xl font-light uppercase tracking-[1px] text-white">
+                  <h3 className="font-editorial font-bold text-2xl text-white">
                     {activeItem.title}
                   </h3>
                   {activeItem.caption && (
-                    <p className="text-xs text-white/75 leading-relaxed">{activeItem.caption}</p>
+                    <p className="font-body-lato font-normal text-xs text-white/85 leading-relaxed">{activeItem.caption}</p>
                   )}
                 </div>
 
                 <Link
                   href={`/contact?inspiration=${encodeURIComponent(activeItem.title)}`}
-                  className="px-6 py-2.5 rounded-full bg-[#FF3333] text-[#FAFAFA] hover:bg-[#e62929] text-xs tracking-[0.5px] inline-flex items-center gap-1.5 shrink-0"
+                  className="px-6 py-2.5 rounded-full bg-[#FF3333] text-[#FAFAFA] hover:bg-[#e62929] font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] inline-flex items-center gap-1.5 shrink-0"
                 >
                   <span>Enquire About This Vision</span>
                   <ArrowRight size={13} />

@@ -33,28 +33,28 @@ export const ServicesOverview: React.FC<{ section?: PageSectionConfig }> = ({ se
               transition={{ duration: 0.55 }}
               className="lg:col-span-6 space-y-4"
             >
-              <p className="font-sans text-[11px] uppercase tracking-[2px] text-[#000000]">
+              <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.22em] text-[#736755]">
                 {c?.eyebrow || "Original Curations"}
               </p>
-              <h2 className="font-display text-3xl sm:text-[36px] font-light uppercase tracking-[3px] sm:tracking-[4px] leading-[1.2] text-[#000000]">
+              <h2 className="font-editorial font-bold text-3xl sm:text-4xl leading-tight text-[#000000]">
                 {c?.title ? (
                   c.title
                 ) : (
                   <>
                     Creating Moments That
                     <br />
-                    Makes You <span className="text-[#FF3333] font-normal">Feel.</span>
+                    Makes You <span className="italic font-bold text-[#FF3333]">Feel.</span>
                   </>
                 )}
               </h2>
-              <p className="font-sans text-[13.5px] sm:text-[14px] text-[#838383] leading-[1.7] max-w-md">
+              <p className="font-body-lato font-normal text-sm sm:text-[15px] text-[#262626] leading-relaxed max-w-md">
                 {c?.subtitle ||
                   "Wedding Flora orchestrates heritage venue procurement, botanical mandaps, acoustic production, and white-glove family hospitality across India."}
               </p>
               <div className="pt-2">
                 <Link
                   href={c?.primaryCtaHref || "/services"}
-                  className="wf-roll-btn px-7 py-2.5 rounded-full bg-[#000000] text-[#FAFAFA] hover:bg-[#FF3333] text-sm tracking-[0.5px] transition-colors"
+                  className="wf-roll-btn px-7 py-2.5 rounded-full bg-[#000000] text-[#FAFAFA] hover:bg-[#FF3333] font-engraved font-bold text-[11px] uppercase tracking-[0.15em] transition-colors"
                 >
                   <span className="wf-roll-inner">
                     <span>
@@ -96,7 +96,7 @@ export const ServicesOverview: React.FC<{ section?: PageSectionConfig }> = ({ se
                     />
                     {/* Red Center Record Label */}
                     <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#FF3333] border-[3px] border-black flex items-center justify-center shadow-inner">
-                      <span className="text-[7px] sm:text-[8px] font-serif uppercase tracking-[1.5px] text-white font-semibold">
+                      <span className="text-[7px] sm:text-[8px] font-engraved font-bold uppercase tracking-[0.16em] text-white">
                         Flora
                       </span>
                       <span className="absolute w-2.5 h-2.5 rounded-full bg-[#FAFAFA] border border-black" />
@@ -159,10 +159,10 @@ export const ServicesOverview: React.FC<{ section?: PageSectionConfig }> = ({ se
                     </div>
                   </div>
                   <div className="space-y-1 px-1">
-                    <h3 className="font-sans text-[12px] font-medium uppercase tracking-[1px] text-[#000000] group-hover:text-[#FF3333] transition-colors line-clamp-1">
+                    <h3 className="font-editorial font-bold text-[16px] text-[#000000] group-hover:text-[#FF3333] transition-colors line-clamp-1">
                       {service.title}
                     </h3>
-                    <p className="font-sans text-[10px] tracking-[1px] text-[#000000]/60 line-clamp-1">
+                    <p className="font-body-lato font-normal text-[11.5px] text-[#525252] line-clamp-1">
                       {service.tagline}
                     </p>
                   </div>

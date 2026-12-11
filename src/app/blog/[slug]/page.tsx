@@ -56,12 +56,12 @@ export default async function BlogPostPage({
           <div className="flex items-center justify-between text-xs">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-1.5 text-[#000000] hover:text-[#FF3333] font-medium transition-colors"
+              className="inline-flex items-center gap-1.5 text-[#000000] hover:text-[#FF3333] font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] transition-colors"
             >
               <ArrowLeft size={14} className="text-[#FF3333]" />
               <span>All Editorial Guides</span>
             </Link>
-            <span className="text-[11px] uppercase tracking-[0.2em] text-[#8B8171] font-medium">
+            <span className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.18em] text-[#736755]">
               {post.category}
             </span>
           </div>
@@ -69,33 +69,33 @@ export default async function BlogPostPage({
       </div>
 
       {/* Article Header */}
-      <section className="relative py-16 sm:py-20 bg-[#FAFAFA] border-b border-[#E0E0E0]">
-        <Container size="narrow" className="space-y-5 text-center">
-          <div className="flex items-center justify-center gap-3 text-[11px] uppercase tracking-[0.22em] text-[#8B8171] font-medium">
+      <section className="relative py-10 sm:py-14 bg-[#FAFAFA] border-b border-[#E0E0E0]">
+        <Container size="narrow" className="space-y-4 text-center">
+          <div className="flex items-center justify-center gap-3 font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#736755]">
             <span>{post.category}</span>
             <span>·</span>
-            <span className="text-[#838383]">{post.readTime}</span>
+            <span className="text-[#525252]">{post.readTime}</span>
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-5xl font-light uppercase tracking-[2px] text-[#000000] leading-[1.15]">
+          <h1 className="font-editorial font-bold text-3xl sm:text-5xl text-[#000000] leading-tight">
             {post.title}
           </h1>
 
-          <p className="font-sans text-sm sm:text-base text-[#838383] max-w-xl mx-auto leading-relaxed">
+          <p className="font-body-lato font-normal text-sm sm:text-base text-[#262626] max-w-xl mx-auto leading-relaxed">
             {post.excerpt}
           </p>
 
-          <Divider variant="gold" className="w-16 mx-auto my-3" />
+          <Divider variant="gold" className="w-16 mx-auto my-2" />
 
           <div className="flex items-center justify-center gap-3 pt-1">
             <div className="relative w-10 h-10 rounded-full overflow-hidden border border-[#E0E0E0] bg-[#FFFFFF]">
               <Image src={post.author.avatar} alt={post.author.name} fill className="object-contain p-1" />
             </div>
             <div className="text-left">
-              <span className="text-xs font-medium text-[#000000] block leading-tight">
+              <span className="font-body-lato text-xs font-bold text-[#000000] block leading-tight">
                 {post.author.name}
               </span>
-              <span className="text-[10px] text-[#838383] uppercase tracking-[0.18em] block">
+              <span className="font-engraved font-bold text-[9.5px] text-[#6E6352] uppercase tracking-[0.16em] block">
                 {post.author.role} · {post.publishedAt}
               </span>
             </div>
@@ -104,9 +104,9 @@ export default async function BlogPostPage({
       </section>
 
       {/* Body Content */}
-      <Section variant="ivory">
-        <Container size="narrow" className="space-y-12">
-          <div className="relative aspect-[16/9] rounded-[20px] overflow-hidden bg-[#F2F2F2]">
+      <Section variant="ivory" className="!py-8 sm:!py-12">
+        <Container size="narrow" className="space-y-10">
+          <div className="relative aspect-[16/9] rounded-[18px] overflow-hidden bg-[#F2F2F2]">
             <Image
               src={post.coverImage}
               alt={post.title}
@@ -117,24 +117,24 @@ export default async function BlogPostPage({
             />
           </div>
 
-          <div className="space-y-8 text-[#000000]/85 font-sans leading-[1.85] text-sm sm:text-base">
+          <div className="space-y-7 text-[#262626] font-body-lato font-normal leading-[1.8] text-sm sm:text-base">
             {post.content.map((block, idx) => (
-              <div key={idx} className="space-y-4">
+              <div key={idx} className="space-y-3.5">
                 {block.heading && (
-                  <h2 className="font-serif text-2xl sm:text-3xl font-light uppercase tracking-[1.5px] text-[#000000] pt-6 border-t border-[#E0E0E0]">
+                  <h2 className="font-editorial font-bold text-2xl sm:text-3xl text-[#000000] pt-5 border-t border-[#E0E0E0]">
                     {block.heading}
                   </h2>
                 )}
 
                 {block.paragraphs.map((p, pIdx) => (
-                  <p key={pIdx} className="text-[#838383]">
+                  <p key={pIdx} className="text-[#262626]">
                     {p}
                   </p>
                 ))}
 
                 {block.callout && (
-                  <div className="p-6 rounded-[20px] border-l-4 border-[#FF3333] bg-[#F2F2F2] my-6">
-                    <p className="font-serif text-base sm:text-lg text-[#000000] italic leading-relaxed">
+                  <div className="p-5 rounded-[16px] border-l-4 border-[#FF3333] bg-[#F2F2F2] my-5">
+                    <p className="font-editorial font-bold text-base sm:text-lg text-[#000000] italic leading-relaxed">
                       {block.callout}
                     </p>
                   </div>
@@ -144,26 +144,26 @@ export default async function BlogPostPage({
           </div>
 
           {/* Tags */}
-          <div className="pt-6 border-t border-[#E0E0E0] flex flex-wrap items-center gap-3 text-xs text-[#838383]">
-            <span className="uppercase tracking-[0.2em] text-[10px] font-medium text-[#8B8171]">
+          <div className="pt-5 border-t border-[#E0E0E0] flex flex-wrap items-center gap-2.5 text-xs">
+            <span className="font-engraved font-bold uppercase tracking-[0.18em] text-[10px] text-[#736755]">
               Topics:
             </span>
             {post.tags.map((tag, idx) => (
-              <span key={idx} className="px-3 py-1 rounded-full bg-[#F2F2F2] text-xs text-[#000000]">
+              <span key={idx} className="px-3 py-1 rounded-full bg-[#EFEFEF] font-body-lato font-bold text-xs text-[#000000]">
                 #{tag}
               </span>
             ))}
           </div>
 
           {/* Editorial Inquiry Callout */}
-          <div className="p-8 sm:p-12 bg-[#000000] text-[#FFFFFF] rounded-[20px] space-y-4 text-center">
-            <span className="text-[11px] uppercase tracking-[0.24em] text-[#FF3333] block">
+          <div className="twf-gold-rim p-6 sm:p-10 bg-[#000000] text-[#FFFFFF] rounded-[18px] space-y-3.5 text-center">
+            <span className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.22em] text-[#FF3333] block">
               Private Advisory
             </span>
-            <h3 className="font-serif text-2xl sm:text-3xl font-light uppercase tracking-[2px] text-[#F8E5C1]">
+            <h3 className="font-editorial font-bold text-2xl sm:text-3xl text-[#F8E5C1]">
               Planning Around These Requirements?
             </h3>
-            <p className="text-xs sm:text-sm text-[#FFFFFF]/75 max-w-lg mx-auto leading-relaxed">
+            <p className="font-body-lato font-normal text-xs sm:text-sm text-[#E5E5E5] max-w-lg mx-auto leading-relaxed">
               Speak with our principal directors for estate availability, guest flow planning, and tailored budgeting.
             </p>
             <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
@@ -181,7 +181,7 @@ export default async function BlogPostPage({
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-2.5 rounded-full border border-[#FFFFFF]/30 text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#000000] font-sans text-xs uppercase tracking-[0.16em] font-medium transition-colors"
+                className="px-6 py-2.5 rounded-full border border-[#FFFFFF]/30 text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#000000] font-engraved font-bold text-[10.5px] uppercase tracking-[0.15em] transition-colors"
               >
                 WhatsApp Enquiry
               </a>
@@ -190,24 +190,24 @@ export default async function BlogPostPage({
 
           {/* Continue Reading */}
           {relatedPosts.length > 0 && (
-            <div className="pt-8 border-t border-[#E0E0E0] space-y-6">
-              <h3 className="font-serif text-2xl font-light uppercase tracking-[2px] text-[#000000]">
+            <div className="pt-6 border-t border-[#E0E0E0] space-y-5">
+              <h3 className="font-editorial font-bold text-2xl text-[#000000]">
                 Further Reading
               </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {relatedPosts.map((related) => (
                   <Link
                     key={related.slug}
                     href={`/blog/${related.slug}`}
-                    className="group block rounded-[20px] bg-[#F2F2F2] hover:bg-[#EAEAEA] p-6 space-y-2 transition-colors"
+                    className="group block rounded-[16px] bg-[#F2F2F2] hover:bg-[#EAEAEA] border border-[#E5E5E5] p-5 space-y-2 transition-colors"
                   >
-                    <span className="text-[10px] uppercase text-[#FF3333] tracking-[0.2em] block">
+                    <span className="font-engraved font-bold text-[10px] uppercase text-[#FF3333] tracking-[0.18em] block">
                       {related.category}
                     </span>
-                    <h4 className="font-serif text-lg text-[#000000] group-hover:text-[#FF3333] transition-colors line-clamp-2">
+                    <h4 className="font-editorial font-bold text-lg text-[#000000] group-hover:text-[#FF3333] transition-colors line-clamp-2">
                       {related.title}
                     </h4>
-                    <p className="text-xs text-[#838383] line-clamp-2">{related.excerpt}</p>
+                    <p className="font-body-lato font-normal text-xs text-[#262626] line-clamp-2">{related.excerpt}</p>
                   </Link>
                 ))}
               </div>

@@ -38,30 +38,30 @@ export const BlogGrid: React.FC<{ columns?: 2 | 3 }> = ({ columns = 3 }) => {
 
   return (
     <div className="space-y-10">
-      <div className="rounded-[20px] bg-[#F2F2F2] p-6 sm:p-8 space-y-5">
+      <div className="rounded-[18px] bg-[#F2F2F2] border border-[#E5E5E5] p-5 sm:p-6 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <p className="text-[11px] uppercase tracking-[2px] text-[#8B8171]">
+            <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#736755]">
               Editorial Notes
             </p>
-            <h2 className="font-display text-2xl sm:text-[32px] font-light uppercase tracking-[3px] text-[#000000]">
+            <h2 className="font-editorial font-bold text-2xl sm:text-3xl text-[#000000]">
               Planning Journal &amp; Guides
             </h2>
           </div>
 
           <div className="relative w-full md:w-72">
-            <Search className="w-4 h-4 text-[#838383] absolute left-4 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#525252] absolute left-4 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Search guides, venues..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-[#E0E0E0] text-sm text-[#000000] placeholder-[#838383] focus:outline-none focus:border-[#000000]"
+              className="w-full pl-10 pr-4 py-2 rounded-full bg-white border border-[#D4D4D4] font-body-lato text-sm font-normal text-[#000000] placeholder-[#666666] focus:outline-none focus:border-[#000000]"
             />
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2.5">
+        <div className="flex flex-wrap gap-2">
           {categories.map((cat) => {
             const active = selectedCategory === cat.id;
             const count =
@@ -75,10 +75,10 @@ export const BlogGrid: React.FC<{ columns?: 2 | 3 }> = ({ columns = 3 }) => {
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`px-4 py-2 rounded-full text-xs tracking-[0.5px] border transition-colors ${
+                className={`px-3.5 py-1.5 rounded-full font-engraved font-bold text-[10.5px] uppercase tracking-[0.12em] border transition-colors ${
                   active
                     ? "bg-[#FF3333] border-[#FF3333] text-[#FAFAFA]"
-                    : "bg-white border-[#E0E0E0] text-[#222222] hover:border-[#000000]"
+                    : "bg-white border-[#D4D4D4] text-[#171717] hover:border-[#000000]"
                 }`}
               >
                 {cat.label} ({count})
@@ -89,8 +89,8 @@ export const BlogGrid: React.FC<{ columns?: 2 | 3 }> = ({ columns = 3 }) => {
       </div>
 
       {filteredPosts.length === 0 ? (
-        <div className="text-center py-12 rounded-[20px] bg-[#F2F2F2] p-8 space-y-3">
-          <p className="text-[#838383] font-serif text-xl">
+        <div className="text-center py-10 rounded-[18px] bg-[#F2F2F2] p-6 space-y-3">
+          <p className="text-[#262626] font-editorial font-bold text-xl">
             No articles found matching &ldquo;{searchQuery}&rdquo;.
           </p>
           <button
@@ -99,7 +99,7 @@ export const BlogGrid: React.FC<{ columns?: 2 | 3 }> = ({ columns = 3 }) => {
               setSearchQuery("");
               setSelectedCategory("ALL");
             }}
-            className="px-5 py-2 rounded-full bg-[#000000] text-white text-xs"
+            className="px-5 py-2 rounded-full bg-[#000000] text-white font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em]"
           >
             View All Guides
           </button>
@@ -108,7 +108,7 @@ export const BlogGrid: React.FC<{ columns?: 2 | 3 }> = ({ columns = 3 }) => {
         <div
           className={`grid grid-cols-1 md:grid-cols-2 ${
             columns === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3"
-          } gap-7`}
+          } gap-6`}
         >
           {filteredPosts.map((post) => (
             <article key={post.slug} className="group flex flex-col justify-between space-y-4">
@@ -128,23 +128,23 @@ export const BlogGrid: React.FC<{ columns?: 2 | 3 }> = ({ columns = 3 }) => {
                 </Link>
 
                 <div className="space-y-1.5 px-1">
-                  <p className="text-[10.5px] uppercase tracking-[1.5px] text-[#8B8171]">
+                  <p className="font-engraved font-bold text-[10px] uppercase tracking-[0.18em] text-[#736755]">
                     {post.category} · {post.readTime}
                   </p>
-                  <h3 className="font-serif text-xl font-normal text-[#000000] group-hover:text-[#FF3333] transition-colors leading-snug">
+                  <h3 className="font-editorial font-bold text-xl text-[#000000] group-hover:text-[#FF3333] transition-colors leading-snug">
                     <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                   </h3>
-                  <p className="text-xs text-[#838383] line-clamp-3 leading-relaxed">
+                  <p className="font-body-lato font-normal text-xs text-[#262626] line-clamp-3 leading-relaxed">
                     {post.excerpt}
                   </p>
                 </div>
               </div>
 
               <div className="px-1 flex items-center justify-between text-xs">
-                <span className="text-[#838383]">{post.publishedAt}</span>
+                <span className="font-body-lato font-semibold text-[#525252]">{post.publishedAt}</span>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="inline-flex items-center gap-1.5 text-[#000000] hover:text-[#FF3333] font-medium transition-colors"
+                  className="inline-flex items-center gap-1.5 font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] text-[#000000] hover:text-[#FF3333] transition-colors"
                 >
                   <span>Read Essay</span>
                   <ArrowRight size={13} />

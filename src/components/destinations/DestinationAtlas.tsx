@@ -246,7 +246,7 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
                 onClick={() => flyToCamera(CAM_GLOBAL)}
                 aria-label="Reset globe overview"
                 title="Globe Overview"
-                className="px-3 h-8 rounded-full bg-white border border-[#E0E0E0] text-black hover:border-black text-[11px] inline-flex items-center gap-1.5 shadow-sm"
+                className="px-3 h-8 rounded-full bg-white border border-[#E0E0E0] text-black hover:border-black font-engraved font-bold text-[10px] uppercase tracking-[0.1em] inline-flex items-center gap-1.5 shadow-sm"
               >
                 <RotateCcw size={12} />
                 <span>World View</span>
@@ -254,7 +254,7 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
               <button
                 type="button"
                 onClick={() => flyToCamera(CAM_INDIA)}
-                className="px-3 h-8 rounded-full bg-white border border-[#E0E0E0] text-black hover:border-black text-[11px] inline-flex items-center gap-1.5 shadow-sm"
+                className="px-3 h-8 rounded-full bg-white border border-[#E0E0E0] text-black hover:border-black font-engraved font-bold text-[10px] uppercase tracking-[0.1em] inline-flex items-center gap-1.5 shadow-sm"
               >
                 <Globe2 size={12} className="text-[#FF3333]" />
                 <span>Rajasthan</span>
@@ -265,7 +265,7 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
               <button
                 type="button"
                 onClick={() => setDrawerOpen(true)}
-                className="absolute top-4 right-4 z-20 px-4 h-9 rounded-full bg-[#000000] text-[#FAFAFA] text-xs font-medium hover:bg-[#FF3333] transition-colors shadow-md"
+                className="absolute top-4 right-4 z-20 px-4 h-9 rounded-full bg-[#000000] text-[#FAFAFA] font-engraved font-bold text-[10px] uppercase tracking-[0.12em] hover:bg-[#FF3333] transition-colors shadow-md"
               >
                 Open Sanctuaries
               </button>
@@ -412,16 +412,16 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
                   </div>
                   <div className="pt-3 pb-1 px-1 text-center space-y-1.5">
                     <div>
-                      <h4 className="font-serif text-[15px] uppercase tracking-[1.5px] text-[#FFFFFF] leading-tight">
+                      <h4 className="font-editorial font-bold text-[17px] text-[#FFFFFF] leading-tight">
                         {selectedCity.name}
                       </h4>
-                      <p className="font-sans text-[11px] text-[#838383]">
+                      <p className="font-engraved font-bold text-[10px] uppercase tracking-[0.14em] text-[#F8E5C1] mt-0.5">
                         {selectedCity.hotels.length} Palaces &amp; Estates
                       </p>
                     </div>
                     <Link
                       href={`/destinations/${selectedCity.id}`}
-                      className="wf-roll-btn w-full py-1.5 px-4 rounded-full bg-[#FFFFFF] text-[#000000] hover:bg-[#FF3333] hover:text-[#FFFFFF] text-[11px] font-medium transition-colors"
+                      className="wf-roll-btn w-full py-1.5 px-4 rounded-full bg-[#FFFFFF] text-[#000000] hover:bg-[#FF3333] hover:text-[#FFFFFF] font-engraved font-bold text-[10px] uppercase tracking-[0.12em] transition-colors"
                     >
                       <span className="wf-roll-inner">
                         <span>
@@ -453,7 +453,7 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
             {drawerOpen && (
               <div className="twf-gold-rim hidden md:flex flex-col absolute top-4 right-4 bottom-4 w-[285px] lg:w-[310px] rounded-[20px] bg-[#000000] text-[#FAFAFA] z-20 p-4 shadow-2xl">
                 <div className="flex items-center justify-between pb-3 border-b border-white/10">
-                  <h3 className="font-sans text-[15px] font-bold tracking-[0.3px] text-[#FAFAFA]">
+                  <h3 className="font-editorial font-bold text-[17px] text-[#FAFAFA]">
                     Curated Sanctuaries
                   </h3>
                   <button
@@ -488,10 +488,10 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
                           />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <span className="font-serif text-[14px] uppercase tracking-[1px] text-[#E7E8EC] block truncate">
+                          <span className="font-editorial font-bold text-[15px] text-[#FFFFFF] block truncate">
                             {city.name}
                           </span>
-                          <span className="font-sans text-[12px] text-[#838383] block truncate">
+                          <span className="font-body-lato font-bold text-[11px] text-[#F8E5C1]/85 block truncate">
                             {city.hotels.length} Venues · {city.bestSeason}
                           </span>
                         </div>

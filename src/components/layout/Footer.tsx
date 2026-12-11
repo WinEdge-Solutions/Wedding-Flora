@@ -36,7 +36,7 @@ export const Footer: React.FC = () => {
 
             <Link
               href={cms.site.navbar.enquireHref || "/contact"}
-              className="wf-roll-btn px-8 py-3 rounded-full bg-[#FAFAFA] text-[#000000] text-[14px] tracking-[0.5px] font-normal hover:bg-[#FF3333] hover:text-[#FAFAFA] transition-colors shadow-lg"
+              className="wf-roll-btn px-8 py-3 rounded-full bg-[#FAFAFA] text-[#000000] font-engraved font-bold text-[11.5px] uppercase tracking-[0.14em] hover:bg-[#FF3333] hover:text-[#FAFAFA] transition-colors shadow-lg"
             >
               <span className="wf-roll-inner">
                 <span>
@@ -52,20 +52,20 @@ export const Footer: React.FC = () => {
           {/* Bottom 3-Column Translucent Studio Contact Overlay */}
           <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-6 pt-10 mt-8 border-t border-white/15 text-center md:text-left">
             <div className="space-y-1">
-              <span className="text-[10px] uppercase tracking-[1px] text-white/75 flex items-center justify-center md:justify-start gap-1.5 font-normal">
+              <span className="font-engraved font-bold text-[10px] uppercase tracking-[0.18em] text-[#F8E5C1] flex items-center justify-center md:justify-start gap-1.5">
                 <Phone size={11} className="text-[#FF3333]" />
                 <span>Phone</span>
               </span>
               <a
                 href={`tel:${cms.site.contact.phone.replace(/[^0-9+]/g, "")}`}
-                className="text-xs sm:text-sm text-[#FAFAFA] hover:text-[#FF3333] transition-colors block font-light"
+                className="font-body-lato font-bold text-xs sm:text-sm text-[#FAFAFA] hover:text-[#FF3333] transition-colors block"
               >
                 {cms.site.contact.phone}
               </a>
             </div>
 
             <div className="space-y-1 md:text-center">
-              <span className="text-[10px] uppercase tracking-[1px] text-white/75 flex items-center justify-center gap-1.5 font-normal">
+              <span className="font-engraved font-bold text-[10px] uppercase tracking-[0.18em] text-[#F8E5C1] flex items-center justify-center gap-1.5">
                 <MapPin size={11} className="text-[#FF3333]" />
                 <span>The Studio</span>
               </span>
@@ -73,20 +73,20 @@ export const Footer: React.FC = () => {
                 href={cms.site.contact.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs sm:text-sm text-[#FAFAFA] hover:text-[#FF3333] transition-colors block font-light leading-relaxed"
+                className="font-body-lato font-bold text-xs sm:text-sm text-[#FAFAFA] hover:text-[#FF3333] transition-colors block leading-relaxed"
               >
                 {cms.site.contact.address}
               </a>
             </div>
 
             <div className="space-y-1 md:text-right">
-              <span className="text-[10px] uppercase tracking-[1px] text-white/75 flex items-center justify-center md:justify-end gap-1.5 font-normal">
+              <span className="font-engraved font-bold text-[10px] uppercase tracking-[0.18em] text-[#F8E5C1] flex items-center justify-center md:justify-end gap-1.5">
                 <Mail size={11} className="text-[#FF3333]" />
                 <span>Email</span>
               </span>
               <a
                 href={`mailto:${cms.site.contact.email}`}
-                className="text-xs sm:text-sm text-[#FAFAFA] hover:text-[#FF3333] transition-colors block font-light"
+                className="font-body-lato font-bold text-xs sm:text-sm text-[#FAFAFA] hover:text-[#FF3333] transition-colors block"
               >
                 {cms.site.contact.email}
               </a>
@@ -96,7 +96,7 @@ export const Footer: React.FC = () => {
 
         {/* ── Bottom Copyright + Circular Social Row (#0000000D 45px circles) ── */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-          <p className="text-[12px] tracking-[0.5px] text-[#000000] font-normal text-center sm:text-left">
+          <p className="font-body-lato font-bold text-[12px] tracking-[0.4px] text-[#000000] text-center sm:text-left">
             © {currentYear} · {cms.site.name} |{" "}
             <span className="text-[#FF3333] font-bold">{cms.site.footer.citiesLabel}</span>
           </p>

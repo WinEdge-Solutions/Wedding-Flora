@@ -120,10 +120,10 @@ function TornPaperBanner({
       )}
 
       <div className="py-12 sm:py-16 px-6 text-center space-y-2 relative z-10">
-        <p className="font-serif italic text-xs sm:text-sm tracking-[1px] text-[#FFFFFF]/90">
+        <p className="font-engraved font-bold text-[11px] uppercase tracking-[0.22em] text-[#FFFFFF]/90">
           Scene {sceneNum}
         </p>
-        <h2 className="font-script text-4xl sm:text-5xl lg:text-6xl text-[#FFFFFF] leading-tight">
+        <h2 className="font-script font-bold text-4xl sm:text-5xl lg:text-6xl text-[#FFFFFF] leading-tight">
           {title}
         </h2>
       </div>
@@ -215,15 +215,15 @@ function HangingPolaroidBranch() {
         </div>
       </div>
 
-      <div className="lg:col-span-5 space-y-4">
-        <div className="flex items-center gap-2 text-[#FF3333] text-xs uppercase tracking-[2px] font-medium">
+      <div className="lg:col-span-5 space-y-3.5">
+        <div className="flex items-center gap-2 text-[#FF3333] font-engraved font-bold text-[11px] uppercase tracking-[0.2em]">
           <Sparkles size={14} />
           <span>Rooted in Jaipur</span>
         </div>
-        <h3 className="font-serif text-3xl sm:text-4xl font-light uppercase tracking-[2px] text-[#000000]">
+        <h3 className="font-editorial font-bold text-3xl sm:text-4xl text-[#000000] leading-tight">
           Wedding Flora Atelier
         </h3>
-        <p className="font-sans text-sm sm:text-base text-[#838383] leading-relaxed">
+        <p className="font-body-lato font-normal text-sm sm:text-[15px] text-[#262626] leading-relaxed">
           Born from a reverence for Rajasthani courtyard architecture and fresh morning botanicals, we began styling multi-day family weddings where heritage feels timeless rather than staged.
         </p>
       </div>
@@ -241,13 +241,13 @@ function TimelineTrackBlock() {
 
   return (
     <div ref={ref} className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center py-6">
-      <div className="lg:col-span-5 space-y-3">
-        <span className="font-serif text-sm font-medium tracking-[2px] text-[#FF3333]">
+      <div className="lg:col-span-5 space-y-2.5">
+        <span className="font-engraved font-bold text-xs tracking-[0.22em] text-[#FF3333] block">
           2014 – 2020
         </span>
-        <h3 className="font-display text-2xl sm:text-3xl font-light uppercase tracking-[2px] text-[#000000] leading-snug">
+        <h3 className="font-editorial font-bold text-2xl sm:text-3xl text-[#000000] leading-tight">
           Driven by Devotion, Wedding Flora Grew From One Palace Courtyard Into A{" "}
-          <span className="text-[#FF3333]">Trusted Rajasthan Institution.</span>
+          <span className="italic font-bold text-[#FF3333]">Trusted Rajasthan Institution.</span>
         </h3>
       </div>
 
@@ -257,12 +257,12 @@ function TimelineTrackBlock() {
             <div key={m.year} className={`w-48 sm:w-56 shrink-0 space-y-2 ${i % 2 === 1 ? "pb-8" : ""}`}>
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#FF3333]" />
-                <span className="font-serif text-base font-medium text-[#000000]">{m.year}</span>
+                <span className="font-engraved font-bold text-sm text-[#000000]">{m.year}</span>
               </div>
               <div className="relative aspect-[16/10] w-full rounded-[14px] overflow-hidden bg-[#F2F2F2] border border-[#E0E0E0] shadow-sm">
                 <Image src={m.image} alt={m.title} fill sizes="224px" className="object-cover" />
               </div>
-              <p className="text-xs font-sans text-[#838383]">{m.title}</p>
+              <p className="text-xs font-body-lato font-bold text-[#262626]">{m.title}</p>
             </div>
           ))}
         </motion.div>
@@ -331,20 +331,20 @@ function CounterFilmStripsBlock() {
 
   return (
     <div ref={ref} className="space-y-12">
-      <div className="text-center space-y-2">
-        <p className="font-serif text-lg sm:text-xl uppercase tracking-[2px] text-[#000000]">
+      <div className="text-center space-y-1.5">
+        <p className="font-engraved font-bold text-sm sm:text-base uppercase tracking-[0.18em] text-[#000000]">
           We Have Curated Over 350 Royal Gatherings
         </p>
       </div>
 
       {renderStrip(rowA, topX, "s3a")}
 
-      <div className="text-center space-y-2 py-2">
-        <p className="font-sans text-xs uppercase tracking-[3px] text-[#838383]">The Team Gets</p>
-        <h3 className="font-display text-4xl sm:text-6xl font-light uppercase tracking-[4px] text-[#FF3333]">
+      <div className="text-center space-y-1.5 py-2">
+        <p className="font-engraved font-bold text-[11px] uppercase tracking-[0.22em] text-[#6E6352]">The Team Gets</p>
+        <h3 className="font-editorial font-bold text-4xl sm:text-6xl text-[#FF3333]">
           Bigger
         </h3>
-        <p className="font-serif text-base sm:text-lg uppercase tracking-[2px] text-[#000000] pt-4">
+        <p className="font-editorial font-bold text-lg sm:text-xl text-[#000000] pt-2">
           Our Flagship Jaipur Studio Opens Its Doors
         </p>
       </div>
@@ -364,9 +364,9 @@ function ParallaxSanctuaryGrid() {
 
   return (
     <div ref={ref} className="space-y-10">
-      <div className="text-center max-w-2xl mx-auto space-y-3">
-        <h3 className="font-display text-2xl sm:text-3xl font-light uppercase tracking-[2px] text-[#000000] leading-snug">
-          Not Just One City, <span className="text-[#FF3333]">Countless Sanctuaries</span> Entrust Us With Their Heritage Celebrations
+      <div className="text-center max-w-2xl mx-auto space-y-2.5">
+        <h3 className="font-editorial font-bold text-2xl sm:text-4xl text-[#000000] leading-tight">
+          Not Just One City, <span className="italic font-bold text-[#FF3333]">Countless Sanctuaries</span> Entrust Us With Their Heritage Celebrations
         </h3>
       </div>
 
@@ -384,10 +384,10 @@ function ParallaxSanctuaryGrid() {
               />
               <div className="trailer-content-wrap absolute inset-0" />
               <div className="absolute bottom-3.5 left-4 right-4 text-left">
-                <span className="text-[10px] font-sans uppercase tracking-[2px] text-[#F8E5C1] block">
+                <span className="text-[10px] font-engraved font-bold uppercase tracking-[0.18em] text-[#F8E5C1] block">
                   {item.year} · {item.city}
                 </span>
-                <h4 className="font-serif text-base sm:text-lg uppercase tracking-[1px] text-[#FFFFFF]">
+                <h4 className="font-editorial font-bold text-base sm:text-lg text-[#FFFFFF]">
                   {item.title}
                 </h4>
               </div>
@@ -558,11 +558,11 @@ function ArtisanMonochromeStrip() {
 
   return (
     <div ref={ref} className="bg-[#FF3333] text-white pb-16 sm:pb-24 px-4 sm:px-8 overflow-hidden space-y-10">
-      <div className="max-w-3xl mx-auto text-center space-y-4">
-        <h3 className="font-display text-2xl sm:text-4xl font-light uppercase tracking-[2px] text-[#F8E5C1] leading-snug">
+      <div className="max-w-3xl mx-auto text-center space-y-3">
+        <h3 className="font-editorial font-bold text-2xl sm:text-4xl text-[#F8E5C1] leading-tight">
           We Take On Only Limited Commissions Each Season. So Every Bride &amp; Family Experiences Unhurried Artistry.
         </h3>
-        <p className="font-sans text-xs sm:text-sm text-white/85 max-w-xl mx-auto leading-relaxed">
+        <p className="font-body-lato font-normal text-xs sm:text-sm text-white/95 max-w-xl mx-auto leading-relaxed">
           From master floral weavers to lighting engineers and guest concierges across Rajasthan, hundreds of artisans collaborate behind every single celebration.
         </p>
       </div>
@@ -673,7 +673,7 @@ export function OurStoryExperience() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/20" />
             <div className="relative z-10 max-w-xl mx-auto space-y-3 pb-4">
-              <h1 className="font-display text-3xl sm:text-5xl font-light uppercase tracking-[4px] text-[#FFFFFF]">
+              <h1 className="font-editorial font-bold text-3xl sm:text-5xl text-[#FFFFFF] leading-tight">
                 {cms.site.name}.
                 <br />
                 Based On A True Story.
@@ -694,11 +694,11 @@ export function OurStoryExperience() {
             <TornPaperBanner sceneNum={1} title="Where it all began" />
 
             <div className="space-y-16 sm:space-y-24 py-10">
-              <div className="text-center max-w-3xl mx-auto space-y-3">
-                <p className="font-sans text-[11px] uppercase tracking-[3px] text-[#8B8171]">
+              <div className="text-center max-w-3xl mx-auto space-y-2">
+                <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.24em] text-[#736755]">
                   A Spark of Inspiration
                 </p>
-                <h3 className="font-display text-3xl sm:text-5xl lg:text-6xl font-light text-[#000000] leading-[1.12]">
+                <h3 className="font-editorial font-bold text-3xl sm:text-5xl text-[#000000] leading-tight">
                   The best way to predict the future is to create it
                 </h3>
               </div>
@@ -721,10 +721,10 @@ export function OurStoryExperience() {
                   </div>
                 </div>
                 <div className="lg:col-span-7 relative py-4">
-                  <span className="font-display text-[80px] sm:text-[130px] font-light text-[#000000]/10 leading-none block select-none">
+                  <span className="font-editorial font-bold text-[80px] sm:text-[130px] text-[#000000]/10 leading-none block select-none">
                     2020
                   </span>
-                  <p className="font-serif text-lg sm:text-xl text-[#000000] -mt-6 sm:-mt-10 relative z-10">
+                  <p className="font-editorial font-bold text-lg sm:text-xl text-[#000000] -mt-6 sm:-mt-10 relative z-10">
                     ...and continues crafting royal celebrations{" "}
                     <span className="text-[#FF3333] italic">day and night.</span>
                   </p>
@@ -761,10 +761,10 @@ export function OurStoryExperience() {
                       className="object-cover"
                     />
                   </div>
-                  <h4 className="font-display text-2xl sm:text-3xl font-light uppercase tracking-[3px] text-[#000000]">
-                    A <span className="text-[#FF3333]">Team</span> Is Assembled
+                  <h4 className="font-editorial font-bold text-2xl sm:text-3xl text-[#000000]">
+                    A <span className="italic font-bold text-[#FF3333]">Team</span> Is Assembled
                   </h4>
-                  <p className="font-sans text-xs sm:text-sm text-[#838383]">
+                  <p className="font-body-lato font-normal text-xs sm:text-sm text-[#262626]">
                     Architects, florists, acoustic directors, and guest relations specialists unite under one atelier house.
                   </p>
                 </div>
@@ -777,12 +777,12 @@ export function OurStoryExperience() {
             <TornPaperBanner sceneNum={2} title="The Craft & Soul" />
 
             <div className="space-y-12 py-10">
-              <div className="text-center space-y-2">
-                <span className="inline-block px-4 py-1 rounded-full border border-dashed border-[#000000]/30 font-serif italic text-xs">
+              <div className="text-center space-y-1.5">
+                <span className="inline-block px-4 py-1 rounded-full border border-dashed border-[#000000]/30 font-engraved font-bold text-[10px] uppercase tracking-[0.16em]">
                   location
                 </span>
-                <p className="font-sans text-xs text-[#838383]">Saket Colony Atelier, Jaipur</p>
-                <h3 className="font-display text-xl sm:text-2xl font-light uppercase tracking-[2px] text-[#FF3333]">
+                <p className="font-body-lato font-bold text-xs text-[#525252]">Saket Colony Atelier, Jaipur</p>
+                <h3 className="font-editorial font-bold text-xl sm:text-2xl text-[#FF3333]">
                   Every Gathering Becomes Sacred Architecture
                 </h3>
               </div>
@@ -790,12 +790,12 @@ export function OurStoryExperience() {
               <CurvedCutArrow label="cut to" />
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-6 space-y-4">
-                  <h3 className="font-display text-2xl sm:text-4xl font-light uppercase tracking-[2px] text-[#000000]">
+                <div className="lg:col-span-6 space-y-3">
+                  <h3 className="font-editorial font-bold text-2xl sm:text-4xl text-[#000000] leading-tight">
                     Artistry &amp; Tradition Take Shape Across{" "}
-                    <span className="text-[#FF3333]">Heritage Palaces.</span>
+                    <span className="italic font-bold text-[#FF3333]">Heritage Palaces.</span>
                   </h3>
-                  <p className="font-sans text-sm text-[#838383] leading-relaxed">
+                  <p className="font-body-lato font-normal text-sm sm:text-[15px] text-[#262626] leading-relaxed">
                     From carved marble mandaps on Lake Pichola to candlelit sandstone dinners in Jodhpur, every Wedding Flora emblem marks timeless craft.
                   </p>
                 </div>
@@ -849,10 +849,10 @@ export function OurStoryExperience() {
                 </div>
 
                 <div className="lg:col-span-7 space-y-4">
-                  <span className="text-[11px] uppercase tracking-[2px] text-[#8B8171] block">
+                  <span className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#736755] block">
                     A Promise of Devotion
                   </span>
-                  <blockquote className="font-serif text-xl sm:text-3xl font-light italic text-[#000000] leading-relaxed">
+                  <blockquote className="font-editorial font-bold text-xl sm:text-3xl italic text-[#000000] leading-relaxed">
                     &ldquo;When the season arrives for our family&apos;s wedding, there is no one else we trust to hold every courtyard and ritual.&rdquo;
                   </blockquote>
                   <CurvedCutArrow label="And so, we did!" />
@@ -900,11 +900,11 @@ export function OurStoryExperience() {
                 ))}
               </div>
 
-              <div className="rounded-[20px] bg-[#F2F2F2] p-8 sm:p-12 space-y-8 text-center">
-                <p className="font-display text-xl sm:text-2xl font-light uppercase tracking-[2px] text-[#000000]">
+              <div className="rounded-[18px] bg-[#F2F2F2] border border-[#E5E5E5] p-6 sm:p-10 space-y-6 text-center">
+                <p className="font-editorial font-bold text-xl sm:text-2xl text-[#000000]">
                   Recognized For Architectural Staging &amp; Quiet Warmth
                 </p>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-left">
                   {[
                     {
                       outlet: "Architectural Digest",
@@ -919,11 +919,11 @@ export function OurStoryExperience() {
                       quote: "Setting a quiet luxury standard across Udaipur, Jaipur, and desert citadels.",
                     },
                   ].map((press) => (
-                    <div key={press.outlet} className="bg-white rounded-[16px] p-6 space-y-2">
-                      <span className="text-[11px] uppercase tracking-[2px] text-[#FF3333] font-medium block">
+                    <div key={press.outlet} className="bg-white border border-[#E5E5E5] rounded-[16px] p-5 space-y-1.5">
+                      <span className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.18em] text-[#FF3333] block">
                         {press.outlet}
                       </span>
-                      <p className="font-serif italic text-sm text-[#000000] leading-relaxed">
+                      <p className="font-editorial font-semibold italic text-sm text-[#000000] leading-relaxed">
                         &ldquo;{press.quote}&rdquo;
                       </p>
                     </div>
@@ -944,10 +944,10 @@ export function OurStoryExperience() {
             <TornPaperBanner sceneNum={6} title="Becoming Timeless" />
 
             <div className="space-y-12 py-10">
-              <div className="text-center max-w-3xl mx-auto space-y-3">
-                <h3 className="font-display text-2xl sm:text-4xl font-light uppercase tracking-[2px] text-[#000000] leading-snug">
+              <div className="text-center max-w-3xl mx-auto space-y-2">
+                <h3 className="font-editorial font-bold text-2xl sm:text-4xl text-[#000000] leading-tight">
                   Redefining Celebrations.{" "}
-                  <span className="text-[#FF3333]">This Is The Team You Want Holding Your Wedding.</span>
+                  <span className="italic font-bold text-[#FF3333]">This Is The Team You Want Holding Your Wedding.</span>
                 </h3>
               </div>
 
@@ -961,9 +961,9 @@ export function OurStoryExperience() {
                 />
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-6">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-4">
                 <div className="lg:col-span-6">
-                  <div className="relative aspect-[4/3] rounded-[20px] overflow-hidden bg-black">
+                  <div className="relative aspect-[4/3] rounded-[18px] overflow-hidden bg-black">
                     <Image
                       src="/images/services/service-destination-wedding-planning.webp"
                       alt="Wedding Flora Studio Team"
@@ -973,21 +973,21 @@ export function OurStoryExperience() {
                     />
                   </div>
                 </div>
-                <div className="lg:col-span-6 space-y-6">
-                  <h4 className="font-display text-xl sm:text-2xl font-light uppercase tracking-[2px] text-[#000000] leading-relaxed">
+                <div className="lg:col-span-6 space-y-5">
+                  <h4 className="font-editorial font-bold text-xl sm:text-2xl text-[#000000] leading-snug">
                     Wedding Flora&apos;s Success Is Not One Person&apos;s Alone. It Takes Passion, Devotion &amp; Care From{" "}
-                    <span className="text-[#FF3333]">An Entire Atelier To Celebrate What Families Love Most.</span>
+                    <span className="italic font-bold text-[#FF3333]">An Entire Atelier To Celebrate What Families Love Most.</span>
                   </h4>
                   <div className="flex flex-wrap items-center gap-3">
                     <Link
                       href="/"
-                      className="px-6 py-2.5 rounded-full border border-[#E0E0E0] hover:border-[#000000] text-xs uppercase tracking-[1px] text-[#000000] transition-colors"
+                      className="px-6 py-2.5 rounded-full border border-[#D4D4D4] hover:border-[#000000] font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] text-[#000000] transition-colors"
                     >
                       Return to Home
                     </Link>
                     <Link
                       href="/about/director"
-                      className="wf-roll-btn px-6 py-2.5 rounded-full bg-[#000000] text-white hover:bg-[#FF3333] text-xs uppercase tracking-[1px] transition-colors"
+                      className="wf-roll-btn px-6 py-2.5 rounded-full bg-[#000000] text-white hover:bg-[#FF3333] font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] transition-colors"
                     >
                       <span className="wf-roll-inner">
                         <span>

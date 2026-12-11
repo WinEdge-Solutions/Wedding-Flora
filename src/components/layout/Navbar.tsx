@@ -164,10 +164,10 @@ export const Navbar: React.FC = () => {
               >
                 <Link
                   href={item.href}
-                  className={`relative inline-flex items-center gap-1 pb-2 text-[13.5px] tracking-[0.04em] transition-colors duration-200 ${
+                  className={`relative inline-flex items-center gap-1 pb-2 font-body-lato text-[13px] tracking-[0.04em] transition-colors duration-200 ${
                     active
-                      ? "text-[#000000] font-medium"
-                      : "text-[#3A3A3A] hover:text-[#000000] font-normal"
+                      ? "text-[#000000] font-bold"
+                      : "text-[#262626] hover:text-[#000000] font-bold"
                   }`}
                 >
                   <span>{item.label}</span>
@@ -206,10 +206,10 @@ export const Navbar: React.FC = () => {
                               key={sub.href}
                               href={sub.href}
                               onClick={() => setHoveredKey(null)}
-                              className={`block px-3.5 py-2 rounded-[10px] text-[12.5px] transition-colors ${
+                              className={`block px-3.5 py-2 rounded-[10px] font-body-lato text-[12.5px] transition-colors ${
                                 subActive
-                                  ? "bg-[#F4F4F4] text-[#000000] font-medium"
-                                  : "text-[#444444] hover:bg-[#FAFAFA] hover:text-[#000000]"
+                                  ? "bg-[#F4F4F4] text-[#000000] font-bold"
+                                  : "text-[#262626] font-semibold hover:bg-[#FAFAFA] hover:text-[#000000]"
                               }`}
                             >
                               {sub.label}
@@ -227,10 +227,10 @@ export const Navbar: React.FC = () => {
           {cms.site.navbar.showEnquireCta && (
             <Link
               href={cms.site.navbar.enquireHref || "/contact"}
-              className={`relative pb-2 text-[13.5px] tracking-[0.04em] transition-colors ${
+              className={`relative pb-2 font-body-lato text-[13px] tracking-[0.04em] transition-colors ${
                 pathname === (cms.site.navbar.enquireHref || "/contact")
-                  ? "text-[#000000] font-medium"
-                  : "text-[#3A3A3A] hover:text-[#000000] font-normal"
+                  ? "text-[#000000] font-bold"
+                  : "text-[#262626] hover:text-[#000000] font-bold"
               }`}
             >
               <span>{cms.site.navbar.enquireLabel || "Enquire"}</span>
@@ -269,8 +269,8 @@ export const Navbar: React.FC = () => {
                       <Link
                         href={item.href}
                         onClick={closeMobileMenu}
-                        className={`py-2 text-sm tracking-[0.03em] ${
-                          active ? "text-[#000000] font-semibold" : "text-[#3A3A3A]"
+                        className={`py-2 font-body-lato text-sm font-bold tracking-[0.03em] ${
+                          active ? "text-[#000000]" : "text-[#262626]"
                         }`}
                       >
                         {item.label}

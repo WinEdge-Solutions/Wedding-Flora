@@ -88,17 +88,17 @@ export const Hero: React.FC<{ section?: PageSectionConfig }> = ({ section }) => 
               {/* Soft Top-Left & Bottom Gradients for Typography Clarity */}
               <div className="absolute inset-0 bg-gradient-to-br from-black/70 via-black/25 to-black/60 pointer-events-none" />
 
-              {/* Top-Left Editorial Story Overlay (TWF Style) */}
-              <div className="relative z-10 p-6 sm:p-10 lg:p-14 max-w-xl space-y-2.5">
-                <p className="font-serif text-[11px] sm:text-[12px] uppercase tracking-[2px] text-[#FAFAFA]/90">
+              {/* Top-Left Editorial Story Overlay */}
+              <div className="relative z-10 p-6 sm:p-10 lg:p-14 max-w-xl space-y-2">
+                <p className="font-engraved font-bold text-[10.5px] sm:text-xs uppercase tracking-[0.2em] text-[#F8E5C1]">
                   {slide.location}
                 </p>
-                <h1 className="font-display text-2xl sm:text-[34px] font-light uppercase tracking-[3px] sm:tracking-[4px] leading-[1.2] text-[#FFFFFF]">
+                <h1 className="font-editorial font-bold text-2xl sm:text-4xl leading-tight tracking-tight text-[#FFFFFF]">
                   <Link href={slide.href} className="hover:text-[#F8E5C1] transition-colors">
                     {slide.title}
                   </Link>
                 </h1>
-                <p className="font-sans text-xs sm:text-[13px] leading-[1.6] text-[#FAFAFA]/85 line-clamp-2 max-w-md">
+                <p className="font-body-lato font-normal text-xs sm:text-[14px] leading-relaxed text-[#FAFAFA]/90 line-clamp-2 max-w-md">
                   {slide.caption}
                 </p>
               </div>
