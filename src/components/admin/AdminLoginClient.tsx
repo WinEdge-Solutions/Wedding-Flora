@@ -94,9 +94,10 @@ export function AdminLoginClient({
             <div className="w-20 h-20 rounded-full bg-[#0A0A0A] border border-white/15 mx-auto flex items-center justify-center p-3 shadow-lg">
               <div className="relative w-12 h-12">
                 <Image
-                  src="/images/logo-emblem.png"
+                  src="/images/logo-transparent.png"
                   alt="Wedding Flora Crest"
                   fill
+                  unoptimized
                   className="object-contain"
                   priority
                 />

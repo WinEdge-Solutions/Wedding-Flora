@@ -117,7 +117,7 @@ export const ServicesOverview: React.FC<{ section?: PageSectionConfig }> = ({ se
                   <div className="relative z-10 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-black/80 backdrop-blur-sm border border-white/25 flex flex-col items-center justify-center p-2 text-center shadow-lg">
                     <div className="relative w-10 h-10 mb-0.5">
                       <Image
-                        src={cms.site.logoEmblemUrl || "/images/logo-emblem.png"}
+                        src={cms.site.logoEmblemUrl || "/images/logo-transparent.png"}
                         alt={cms.site.name}
                         fill
                         className="object-contain brightness-0 invert"

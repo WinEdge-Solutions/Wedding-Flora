@@ -36,9 +36,9 @@ export async function generateMetadata(): Promise<Metadata> {
     title: homePage.seoTitle || `${cms.site.name} | ${cms.site.tagline}`,
     description: homePage.seoDescription || cms.site.description,
     icons: {
-      icon: cms.site.logoEmblemUrl || "/images/logo-emblem.png",
-      shortcut: cms.site.logoEmblemUrl || "/images/logo-emblem.png",
-      apple: cms.site.logoEmblemUrl || "/images/logo-emblem.png",
+      icon: cms.site.logoEmblemUrl || "/images/logo-transparent.png",
+      shortcut: cms.site.logoEmblemUrl || "/images/logo-transparent.png",
+      apple: cms.site.logoEmblemUrl || "/images/logo-transparent.png",
     },
   };
 }

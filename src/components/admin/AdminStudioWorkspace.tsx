@@ -170,9 +170,10 @@ export function AdminStudioWorkspace({
             >
               <div className="relative w-9 h-9 lg:w-10 lg:h-10 shrink-0">
                 <Image
-                  src={cms.site.logoEmblemUrl || "/images/logo-emblem.png"}
+                  src={cms.site.logoEmblemUrl || "/images/logo-transparent.png"}
                   alt="Wedding Flora Crest"
                   fill
+                  unoptimized
                   className="object-contain"
                 />
               </div>

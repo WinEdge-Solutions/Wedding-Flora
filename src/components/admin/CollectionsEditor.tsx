@@ -1037,7 +1037,7 @@ export function CollectionsEditor({
                     author: {
                       name: "Planning Directors",
                       role: "Editorial Desk",
-                      avatar: "/images/logo-emblem.png",
+                      avatar: "/images/logo-transparent.png",
                     },
                     coverImage: "/images/service-royal-night.jpg",
                     tags: ["Rajasthan", "Luxury Weddings"],

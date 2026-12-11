@@ -31,7 +31,7 @@ export const blogPosts: BlogPost[] = [
     author: {
       name: "Planning Directors",
       role: "Head of Commercial Planning",
-      avatar: "/images/logo-emblem.png",
+      avatar: "/images/logo-transparent.png",
     },
     coverImage: "/images/service-royal-night.jpg",
     tags: ["Rajasthan Wedding Cost", "Palace Buyout", "Budget Architecture", "Udaipur & Jaipur"],
@@ -73,7 +73,7 @@ export const blogPosts: BlogPost[] = [
     author: {
       name: "Destination Scouting Desk",
       role: "Principal Venue Scout",
-      avatar: "/images/logo-emblem.png",
+      avatar: "/images/logo-transparent.png",
     },
     coverImage: "/images/service-varmala-mandap.jpg",
     tags: ["Udaipur vs Jaipur", "Lake Palaces", "Pink City Forts", "Venue Comparison"],
@@ -113,7 +113,7 @@ export const blogPosts: BlogPost[] = [
     author: {
       name: "International Concierge",
       role: "Global Client Liaison",
-      avatar: "/images/logo-emblem.png",
+      avatar: "/images/logo-transparent.png",
     },
     coverImage: "/images/service-crystal-reception.jpg",
     tags: ["NRI Weddings", "Remote Wedding Planning", "Cross-Timezone", "Destination Concierge"],
@@ -148,7 +148,7 @@ export const blogPosts: BlogPost[] = [
     author: {
       name: "Artistic Director",
       role: "Head of Floral Scenography",
-      avatar: "/images/logo-emblem.png",
+      avatar: "/images/logo-transparent.png",
     },
     coverImage: "/images/service-varmala-mandap.jpg",
     tags: ["Mandap Trends", "Floral Architecture", "Vedic Scenography", "Sacred Geometry"],
@@ -182,7 +182,7 @@ export const blogPosts: BlogPost[] = [
     author: {
       name: "Live Production Team",
       role: "Technical Audio-Visual Lead",
-      avatar: "/images/logo-emblem.png",
+      avatar: "/images/logo-transparent.png",
     },
     coverImage: "/images/service-sangeet-dance.jpg",
     tags: ["Sangeet Production", "Concert Staging", "Audio Visuals", "Live Artists"],
@@ -214,7 +214,7 @@ export const blogPosts: BlogPost[] = [
     author: {
       name: "Cultural Heritage Desk",
       role: "Vedic Traditions Advisor",
-      avatar: "/images/logo-emblem.png",
+      avatar: "/images/logo-transparent.png",
     },
     coverImage: "/images/hero-royal-stage.jpg",
     tags: ["Vedic Rituals", "Saptapadi", "Kanyadaan", "Varmala Significance"],
