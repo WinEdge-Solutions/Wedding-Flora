@@ -11,7 +11,8 @@ const FRAME_CONFIGS = {
     dir: "/frames/varmala",
     count: 188,
     finaleMin: 151,
-    navThreshold: 0.985,
+    navShowAt: 0.985,
+    navHideBelow: 0.95,
     maxBitmaps: 40,
     windowRadius: 15,
     maxDpr: 2,
@@ -21,15 +22,16 @@ const FRAME_CONFIGS = {
   },
   mobile: {
     dir: "/frames/varmala-mobile",
-    count: 117,
-    finaleMin: 84,
-    navThreshold: 0.95,
-    maxBitmaps: 30,
-    windowRadius: 14,
+    count: 90,
+    finaleMin: 65,
+    navShowAt: 0.96,
+    navHideBelow: 0.9,
+    maxBitmaps: 64,
+    windowRadius: 28,
     maxDpr: 1.5,
     lerpSpeed: 15,
-    fallbackW: 648,
-    fallbackH: 1152,
+    fallbackW: 480,
+    fallbackH: 854,
   },
 } as const;
 
@@ -86,14 +88,12 @@ function drawFrameCover(
 }
 
 /**
- * Width-safe mobile portrait fit: preserves 100% of groom, bride & Wedding Flora wordmark
- * inside tall 19.5:9 displays without horizontal cropping or bright/dark margin flickering.
+ * Width-safe mobile portrait fit with edge-pixel clamping so margins extend seamlessly
+ * (dark sky/mandap in ceremony scenes, #fbf3ea linen in finale) with zero bar flickering.
  */
 function drawMobileCrispFrame(
   ctx: CanvasRenderingContext2D,
   src: FrameSource,
-  frameIdx: number,
-  finaleMin: number,
   cw: number,
   ch: number,
   fallbackW: number,
@@ -104,31 +104,43 @@ function drawMobileCrispFrame(
   const dw = iw * scale;
   const dh = ih * scale;
   const dx = (cw - dw) * 0.5;
-  // Slightly higher visual center keeps content clear of Safari's bottom toolbar even at t=0
   const dy = (ch - dh) * 0.36;
 
   ctx.globalAlpha = 1;
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
 
-  if (frameIdx >= finaleMin) {
-    ctx.fillStyle = "#fbf3ea";
-    ctx.fillRect(0, 0, cw, ch);
-  } else {
-    ctx.fillStyle = "#120d0a";
-    ctx.fillRect(0, 0, cw, ch);
-    ctx.globalAlpha = 0.34;
-    drawFrameCover(ctx, src, cw, ch, fallbackW, fallbackH);
-    ctx.globalAlpha = 1;
-
-    // Smooth cream wash across firework-flash frames (77..84) so edges dissolve naturally into #fbf3ea
-    const flashWash = Math.max(0, Math.min(1, (frameIdx - (finaleMin - 8)) / 8));
-    if (flashWash > 0) {
-      ctx.globalAlpha = flashWash;
-      ctx.fillStyle = "#fbf3ea";
-      ctx.fillRect(0, 0, cw, ch);
-      ctx.globalAlpha = 1;
-    }
+  if (dy > 0) {
+    const sampleH = Math.min(10, ih);
+    ctx.drawImage(src, 0, 0, iw, sampleH, 0, 0, cw, dy + 2);
+    const botStart = dy + dh - 2;
+    ctx.drawImage(
+      src,
+      0,
+      Math.max(0, ih - sampleH),
+      iw,
+      sampleH,
+      0,
+      botStart,
+      cw,
+      Math.max(0, ch - botStart + 2)
+    );
+  }
+  if (dx > 0) {
+    const sampleW = Math.min(10, iw);
+    ctx.drawImage(src, 0, 0, sampleW, ih, 0, 0, dx + 2, ch);
+    const rightStart = dx + dw - 2;
+    ctx.drawImage(
+      src,
+      Math.max(0, iw - sampleW),
+      0,
+      sampleW,
+      ih,
+      rightStart,
+      0,
+      Math.max(0, cw - rightStart + 2),
+      ch
+    );
   }
 
   ctx.drawImage(src, dx, dy, dw, dh);
@@ -145,9 +157,7 @@ export function VarmalaScrollStory() {
   const containerRef = useRef<HTMLDivElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  // Layer 1: Lightweight compressed WebP blobs (~4.85MB on mobile), fetched sequentially
   const blobsRef = useRef<(Blob | null)[]>([]);
-  // Layer 2: Strictly bounded sliding GPU ImageBitmap cache
   const bitmapsRef = useRef<Map<number, FrameSource>>(new Map());
   const decodingRef = useRef<Set<number>>(new Set());
   const centerIdxRef = useRef<number>(0);
@@ -270,7 +280,6 @@ export function VarmalaScrollStory() {
     };
 
     const controller = new AbortController();
-    // Strictly sequential fetch order after start & end frames eliminates sparse frame jumps
     const fetchOrder: number[] = [0, total - 1, total - 2];
     for (let i = 1; i < total - 2; i++) {
       fetchOrder.push(i);
@@ -282,7 +291,6 @@ export function VarmalaScrollStory() {
 
     const fetchNext = async () => {
       while (!cancelled && cursor < fetchOrder.length) {
-        // Prioritize fetching around active scroll target if user already scrubbed down
         let idx: number | null = null;
         const center = centerIdxRef.current;
         for (let d = 0; d <= cfg.windowRadius; d++) {
@@ -347,7 +355,7 @@ export function VarmalaScrollStory() {
     };
   }, [variant]);
 
-  // Unified Lenis + GSAP ticker render loop with synchronous resize repaint (zero black flashes)
+  // Unified Lenis + GSAP ticker render loop with strict phase locking
   useEffect(() => {
     if (!variant) return;
     const cfg = FRAME_CONFIGS[variant];
@@ -366,20 +374,11 @@ export function VarmalaScrollStory() {
     let lastDrawnFloat = -1;
     let lastDrawnInt = -1;
     let lastWindowKey = -1;
-    let lastPainted: { src: FrameSource; idx: number } | null = null;
+    let lastPainted: FrameSource | null = null;
 
-    const paintMobile = (src: FrameSource, idx: number) => {
-      drawMobileCrispFrame(
-        ctx,
-        src,
-        idx,
-        cfg.finaleMin,
-        cw,
-        ch,
-        cfg.fallbackW,
-        cfg.fallbackH
-      );
-      lastPainted = { src, idx };
+    const paintMobile = (src: FrameSource) => {
+      drawMobileCrispFrame(ctx, src, cw, ch, cfg.fallbackW, cfg.fallbackH);
+      lastPainted = src;
     };
 
     const resize = () => {
@@ -396,12 +395,11 @@ export function VarmalaScrollStory() {
       canvas.height = nextH;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Repaint synchronously right after buffer resize so canvas never shows a 1-frame blank flash
       if (lastPainted) {
         if (isMobileMode) {
-          paintMobile(lastPainted.src, lastPainted.idx);
+          paintMobile(lastPainted);
         } else {
-          drawFrameCover(ctx, lastPainted.src, cw, ch, cfg.fallbackW, cfg.fallbackH);
+          drawFrameCover(ctx, lastPainted, cw, ch, cfg.fallbackW, cfg.fallbackH);
         }
       }
       lastDrawnFloat = -1;
@@ -411,21 +409,24 @@ export function VarmalaScrollStory() {
     resize();
     window.addEventListener("resize", resize);
 
-    const findNearestLoaded = (target: number): { src: FrameSource; idx: number } | null => {
+    const findNearestLoaded = (target: number): FrameSource | null => {
       const bitmaps = bitmapsRef.current;
       const direct = bitmaps.get(target);
-      if (direct) return { src: direct, idx: target };
+      if (direct) return direct;
 
-      // Keep end-of-scroll finale frames separate from dark ceremony frames
-      const minBound = target >= cfg.finaleMin ? cfg.finaleMin : 0;
+      // Strict phase boundary: never leak finale logo frames (total-1) into dark ceremony scenes
+      const isFinale = target >= cfg.finaleMin;
+      const minBound = isFinale ? cfg.finaleMin : 0;
+      const maxBound = isFinale ? total - 1 : cfg.finaleMin - 1;
+
       for (let d = 1; d < total; d++) {
         if (target - d >= minBound) {
           const prev = bitmaps.get(target - d);
-          if (prev) return { src: prev, idx: target - d };
+          if (prev) return prev;
         }
-        if (target + d < total) {
+        if (target + d <= maxBound) {
           const next = bitmaps.get(target + d);
-          if (next) return { src: next, idx: target + d };
+          if (next) return next;
         }
       }
       return null;
@@ -451,7 +452,7 @@ export function VarmalaScrollStory() {
     centerIdxRef.current = initialCenter;
     window.dispatchEvent(new Event("wf-varmala-decode"));
 
-    const initialNavVisible = smoothedProgress >= cfg.navThreshold;
+    const initialNavVisible = smoothedProgress >= cfg.navShowAt;
     lastNavStateRef.current = initialNavVisible;
     window.dispatchEvent(
       new CustomEvent("wf-varmala-progress", {
@@ -463,11 +464,12 @@ export function VarmalaScrollStory() {
     window.addEventListener("scroll", readProgress, { passive: true });
 
     const onFrameDecoded = () => {
-      // Force draw refresh if the currently visible rounded frame just finished decoding
       lastDrawnInt = -1;
       lastDrawnFloat = -1;
     };
     window.addEventListener("wf-varmala-decoded", onFrameDecoded);
+
+    const endPhaseRatio = cfg.finaleMin / Math.max(1, total - 1);
 
     const renderTick = (_time: number, deltaTime: number) => {
       readProgress();
@@ -485,18 +487,20 @@ export function VarmalaScrollStory() {
         setShowPrompt(showHint);
       }
 
-      const isEndPhase = smoothedProgress >= 0.72;
+      const isEndPhase = smoothedProgress >= endPhaseRatio;
       if (isEndPhase !== lastEndPhaseRef.current) {
         lastEndPhaseRef.current = isEndPhase;
         setPastMidpoint(isEndPhase);
       }
 
-      const navVisible = smoothedProgress >= cfg.navThreshold;
-      if (navVisible !== lastNavStateRef.current) {
-        lastNavStateRef.current = navVisible;
+      const nextNavVisible = lastNavStateRef.current
+        ? smoothedProgress >= cfg.navHideBelow
+        : smoothedProgress >= cfg.navShowAt;
+      if (nextNavVisible !== lastNavStateRef.current) {
+        lastNavStateRef.current = nextNavVisible;
         window.dispatchEvent(
           new CustomEvent("wf-varmala-progress", {
-            detail: { progress: smoothedProgress, visible: navVisible },
+            detail: { progress: smoothedProgress, visible: nextNavVisible },
           })
         );
       }
@@ -510,11 +514,10 @@ export function VarmalaScrollStory() {
       }
 
       if (isMobileMode) {
-        // Crisp single-frame rendering avoids dual-layer half-opacity shimmer on mobile
         if (targetInt !== lastDrawnInt) {
-          const match = findNearestLoaded(targetInt);
-          if (match) {
-            paintMobile(match.src, match.idx);
+          const src = findNearestLoaded(targetInt);
+          if (src) {
+            paintMobile(src);
             lastDrawnInt = targetInt;
           }
         }
@@ -526,16 +529,16 @@ export function VarmalaScrollStory() {
         const idxB = Math.min(total - 1, idxA + 1);
         const blend = frameFloat - idxA;
 
-        const matchA = findNearestLoaded(idxA);
+        const srcA = findNearestLoaded(idxA);
         const srcB = bitmapsRef.current.get(idxB) ?? null;
 
-        if (matchA) {
+        if (srcA) {
           ctx.globalAlpha = 1;
           ctx.imageSmoothingEnabled = true;
           ctx.imageSmoothingQuality = "high";
-          drawFrameCover(ctx, matchA.src, cw, ch, cfg.fallbackW, cfg.fallbackH);
-          lastPainted = matchA;
-          if (srcB && srcB !== matchA.src && blend > 0.015) {
+          drawFrameCover(ctx, srcA, cw, ch, cfg.fallbackW, cfg.fallbackH);
+          lastPainted = srcA;
+          if (srcB && srcB !== srcA && blend > 0.015) {
             ctx.globalAlpha = blend;
             drawFrameCover(ctx, srcB, cw, ch, cfg.fallbackW, cfg.fallbackH);
             ctx.globalAlpha = 1;
@@ -584,7 +587,7 @@ export function VarmalaScrollStory() {
         <img
           src={
             pastMidpoint
-              ? "/frames/varmala-mobile/frame_117.webp"
+              ? "/frames/varmala-mobile/frame_090.webp"
               : "/frames/varmala-mobile/frame_001.webp"
           }
           alt={
