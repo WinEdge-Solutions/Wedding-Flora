@@ -95,6 +95,9 @@ export const Hero: React.FC<{ section?: PageSectionConfig }> = ({ section }) => 
                   loop
                   muted
                   playsInline
+                  controlsList="nodownload noplaybackrate"
+                  disablePictureInPicture
+                  onContextMenu={(e) => e.preventDefault()}
                   poster={slide.imageUrl}
                   preload="metadata"
                   className="absolute inset-0 w-full h-full object-cover object-center"

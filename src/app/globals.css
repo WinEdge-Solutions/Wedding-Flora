@@ -122,6 +122,15 @@ h6 {
   font-family: var(--font-lato), var(--font-sans), sans-serif;
 }
 
+/* Disable mobile long-press save sheets and drag-saving on public site media */
+.wf-public-site img,
+.wf-public-site video,
+.wf-public-site canvas {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
 ::selection {
   background-color: #FF3333;
   color: #FAFAFA;

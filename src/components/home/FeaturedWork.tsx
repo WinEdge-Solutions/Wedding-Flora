@@ -82,6 +82,9 @@ function TrailerCard({
           loop
           muted={isMuted}
           playsInline
+          controlsList="nodownload noplaybackrate"
+          disablePictureInPicture
+          onContextMenu={(e) => e.preventDefault()}
           preload="metadata"
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
@@ -299,6 +302,9 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
                     src={activeTheaterItem.videoUrl}
                     poster={activeTheaterItem.imageUrl}
                     controls
+                    controlsList="nodownload"
+                    disablePictureInPicture
+                    onContextMenu={(e) => e.preventDefault()}
                     autoPlay
                     playsInline
                     className="w-full h-full object-contain"

@@ -245,6 +245,9 @@ export const InstagramShowcase: React.FC = () => {
                       loop
                       playsInline
                       controls
+                      controlsList="nodownload"
+                      disablePictureInPicture
+                      onContextMenu={(e) => e.preventDefault()}
                       preload="auto"
                       className="w-full h-full object-cover"
                     />

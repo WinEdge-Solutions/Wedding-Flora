@@ -47,6 +47,9 @@ export const Footer: React.FC = () => {
               loop
               muted
               playsInline
+              controlsList="nodownload noplaybackrate"
+              disablePictureInPicture
+              onContextMenu={(e) => e.preventDefault()}
               preload="metadata"
               poster="/images/hero-bg.jpg"
               className="absolute inset-0 w-full h-full object-cover opacity-55 pointer-events-none"

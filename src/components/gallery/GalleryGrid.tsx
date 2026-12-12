@@ -299,6 +299,9 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
                     src={activeItem.videoUrl}
                     poster={activeItem.imageUrl}
                     controls
+                    controlsList="nodownload"
+                    disablePictureInPicture
+                    onContextMenu={(e) => e.preventDefault()}
                     autoPlay
                     playsInline
                     className="w-full h-full object-contain"

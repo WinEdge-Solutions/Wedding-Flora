@@ -241,6 +241,9 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
                       muted={isMuted}
                       loop
                       playsInline
+                      controlsList="nodownload noplaybackrate"
+                      disablePictureInPicture
+                      onContextMenu={(e) => e.preventDefault()}
                       preload="metadata"
                       onTimeUpdate={(e) => {
                         const v = e.currentTarget;

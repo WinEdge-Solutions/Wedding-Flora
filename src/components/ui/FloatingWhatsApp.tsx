@@ -40,10 +40,10 @@ export const FloatingWhatsApp: React.FC = () => {
       const isMobile = cw < 768;
       const src = isMobile ? MOBILE_SOURCE : DESKTOP_SOURCE;
 
-      // Mobile uses contain fit (Math.min) so groom, bride & wordmark remain uncropped; desktop uses cover
+      // Mobile uses contain fit (Math.min) with 0.36 vertical anchor so groom, bride & wordmark remain uncropped
       const scale = isMobile ? Math.min(cw / src.w, ch / src.h) : Math.max(cw / src.w, ch / src.h);
       const dx = (cw - src.w * scale) * 0.5;
-      const dy = (ch - src.h * scale) * 0.5;
+      const dy = (ch - src.h * scale) * (isMobile ? 0.36 : 0.5);
 
       const cx = dx + src.sx * scale;
       const cy = dy + src.sy * scale;

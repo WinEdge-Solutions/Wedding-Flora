@@ -693,6 +693,9 @@ function renderSection(
                         muted
                         playsInline
                         controls
+                        controlsList="nodownload"
+                        disablePictureInPicture
+                        onContextMenu={(e) => e.preventDefault()}
                         preload="metadata"
                         className="w-full h-full object-cover"
                       />

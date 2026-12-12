@@ -398,6 +398,9 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
                         loop
                         muted
                         playsInline
+                        controlsList="nodownload noplaybackrate"
+                        disablePictureInPicture
+                        onContextMenu={(e) => e.preventDefault()}
                         className="w-full h-full object-cover"
                       />
                     ) : (

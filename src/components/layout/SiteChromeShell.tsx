@@ -40,6 +40,30 @@ export function SiteChromeShell({ children }: { children: React.ReactNode }) {
   const isAdminRoute = pathname.startsWith("/admin");
 
   useEffect(() => {
+    if (isAdminRoute) return;
+
+    const blockMediaDownload = (e: Event) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "IMG" ||
+          target.tagName === "VIDEO" ||
+          target.tagName === "CANVAS" ||
+          Boolean(target.closest("img, video, canvas")))
+      ) {
+        e.preventDefault();
+      }
+    };
+
+    document.addEventListener("contextmenu", blockMediaDownload);
+    document.addEventListener("dragstart", blockMediaDownload);
+    return () => {
+      document.removeEventListener("contextmenu", blockMediaDownload);
+      document.removeEventListener("dragstart", blockMediaDownload);
+    };
+  }, [isAdminRoute]);
+
+  useEffect(() => {
     const onPointerMove = (e: PointerEvent) => {
       const target = e.target as HTMLElement | null;
       const card = target?.closest<HTMLElement>(".twf-gold-rim, .twf-gold-rim-light");
@@ -83,7 +107,7 @@ export function SiteChromeShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="flex flex-col min-h-screen w-full bg-[#FAFAFA]">
+    <div className="wf-public-site flex flex-col min-h-screen w-full bg-[#FAFAFA]">
       <Navbar />
       <div className="flex-1 min-w-0 flex flex-col bg-[#FAFAFA] relative z-10">
         <div className="flex-1">{children}</div>

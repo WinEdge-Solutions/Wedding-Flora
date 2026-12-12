@@ -215,6 +215,9 @@ export function CustomSectionRenderer({ section }: { section: PageSectionConfig 
                     src={c.videoUrl}
                     poster={c.imageUrl}
                     controls
+                    controlsList="nodownload"
+                    disablePictureInPicture
+                    onContextMenu={(e) => e.preventDefault()}
                     playsInline
                     className="w-full h-full object-cover"
                   />
