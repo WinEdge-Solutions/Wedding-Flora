@@ -32,33 +32,40 @@ export const FloatingWhatsApp: React.FC = () => {
     if (!isHome) return;
 
     const computePosition = () => {
-      // Match canvas bounding box (documentElement.clientWidth excludes scrollbar)
-      const vw = document.documentElement.clientWidth || window.innerWidth;
-      const vh = window.innerHeight;
-      const isMobile = vw < 768;
+      // Match the exact dimensions of #varmala-scroll-canvas (handles 100lvh + mobile uncropped fit cleanly)
+      const canvasEl = document.getElementById("varmala-scroll-canvas");
+      const rect = canvasEl?.getBoundingClientRect();
+      const cw = rect?.width || document.documentElement.clientWidth || window.innerWidth;
+      const ch = rect?.height || window.innerHeight;
+      const isMobile = cw < 768;
       const src = isMobile ? MOBILE_SOURCE : DESKTOP_SOURCE;
 
-      const scale = Math.max(vw / src.w, vh / src.h);
-      const dx = (vw - src.w * scale) * 0.5;
-      const dy = (vh - src.h * scale) * 0.5;
+      // Mobile uses contain fit (Math.min) so groom, bride & wordmark remain uncropped; desktop uses cover
+      const scale = isMobile ? Math.min(cw / src.w, ch / src.h) : Math.max(cw / src.w, ch / src.h);
+      const dx = (cw - src.w * scale) * 0.5;
+      const dy = (ch - src.h * scale) * 0.5;
 
       const cx = dx + src.sx * scale;
       const cy = dy + src.sy * scale;
       const size = isMobile
-        ? Math.max(44, Math.min(72, Math.round(96 * scale)))
+        ? Math.max(44, Math.min(64, Math.round(92 * scale)))
         : Math.max(60, Math.min(96, Math.round(94 * scale)));
+
+      const vw = document.documentElement.clientWidth || window.innerWidth;
+      const vh = window.innerHeight;
+      const clampedCy = Math.min(vh - size * 0.65, cy);
 
       const visibleInViewport =
         cx > size * 0.4 &&
         cx < vw - size * 0.2 &&
-        cy > size * 0.4 &&
-        cy < vh - size * 0.2;
+        clampedCy > size * 0.4 &&
+        clampedCy < vh - size * 0.2;
 
       if (visibleInViewport) {
         setSpot({
           active: true,
           left: Math.round(cx - size * 0.5),
-          top: Math.round(cy - size * 0.5),
+          top: Math.round(clampedCy - size * 0.5),
           size,
         });
       } else {
@@ -68,10 +75,12 @@ export const FloatingWhatsApp: React.FC = () => {
 
     const rafId = requestAnimationFrame(computePosition);
     window.addEventListener("resize", computePosition);
+    window.visualViewport?.addEventListener("resize", computePosition);
 
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", computePosition);
+      window.visualViewport?.removeEventListener("resize", computePosition);
     };
   }, [isHome]);
 

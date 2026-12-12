@@ -55,7 +55,7 @@ export const Navbar: React.FC = () => {
         return;
       }
       if (typeof detail?.progress === "number") {
-        const threshold = window.innerWidth >= 768 ? 0.985 : 0.9;
+        const threshold = window.innerWidth >= 768 ? 0.985 : 0.95;
         setHomeNavVisible(detail.progress >= threshold);
       }
     };
@@ -71,8 +71,9 @@ export const Navbar: React.FC = () => {
         return;
       }
       const isDesktop = window.innerWidth >= 768;
-      const ratio = isDesktop ? 0.985 : 0.9;
-      if (window.scrollY >= window.innerHeight * 4.2 * ratio) {
+      const scrollSpan = isDesktop ? 4.2 : 1.5;
+      const ratio = isDesktop ? 0.985 : 0.95;
+      if (window.scrollY >= window.innerHeight * scrollSpan * ratio) {
         setHomeNavVisible(true);
       }
     };

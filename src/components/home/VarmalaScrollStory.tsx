@@ -15,6 +15,7 @@ const FRAME_CONFIGS = {
     maxBitmaps: 40,
     windowRadius: 15,
     maxDpr: 2,
+    lerpSpeed: 11,
     fallbackW: 1920,
     fallbackH: 1080,
   },
@@ -22,10 +23,11 @@ const FRAME_CONFIGS = {
     dir: "/frames/varmala-mobile",
     count: 117,
     finaleMin: 84,
-    navThreshold: 0.9,
-    maxBitmaps: 18,
-    windowRadius: 7,
+    navThreshold: 0.95,
+    maxBitmaps: 28,
+    windowRadius: 13,
     maxDpr: 1.5,
+    lerpSpeed: 15,
     fallbackW: 648,
     fallbackH: 1152,
   },
@@ -83,6 +85,55 @@ function drawFrameCover(
   ctx.drawImage(src, dx, dy, dw, dh);
 }
 
+/**
+ * Width-safe mobile portrait fit: never clips the groom, bride, or Wedding Flora wordmark
+ * horizontally on narrow 19.5:9 phone displays while filling top/bottom margins seamlessly.
+ */
+function drawFrameContainAmbient(
+  ctx: CanvasRenderingContext2D,
+  src: FrameSource,
+  cw: number,
+  ch: number,
+  fallbackW: number,
+  fallbackH: number,
+  isFinale: boolean,
+  alpha: number
+) {
+  const { w: iw, h: ih } = getSourceDimensions(src, fallbackW, fallbackH);
+  const scale = Math.min(cw / iw, ch / ih);
+  const dw = iw * scale;
+  const dh = ih * scale;
+  const dx = (cw - dw) * 0.5;
+  const dy = (ch - dh) * 0.5;
+
+  if (alpha >= 0.985) {
+    if (isFinale) {
+      ctx.fillStyle = "#fbf3ea";
+      ctx.fillRect(0, 0, cw, ch);
+    } else {
+      ctx.fillStyle = "#120d0a";
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.save();
+      ctx.globalAlpha = 0.34;
+      drawFrameCover(ctx, src, cw, ch, fallbackW, fallbackH);
+      ctx.restore();
+    }
+  } else if (isFinale) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = "#fbf3ea";
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.restore();
+  }
+
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(src, dx, dy, dw, dh);
+  ctx.restore();
+}
+
 export function VarmalaScrollStory() {
   const lenis = useLenis();
   const variant = useSyncExternalStore(
@@ -92,10 +143,11 @@ export function VarmalaScrollStory() {
   );
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   // Layer 1: Lightweight compressed WebP blobs (~4.8MB on mobile), fetched progressively
   const blobsRef = useRef<(Blob | null)[]>([]);
-  // Layer 2: Strictly bounded sliding GPU ImageBitmap cache so mobile VRAM stays < ~50MB
+  // Layer 2: Strictly bounded sliding GPU ImageBitmap cache so mobile VRAM stays well under iOS Jetsam limits
   const bitmapsRef = useRef<Map<number, FrameSource>>(new Map());
   const decodingRef = useRef<Set<number>>(new Set());
   const centerIdxRef = useRef<number>(0);
@@ -180,7 +232,6 @@ export function VarmalaScrollStory() {
           return;
         }
 
-        // Skip inserting stale decode that fell far behind rapid scroll
         if (!isPinned(idx) && Math.abs(idx - centerIdxRef.current) > cfg.windowRadius + 6) {
           closeFrame(src);
           return;
@@ -199,7 +250,7 @@ export function VarmalaScrollStory() {
 
     const pumpDecodeWindow = () => {
       if (cancelled) return;
-      const maxConcurrent = variant === "mobile" ? 2 : 3;
+      const maxConcurrent = 3;
       if (activeDecodeCount >= maxConcurrent) return;
 
       const center = centerIdxRef.current;
@@ -230,12 +281,12 @@ export function VarmalaScrollStory() {
     pushIdx(0);
     pushIdx(total - 1);
     pushIdx(total - 5);
-    for (let i = 0; i < total; i += 8) pushIdx(i);
+    for (let i = 0; i < total; i += 6) pushIdx(i);
     for (let i = 0; i < total; i += 2) pushIdx(i);
     for (let i = 0; i < total; i++) pushIdx(i);
 
     let cursor = 0;
-    const FETCH_CONCURRENCY = variant === "mobile" ? 4 : 6;
+    const FETCH_CONCURRENCY = 6;
 
     const fetchNext = async () => {
       while (!cancelled && cursor < priorityOrder.length) {
@@ -283,10 +334,12 @@ export function VarmalaScrollStory() {
     if (!variant) return;
     const cfg = FRAME_CONFIGS[variant];
     const total = cfg.count;
+    const isMobileMode = variant === "mobile";
 
     const container = containerRef.current;
+    const stickyEl = stickyRef.current;
     const canvas = canvasRef.current;
-    if (!container || !canvas) return;
+    if (!container || !canvas || !stickyEl) return;
     const ctx = canvas.getContext("2d", { alpha: false });
     if (!ctx) return;
 
@@ -300,34 +353,36 @@ export function VarmalaScrollStory() {
       const dpr = Math.min(window.devicePixelRatio || 1, cfg.maxDpr);
       const nextW = Math.max(1, Math.floor(rect.width * dpr));
       const nextH = Math.max(1, Math.floor(rect.height * dpr));
+      if (Math.abs(canvas.width - nextW) <= 1 && Math.abs(canvas.height - nextH) <= 1 && cw > 0) {
+        return;
+      }
       cw = rect.width;
       ch = rect.height;
-      if (canvas.width !== nextW || canvas.height !== nextH) {
-        canvas.width = nextW;
-        canvas.height = nextH;
-      }
+      canvas.width = nextW;
+      canvas.height = nextH;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       lastDrawnFloat = -1;
     };
 
     resize();
     window.addEventListener("resize", resize);
+    window.visualViewport?.addEventListener("resize", resize);
 
-    const findNearestLoaded = (target: number): FrameSource | null => {
+    const findNearestLoaded = (target: number): { src: FrameSource; idx: number } | null => {
       const bitmaps = bitmapsRef.current;
       const direct = bitmaps.get(target);
-      if (direct) return direct;
+      if (direct) return { src: direct, idx: target };
 
       // Prevent end-of-scroll finale frames from falling back to dark ceremony frames
       const minBound = target >= cfg.finaleMin ? cfg.finaleMin : 0;
       for (let d = 1; d < total; d++) {
         if (target - d >= minBound) {
           const prev = bitmaps.get(target - d);
-          if (prev) return prev;
+          if (prev) return { src: prev, idx: target - d };
         }
         if (target + d < total) {
           const next = bitmaps.get(target + d);
-          if (next) return next;
+          if (next) return { src: next, idx: target + d };
         }
       }
       return null;
@@ -338,7 +393,8 @@ export function VarmalaScrollStory() {
 
     const readProgress = () => {
       const rect = container.getBoundingClientRect();
-      const scrollable = Math.max(1, container.offsetHeight - window.innerHeight);
+      const stickyHeight = stickyEl.offsetHeight || window.innerHeight;
+      const scrollable = Math.max(1, container.offsetHeight - stickyHeight);
       targetProgress = Math.max(0, Math.min(1, -rect.top / scrollable));
     };
 
@@ -365,7 +421,7 @@ export function VarmalaScrollStory() {
       readProgress();
 
       const dt = Math.min(0.05, Math.max(0.001, (deltaTime || 16.67) * 0.001));
-      const alpha = 1 - Math.exp(-11 * dt);
+      const alpha = 1 - Math.exp(-cfg.lerpSpeed * dt);
       smoothedProgress += (targetProgress - smoothedProgress) * alpha;
       if (Math.abs(targetProgress - smoothedProgress) < 0.0001) {
         smoothedProgress = targetProgress;
@@ -377,7 +433,7 @@ export function VarmalaScrollStory() {
         setShowPrompt(showHint);
       }
 
-      const isEndPhase = smoothedProgress >= 0.8;
+      const isEndPhase = smoothedProgress >= 0.72;
       if (isEndPhase !== lastEndPhaseRef.current) {
         lastEndPhaseRef.current = isEndPhase;
         setPastMidpoint(isEndPhase);
@@ -406,16 +462,44 @@ export function VarmalaScrollStory() {
         const idxB = Math.min(total - 1, idxA + 1);
         const blend = frameFloat - idxA;
 
-        const srcA = findNearestLoaded(idxA);
+        const matchA = findNearestLoaded(idxA);
         const srcB = bitmapsRef.current.get(idxB) ?? null;
 
-        if (srcA) {
-          ctx.globalAlpha = 1;
-          drawFrameCover(ctx, srcA, cw, ch, cfg.fallbackW, cfg.fallbackH);
-          if (srcB && srcB !== srcA && blend > 0.015) {
-            ctx.globalAlpha = blend;
-            drawFrameCover(ctx, srcB, cw, ch, cfg.fallbackW, cfg.fallbackH);
+        if (matchA) {
+          if (isMobileMode) {
+            const isFinA = matchA.idx >= cfg.finaleMin;
+            drawFrameContainAmbient(
+              ctx,
+              matchA.src,
+              cw,
+              ch,
+              cfg.fallbackW,
+              cfg.fallbackH,
+              isFinA,
+              1
+            );
+            if (srcB && srcB !== matchA.src && blend > 0.02) {
+              drawFrameContainAmbient(
+                ctx,
+                srcB,
+                cw,
+                ch,
+                cfg.fallbackW,
+                cfg.fallbackH,
+                idxB >= cfg.finaleMin,
+                blend
+              );
+            }
+          } else {
             ctx.globalAlpha = 1;
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
+            drawFrameCover(ctx, matchA.src, cw, ch, cfg.fallbackW, cfg.fallbackH);
+            if (srcB && srcB !== matchA.src && blend > 0.015) {
+              ctx.globalAlpha = blend;
+              drawFrameCover(ctx, srcB, cw, ch, cfg.fallbackW, cfg.fallbackH);
+              ctx.globalAlpha = 1;
+            }
           }
           lastDrawnFloat = frameFloat;
         }
@@ -429,6 +513,7 @@ export function VarmalaScrollStory() {
       if (unsubscribeLenis) unsubscribeLenis();
       window.removeEventListener("scroll", readProgress);
       window.removeEventListener("resize", resize);
+      window.visualViewport?.removeEventListener("resize", resize);
     };
   }, [lenis, variant]);
 
@@ -437,9 +522,14 @@ export function VarmalaScrollStory() {
       id="varmala-scroll-story"
       ref={containerRef}
       aria-label="Wedding Flora Varmala Scroll Experience"
-      className="relative h-[520vh] w-full bg-[#FAF6F0]"
+      className="relative h-[250vh] md:h-[520vh] w-full bg-[#FAF6F0]"
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#FAF6F0]">
+      <div
+        ref={stickyRef}
+        className={`sticky top-0 h-[100dvh] md:h-screen w-full overflow-hidden ${
+          pastMidpoint ? "bg-[#fbf3ea]" : "bg-[#120d0a] md:bg-[#FAF6F0]"
+        }`}
+      >
         {/* Phase-matched responsive backdrops guarantee crisp start/end frames on both mobile & desktop */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -463,17 +553,21 @@ export function VarmalaScrollStory() {
               ? "Wedding Flora Brand Emblem Finale"
               : "Royal Indian bride and groom varmala ceremony"
           }
-          className="block md:hidden absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+          className="block md:hidden absolute inset-0 w-full h-full object-contain object-center pointer-events-none"
         />
 
         {/* High-DPI GPU-Bitmap Canvas Frame Renderer synced with Lenis */}
-        <canvas ref={canvasRef} className="relative z-10 w-full h-full block" />
+        <canvas
+          id="varmala-scroll-canvas"
+          ref={canvasRef}
+          className="relative z-10 w-full h-full block"
+        />
 
         {/* Minimal scroll hint at scroll = 0 */}
         <motion.div
           animate={{ opacity: showPrompt ? 1 : 0, y: showPrompt ? 0 : 10 }}
           transition={{ duration: 0.35 }}
-          className="pointer-events-none absolute bottom-7 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-black/60 backdrop-blur-md border border-white/25 text-[#FAFAFA] font-engraved font-bold text-[10px] uppercase tracking-[0.2em] whitespace-nowrap"
+          className="pointer-events-none absolute bottom-5 md:bottom-7 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-black/60 backdrop-blur-md border border-white/25 text-[#FAFAFA] font-engraved font-bold text-[10px] uppercase tracking-[0.2em] whitespace-nowrap"
         >
           <span>Scroll to experience</span>
           <ChevronDown size={14} className="text-[#F8E5C1] animate-bounce" />
