@@ -59,19 +59,31 @@ const FEATURE_TABS = [
   },
 ] as const;
 
+const WATERMARKED_STRIP_IMAGES = new Set([
+  "/images/reel-1-poster.jpg",
+  "/images/reel-2-poster.jpg",
+  "/images/reel-3-poster.jpg",
+  "/images/service-varmala-mandap.jpg",
+  "/images/hero/hero-slide-1.jpg",
+  "/images/hero/hero-slide-2.jpg",
+  "/images/hero/hero-slide-3.jpg",
+  "/images/hero/hero-slide-4.jpg",
+  "/images/hero/hero-slide-5.jpg",
+]);
+
 const EXTRA_STRIP_PLATES = [
-  { imageUrl: "/images/hero/hero-slide-1.jpg", title: "Royal Courtyard Arrival", location: "Udaipur" },
-  { imageUrl: "/images/hero/hero-slide-2.jpg", title: "Vedic Mandap Dawn", location: "Jaipur" },
-  { imageUrl: "/images/hero/hero-slide-3.jpg", title: "Candlelit Dinner Table", location: "Jodhpur" },
-  { imageUrl: "/images/hero/hero-slide-4.jpg", title: "Palace Sangeet Stage", location: "Bikaner" },
-  { imageUrl: "/images/hero/hero-slide-5.jpg", title: "Botanical Jaimala", location: "Pushkar" },
+  { imageUrl: "/images/hero/varmala-exchange.jpg", title: "Royal Courtyard Varmala", location: "Udaipur" },
+  { imageUrl: "/images/destinations/hotels/the-leela-palace-udaipur.webp", title: "Lake Pichola Waterfront", location: "Udaipur" },
+  { imageUrl: "/images/destinations/hotels/rambagh-palace.webp", title: "Rambagh Palace Facade", location: "Jaipur" },
+  { imageUrl: "/images/destinations/hotels/umaid-bhawan-palace-jodhpur.webp", title: "Umaid Bhawan Palace", location: "Jodhpur" },
+  { imageUrl: "/images/rituals/pinterest-ritual-varmala.jpg", title: "Palace Courtyard Jaimala", location: "Jaipur" },
+  { imageUrl: "/images/services/pinterest-styling.jpg", title: "Vedic Floral Mandap", location: "Udaipur" },
+  { imageUrl: "/images/services/pinterest-destination.jpg", title: "Candlelit Palace Evening", location: "Jodhpur" },
+  { imageUrl: "/images/services/pinterest-slide-couple.jpg", title: "Sacred Bridal Portrait", location: "Jaipur" },
   { imageUrl: "/images/rituals/process-1.webp", title: "Morning Ritual Preparation", location: "Jaipur" },
   { imageUrl: "/images/rituals/process-2.webp", title: "Handwoven Floral Garland", location: "Udaipur" },
   { imageUrl: "/images/rituals/process-4.webp", title: "Sandstone Lanterns at Dusk", location: "Jodhpur" },
   { imageUrl: "/images/rituals/process-5.webp", title: "Traditional Folk Ensemble", location: "Jaisalmer" },
-  { imageUrl: "/images/services/service-destination-management.webp", title: "Palace Hospitality Suite", location: "Ranthambore" },
-  { imageUrl: "/images/services/service-hotel-bookings.webp", title: "Full Heritage Estate Buyout", location: "Udaipur" },
-  { imageUrl: "/images/destinations/hotels/umaid-bhawan-palace-jodhpur.webp", title: "Umaid Bhawan Palace", location: "Jodhpur" },
   { imageUrl: "/images/destinations/hotels/fairmont-jaipur.webp", title: "Fairmont Grand Courtyard", location: "Jaipur" },
   { imageUrl: "/images/destinations/hotels/alila-fort-bishangarh.webp", title: "Alila Fort Bishangarh", location: "Jaipur" },
 ];
@@ -90,7 +102,7 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
 
     if (c?.mediaGallery && c.mediaGallery.length > 0) {
       c.mediaGallery.forEach((item, idx) => {
-        if (item.url && !seen.has(item.url)) {
+        if (item.url && !seen.has(item.url) && !WATERMARKED_STRIP_IMAGES.has(item.url)) {
           seen.add(item.url);
           combined.push({
             id: `cms-reel-${idx}`,
@@ -103,7 +115,7 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
     }
 
     for (const item of cms.collections.gallery) {
-      if (item.imageUrl && !seen.has(item.imageUrl)) {
+      if (item.imageUrl && !seen.has(item.imageUrl) && !WATERMARKED_STRIP_IMAGES.has(item.imageUrl)) {
         seen.add(item.imageUrl);
         combined.push({
           id: item.id,
@@ -114,7 +126,7 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
       }
     }
 
-    if (combined.length < 10) {
+    if (combined.length < 12) {
       EXTRA_STRIP_PLATES.forEach((plate, idx) => {
         if (!seen.has(plate.imageUrl)) {
           seen.add(plate.imageUrl);
@@ -128,7 +140,7 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
       });
     }
 
-    return combined.slice(0, 24);
+    return combined.slice(0, 20);
   }, [c, cms.collections.gallery]);
 
   const featureTabs =
@@ -185,33 +197,38 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
 
   const eyebrow = c?.eyebrow || "Real Wedding Productions Made By Real Curators";
   const title = c?.title || "We Curate Living Heirlooms";
+  const rawSubtitle = c?.subtitle || "";
+  const quoteText =
+    !rawSubtitle || rawSubtitle.toLowerCase().includes("swipe sideways")
+      ? "Nothing is ever lost to us as long as we celebrate it."
+      : rawSubtitle;
 
   return (
-    <Section variant="ivory" className="space-y-16 sm:space-y-24">
+    <Section variant="ivory" className="!py-8 sm:!py-10 space-y-10 sm:space-y-12">
       {/* ── Band 6: Rotating Perforated Seal + Calligraphic Script Quote ── */}
-      <Container size="narrow" className="text-center space-y-5">
+      <Container size="narrow" className="text-center space-y-3.5">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.5 }}
-          className="relative w-14 h-14 mx-auto flex items-center justify-center"
+          className="relative w-12 h-12 mx-auto flex items-center justify-center"
         >
           <div className="absolute inset-0 rounded-full border border-dashed border-[#000000]/35 animate-[spin_18s_linear_infinite]" />
-          <Heart className="w-5 h-5 text-[#FF3333] fill-[#FF3333]" />
+          <Heart className="w-4 h-4 text-[#FF3333] fill-[#FF3333]" />
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.55 }}
+          transition={{ duration: 0.5 }}
           className="space-y-1"
         >
-          <p className="font-script text-[26px] sm:text-[32px] leading-[36px] tracking-[0.5px] text-[#000000]">
-            &ldquo;{c?.subtitle || "Nothing is ever lost to us as long as we remember it."}&rdquo;
+          <p className="font-script text-[24px] sm:text-[30px] leading-[34px] tracking-[0.5px] text-[#000000]">
+            &ldquo;{quoteText}&rdquo;
           </p>
-          <p className="font-script text-[22px] sm:text-[26px] leading-[28px] tracking-[0.5px] text-[#FF3333]">
+          <p className="font-script text-[20px] sm:text-[24px] leading-[26px] tracking-[0.5px] text-[#FF3333]">
             - {cms.site.name}
           </p>
         </motion.div>
@@ -353,24 +370,20 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-y-2 pt-4 border-t border-black/10">
+              <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-black/10">
                 {featureTabs.map((tab, i) => (
-                  <React.Fragment key={tab.id}>
-                    <button
-                      type="button"
-                      onClick={() => handleSelectTab(i)}
-                      className={`font-body-lato text-[13px] sm:text-[14px] font-bold tracking-[0.4px] transition-colors ${
-                        i === activeFeatureIdx
-                          ? "text-[#000000]"
-                          : "text-black/35 hover:text-black/75"
-                      }`}
-                    >
-                      {tab.label}
-                    </button>
-                    {i < featureTabs.length - 1 && (
-                      <span className="mx-3 text-black/15 select-none">|</span>
-                    )}
-                  </React.Fragment>
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => handleSelectTab(i)}
+                    className={`px-3.5 py-1.5 rounded-full font-body-lato text-[12px] sm:text-[13px] font-bold tracking-[0.3px] transition-colors border ${
+                      i === activeFeatureIdx
+                        ? "bg-[#000000] border-[#000000] text-[#FAFAFA]"
+                        : "bg-white/75 border-black/15 text-[#262626] hover:border-[#000000] hover:text-[#000000]"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
                 ))}
               </div>
             </div>
@@ -384,6 +397,8 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
           <SectionHeading eyebrow={eyebrow} title={title} className="mb-4 sm:mb-6" />
 
           <div className="twf-gold-rim relative w-full rounded-[20px] bg-[#000000] py-4 sm:py-6 overflow-hidden shadow-xl">
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-14 bg-gradient-to-r from-black/95 to-transparent z-10" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-14 bg-gradient-to-l from-black/95 to-transparent z-10" />
             <motion.div style={{ x: stripX }} className="w-max will-change-transform px-4 sm:px-6">
               {/* Continuous Top 35mm White Film Perforations */}
               <div className="flex items-center gap-5 sm:gap-6 pb-3 sm:pb-4 px-2">
@@ -395,7 +410,7 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
                 ))}
               </div>
 
-              {/* Long Panoramic Row of 18 Unique Cinema Frames */}
+              {/* Long Panoramic Row of Cinema Frames */}
               <div className="flex items-center gap-4 sm:gap-5">
                 {stripFrames.map((item, idx) => (
                   <Link
@@ -411,11 +426,11 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="trailer-content-wrap absolute inset-0" />
-                    <div className="absolute bottom-3 left-3.5 right-3.5 text-left">
-                      <p className="font-engraved font-bold text-[9.5px] uppercase tracking-[0.18em] text-[#F8E5C1]">
+                    <div className="absolute bottom-3 left-3.5 right-3.5 text-left space-y-0.5">
+                      <p className="font-engraved font-bold text-[9.5px] uppercase tracking-[0.18em] text-[#F8E5C1] line-clamp-1">
                         {item.location}
                       </p>
-                      <h3 className="font-editorial font-bold text-[14px] sm:text-[15px] text-[#FFFFFF] line-clamp-1">
+                      <h3 className="font-editorial font-bold text-[13.5px] sm:text-[15px] leading-snug text-[#FFFFFF] line-clamp-2">
                         {item.title}
                       </h3>
                     </div>

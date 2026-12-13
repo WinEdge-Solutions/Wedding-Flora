@@ -21,7 +21,7 @@ export const CtaBanner: React.FC<{ section?: PageSectionConfig }> = ({ section }
   const secondaryHref = c?.secondaryCtaHref || "/services";
 
   return (
-    <Section variant="ivory" className="!py-6 sm:!py-9">
+    <Section variant="ivory" className="!py-4 sm:!py-6">
       <Container>
         <div className="twf-gold-rim-light rounded-[18px] bg-[#F2F2F2] border border-[#E5E5E5] px-5 py-7 sm:p-10 text-center space-y-3">
           <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.22em] text-[#736755]">

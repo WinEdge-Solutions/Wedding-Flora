@@ -8,9 +8,9 @@ export function buildThemeCssVars(theme: CmsThemeConfig): Record<string, string>
   } as const;
 
   const spacingMap = {
-    compact: "3rem",
-    standard: "4.5rem",
-    generous: "6.5rem",
+    compact: "2rem",
+    standard: "2.75rem",
+    generous: "4.5rem",
   } as const;
 
   const displayFontMap = {

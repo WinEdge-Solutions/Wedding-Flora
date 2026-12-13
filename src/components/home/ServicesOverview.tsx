@@ -13,19 +13,26 @@ import { ArrowRight, Play } from "lucide-react";
 
 export const ServicesOverview: React.FC<{ section?: PageSectionConfig }> = ({ section }) => {
   const cms = useCms();
-  const limit = section?.itemLimit ?? 5;
+  const limit = section?.itemLimit ?? 8;
   const servicesList = cms.collections.services.slice(0, limit);
   const c = section?.content;
 
+  const gridColsClass =
+    servicesList.length === 5
+      ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
+      : servicesList.length === 3 || servicesList.length === 6
+        ? "grid-cols-2 sm:grid-cols-3"
+        : "grid-cols-2 lg:grid-cols-4";
+
   return (
-    <Section variant="ivory" className="pt-2 sm:pt-4">
+    <Section variant="ivory" className="!pt-1 sm:!pt-2 !pb-8 sm:!pb-10">
       {/* Edge-to-Edge Scroll-Scrubbed Red Heart Thread */}
       <Divider variant="ornamental" />
 
       <Container>
-        <div className="space-y-12 pt-4">
+        <div className="space-y-8 sm:space-y-10 pt-2">
           {/* Top 2-Column Asymmetric Split (Intro Copy + Spinning Vinyl & Floral Sleeve) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -76,9 +83,9 @@ export const ServicesOverview: React.FC<{ section?: PageSectionConfig }> = ({ se
               transition={{ duration: 0.6, delay: 0.1 }}
               className="lg:col-span-6 flex items-center justify-center lg:justify-end"
             >
-              <Link href="/services" className="group relative flex items-center pl-16 sm:pl-24">
+              <Link href="/services" className="group relative flex items-center pl-14 sm:pl-20">
                 {/* Spinning Black Grooved Vinyl Record peeking out left */}
-                <div className="absolute left-0 sm:left-2 w-44 h-44 sm:w-56 sm:h-56 transition-transform duration-500 ease-out group-hover:-translate-x-5">
+                <div className="absolute left-0 sm:left-2 w-36 h-36 sm:w-52 sm:h-52 transition-transform duration-500 ease-out group-hover:-translate-x-5">
                   <div
                     className="w-full h-full rounded-full animate-[spin_10s_linear_infinite] shadow-2xl flex items-center justify-center border border-white/10"
                     style={{
@@ -95,7 +102,7 @@ export const ServicesOverview: React.FC<{ section?: PageSectionConfig }> = ({ se
                       }}
                     />
                     {/* Red Center Record Label */}
-                    <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#FF3333] border-[3px] border-black flex items-center justify-center shadow-inner">
+                    <div className="relative w-14 h-14 sm:w-18 sm:h-18 rounded-full bg-[#FF3333] border-[3px] border-black flex items-center justify-center shadow-inner">
                       <span className="text-[7px] sm:text-[8px] font-engraved font-bold uppercase tracking-[0.16em] text-white">
                         Flora
                       </span>
@@ -104,18 +111,18 @@ export const ServicesOverview: React.FC<{ section?: PageSectionConfig }> = ({ se
                   </div>
                 </div>
 
-                {/* Foreground Square Botanical Sleeve */}
-                <div className="twf-gold-rim relative z-10 w-52 h-52 sm:w-64 sm:h-64 rounded-[16px] overflow-hidden bg-[#000000] shadow-[0_24px_48px_rgba(0,0,0,0.28)] flex items-center justify-center">
+                {/* Foreground Square Botanical Sleeve (un-watermarked mandap architecture) */}
+                <div className="twf-gold-rim relative z-10 w-44 h-44 sm:w-60 sm:h-60 rounded-[16px] overflow-hidden bg-[#000000] shadow-[0_24px_48px_rgba(0,0,0,0.28)] flex items-center justify-center">
                   <Image
-                    src="/images/service-varmala-mandap.jpg"
-                    alt={cms.site.name}
+                    src="/images/services/pinterest-styling.jpg"
+                    alt={`${cms.site.name} Floral Mandap Scenography`}
                     fill
                     sizes="260px"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/45" />
-                  <div className="relative z-10 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#FAF6F0]/95 backdrop-blur-sm border border-[#E0D6C8] flex items-center justify-center p-3 shadow-lg">
-                    <div className="relative w-22 h-14 sm:w-24 sm:h-16">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/25 to-black/35" />
+                  <div className="relative z-10 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#FAF6F0]/95 backdrop-blur-sm border border-[#E0D6C8] flex items-center justify-center p-3 shadow-lg">
+                    <div className="relative w-20 h-12 sm:w-24 sm:h-14">
                       <Image
                         src="/images/logo-transparent.png"
                         alt={cms.site.name}
@@ -130,26 +137,26 @@ export const ServicesOverview: React.FC<{ section?: PageSectionConfig }> = ({ se
             </motion.div>
           </div>
 
-          {/* 5-Column Square Rounded-18px Artwork Cards with Hover Play Reveal */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 sm:gap-6">
+          {/* Balanced Artwork Cards Grid with Hover Play Reveal */}
+          <div className={`grid ${gridColsClass} gap-4 sm:gap-6 items-start`}>
             {servicesList.map((service, idx) => (
               <motion.div
                 key={service.id}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, delay: idx * 0.06 }}
+                transition={{ duration: 0.45, delay: idx * 0.05 }}
               >
                 <Link
                   href={`/services#${service.id}`}
-                  className="group flex flex-col items-center text-center space-y-3"
+                  className="group flex flex-col items-center text-center space-y-2.5"
                 >
-                  <div className="twf-gold-rim-light relative aspect-square w-full rounded-[18px] overflow-hidden bg-[#F2F2F2]">
+                  <div className="twf-gold-rim-light relative aspect-square w-full rounded-[16px] sm:rounded-[18px] overflow-hidden bg-[#F2F2F2]">
                     <Image
                       src={service.imageUrl}
                       alt={service.title}
                       fill
-                      sizes="(max-width: 640px) 50vw, 20vw"
+                      sizes="(max-width: 640px) 50vw, 25vw"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors duration-300 flex items-center justify-center">
@@ -159,10 +166,10 @@ export const ServicesOverview: React.FC<{ section?: PageSectionConfig }> = ({ se
                     </div>
                   </div>
                   <div className="space-y-1 px-1">
-                    <h3 className="font-editorial font-bold text-[16px] text-[#000000] group-hover:text-[#FF3333] transition-colors line-clamp-1">
+                    <h3 className="font-editorial font-bold text-[14px] sm:text-[15.5px] leading-snug text-[#000000] group-hover:text-[#FF3333] transition-colors line-clamp-2">
                       {service.title}
                     </h3>
-                    <p className="font-body-lato font-normal text-[11.5px] text-[#525252] line-clamp-1">
+                    <p className="font-body-lato font-normal text-[11.5px] sm:text-[12px] leading-relaxed text-[#525252] line-clamp-2">
                       {service.tagline}
                     </p>
                   </div>

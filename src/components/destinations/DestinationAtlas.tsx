@@ -209,7 +209,7 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
   if (!selectedCity) return null;
 
   return (
-    <Section variant="ivory">
+    <Section variant="ivory" className="!py-8 sm:!py-10">
       <Container>
         <div className="space-y-6">
           <SectionHeading

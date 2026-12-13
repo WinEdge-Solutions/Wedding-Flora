@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useCms } from "@/components/cms/CmsProvider";
+import { Container } from "@/components/layout/Container";
 import { ArrowRight, Mail, Phone, MapPin, MessageCircle, Globe } from "lucide-react";
 
 export const Footer: React.FC = () => {
@@ -29,8 +30,8 @@ export const Footer: React.FC = () => {
   }, []);
 
   return (
-    <footer ref={footerRef} className="bg-[#FAFAFA] pt-8 pb-6 px-4 sm:px-6 lg:px-8 mt-auto">
-      <div className="max-w-[1340px] mx-auto space-y-6">
+    <footer ref={footerRef} className="bg-[#FAFAFA] pt-4 sm:pt-6 pb-20 sm:pb-7 mt-auto">
+      <Container className="space-y-5">
         {/* ── TWF Rounded-20px Pre-Footer Cinema Montage & 3-Col Studio Overlay ── */}
         <div className="twf-gold-rim relative rounded-[20px] overflow-hidden bg-[#000000] min-h-[380px] sm:min-h-[430px] flex flex-col justify-between p-6 sm:p-10 lg:p-12">
           {/* Background Montage Video (lazy-activated when scrolled near footer to protect mobile RAM) */}
@@ -126,7 +127,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* ── Bottom Copyright + Circular Social Row (#0000000D 45px circles) ── */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-1 sm:pr-20">
           <p className="font-body-lato font-bold text-[12px] tracking-[0.4px] text-[#000000] text-center sm:text-left">
             © {currentYear} · {cms.site.name} |{" "}
             <span className="text-[#FF3333] font-bold">{cms.site.footer.citiesLabel}</span>
@@ -182,7 +183,7 @@ export const Footer: React.FC = () => {
             </div>
           )}
         </div>
-      </div>
+      </Container>
     </footer>
   );
 };

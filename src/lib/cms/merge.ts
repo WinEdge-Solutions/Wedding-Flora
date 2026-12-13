@@ -128,6 +128,45 @@ export function mergeCmsData(partial: unknown): SiteCmsData {
     ritualsSection.columns = 4;
   }
 
+  // Upgrade home hero slides that reference vertical reel videos into clean landscape showcase imagery
+  const homeHero = merged.pages.home?.sections?.find((s) => s.id === "home-hero");
+  const portraitReelVideos = new Set([
+    "/videos/reel-1.mp4",
+    "/videos/reel-2.mp4",
+    "/videos/reel-3.mp4",
+  ]);
+  if (
+    homeHero &&
+    (!homeHero.content.heroSlides ||
+      homeHero.content.heroSlides.length === 0 ||
+      homeHero.content.heroSlides.some((s) => portraitReelVideos.has(s.videoUrl)))
+  ) {
+    homeHero.content.heroSlides = DEFAULT_CMS_DATA.pages.home.sections[0].content.heroSlides;
+  }
+
+  // Replace stale legacy UI instruction stored inside horizontal gallery quote field
+  const homeFilmstrip = merged.pages.home?.sections?.find(
+    (s) => s.id === "home-horizontal-gallery"
+  );
+  if (
+    homeFilmstrip?.content?.subtitle &&
+    homeFilmstrip.content.subtitle.toLowerCase().includes("swipe sideways")
+  ) {
+    homeFilmstrip.content.subtitle = "Nothing is ever lost to us as long as we celebrate it";
+  }
+
+  // Replace legacy Western Unsplash wedding images in testimonials with authentic Indian palace imagery
+  if (
+    Array.isArray(merged.collections.testimonials) &&
+    merged.collections.testimonials.some((t) =>
+      t.imageUrl?.includes("images.unsplash.com/photo-1519741497674") ||
+      t.imageUrl?.includes("images.unsplash.com/photo-1583939003579") ||
+      t.imageUrl?.includes("images.unsplash.com/photo-1469371670807")
+    )
+  ) {
+    merged.collections.testimonials = DEFAULT_CMS_DATA.collections.testimonials;
+  }
+
   return merged;
 }
 

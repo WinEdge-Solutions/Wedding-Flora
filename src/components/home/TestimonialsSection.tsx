@@ -16,7 +16,7 @@ const WHY_PILLARS = [
     eyebrow: "Architectural Storytelling",
     title: "Heartfelt Celebrations",
     desc: "Every gathering is tailored around your family history — weaving ancestral rituals seamlessly into welcoming luxury experiences.",
-    image: "/images/service-varmala-mandap.jpg",
+    image: "/images/rituals/pinterest-ritual-varmala.jpg",
     href: "/about",
   },
   {
@@ -40,14 +40,15 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
   const testimonialsList = cms.collections.testimonials;
   const c = section?.content;
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
-    if (testimonialsList.length <= 1) return;
+    if (testimonialsList.length <= 1 || isPaused) return;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % testimonialsList.length);
     }, 8000);
     return () => clearInterval(timer);
-  }, [testimonialsList.length]);
+  }, [testimonialsList.length, isPaused]);
 
   if (testimonialsList.length === 0) return null;
   const safeIdx = activeIndex < testimonialsList.length ? activeIndex : 0;
@@ -62,7 +63,7 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
   };
 
   return (
-    <Section variant="ivory" className="space-y-20 sm:space-y-28">
+    <Section variant="ivory" className="!py-8 sm:!py-10 space-y-12 sm:space-y-16">
       {/* ── Band 9: Notes of Gratitude 50/50 Split Carousel (TWF Style) ── */}
       <Container>
         <motion.div
@@ -70,7 +71,9 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55 }}
-          className="space-y-8"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          className="space-y-6 sm:space-y-7"
         >
           <SectionHeading
             eyebrow={c?.eyebrow || "Here's what our couples have to say"}
@@ -109,10 +112,10 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={current.id}
-                    initial={{ opacity: 0, y: 12 }}
+                    initial={{ opacity: 0.35, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -12 }}
-                    transition={{ duration: 0.35 }}
+                    exit={{ opacity: 0.35, y: -6 }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
                     className="space-y-4 max-w-md mx-auto"
                   >
                     <blockquote className="font-editorial font-bold italic text-[18px] sm:text-[21px] leading-relaxed text-[#000000]">
@@ -135,10 +138,10 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={current.id}
-                    initial={{ opacity: 0 }}
+                    initial={{ opacity: 0.45 }}
                     animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.4 }}
+                    exit={{ opacity: 0.45 }}
+                    transition={{ duration: 0.22, ease: "easeOut" }}
                     className="twf-gold-rim-light relative aspect-[4/3] sm:aspect-[5/4] w-full rounded-[20px] overflow-hidden bg-[#F2F2F2]"
                   >
                     <Image
@@ -146,7 +149,7 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
                       alt={`${current.couple} at ${current.venue}`}
                       fill
                       sizes="(max-width: 1024px) 100vw, 45vw"
-                      className="object-cover"
+                      className="object-cover object-center"
                     />
                   </motion.div>
                 </AnimatePresence>

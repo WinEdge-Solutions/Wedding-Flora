@@ -23,7 +23,7 @@ export const Section: React.FC<SectionProps> = ({
 }) => {
   return (
     <section
-      className={`w-full relative py-10 sm:py-14 lg:py-[var(--wf-section-py,4.5rem)] ${variantClasses[variant]} ${className}`}
+      className={`w-full relative py-8 sm:py-10 lg:py-[var(--wf-section-py,2.75rem)] ${variantClasses[variant]} ${className}`}
       style={style}
       {...props}
     >

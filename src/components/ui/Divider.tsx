@@ -34,13 +34,13 @@ export const Divider: React.FC<DividerProps> = ({
   return (
     <div
       ref={containerRef}
-      className={`w-full overflow-hidden flex items-center justify-center my-4 sm:my-8 ${className}`}
+      className={`w-full overflow-hidden flex items-center justify-center my-1.5 sm:my-3 ${className}`}
       role="separator"
       aria-orientation="horizontal"
     >
       <svg
         viewBox="0 0 1200 130"
-        className="w-full h-16 sm:h-24 overflow-visible"
+        className="w-full h-11 sm:h-14 overflow-visible"
         fill="none"
         preserveAspectRatio="none"
         aria-hidden="true"

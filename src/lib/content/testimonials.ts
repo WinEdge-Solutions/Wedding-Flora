@@ -19,8 +19,8 @@ export const testimonialsData: TestimonialItem[] = [
     venue: "The Oberoi Udaivilas & Jagmandir Island",
     location: "Udaipur, Rajasthan",
     date: "November 2025",
-    imageUrl: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=85",
-    secondaryImageUrl: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80",
+    imageUrl: "/images/hero/varmala-exchange.jpg",
+    secondaryImageUrl: "/images/destinations/hotels/the-leela-palace-udaipur.webp",
     tagline: "Lake Pichola Floating Mandap Ceremony",
   },
   {
@@ -31,8 +31,8 @@ export const testimonialsData: TestimonialItem[] = [
     venue: "Rambagh Palace & Jai Mahal",
     location: "Jaipur, Rajasthan",
     date: "December 2025",
-    imageUrl: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1600&q=85",
-    secondaryImageUrl: "https://images.unsplash.com/photo-1545232979-8bf68ee9b1af?auto=format&fit=crop&w=1000&q=80",
+    imageUrl: "/images/destinations/hotels/rambagh-palace.webp",
+    secondaryImageUrl: "/images/service-sangeet-dance.jpg",
     tagline: "Historic Sandstone Palace Courtyard Gala",
   },
   {
@@ -43,8 +43,8 @@ export const testimonialsData: TestimonialItem[] = [
     venue: "Umaid Bhawan Palace",
     location: "Jodhpur, Rajasthan",
     date: "January 2025",
-    imageUrl: "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=1600&q=85",
-    secondaryImageUrl: "https://images.unsplash.com/photo-1519225438128-406cb75ee6bb?auto=format&fit=crop&w=1000&q=80",
+    imageUrl: "/images/destinations/hotels/umaid-bhawan-palace-jodhpur.webp",
+    secondaryImageUrl: "/images/rituals/pinterest-ritual-varmala.jpg",
     tagline: "Royal Fortress Sunset Phere & Banquet",
   },
 ];

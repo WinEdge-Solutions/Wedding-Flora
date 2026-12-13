@@ -184,9 +184,9 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
   }, [theaterIdx, stepTheater]);
 
   return (
-    <Section variant="ivory">
+    <Section variant="ivory" className="!py-8 sm:!py-10">
       <Container>
-        <div className="space-y-8">
+        <div className="space-y-6 sm:space-y-7">
           <SectionHeading
             eyebrow={c?.eyebrow || "Our celebrations bring families closer."}
             title={c?.title || "Watch A Celebration"}

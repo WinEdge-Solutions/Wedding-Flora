@@ -72,7 +72,7 @@ export const Navbar: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-50 bg-[#FFFFFF]/95 backdrop-blur-xl border-b border-[#EAEAEA] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-8 pt-3.5 pb-2.5 flex flex-col items-center">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-8 pt-2.5 pb-2 flex flex-col items-center">
         {/* Top Row: Centered Enhanced Transparent Brand Logo + Mobile Menu Trigger */}
         <div className="w-full relative flex items-center justify-center">
           <Link
@@ -87,7 +87,7 @@ export const Navbar: React.FC = () => {
               height={160}
               priority
               unoptimized
-              className="h-14 sm:h-16 w-auto object-contain"
+              className="h-12 sm:h-14 w-auto object-contain"
             />
           </Link>
 
@@ -104,7 +104,7 @@ export const Navbar: React.FC = () => {
         {/* Desktop Row 2: Centered Airy Horizontal Nav Links with Active Black Underline */}
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center justify-center gap-7 xl:gap-10 mt-2.5"
+          className="hidden lg:flex items-center justify-center gap-7 xl:gap-10 mt-2"
         >
           {navItems.map((item) => {
             const active = isRouteActive(item, pathname);
