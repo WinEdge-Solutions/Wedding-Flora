@@ -433,7 +433,7 @@ function renderSection(
                     </div>
                     <div className="flex flex-wrap items-center gap-4">
                       <Button href={`/destinations/${city.id}`} variant="primary" size="sm">
-                        Explore {city.hotels.length} Venues
+                        Explore {city.hotels.length} {city.hotels.length === 1 ? "Venue" : "Venues"}
                       </Button>
                       <Button href={`/contact?destination=${city.id}`} variant="text" size="sm">
                         Plan in {city.name}
@@ -494,7 +494,7 @@ function renderSection(
                         </div>
                         <div className="pt-2 flex flex-wrap items-center gap-4">
                           <Button href={`/destinations/${city.id}`} variant="primary" size="sm">
-                            View {city.hotels.length} Venues
+                            View {city.hotels.length} {city.hotels.length === 1 ? "Venue" : "Venues"}
                           </Button>
                           <Button href={`/contact?destination=${city.id}`} variant="text" size="sm">
                             Plan in {city.name}

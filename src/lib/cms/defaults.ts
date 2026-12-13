@@ -650,7 +650,7 @@ export const DEFAULT_CMS_DATA: SiteCmsData = {
             eyebrow: "Free Hotel Shortlist Help",
             title: "Not Sure Which Palace or City Suits Your Budget?",
             subtitle:
-              "Tell us your approximate guest count and preferred dates—we'll send a honest comparison of 3–4 available hotels with room & meal estimates.",
+              "Tell us your approximate guest count and preferred dates—we'll send an honest comparison of 3–4 available hotels with room & meal estimates.",
             primaryCtaLabel: "Ask Our Venue Team",
             primaryCtaHref: "/contact",
             secondaryCtaLabel: "Explore Planning Services",

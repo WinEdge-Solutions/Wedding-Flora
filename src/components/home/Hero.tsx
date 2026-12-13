@@ -130,7 +130,9 @@ export const Hero: React.FC<{ section?: PageSectionConfig }> = ({ section }) => 
             pagination={{ clickable: true }}
             className="wf-swiper-dark w-full h-full"
           >
-            {slides.map((slide, idx) => (
+            {slides.map((slide, idx) => {
+              const HeadingTag = idx === 0 ? "h1" : "h2";
+              return (
               <SwiperSlide key={slide.id} className="relative w-full h-full">
                 {isInView && idx === activeSlide && Boolean(slide.videoUrl) ? (
                   <video
@@ -166,17 +168,18 @@ export const Hero: React.FC<{ section?: PageSectionConfig }> = ({ section }) => 
                   <p className="font-engraved font-bold text-[10.5px] sm:text-xs uppercase tracking-[0.2em] text-[#F8E5C1]">
                     {slide.location}
                   </p>
-                  <h1 className="font-editorial font-bold text-2xl sm:text-4xl leading-tight tracking-tight text-[#FFFFFF]">
+                  <HeadingTag className="font-editorial font-bold text-2xl sm:text-4xl leading-tight tracking-tight text-[#FFFFFF]">
                     <Link href={slide.href} className="hover:text-[#F8E5C1] transition-colors">
                       {slide.title}
                     </Link>
-                  </h1>
+                  </HeadingTag>
                   <p className="font-body-lato font-normal text-xs sm:text-[14px] leading-relaxed text-[#FAFAFA]/90 line-clamp-2 max-w-md">
                     {slide.caption}
                   </p>
                 </div>
               </SwiperSlide>
-            ))}
+              );
+            })}
           </Swiper>
 
           {/* Left & Right Slider Controls (Vertical TWF Hit Zones) */}

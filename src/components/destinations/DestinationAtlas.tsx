@@ -495,7 +495,7 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
                             {city.name}
                           </span>
                           <span className="font-body-lato font-bold text-[11px] text-[#F8E5C1]/85 block truncate">
-                            {city.hotels.length} Venues · {city.bestSeason}
+                            {city.hotels.length} {city.hotels.length === 1 ? "Venue" : "Venues"} · {city.bestSeason}
                           </span>
                         </div>
                       </button>
