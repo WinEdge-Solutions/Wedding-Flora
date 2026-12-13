@@ -2,9 +2,9 @@ import React from "react";
 import { DynamicSubpageView } from "@/components/cms/DynamicSubpageView";
 
 export const metadata = {
-  title: "Celebrations & Royal Wedding Stories | Wedding Flora",
+  title: "Real Indian Weddings Planned in Udaipur, Jaipur & Jodhpur | Wedding Flora",
   description:
-    "Explore sample stories, real royal weddings, opulent floral mandaps, and grand Sangeet productions curated by Wedding Flora across palaces in India.",
+    "Browse real multi-day Indian weddings planned by Wedding Flora—see full guest counts, palace venues, Haldi, Mehendi, Sangeet nights, and family reviews.",
 };
 
 export default function CelebrationsPage() {

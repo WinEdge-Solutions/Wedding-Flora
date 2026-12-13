@@ -14,11 +14,11 @@ import { toYoutubeEmbedUrl } from "@/lib/youtube";
 import type { PageSectionConfig } from "@/lib/cms/types";
 
 const FILTER_TABS = [
-  { id: "ALL", label: "Recents" },
-  { id: "CINEMATIC REELS", label: "Favourites" },
-  { id: "MANDAP & DECOR", label: "Mandaps" },
-  { id: "SANGEET", label: "Sangeet" },
-  { id: "ROYAL BARAAT", label: "Palace Processions" },
+  { id: "ALL", label: "All Highlights" },
+  { id: "CINEMATIC REELS", label: "Top Favorites" },
+  { id: "MANDAP & DECOR", label: "Mandap Decor" },
+  { id: "SANGEET", label: "Sangeet Nights" },
+  { id: "ROYAL BARAAT", label: "Baraat Entries" },
 ] as const;
 
 function TrailerCard({
@@ -188,8 +188,8 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
       <Container>
         <div className="space-y-6 sm:space-y-7">
           <SectionHeading
-            eyebrow={c?.eyebrow || "Our celebrations bring families closer."}
-            title={c?.title || "Watch A Celebration"}
+            eyebrow={c?.eyebrow || "Real Indian weddings planned across Rajasthan"}
+            title={c?.title || "Watch Real Wedding Moments"}
             className="mb-4 sm:mb-6"
           />
 
@@ -229,10 +229,10 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
             >
               <span className="wf-roll-inner">
                 <span>
-                  {c?.primaryCtaLabel || "view more"} <ArrowRight size={14} />
+                  {c?.primaryCtaLabel || "See All Real Weddings"} <ArrowRight size={14} />
                 </span>
                 <span>
-                  {c?.primaryCtaLabel || "view more"} <ArrowRight size={14} />
+                  {c?.primaryCtaLabel || "See All Real Weddings"} <ArrowRight size={14} />
                 </span>
               </span>
             </Link>

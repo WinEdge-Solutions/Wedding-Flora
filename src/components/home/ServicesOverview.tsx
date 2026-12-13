@@ -41,22 +41,21 @@ export const ServicesOverview: React.FC<{ section?: PageSectionConfig }> = ({ se
               className="lg:col-span-6 space-y-4"
             >
               <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.22em] text-[#736755]">
-                {c?.eyebrow || "Original Curations"}
+                {c?.eyebrow || "Full-Service Indian Wedding Planning"}
               </p>
               <h2 className="font-editorial font-bold text-3xl sm:text-4xl leading-tight text-[#000000]">
                 {c?.title ? (
                   c.title
                 ) : (
                   <>
-                    Creating Moments That
-                    <br />
-                    Makes You <span className="italic font-bold text-[#FF3333]">Feel.</span>
+                    Everything Your Wedding Needs,{" "}
+                    <span className="italic font-bold text-[#FF3333]">Calmly Planned.</span>
                   </>
                 )}
               </h2>
               <p className="font-body-lato font-normal text-sm sm:text-[15px] text-[#262626] leading-relaxed max-w-md">
                 {c?.subtitle ||
-                  "Wedding Flora orchestrates heritage venue procurement, botanical mandaps, acoustic production, and white-glove family hospitality across India."}
+                  "From booking palaces in Udaipur and Jaipur to designing fresh floral mandaps, live Sangeet music, and 24/7 guest care—we handle every detail."}
               </p>
               <div className="pt-2">
                 <Link
@@ -65,10 +64,10 @@ export const ServicesOverview: React.FC<{ section?: PageSectionConfig }> = ({ se
                 >
                   <span className="wf-roll-inner">
                     <span>
-                      {c?.primaryCtaLabel || "Explore Suites"} <ArrowRight size={14} />
+                      {c?.primaryCtaLabel || "See All 8 Services"} <ArrowRight size={14} />
                     </span>
                     <span>
-                      {c?.primaryCtaLabel || "Explore Suites"} <ArrowRight size={14} />
+                      {c?.primaryCtaLabel || "See All 8 Services"} <ArrowRight size={14} />
                     </span>
                   </span>
                 </Link>

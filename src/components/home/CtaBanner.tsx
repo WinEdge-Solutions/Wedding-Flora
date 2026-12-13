@@ -9,15 +9,15 @@ import { ArrowRight } from "lucide-react";
 
 export const CtaBanner: React.FC<{ section?: PageSectionConfig }> = ({ section }) => {
   const c = section?.content;
-  const eyebrow = c?.eyebrow || "Private Commissions • Limited Each Season";
-  const title = c?.title || "We'd Love To Hear Your";
-  const highlight = c?.titleHighlight || "Story";
+  const eyebrow = c?.eyebrow || "Free Initial Wedding Consultation • 2026–2027 Dates Open";
+  const title = c?.title || "Let's Plan Your Dream";
+  const highlight = c?.titleHighlight || "Wedding";
   const subtitle =
     c?.subtitle ||
-    "Tell us about your preferred season, family traditions, and dream venues to schedule a personal consultation.";
-  const primaryLabel = c?.primaryCtaLabel || "Enquire Now";
+    "Tell us your preferred wedding month, favorite cities in Rajasthan or Goa, and guest count. We'll share honest palace options and a clear budget plan.";
+  const primaryLabel = c?.primaryCtaLabel || "Get a Free Quote";
   const primaryHref = c?.primaryCtaHref || "/contact";
-  const secondaryLabel = c?.secondaryCtaLabel || "View Services";
+  const secondaryLabel = c?.secondaryCtaLabel || "Explore All Services";
   const secondaryHref = c?.secondaryCtaHref || "/services";
 
   return (

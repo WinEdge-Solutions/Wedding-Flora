@@ -37,9 +37,9 @@ export const rajasthanDestinations: DestinationCity[] = [
   {
     "id": "jaipur",
     "name": "Jaipur",
-    "tagline": "The Pink City • Majestic Palaces & Royal Fortresses",
+    "tagline": "India's Top Palace Wedding City · Royal Resorts & Direct Airport Flights",
     "region": "Rajasthan",
-    "description": "The undisputed crown jewel of royal Indian weddings. Jaipur blends monumental architecture with opulent heritage hospitality — from grand fireworks over the Aravalli hills to ceremonial elephant welcomes.",
+    "description": "Jaipur is the most popular destination wedding city in India, offering grand heritage palaces, 5-star Aravalli resorts, easy international airport access, and room capacities ranging from 150 to 800+ wedding guests.",
     "venues": [
       "The Leela Palace Jaipur",
       "Fairmont Jaipur",
@@ -48,7 +48,7 @@ export const rajasthanDestinations: DestinationCity[] = [
       "Samode Palace, Chomu",
       "Alila Fort Bishangarh"
     ],
-    "vibe": "Regal Splendor & Monumental Architecture",
+    "vibe": "Grand Palaces & Easy Guest Travel",
     "bestSeason": "October to March",
     "imageUrl": "/images/service-royal-night.jpg",
     "hotels": [
@@ -550,9 +550,9 @@ export const rajasthanDestinations: DestinationCity[] = [
   {
     "id": "udaipur",
     "name": "Udaipur",
-    "tagline": "The City of Lakes • Fairytale Waterfront Venues",
+    "tagline": "India's Lake Wedding Capital · Romantic Waterfront Palaces & Island Resorts",
     "region": "Rajasthan",
-    "description": "Consistently voted among the world's most romantic wedding destinations. Exchange sacred vows surrounded by tranquil waters, shimmering lake palaces, and glowing candlelit ghats beneath starlit skies.",
+    "description": "Famous worldwide as India's most romantic wedding destination. Host waterfront floral mandaps, boat arrivals for your guests, and scenic lakeside dinners around Lake Pichola and Fateh Sagar.",
     "venues": [
       "The Oberoi Udaivilas",
       "The Leela Palace Udaipur",
@@ -561,9 +561,9 @@ export const rajasthanDestinations: DestinationCity[] = [
       "Shiv Niwas Palace",
       "RAAS Devigarh"
     ],
-    "vibe": "Ethereal Romance & Floating Palaces",
+    "vibe": "Lakeside Romance & Palace Courtyards",
     "bestSeason": "September to March",
-    "imageUrl": "/images/service-varmala-mandap.jpg",
+    "imageUrl": "/images/hero/varmala-exchange.jpg",
     "hotels": [
       {
         "name": "ITC Mementos Udaipur",
@@ -859,9 +859,9 @@ export const rajasthanDestinations: DestinationCity[] = [
   {
     "id": "jodhpur",
     "name": "Jodhpur",
-    "tagline": "The Blue City • Towering Citadels & Golden Sandstone",
+    "tagline": "Royal Forts & Heritage Palaces · Iconic Sandstone Courtyards",
     "region": "Rajasthan",
-    "description": "Dominated by the formidable Mehrangarh Fort and the majestic art-deco Umaid Bhawan Palace. Jodhpur offers an unparalleled regal backdrop for couples seeking royal grandeur on a legendary scale.",
+    "description": "Home to the famous Umaid Bhawan Palace and historic Mehrangarh Fort. Jodhpur delivers dramatic sandstone terraces, sunny winter weather, and unforgettable folk music evenings for 200 to 600+ guests.",
     "venues": [
       "Umaid Bhawan Palace",
       "Taj Hari Mahal",
@@ -869,7 +869,7 @@ export const rajasthanDestinations: DestinationCity[] = [
       "Welcomhotel by ITC Hotels",
       "Radisson Hotel Jodhpur"
     ],
-    "vibe": "Legendary Heritage & Art Deco Opulence",
+    "vibe": "Sandstone Forts & Royal Heritage",
     "bestSeason": "October to March",
     "imageUrl": "/images/service-crystal-reception.jpg",
     "hotels": [
@@ -980,14 +980,14 @@ export const rajasthanDestinations: DestinationCity[] = [
   {
     "id": "bikaner",
     "name": "Bikaner",
-    "tagline": "The Desert Oasis • Red Sandstone Heritage & Courtyards",
+    "tagline": "Intimate Palace Buyouts · Quiet Red Sandstone Courtyards",
     "region": "Rajasthan",
-    "description": "Famous for its intricate carved red sandstone architecture and unspoiled regal tranquility. Bikaner provides an intimate, authentic royal palace sanctuary away from commercial wedding circuits.",
+    "description": "Known for carved red sandstone palaces like Laxmi Niwas Palace and Narendra Bhawan. Bikaner is ideal for couples seeking private, unhurried full-palace weddings away from busy tourist crowds.",
     "venues": [
       "The Laxmi Niwas Palace, Bikaner",
       "Narendra Bhawan Bikaner"
     ],
-    "vibe": "Timeless Aristocracy & Architectural Intricacy",
+    "vibe": "Private Palaces & Peaceful Hospitality",
     "bestSeason": "November to February",
     "imageUrl": "/images/hero-bg.jpg",
     "hotels": [
@@ -1030,15 +1030,15 @@ export const rajasthanDestinations: DestinationCity[] = [
   {
     "id": "pushkar",
     "name": "Pushkar",
-    "tagline": "Sacred Lake Oasis • Spiritual Aura & Desert Glamping",
+    "tagline": "Luxury Resorts & Desert Tents · Peaceful Aravalli & Lake Settings",
     "region": "Rajasthan",
-    "description": "A mystical, spiritual setting enveloped by the holy Pushkar Lake and golden sand dunes. Perfect for soul-stirring Vedic pheras, bohemian desert sunset cocktails, and luxury glamping celebrations.",
+    "description": "Surrounded by holy lakes and gentle hills, Pushkar offers serene luxury resorts just two hours from Jaipur—perfect for intimate daytime Pheras, sunset cocktails, and relaxed multi-day family retreats.",
     "venues": [
       "The Westin Pushkar Resort & Spa",
       "Ananta Spa & Resort",
       "Taj Pushkar Resort & Spa"
     ],
-    "vibe": "Spiritual Serenity & Desert Elegance",
+    "vibe": "Spiritual Serenity & Desert Resorts",
     "bestSeason": "October to March",
     "imageUrl": "/images/services/service-social-gatherings.webp",
     "hotels": [
@@ -1098,9 +1098,9 @@ export const rajasthanDestinations: DestinationCity[] = [
   {
     "id": "ranthambore",
     "name": "Ranthambore",
-    "tagline": "Royal Wilderness • Luxury Jungle Sanctuaries & Glamping",
+    "tagline": "Luxury Safari Resorts & Historic Forts · Nature & Heritage Weddings",
     "region": "Rajasthan",
-    "description": "Where royal Rajasthani heritage embraces wild natural majesty. Celebrate beneath ancient banyan trees, starlit safari canopies, and lavish Mughal-inspired tented palaces nestled in the hills.",
+    "description": "An unforgettable choice combining 14th-century hill forts like Six Senses Fort Barwara with five-star forest resorts—great for relaxed outdoor celebrations amidst ancient banyan groves.",
     "venues": [
       "Six Senses Fort Barwara",
       "Nahargarh, Ranthambore",
@@ -1108,7 +1108,7 @@ export const rajasthanDestinations: DestinationCity[] = [
       "JW Marriott Ranthambore Resort & Spa",
       "Taj Sawai Ranthambore"
     ],
-    "vibe": "Wilderness Romance & Exclusive Safari Luxury",
+    "vibe": "Heritage Forts & Nature Resorts",
     "bestSeason": "October to April",
     "imageUrl": "/images/services/service-luxury-offsites.webp",
     "hotels": [
@@ -1202,16 +1202,16 @@ export const rajasthanDestinations: DestinationCity[] = [
   {
     "id": "jaisalmer",
     "name": "Jaisalmer",
-    "tagline": "The Golden City • Thar Desert Magic & Sandstone Castles",
+    "tagline": "The Golden City · Sandstone Fortresses & Thar Desert Starlight",
     "region": "Rajasthan",
-    "description": "Rising like a mirage from the golden sands of the Thar Desert. Jaisalmer delivers an exotic Arabian Nights ambiance featuring flame-lit fortress ramparts, folk musicians, and dune glamping.",
+    "description": "Iconic luxury fort hotels like Suryagarh rise out of golden desert sands, offering dramatic torchlit entrances, soulful Rajasthani folk singers, and starry evening wedding receptions.",
     "venues": [
       "Suryagarh Jaisalmer",
       "Jaisalmer Marriott Resort & Spa",
       "Jaisalkot - A Luxury Boutique Hotel",
       "Storii by ITC Hotels Jaisalmer"
     ],
-    "vibe": "Thar Desert Magic & Glowing Golden Forts",
+    "vibe": "Golden Forts & Starry Desert Nights",
     "bestSeason": "November to March",
     "imageUrl": "/images/services/service-destination-wedding-planning.webp",
     "hotels": [
@@ -1288,13 +1288,13 @@ export const rajasthanDestinations: DestinationCity[] = [
   {
     "id": "jhunjhunu",
     "name": "Jhunjhunu",
-    "tagline": "Shekhawati Splendor • Painted Havelis & Living Open-Air Art",
+    "tagline": "Private Heritage Havelis · Intimate Courtyards & Traditional Architecture",
     "region": "Rajasthan",
-    "description": "The cultural epicenter of Shekhawati's open-air fresco art galleries. Step into privately restored aristocratic havelis adorned with antique murals, hand-carved jharokhas, and intimate courtyards.",
+    "description": "Celebrate amidst painted heritage havelis and intimate family courtyards in the Shekhawati region—offering heritage charm and complete privacy for close-knit wedding weekends.",
     "venues": [
       "Abheygarh, Khetri"
     ],
-    "vibe": "Artisanal Frescoes & Aristocratic Heritage",
+    "vibe": "Historic Havelis & Intimate Gatherings",
     "bestSeason": "October to March",
     "imageUrl": "/images/services/service-space-management.webp",
     "hotels": [

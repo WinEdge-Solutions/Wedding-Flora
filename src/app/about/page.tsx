@@ -2,11 +2,12 @@ import React from "react";
 import { OurStoryExperience } from "@/components/about/OurStoryExperience";
 
 export const metadata = {
-  title: "Our Story | Wedding Flora • The Wedding Planner",
+  title: "About Wedding Flora | Trusted Indian Wedding Planners Since 2014",
   description:
-    "Scroll through the 6-scene story of Wedding Flora — from Jaipur courtyard weddings and botanical craftsmanship to iconic Rajasthan palace celebrations.",
+    "Learn how Wedding Flora started in Jaipur and has planned 350+ joyful Indian weddings and palace celebrations across Udaipur, Jaipur, Jodhpur, and Rajasthan.",
 };
 
 export default function AboutPage() {
   return <OurStoryExperience />;
 }
+

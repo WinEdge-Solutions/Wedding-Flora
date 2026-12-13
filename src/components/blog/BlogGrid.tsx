@@ -42,10 +42,10 @@ export const BlogGrid: React.FC<{ columns?: 2 | 3 }> = ({ columns = 3 }) => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#736755]">
-              Editorial Notes
+              Helpful Wedding Tips &amp; Cost Guides
             </p>
             <h2 className="font-editorial font-bold text-2xl sm:text-3xl text-[#000000]">
-              Planning Journal &amp; Guides
+              Indian Destination Wedding Blog
             </h2>
           </div>
 
@@ -146,7 +146,7 @@ export const BlogGrid: React.FC<{ columns?: 2 | 3 }> = ({ columns = 3 }) => {
                   href={`/blog/${post.slug}`}
                   className="inline-flex items-center gap-1.5 font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] text-[#000000] hover:text-[#FF3333] transition-colors"
                 >
-                  <span>Read Essay</span>
+                  <span>Read Full Guide</span>
                   <ArrowRight size={13} />
                 </Link>
               </div>

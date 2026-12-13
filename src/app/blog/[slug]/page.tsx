@@ -158,13 +158,13 @@ export default async function BlogPostPage({
           {/* Editorial Inquiry Callout */}
           <div className="twf-gold-rim p-6 sm:p-10 bg-[#000000] text-[#FFFFFF] rounded-[18px] space-y-3.5 text-center">
             <span className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.22em] text-[#FF3333] block">
-              Private Advisory
+              Free Planning Help
             </span>
             <h3 className="font-editorial font-bold text-2xl sm:text-3xl text-[#F8E5C1]">
-              Planning Around These Requirements?
+              Want Venue Options &amp; Clear Costs for Your Dates?
             </h3>
             <p className="font-body-lato font-normal text-xs sm:text-sm text-[#E5E5E5] max-w-lg mx-auto leading-relaxed">
-              Speak with our principal directors for estate availability, guest flow planning, and tailored budgeting.
+              Chat with our Jaipur &amp; Udaipur wedding planners for real palace availability, room rates, and a simple budget estimate.
             </p>
             <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
               <Button
@@ -173,11 +173,11 @@ export default async function BlogPostPage({
                 size="md"
                 className="!bg-[#FF3333] !text-[#FFFFFF] !border-[#FF3333] hover:!bg-[#FFFFFF] hover:!text-[#000000]"
               >
-                Request Proposal
+                Get Free Proposal
               </Button>
               <a
                 href={`${cms.site.contact.whatsapp}?text=${encodeURIComponent(
-                  `Hello ${cms.site.name}! I read your guide "${post.title}" and would like to consult on planning our celebration.`
+                  `Hello ${cms.site.name}! I read your guide "${post.title}" and would like help planning our wedding.`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -192,7 +192,7 @@ export default async function BlogPostPage({
           {relatedPosts.length > 0 && (
             <div className="pt-6 border-t border-[#E0E0E0] space-y-5">
               <h3 className="font-editorial font-bold text-2xl text-[#000000]">
-                Further Reading
+                More Helpful Wedding Guides
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {relatedPosts.map((related) => (

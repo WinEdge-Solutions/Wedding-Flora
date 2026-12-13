@@ -15,45 +15,45 @@ import { Play, Pause, Volume2, VolumeX, ExternalLink, Heart } from "lucide-react
 const FEATURE_TABS = [
   {
     id: "udaipur",
-    label: "Lake Pichola",
-    eyebrow: "WATERFRONT HERITAGE • UDAIPUR",
-    titleBlack: "CURATED BUYOUTS AT",
-    titleRed: "LAKE PICHOLA SANCTUARIES",
-    desc: "Multi-day royal boat arrivals, floating lotus mandaps, and intimate candlelit courtyard dinners orchestrated across Udaipur's lakeside palaces.",
-    image: "/images/reel-2-poster.jpg",
+    label: "Udaipur Palaces",
+    eyebrow: "UDAIPUR WEDDING PLANNERS • LAKE PICHOLA",
+    titleBlack: "WATERFRONT WEDDINGS AT",
+    titleRed: "UDAIPUR LAKE PALACES",
+    desc: "Enjoy romantic boat processions, lakeside floral mandaps, and peaceful courtyard dinners at top Udaipur hotels—with full room blocks and guest travel managed smoothly.",
+    image: "/images/destinations/hotels/the-leela-palace-udaipur.webp",
     video: "/videos/reel-2.mp4",
     href: "/destinations/udaipur",
   },
   {
     id: "jaipur",
-    label: "Jaipur Palaces",
-    eyebrow: "ARCHITECTURAL DECOR • JAIPUR",
-    titleBlack: "DESIGNED FOR",
-    titleRed: "PINK CITY FORTRESSES",
-    desc: "Concert-grade sangeet stages, dawn flower auctions of scented mogra, and bespoke spatial scenography honoring Rajputana proportions.",
+    label: "Jaipur Venues",
+    eyebrow: "JAIPUR WEDDING PLANNERS • PINK CITY",
+    titleBlack: "GRAND CELEBRATIONS AT",
+    titleRed: "JAIPUR FORTS & PALACES",
+    desc: "We organize lively Sangeet dance nights, fresh mogra mandaps, and seamless 500+ guest hospitality at Jaipur's finest heritage palaces and 5-star wedding resorts.",
     image: "/images/hero-bg.jpg",
     video: "/videos/hero-bg.mp4",
     href: "/destinations/jaipur",
   },
   {
     id: "jodhpur",
-    label: "Umaid Bhawan",
-    eyebrow: "ROYAL BARAAT & SUFI • JODHPUR",
-    titleBlack: "CHOREOGRAPHED IN",
-    titleRed: "SANDSTONE CITADELS",
-    desc: "Heritage rampart processions, curated folk ensembles, and unforgettable night productions beneath Mehrangarh's skyline.",
-    image: "/images/reel-1-poster.jpg",
+    label: "Jodhpur Forts",
+    eyebrow: "JODHPUR WEDDING PLANNERS • BLUE CITY",
+    titleBlack: "ROYAL PALACE WEDDINGS AT",
+    titleRed: "UMAID BHAWAN & JODHPUR",
+    desc: "Plan unforgettable sunset dinners, live Rajasthani folk music, and grand Baraat processions with sweeping courtyard views of Mehrangarh Fort.",
+    image: "/images/destinations/hotels/umaid-bhawan-palace-jodhpur.webp",
     video: "/videos/reel-1.mp4",
     href: "/destinations/jodhpur",
   },
   {
     id: "services",
-    label: "Turnkey Hospitality",
-    eyebrow: "WHITE-GLOVE CARE • PAN-INDIA",
-    titleBlack: "SINGLE-POINT",
-    titleRed: "FAMILY CONCIERGE",
-    desc: "Airport tarmac welcomes, curated luxury fleets, multi-cuisine menus, and dedicated shadow directors present at every hour.",
-    image: "/images/reel-3-poster.jpg",
+    label: "Guest Care",
+    eyebrow: "24/7 HOSPITALITY & LOGISTICS • PAN-INDIA",
+    titleBlack: "WARM GUEST CARE",
+    titleRed: "FROM AIRPORT TO VIDAAI",
+    desc: "Every traveling relative gets airport tarmac pickups, fast hotel check-ins, room welcome baskets, and personal coordinators helping parents at every hour.",
+    image: "/images/services/pinterest-hospitality.jpg",
     video: "/videos/reel-3.mp4",
     href: "/services",
   },
@@ -195,12 +195,14 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
     setProgressPct(0);
   };
 
-  const eyebrow = c?.eyebrow || "Real Wedding Productions Made By Real Curators";
-  const title = c?.title || "We Curate Living Heirlooms";
+  const eyebrow = c?.eyebrow || "Real Weddings Planned Across Rajasthan & India";
+  const title = c?.title || "Inside a Wedding Flora Celebration";
   const rawSubtitle = c?.subtitle || "";
   const quoteText =
-    !rawSubtitle || rawSubtitle.toLowerCase().includes("swipe sideways")
-      ? "Nothing is ever lost to us as long as we celebrate it."
+    !rawSubtitle ||
+    rawSubtitle.toLowerCase().includes("swipe sideways") ||
+    rawSubtitle.toLowerCase().includes("nothing is ever lost")
+      ? "When every detail is cared for, families simply celebrate together."
       : rawSubtitle;
 
   return (

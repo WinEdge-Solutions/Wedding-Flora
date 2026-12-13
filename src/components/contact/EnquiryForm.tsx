@@ -61,13 +61,13 @@ export const EnquiryForm: React.FC = () => {
 
         <div className="space-y-1.5">
           <span className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#FF3333] block">
-            Enquiry Received
+            Thank You — Request Sent
           </span>
           <h3 className="font-editorial font-bold text-3xl text-[#000000]">
-            Thank You, {formData.fullName || "Dear Family"}
+            We Received Your Details, {formData.fullName || "Dear Family"}
           </h3>
           <p className="font-body-lato font-normal text-sm text-[#262626] max-w-md mx-auto leading-relaxed">
-            Our principal planning directors have received your story and will reach out personally within 24 hours.
+            Our Jaipur &amp; Udaipur wedding planners have received your message and will call or email you within 24 hours with venue ideas and costs.
           </p>
         </div>
 
@@ -103,13 +103,13 @@ export const EnquiryForm: React.FC = () => {
     >
       <div className="space-y-1 border-b border-black/10 pb-3.5">
         <span className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#FF3333] block">
-          Private Consultation Request
+          Free Wedding Consultation
         </span>
         <h3 className="font-editorial font-bold text-2xl sm:text-3xl text-[#000000]">
-          Share Your Celebration Story
+          Tell Us About Your Wedding
         </h3>
         <p className="font-body-lato font-normal text-xs sm:text-sm text-[#262626]">
-          Tell us about your preferred season, location, and scale to schedule a private session.
+          Share your preferred month, destination city, and approximate guest count to get free venue suggestions and a budget estimate.
         </p>
 
         {formData.venue && (
@@ -246,7 +246,7 @@ export const EnquiryForm: React.FC = () => {
 
         <div className="space-y-1.5">
           <label htmlFor="wf-package" className={labelClass}>
-            Scope of Engagement
+            What Do You Need Help With?
           </label>
           <select
             id="wf-package"
@@ -254,23 +254,23 @@ export const EnquiryForm: React.FC = () => {
             onChange={(e) => setFormData({ ...formData, packageChoice: e.target.value })}
             className={fieldClass}
           >
-            <option value="complete-regal-wedding">Full-Service Turnkey Planning</option>
-            <option value="royal-mandap-scenography">Event Styling &amp; Floral Scenography</option>
-            <option value="sangeet-spectacular">Production, Music &amp; Entertainment</option>
-            <option value="destination-concierge">Destination Procurement &amp; Hospitality</option>
-            <option value="custom-bespoke">Bespoke Commission</option>
+            <option value="complete-regal-wedding">Complete End-to-End Wedding Planning</option>
+            <option value="royal-mandap-scenography">Mandap &amp; Floral Event Decor</option>
+            <option value="sangeet-spectacular">Sangeet Night, Music &amp; Stage Production</option>
+            <option value="destination-concierge">Venue Booking &amp; Guest Hospitality</option>
+            <option value="custom-bespoke">Custom Wedding Services</option>
           </select>
         </div>
       </div>
 
       <div className="space-y-1.5">
         <label htmlFor="wf-message" className={labelClass}>
-          Tell Us About Your Vision
+          Additional Notes or Questions
         </label>
         <textarea
           id="wf-message"
           rows={3}
-          placeholder="Tell us about the atmosphere, ceremonies, and venues you have in mind..."
+          placeholder="Tell us what kind of wedding venue, budget range, or functions you have in mind..."
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
           className={fieldClass}
@@ -282,12 +282,12 @@ export const EnquiryForm: React.FC = () => {
         disabled={isSubmitting}
         className="w-full py-3 rounded-full bg-[#FF3333] hover:bg-[#e62929] text-[#FAFAFA] font-engraved font-bold text-[11.5px] uppercase tracking-[0.14em] transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-50"
       >
-        <span>{isSubmitting ? "Sending Enquiry..." : "Enquire Now"}</span>
+        <span>{isSubmitting ? "Sending Request..." : "Get Free Wedding Quote"}</span>
         <ArrowRight size={15} />
       </button>
 
       <p className="font-body-lato font-semibold text-[11px] text-[#525252] text-center">
-        Handled confidentially by our principal directors.
+        100% private &amp; answered personally by our senior Jaipur planning team.
       </p>
     </form>
   );

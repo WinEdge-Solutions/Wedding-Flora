@@ -221,10 +221,10 @@ function HangingPolaroidBranch() {
           <span>Rooted in Jaipur</span>
         </div>
         <h3 className="font-editorial font-bold text-3xl sm:text-4xl text-[#000000] leading-tight">
-          Wedding Flora Atelier
+          How Wedding Flora Started
         </h3>
         <p className="font-body-lato font-normal text-sm sm:text-[15px] text-[#262626] leading-relaxed">
-          Born from a reverence for Rajasthani courtyard architecture and fresh morning botanicals, we began styling multi-day family weddings where heritage feels timeless rather than staged.
+          Started in Jaipur out of a love for Rajasthani palaces and fresh Indian flowers, we help families enjoy multi-day weddings where rituals feel peaceful, natural, and warmly hosted.
         </p>
       </div>
     </div>
@@ -246,8 +246,8 @@ function TimelineTrackBlock() {
           2014 – 2020
         </span>
         <h3 className="font-editorial font-bold text-2xl sm:text-3xl text-[#000000] leading-tight">
-          Driven by Devotion, Wedding Flora Grew From One Palace Courtyard Into A{" "}
-          <span className="italic font-bold text-[#FF3333]">Trusted Rajasthan Institution.</span>
+          With Care and Hard Work, Wedding Flora Grew From One Courtyard Wedding Into A{" "}
+          <span className="italic font-bold text-[#FF3333]">Trusted Rajasthan Wedding Planner.</span>
         </h3>
       </div>
 
@@ -333,7 +333,7 @@ function CounterFilmStripsBlock() {
     <div ref={ref} className="space-y-12">
       <div className="text-center space-y-1.5">
         <p className="font-engraved font-bold text-sm sm:text-base uppercase tracking-[0.18em] text-[#000000]">
-          We Have Curated Over 350 Royal Gatherings
+          We Have Planned Over 350 Joyful Indian Weddings
         </p>
       </div>
 
@@ -366,7 +366,7 @@ function ParallaxSanctuaryGrid() {
     <div ref={ref} className="space-y-10">
       <div className="text-center max-w-2xl mx-auto space-y-2.5">
         <h3 className="font-editorial font-bold text-2xl sm:text-4xl text-[#000000] leading-tight">
-          Not Just One City, <span className="italic font-bold text-[#FF3333]">Countless Sanctuaries</span> Entrust Us With Their Heritage Celebrations
+          Trusted by Top <span className="italic font-bold text-[#FF3333]">Palaces &amp; 5-Star Resorts</span> Across Rajasthan
         </h3>
       </div>
 
@@ -449,7 +449,7 @@ function CameraEjectionStage() {
         className="sticky top-0 h-[85vh] min-h-[540px] rounded-[20px] overflow-hidden flex flex-col items-center justify-between py-10 px-4 shadow-2xl"
       >
         <p className="relative z-10 font-serif text-xs sm:text-sm uppercase tracking-[2.5px] text-white/95 text-center max-w-xl">
-          Pioneering Heritage Staging, Floral Architecture &amp; Acoustical Design Across India
+          Custom Floral Mandaps, Live Sangeet Stages &amp; Calm Guest Care Across India
         </p>
 
         <div className="relative flex-1 w-full flex items-center justify-center">
@@ -511,7 +511,7 @@ function RotatingVinylSleeve() {
   return (
     <div ref={ref} className="py-10 sm:py-16 text-center space-y-8">
       <p className="font-serif text-xl sm:text-2xl uppercase tracking-[2px] text-[#000000] max-w-2xl mx-auto">
-        Mastered in Every Detail — Original Acoustic Productions &amp; Sacred Soundscapes
+        Every Celebration Thoughtfully Planned — From First Ceremony to Final Song
       </p>
 
       <div className="relative w-56 sm:w-64 mx-auto pt-16">
@@ -560,10 +560,10 @@ function ArtisanMonochromeStrip() {
     <div ref={ref} className="bg-[#FF3333] text-white pb-16 sm:pb-24 px-4 sm:px-8 overflow-hidden space-y-10">
       <div className="max-w-3xl mx-auto text-center space-y-3">
         <h3 className="font-editorial font-bold text-2xl sm:text-4xl text-[#F8E5C1] leading-tight">
-          We Take On Only Limited Commissions Each Season. So Every Bride &amp; Family Experiences Unhurried Artistry.
+          We Accept Only Select Weddings Each Season So Every Family Gets Complete Attention.
         </h3>
         <p className="font-body-lato font-normal text-xs sm:text-sm text-white/95 max-w-xl mx-auto leading-relaxed">
-          From master floral weavers to lighting engineers and guest concierges across Rajasthan, hundreds of artisans collaborate behind every single celebration.
+          From fresh garland weavers to sound engineers and hotel hospitality managers across Rajasthan, our dedicated team works smoothly behind the scenes for your family.
         </p>
       </div>
 
@@ -738,12 +738,12 @@ export function OurStoryExperience() {
                       <Image src="/images/rituals/process-6.webp" alt="Creative Lead" fill sizes="120px" className="object-cover" />
                     </div>
                     <div className="px-5 py-3 rounded-full border border-dashed border-[#000000]/30 bg-white text-xs sm:text-sm font-serif italic">
-                      &ldquo;Ready to reimagine every courtyard mandate?&rdquo;
+                      &ldquo;Ready to make every palace courtyard feel warm?&rdquo;
                     </div>
                   </div>
                   <div className="flex items-center justify-end gap-4">
                     <div className="px-5 py-3 rounded-full border border-dashed border-[#FF3333]/50 bg-white text-xs sm:text-sm font-serif italic text-[#FF3333]">
-                      &ldquo;Every petal and candle — orchestrated.&rdquo;
+                      &ldquo;Every flower garland and candle checked with care.&rdquo;
                     </div>
                     <div className="relative w-24 h-28 sm:w-28 sm:h-32 rounded-[16px] overflow-hidden shrink-0 grayscale bg-[#F2F2F2]">
                       <Image src="/images/rituals/process-7.webp" alt="Design Director" fill sizes="120px" className="object-cover" />
@@ -762,10 +762,10 @@ export function OurStoryExperience() {
                     />
                   </div>
                   <h4 className="font-editorial font-bold text-2xl sm:text-3xl text-[#000000]">
-                    A <span className="italic font-bold text-[#FF3333]">Team</span> Is Assembled
+                    One Dedicated <span className="italic font-bold text-[#FF3333]">Team</span> Under One Roof
                   </h4>
                   <p className="font-body-lato font-normal text-xs sm:text-sm text-[#262626]">
-                    Architects, florists, acoustic directors, and guest relations specialists unite under one atelier house.
+                    Venue specialists, floral designers, sound engineers, and family hospitality coordinators working together so you only talk to one calm team.
                   </p>
                 </div>
               </div>
@@ -781,9 +781,9 @@ export function OurStoryExperience() {
                 <span className="inline-block px-4 py-1 rounded-full border border-dashed border-[#000000]/30 font-engraved font-bold text-[10px] uppercase tracking-[0.16em]">
                   location
                 </span>
-                <p className="font-body-lato font-bold text-xs text-[#525252]">Saket Colony Atelier, Jaipur</p>
+                <p className="font-body-lato font-bold text-xs text-[#525252]">Adarsh Nagar Office, Jaipur</p>
                 <h3 className="font-editorial font-bold text-xl sm:text-2xl text-[#FF3333]">
-                  Every Gathering Becomes Sacred Architecture
+                  Personal Attention for Every Wedding We Plan
                 </h3>
               </div>
 
@@ -792,11 +792,11 @@ export function OurStoryExperience() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-6 space-y-3">
                   <h3 className="font-editorial font-bold text-2xl sm:text-4xl text-[#000000] leading-tight">
-                    Artistry &amp; Tradition Take Shape Across{" "}
-                    <span className="italic font-bold text-[#FF3333]">Heritage Palaces.</span>
+                    Indian Tradition &amp; Modern Comfort{" "}
+                    <span className="italic font-bold text-[#FF3333]">Across Rajasthan Palaces.</span>
                   </h3>
                   <p className="font-body-lato font-normal text-sm sm:text-[15px] text-[#262626] leading-relaxed">
-                    From carved marble mandaps on Lake Pichola to candlelit sandstone dinners in Jodhpur, every Wedding Flora emblem marks timeless craft.
+                    From lakeside mandaps in Udaipur to sunset palace dinners in Jaipur and Jodhpur, every Wedding Flora team member makes sure guests feel warmly hosted.
                   </p>
                 </div>
                 <div className="lg:col-span-6 relative flex justify-center">
@@ -975,8 +975,8 @@ export function OurStoryExperience() {
                 </div>
                 <div className="lg:col-span-6 space-y-5">
                   <h4 className="font-editorial font-bold text-xl sm:text-2xl text-[#000000] leading-snug">
-                    Wedding Flora&apos;s Success Is Not One Person&apos;s Alone. It Takes Passion, Devotion &amp; Care From{" "}
-                    <span className="italic font-bold text-[#FF3333]">An Entire Atelier To Celebrate What Families Love Most.</span>
+                    Wedding Flora Is Built By Dedicated People Who Care Deeply About{" "}
+                    <span className="italic font-bold text-[#FF3333]">Giving Your Family a Peaceful, Memorable Wedding.</span>
                   </h4>
                   <div className="flex flex-wrap items-center gap-3">
                     <Link

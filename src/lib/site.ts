@@ -19,10 +19,10 @@ export interface NavItem {
 
 export const siteConfig = {
   name: "Wedding Flora",
-  tagline: "Royal Grandeur & Bespoke Indian Weddings",
+  tagline: "Best Destination & Palace Wedding Planner in Jaipur, Udaipur & Rajasthan",
   description:
-    "Premier luxury Indian wedding planning, royal palace celebrations, opulent floral mandaps, and bespoke event management across Udaipur, Jaipur, Jodhpur, and Goa.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://weddingflora.com",
+    "Wedding Flora is a leading Indian wedding planner based in Jaipur & Udaipur. We handle destination palace venues, fresh floral mandap decor, guest hospitality, Sangeet entertainment, and stress-free coordination across Rajasthan and India.",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://wedding-flora-seven.vercel.app",
   contact: {
     email: "enquiries@weddingflora.com", // TODO: replace with real client email
     phone: "+91 63671 25514",
@@ -43,12 +43,12 @@ export const siteConfig = {
         {
           label: "About Us",
           href: "/about",
-          description: "Our heritage, philosophy & artistry",
+          description: "Our story, values & 10+ years of wedding planning",
         },
         {
           label: "About Director",
           href: "/about/director",
-          description: "The visionary behind Wedding Flora",
+          description: "Meet the founder who oversees every wedding personally",
         },
       ],
     },
@@ -57,52 +57,52 @@ export const siteConfig = {
       href: "/services",
       children: [
         {
-          label: "Planning and reccee process",
+          label: "Wedding Planning & Site Visits",
           href: "/services#planning-reccee-process",
           description:
-            "Comprehensive destination recces, technical audits, budget modeling, and turnkey orchestration.",
+            "Complete wedding budgets, venue visits, ceremony schedules, and calm on-site management.",
         },
         {
-          label: "Destination and venue",
+          label: "Destination & Palace Venues",
           href: "/services#destination-venue",
           description:
-            "Procuring iconic palatial estates, private forts, and luxury waterfront sanctuaries.",
+            "Handpicked palaces, heritage forts, and luxury 5-star wedding resorts across India.",
         },
         {
-          label: "Event styling",
+          label: "Mandap Decor & Wedding Styling",
           href: "/services#event-styling",
           description:
-            "Architectural 3D floral scenography, bespoke mandaps, and immersive thematic decor.",
+            "Custom 3D previews, fresh floral mandaps, fairy lights, and warm candlelit dining.",
         },
         {
-          label: "Hospitality and logistics",
+          label: "Guest Hospitality & Logistics",
           href: "/services#hospitality-logistics",
           description:
-            "White-glove 24/7 guest concierge, luxury chauffeur fleets, and airport transfers.",
+            "24/7 airport welcome teams, smooth hotel check-ins, room deliveries, and guest cars.",
         },
         {
-          label: "Artist & entertainment",
+          label: "Sangeet Artists & Live Entertainment",
           href: "/services#artist-entertainment",
           description:
-            "Celebrity performers, Sufi maestros, symphony orchestras, and folk troupes.",
+            "Live singers, celebrity artists, Sufi bands, DJs, and traditional Rajasthani folk music.",
         },
         {
-          label: "Production and technical",
+          label: "Stage Lighting, Sound & SFX",
           href: "/services#production-technical",
           description:
-            "Concert-grade acoustics, intelligent architectural lighting, and synchronized SFX.",
+            "Clear sound systems, custom concert stages, ambient palace lights, and safe cold pyro.",
         },
         {
-          label: "Gifting and hampers",
+          label: "Wedding Hampers & Guest Favors",
           href: "/services#gifting-hampers",
           description:
-            "Artisanal welcome baskets, bespoke room drops, and curated luxury keepsakes.",
+            "Thoughtful room welcome baskets, handmade mithai boxes, and custom family return gifts.",
         },
         {
-          label: "Photography and BTS",
+          label: "Wedding Photography & BTS Reels",
           href: "/services#photography-bts",
           description:
-            "Cinematic 4K films, fine-art editorial photography, and same-day social BTS reels.",
+            "Natural candid wedding photos, 4K celebration films, and next-day Instagram reels.",
         },
       ],
     },
@@ -111,16 +111,16 @@ export const siteConfig = {
       href: "/destinations",
       groups: [
         {
-          title: "RAJASTHAN",
+          title: "TOP WEDDING CITIES IN RAJASTHAN",
           items: [
-            { label: "Jaipur", href: "/destinations/jaipur", description: "The Pink City & Grand Royal Palaces" },
-            { label: "Udaipur", href: "/destinations/udaipur", description: "City of Lakes & Fairytale Waterfronts" },
-            { label: "Jodhpur", href: "/destinations/jodhpur", description: "The Blue City & Majestic Forts" },
-            { label: "Bikaner", href: "/destinations/bikaner", description: "Red Sandstone Haveli Sanctuaries" },
-            { label: "Pushkar", href: "/destinations/pushkar", description: "Sacred Lake Oasis & Luxury Glamping" },
-            { label: "Ranthambore", href: "/destinations/ranthambore", description: "Royal Wilderness & Safari Lodges" },
-            { label: "Jaisalmer", href: "/destinations/jaisalmer", description: "The Golden City & Starlit Dunes" },
-            { label: "Jhunjhunu", href: "/destinations/jhunjhunu", description: "Shekhawati's Frescoed Havelis" },
+            { label: "Jaipur", href: "/destinations/jaipur", description: "Royal Palaces & Grand 5-Star Venues" },
+            { label: "Udaipur", href: "/destinations/udaipur", description: "Romantic Lake Palaces & Waterfront Resorts" },
+            { label: "Jodhpur", href: "/destinations/jodhpur", description: "Majestic Forts & Heritage Palaces" },
+            { label: "Bikaner", href: "/destinations/bikaner", description: "Peaceful Red Sandstone Palace Venues" },
+            { label: "Pushkar", href: "/destinations/pushkar", description: "Sacred Lake Resorts & Desert Luxury Tents" },
+            { label: "Ranthambore", href: "/destinations/ranthambore", description: "Luxury Forest Resorts & Heritage Forts" },
+            { label: "Jaisalmer", href: "/destinations/jaisalmer", description: "Golden Desert Forts & Starlit Celebrations" },
+            { label: "Jhunjhunu", href: "/destinations/jhunjhunu", description: "Private Heritage Havelis & Courtyards" },
           ],
         },
       ],
@@ -133,13 +133,13 @@ export const siteConfig = {
         {
           label: "Photo Gallery",
           href: "/gallery/photos",
-          description: "Opulent mandaps, palace florals & sacred decor",
+          description: "Floral mandaps, haldi, sangeet & reception photos",
           icon: "camera",
         },
         {
           label: "Video Gallery",
           href: "/gallery/videos",
-          description: "4K cinematic reels & celebration highlights",
+          description: "Watch real wedding highlight videos & reels",
           icon: "video",
         },
       ],

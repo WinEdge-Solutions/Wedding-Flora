@@ -50,10 +50,10 @@ export const HotelDirectory: React.FC<HotelDirectoryProps> = ({ cityName, hotels
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#736755]">
-              Curated Portfolio
+              Best Wedding Venues &amp; Palaces
             </p>
             <h2 className="font-editorial font-bold text-2xl sm:text-3xl text-[#000000]">
-              {cityName} Venues ({filteredHotels.length})
+              Top Wedding Hotels in {cityName} ({filteredHotels.length})
             </h2>
           </div>
 

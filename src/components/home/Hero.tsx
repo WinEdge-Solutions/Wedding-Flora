@@ -22,27 +22,30 @@ const PORTRAIT_REEL_PATHS = new Set([
 const CLEAN_LANDSCAPE_FALLBACKS = [
   {
     id: "hero-fallback-varmala",
-    title: "Twilight Varmala — Lake Pichola Sanctuaries",
-    location: "Udaipur • Season 2025",
-    caption: "Floating lotus mandaps and sunset boat processions across Udaipur's lakeside palaces.",
+    title: "Royal Udaipur Palace & Lake Weddings",
+    location: "Lake Pichola, Udaipur • 2026 Season",
+    caption:
+      "Waterfront floral mandaps, boat arrivals, and smooth multi-day celebrations at Udaipur's finest lakeside resorts.",
     videoUrl: "",
     imageUrl: "/images/hero/varmala-exchange.jpg",
     href: "/celebrations",
   },
   {
     id: "hero-fallback-leela",
-    title: "Starlit Palatial Sangeet & Waterfalls",
-    location: "The Leela Palace, Udaipur • 2025",
-    caption: "Bespoke waterfront hospitality and multi-day destination celebrations curated for every family.",
+    title: "Complete Wedding Venue Booking & Decor",
+    location: "The Leela Palace, Udaipur • Verified Partner",
+    caption:
+      "Direct hotel partnerships in Udaipur and Jaipur help your family secure better room rates and full-property privacy.",
     videoUrl: "",
     imageUrl: "/images/destinations/hotels/the-leela-palace-udaipur.webp",
     href: "/destinations/udaipur",
   },
   {
     id: "hero-fallback-rambagh",
-    title: "Turnkey Rambagh Heritage Buyouts",
-    location: "Rambagh Palace, Jaipur • 2025",
-    caption: "From dawn mogra garlands to royal courtyard banquets honoring Rajputana architecture.",
+    title: "All-Inclusive Jaipur Heritage Weddings",
+    location: "Rambagh Palace & Jaipur Palaces • Full Service",
+    caption:
+      "From airport pickups and colorful Haldi mornings to Sangeet nights and Pheras, our team manages every single detail.",
     videoUrl: "",
     imageUrl: "/images/destinations/hotels/rambagh-palace.webp",
     href: "/destinations/jaipur",
@@ -74,14 +77,14 @@ export const Hero: React.FC<{ section?: PageSectionConfig }> = ({ section }) => 
 
   const primaryHeroSlide = {
     id: "hero-primary",
-    title: c?.title || "Crafting Royal Weddings",
-    location: c?.subtitle || "Udaipur & Jaipur • Season 2025",
+    title: c?.title || "Destination Wedding Planners in India",
+    location: c?.subtitle || "Udaipur · Jaipur · Jodhpur · Goa",
     caption:
       c?.paragraphs?.[0] ||
-      "From candlelit palace Sangeets to sacred floral mandaps, we curate intimate, unforgettable Indian wedding stories.",
+      "We plan stress-free palace weddings—handling hotel bookings, floral mandap decor, guest care, and every ceremony under one roof.",
     videoUrl: c?.videoUrl || "/videos/hero-bg.mp4",
     imageUrl: c?.imageUrl || "/images/hero-bg.jpg",
-    href: c?.primaryCtaHref || "/gallery/videos",
+    href: c?.primaryCtaHref || "/services",
   };
 
   const slides =

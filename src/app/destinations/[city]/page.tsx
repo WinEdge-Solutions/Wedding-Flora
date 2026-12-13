@@ -28,8 +28,14 @@ export async function generateMetadata({
   if (!destination) return { title: "Destination | Wedding Flora" };
 
   return {
-    title: `Destination Wedding in ${destination.name} (${destination.hotels.length} Heritage Venues) | Wedding Flora`,
-    description: `Explore ${destination.hotels.length} curated wedding venues and estates in ${destination.name}, Rajasthan, with full capacity and hospitality orchestration by Wedding Flora.`,
+    title: `Destination Wedding Venues in ${destination.name} (${destination.hotels.length} Palaces & Resorts) | Wedding Flora`,
+    description: `Compare ${destination.hotels.length} best wedding venues, palaces, and 5-star resorts in ${destination.name}, Rajasthan. Check guest capacity, room counts & book wedding planning with Wedding Flora.`,
+    keywords: [
+      `${destination.name} wedding venues`,
+      `destination wedding in ${destination.name}`,
+      `${destination.name} wedding planner`,
+      `${destination.name} palace wedding cost`,
+    ],
   };
 }
 
@@ -123,24 +129,24 @@ export default async function CityDestinationPage({
             <div className="lg:col-span-6 space-y-4">
               <div className="space-y-1">
                 <span className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#736755] block">
-                  Hosting in {destination.name}
+                  Wedding Planning in {destination.name}
                 </span>
                 <h2 className="font-editorial font-bold text-2xl sm:text-4xl text-[#000000] leading-tight">
-                  Architecture, Heritage &amp; Seamless Care
+                  Palace Booking, Decor &amp; Full Guest Care
                 </h2>
               </div>
 
               <p className="font-body-lato font-normal text-sm sm:text-[15px] text-[#262626] leading-relaxed">
-                Our production, floral, and hospitality directors manage every dimension of multi-day celebrations across {destination.name}. Whether securing a full palace buyout or crafting an intimate courtyard dinner, our direct partnerships ensure calm precision.
+                Our planners, floral designers, and hospitality managers handle every part of multi-day weddings in {destination.name}. Whether you book an entire heritage palace or plan a cozy courtyard celebration, we manage hotel deals, guest airport pickups, and ceremony timings seamlessly.
               </p>
 
               <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#E0E0E0]">
                 <div>
                   <span className="font-engraved font-bold text-[10px] uppercase tracking-[0.18em] text-[#736755] block">
-                    Envisioning {destination.name}?
+                    Considering {destination.name}?
                   </span>
                   <span className="font-editorial font-bold italic text-lg text-[#000000]">
-                    Check Venue Availability &amp; Custom Proposals
+                    Check Venue Dates &amp; Room Rates
                   </span>
                 </div>
                 <Button href={`/contact?destination=${destination.id}`} variant="primary" size="sm" className="shrink-0">
@@ -164,10 +170,10 @@ export default async function CityDestinationPage({
         <Container>
           <div className="twf-gold-rim rounded-[18px] bg-[#000000] text-[#FFFFFF] px-6 py-8 sm:p-12 space-y-4">
             <h3 className="font-editorial font-bold text-2xl sm:text-4xl text-[#F8E5C1]">
-              Begin Planning in {destination.name}
+              Plan Your Destination Wedding in {destination.name}
             </h3>
             <p className="font-body-lato font-normal text-sm sm:text-[15px] text-[#E5E5E5] max-w-xl mx-auto leading-relaxed">
-              Our principal directors arrange private site inspections, estate negotiations, and bespoke design concepts for families hosting in {destination.name}.
+              Our planning team arranges hotel venue visits, transparent room rate quotes, and custom decor plans for weddings in {destination.name}.
             </p>
             <div className="pt-2 flex flex-col sm:flex-row justify-center gap-4">
               <Button

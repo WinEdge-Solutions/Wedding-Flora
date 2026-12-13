@@ -2,9 +2,9 @@ import React from "react";
 import { DynamicSubpageView } from "@/components/cms/DynamicSubpageView";
 
 export const metadata = {
-  title: "Royal Wedding Journal & Guides | Wedding Flora",
+  title: "Indian Destination Wedding Guides & Cost Tips | Wedding Flora Blog",
   description:
-    "Expert destination wedding cost breakdowns, Udaipur vs Jaipur venue guides, NRI planning playbooks, and sacred Vedic ceremony wisdom by Wedding Flora.",
+    "Simple, honest wedding planning guides: Rajasthan wedding costs in 2026, Udaipur vs Jaipur venues, NRI wedding tips, mandap decor ideas, and Hindu wedding rituals explained.",
 };
 
 export default function BlogHubPage() {

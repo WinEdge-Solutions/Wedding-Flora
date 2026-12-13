@@ -13,23 +13,23 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const WHY_PILLARS = [
   {
-    eyebrow: "Architectural Storytelling",
-    title: "Heartfelt Celebrations",
-    desc: "Every gathering is tailored around your family history — weaving ancestral rituals seamlessly into welcoming luxury experiences.",
+    eyebrow: "Personal Attention",
+    title: "Planned Around Your Family",
+    desc: "Every ritual, menu preference, and ceremony schedule is thoughtfully tailored to fit your family traditions and elders' comfort.",
     image: "/images/rituals/pinterest-ritual-varmala.jpg",
     href: "/about",
   },
   {
-    eyebrow: "Pioneering Scenography",
-    title: "Spatial Excellence",
-    desc: "From sculptural botanical mandaps built at dawn to stadium-grade lighting for sangeet nights, we choreograph spaces that move guests.",
+    eyebrow: "Custom Wedding Decor",
+    title: "Fresh Florals & 3D Previews",
+    desc: "See realistic 3D design previews and fabric samples for your floral mandap, sangeet stage, and dinner setup before wedding week starts.",
     image: "/images/service-sangeet-dance.jpg",
     href: "/services",
   },
   {
-    eyebrow: "Hospitality & Care",
-    title: "Timeless Grace",
-    desc: "Dedicated directors remain on-site through every ceremony so parents and couples soak in every fleeting second undisturbed.",
+    eyebrow: "24/7 On-Site Team",
+    title: "Always Present, Zero Stress",
+    desc: "Dedicated wedding coordinators stay alongside the couple and parents through every function so you never chase a vendor.",
     image: "/images/service-crystal-reception.jpg",
     href: "/working-process",
   },
@@ -76,8 +76,8 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
           className="space-y-6 sm:space-y-7"
         >
           <SectionHeading
-            eyebrow={c?.eyebrow || "Here's what our couples have to say"}
-            title={c?.title || "Notes of Gratitude"}
+            eyebrow={c?.eyebrow || "Real feedback from families across India & abroad"}
+            title={c?.title || "What Our Couples & Parents Say"}
             className="mb-2 sm:mb-4"
           />
 
@@ -172,8 +172,8 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
       <Container>
         <div className="space-y-10">
           <SectionHeading
-            eyebrow="Why Wedding Flora?"
-            title="Heartfelt • Bespoke • Timeless"
+            eyebrow="Why Choose Wedding Flora?"
+            title="Warm • Clear • Reliable"
             className="mb-4 sm:mb-8"
           />
 

@@ -2,9 +2,9 @@ import React from "react";
 import { DynamicSubpageView } from "@/components/cms/DynamicSubpageView";
 
 export const metadata = {
-  title: "About the Director | Wedding Flora • Royal Wedding Planner",
+  title: "Meet Our Founder & Director | Wedding Flora Jaipur",
   description:
-    "Meet the visionary founder and director behind Wedding Flora — orchestrating royal heritage weddings, bespoke mandap scenography, and luxury celebrations across Udaipur, Jaipur, and beyond.",
+    "Meet the founder behind Wedding Flora—guiding families step by step with honest wedding budgets, custom floral mandap design, and calm palace celebrations in Jaipur & Udaipur.",
 };
 
 export default function DirectorPage() {

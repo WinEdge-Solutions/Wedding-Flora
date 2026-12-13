@@ -2,9 +2,9 @@ import React from "react";
 import { DynamicSubpageView } from "@/components/cms/DynamicSubpageView";
 
 export const metadata = {
-  title: "Royal Wedding Gallery & Visual Archives | Wedding Flora",
+  title: "Indian Wedding Decor Photos & Highlight Videos | Wedding Flora Gallery",
   description:
-    "Browse Wedding Flora's luxury wedding gallery. Authentic photography and 4K reels of palace mandaps, grand Sangeet productions, and sacred Vedic ceremonies in Udaipur, Jaipur, and Jodhpur.",
+    "View real wedding photos and highlight videos planned by Wedding Flora—floral mandap designs, Haldi setups, Sangeet stages, and palace receptions in Rajasthan.",
 };
 
 export default function GalleryPage() {

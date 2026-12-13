@@ -213,8 +213,8 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
       <Container>
         <div className="space-y-6">
           <SectionHeading
-            eyebrow={c?.eyebrow || "Click on the hearts to know where we've curated"}
-            title={c?.title || "Wedding Flora Around India"}
+            eyebrow={c?.eyebrow || "Click on any red heart to see palace venues and guest capacity"}
+            title={c?.title || "Top Destination Wedding Cities in India"}
             className="mb-4 sm:mb-6"
           />
 

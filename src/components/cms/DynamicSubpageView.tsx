@@ -574,8 +574,8 @@ function renderSection(
           <Container>
             <SectionHeading
               align="left"
-              eyebrow={c.eyebrow || "Selected Stories"}
-              title={c.title || "Real Wedding Monographs"}
+              eyebrow={c.eyebrow || "Real Destination Weddings"}
+              title={c.title || "Real Wedding Stories"}
               subtitle={c.subtitle}
             />
             <div className="space-y-16 sm:space-y-24 pt-4">
@@ -632,7 +632,7 @@ function renderSection(
                   {story.gallery.length > 0 && (
                     <div>
                       <h4 className="font-editorial font-bold text-xl text-[#000000] mb-3">
-                        Archive Plates · {story.couple}
+                        Wedding Photo Highlights · {story.couple}
                       </h4>
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         {story.gallery.map((photo, gIdx) => (
@@ -776,7 +776,7 @@ function renderSection(
 
                 <div className="rounded-[18px] bg-[#F2F2F2] border border-[#E5E5E5] p-6 space-y-4">
                   <h4 className="font-editorial font-bold text-2xl text-[#000000]">
-                    Atelier Studio &amp; Direct Lines
+                    Visit or Call Our Jaipur Office
                   </h4>
                   <div className="space-y-3.5 text-sm text-[#262626] font-body-lato">
                     <div className="flex items-start gap-3">

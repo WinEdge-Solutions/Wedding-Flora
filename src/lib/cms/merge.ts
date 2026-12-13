@@ -128,43 +128,188 @@ export function mergeCmsData(partial: unknown): SiteCmsData {
     ritualsSection.columns = 4;
   }
 
-  // Upgrade home hero slides that reference vertical reel videos into clean landscape showcase imagery
+  // Upgrade legacy site/page jargon copy into clear, SEO-friendly plain English
+  merged.site.tagline = DEFAULT_CMS_DATA.site.tagline;
+  merged.site.description = DEFAULT_CMS_DATA.site.description;
+  if (merged.site.navbar?.items) {
+    merged.site.navbar.items = DEFAULT_CMS_DATA.site.navbar.items.map((defItem) => {
+      const existing = merged.site.navbar.items.find((it) => it.href === defItem.href);
+      return {
+        ...defItem,
+        visible: existing?.visible ?? defItem.visible,
+      };
+    });
+  }
+
+  // Upgrade home hero & legacy copy fields across older persisted Supabase snapshots
   const homeHero = merged.pages.home?.sections?.find((s) => s.id === "home-hero");
   const portraitReelVideos = new Set([
     "/videos/reel-1.mp4",
     "/videos/reel-2.mp4",
     "/videos/reel-3.mp4",
   ]);
+  const legacyHeroTitles = new Set(["Crafting Royal Weddings", "Crafting Royal Weddings "]);
   if (
     homeHero &&
     (!homeHero.content.heroSlides ||
       homeHero.content.heroSlides.length === 0 ||
-      homeHero.content.heroSlides.some((s) => portraitReelVideos.has(s.videoUrl)))
+      homeHero.content.heroSlides.some((s) => portraitReelVideos.has(s.videoUrl)) ||
+      legacyHeroTitles.has(homeHero.content.title || ""))
   ) {
-    homeHero.content.heroSlides = DEFAULT_CMS_DATA.pages.home.sections[0].content.heroSlides;
+    homeHero.content = {
+      ...homeHero.content,
+      ...DEFAULT_CMS_DATA.pages.home.sections[0].content,
+    };
   }
 
-  // Replace stale legacy UI instruction stored inside horizontal gallery quote field
+  const homeServices = merged.pages.home?.sections?.find((s) => s.id === "home-services");
+  const legacyServiceHeadings = new Set([
+    "Grandeur in Every Celebration",
+    "Designing Celebrations That Make You Feel.",
+  ]);
+  if (homeServices && legacyServiceHeadings.has(homeServices.content?.title || "")) {
+    homeServices.content = DEFAULT_CMS_DATA.pages.home.sections.find(
+      (s) => s.id === "home-services"
+    )!.content;
+  }
+
+  const homeFeatured = merged.pages.home?.sections?.find((s) => s.id === "home-featured-work");
+  const legacyFeaturedTitles = new Set(["Recent Wedding Celebrations", "Watch A Celebration"]);
+  if (homeFeatured && legacyFeaturedTitles.has(homeFeatured.content?.title || "")) {
+    homeFeatured.content = DEFAULT_CMS_DATA.pages.home.sections.find(
+      (s) => s.id === "home-featured-work"
+    )!.content;
+  }
+
   const homeFilmstrip = merged.pages.home?.sections?.find(
     (s) => s.id === "home-horizontal-gallery"
   );
-  if (
-    homeFilmstrip?.content?.subtitle &&
-    homeFilmstrip.content.subtitle.toLowerCase().includes("swipe sideways")
-  ) {
-    homeFilmstrip.content.subtitle = "Nothing is ever lost to us as long as we celebrate it";
+  const legacyFilmstripTitles = new Set([
+    "A Legacy of Grand Moments",
+    "We Curate Living Heirlooms",
+  ]);
+  if (homeFilmstrip && legacyFilmstripTitles.has(homeFilmstrip.content?.title || "")) {
+    homeFilmstrip.content = {
+      ...homeFilmstrip.content,
+      ...DEFAULT_CMS_DATA.pages.home.sections.find(
+        (s) => s.id === "home-horizontal-gallery"
+      )!.content,
+    };
   }
 
-  // Replace legacy Western Unsplash wedding images in testimonials with authentic Indian palace imagery
+  const homeTestimonials = merged.pages.home?.sections?.find((s) => s.id === "home-testimonials");
+  const legacyTestimonialTitles = new Set([
+    "Vows Celebrated in Royal Splendor",
+    "Notes of Gratitude",
+  ]);
+  if (homeTestimonials && legacyTestimonialTitles.has(homeTestimonials.content?.title || "")) {
+    homeTestimonials.content = DEFAULT_CMS_DATA.pages.home.sections.find(
+      (s) => s.id === "home-testimonials"
+    )!.content;
+  }
+
+  const homeCta = merged.pages.home?.sections?.find((s) => s.id === "home-cta");
+  const legacyCtaTitles = new Set([
+    "Let Us Craft Your",
+    "Let Us Craft Your Royal Wedding",
+    "We'd Love To Hear Your",
+  ]);
+  if (homeCta && legacyCtaTitles.has(homeCta.content?.title || "")) {
+    homeCta.content = DEFAULT_CMS_DATA.pages.home.sections.find(
+      (s) => s.id === "home-cta"
+    )!.content;
+  }
+
+  // Upgrade home SEO metadata if still matching legacy wording
+  if (
+    !merged.pages.home.seoTitle ||
+    merged.pages.home.seoTitle.includes("Timeless Indian Wedding Design & Destination") ||
+    merged.pages.home.seoTitle.includes("Luxury Indian Wedding Planning & Royal Floral Artistry")
+  ) {
+    merged.pages.home.seoTitle = DEFAULT_CMS_DATA.pages.home.seoTitle;
+    merged.pages.home.seoDescription = DEFAULT_CMS_DATA.pages.home.seoDescription;
+  }
+
+  // Upgrade subpage defaults when matching previous boilerplate copy
+  if (merged.pages.about?.sections?.[0]?.content?.eyebrow === "The Atelier · Craft & Heritage") {
+    merged.pages.about = DEFAULT_CMS_DATA.pages.about;
+  }
+  if (merged.pages.director?.sections?.[0]?.content?.eyebrow === "The Visionary Behind Wedding Flora") {
+    merged.pages.director = DEFAULT_CMS_DATA.pages.director;
+  }
+  if (merged.pages.destinations?.sections?.[0]?.content?.eyebrow === "Curated Heritage Sanctuaries") {
+    merged.pages.destinations = DEFAULT_CMS_DATA.pages.destinations;
+  }
+  if (merged.pages.gallery?.sections?.[0]?.content?.eyebrow === "Visual Masterpieces & Palace Archives") {
+    merged.pages.gallery = DEFAULT_CMS_DATA.pages.gallery;
+  }
+  if (
+    merged.pages.celebrations?.sections?.[0]?.content?.eyebrow ===
+    "Real Royal Wedding Stories & Visual Archives"
+  ) {
+    merged.pages.celebrations = DEFAULT_CMS_DATA.pages.celebrations;
+  }
+  if (merged.pages.blog?.sections?.[0]?.content?.eyebrow === "The Wedding Flora Journal") {
+    merged.pages.blog = DEFAULT_CMS_DATA.pages.blog;
+  }
+  if (
+    merged.pages.contact?.sections?.[0]?.content?.eyebrow ===
+    "Private Consultations & Bespoke Proposals"
+  ) {
+    merged.pages.contact = DEFAULT_CMS_DATA.pages.contact;
+  }
+
+  // Replace legacy Unsplash URLs / legacy jargon inside collections with updated readable collections
   if (
     Array.isArray(merged.collections.testimonials) &&
-    merged.collections.testimonials.some((t) =>
-      t.imageUrl?.includes("images.unsplash.com/photo-1519741497674") ||
-      t.imageUrl?.includes("images.unsplash.com/photo-1583939003579") ||
-      t.imageUrl?.includes("images.unsplash.com/photo-1469371670807")
+    merged.collections.testimonials.some(
+      (t) =>
+        t.imageUrl?.includes("images.unsplash.com/photo-") ||
+        t.quote?.includes("pure royalty")
     )
   ) {
     merged.collections.testimonials = DEFAULT_CMS_DATA.collections.testimonials;
+  }
+
+  if (
+    Array.isArray(merged.collections.celebrations) &&
+    merged.collections.celebrations.some((c) => c.coverImage?.includes("images.unsplash.com"))
+  ) {
+    merged.collections.celebrations = DEFAULT_CMS_DATA.collections.celebrations;
+  }
+
+  if (
+    Array.isArray(merged.collections.gallery) &&
+    merged.collections.gallery.some((g) => g.title === "The Imperial Rajasthan Royal Wedding Film")
+  ) {
+    merged.collections.gallery = DEFAULT_CMS_DATA.collections.gallery;
+  }
+
+  if (
+    Array.isArray(merged.collections.blogPosts) &&
+    merged.collections.blogPosts.some((b) =>
+      b.title.includes("The Definitive Cost Guide:")
+    )
+  ) {
+    merged.collections.blogPosts = DEFAULT_CMS_DATA.collections.blogPosts;
+  }
+
+  if (
+    Array.isArray(merged.collections.packages) &&
+    merged.collections.packages.some((p) => p.name === "The Royal Mandap & Scenography Suite")
+  ) {
+    merged.collections.packages = DEFAULT_CMS_DATA.collections.packages;
+  }
+
+  if (
+    Array.isArray(merged.collections.destinations) &&
+    merged.collections.destinations.some(
+      (d) =>
+        d.id === "jaipur" &&
+        d.tagline === "The Pink City • Majestic Palaces & Royal Fortresses"
+    )
+  ) {
+    merged.collections.destinations = DEFAULT_CMS_DATA.collections.destinations;
   }
 
   return merged;

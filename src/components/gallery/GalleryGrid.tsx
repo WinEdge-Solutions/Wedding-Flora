@@ -57,9 +57,9 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
   const swimlanes = useMemo(() => {
     if (activeCategory !== "ALL" || currentMode === "photos") return null;
     const laneDefs = [
-      { key: "CINEMATIC REELS", title: "TRENDING NOW" },
-      { key: "MANDAP & DECOR", title: "MANDAP & DECOR" },
-      { key: "SANGEET", title: "SANGEET NIGHTS" },
+      { key: "CINEMATIC REELS", title: "POPULAR WEDDING VIDEOS" },
+      { key: "MANDAP & DECOR", title: "FLORAL MANDAPS & DECOR" },
+      { key: "SANGEET", title: "SANGEET NIGHTS & PARTIES" },
     ];
     const groups = laneDefs
       .map((lane) => ({
@@ -176,7 +176,7 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
                     : "border-[#D4D4D4] text-[#171717] hover:border-[#000000]"
                 }`}
               >
-                {m === "all" ? "All Archives" : m === "photos" ? "Photographs" : "Wedding Films"}
+                {m === "all" ? "All Photos & Videos" : m === "photos" ? "Wedding Photos" : "Highlight Videos"}
               </button>
             ))}
           </div>
