@@ -231,30 +231,48 @@ export function mergeCmsData(partial: unknown): SiteCmsData {
   }
 
   // Upgrade subpage defaults when matching previous boilerplate copy
-  if (merged.pages.about?.sections?.[0]?.content?.eyebrow === "The Atelier · Craft & Heritage") {
+  if (
+    merged.pages.about?.sections?.[0]?.content?.eyebrow === "The Atelier · Craft & Heritage" ||
+    merged.pages.about?.sections?.[0]?.content?.title?.includes("Quietly Considered")
+  ) {
     merged.pages.about = DEFAULT_CMS_DATA.pages.about;
   }
-  if (merged.pages.director?.sections?.[0]?.content?.eyebrow === "The Visionary Behind Wedding Flora") {
+  if (
+    merged.pages.director?.sections?.[0]?.content?.eyebrow === "The Visionary Behind Wedding Flora" ||
+    merged.pages.director?.sections?.[0]?.content?.title?.includes("A Lifelong Devotion")
+  ) {
     merged.pages.director = DEFAULT_CMS_DATA.pages.director;
   }
-  if (merged.pages.destinations?.sections?.[0]?.content?.eyebrow === "Curated Heritage Sanctuaries") {
+  if (
+    merged.pages.destinations?.sections?.[0]?.content?.eyebrow === "Curated Heritage Sanctuaries" ||
+    merged.pages.destinations?.sections?.[0]?.content?.title?.includes("Wedding Sanctuaries") ||
+    merged.pages.destinations?.sections?.[0]?.content?.title?.includes("Historic Wedding Destinations")
+  ) {
     merged.pages.destinations = DEFAULT_CMS_DATA.pages.destinations;
   }
-  if (merged.pages.gallery?.sections?.[0]?.content?.eyebrow === "Visual Masterpieces & Palace Archives") {
+  if (
+    merged.pages.gallery?.sections?.[0]?.content?.eyebrow === "Visual Masterpieces & Palace Archives" ||
+    merged.pages.gallery?.sections?.[0]?.content?.title?.includes("Royal Wedding Gallery")
+  ) {
     merged.pages.gallery = DEFAULT_CMS_DATA.pages.gallery;
   }
   if (
     merged.pages.celebrations?.sections?.[0]?.content?.eyebrow ===
-    "Real Royal Wedding Stories & Visual Archives"
+      "Real Royal Wedding Stories & Visual Archives" ||
+    merged.pages.celebrations?.sections?.[0]?.content?.title?.includes("Love Celebrated")
   ) {
     merged.pages.celebrations = DEFAULT_CMS_DATA.pages.celebrations;
   }
-  if (merged.pages.blog?.sections?.[0]?.content?.eyebrow === "The Wedding Flora Journal") {
+  if (
+    merged.pages.blog?.sections?.[0]?.content?.eyebrow === "The Wedding Flora Journal" ||
+    merged.pages.blog?.sections?.[0]?.content?.title?.includes("Royal Wedding Journal")
+  ) {
     merged.pages.blog = DEFAULT_CMS_DATA.pages.blog;
   }
   if (
     merged.pages.contact?.sections?.[0]?.content?.eyebrow ===
-    "Private Consultations & Bespoke Proposals"
+      "Private Consultations & Bespoke Proposals" ||
+    merged.pages.contact?.sections?.[0]?.content?.title?.includes("Begin Planning Your Royal Celebration")
   ) {
     merged.pages.contact = DEFAULT_CMS_DATA.pages.contact;
   }
