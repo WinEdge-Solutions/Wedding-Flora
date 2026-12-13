@@ -11,6 +11,38 @@ import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
 let activeLenis: Lenis | null = null;
 const lenisListeners = new Set<() => void>();
 
+let homeNavbarRevealed = false;
+const navRevealListeners = new Set<() => void>();
+
+export function setHomeNavbarRevealed(revealed: boolean) {
+  if (homeNavbarRevealed === revealed) return;
+  homeNavbarRevealed = revealed;
+  navRevealListeners.forEach((cb) => cb());
+}
+
+function subscribeNavReveal(cb: () => void) {
+  navRevealListeners.add(cb);
+  return () => {
+    navRevealListeners.delete(cb);
+  };
+}
+
+function getNavRevealSnapshot(): boolean {
+  return homeNavbarRevealed;
+}
+
+function getNavRevealServerSnapshot(): boolean {
+  return false;
+}
+
+export function useHomeNavbarRevealed(): boolean {
+  return useSyncExternalStore(
+    subscribeNavReveal,
+    getNavRevealSnapshot,
+    getNavRevealServerSnapshot
+  );
+}
+
 function setActiveLenis(instance: Lenis | null) {
   activeLenis = instance;
   lenisListeners.forEach((cb) => cb());
@@ -101,6 +133,25 @@ export function SiteChromeShell({ children }: { children: React.ReactNode }) {
       setActiveLenis(null);
     };
   }, [isAdminRoute]);
+
+  useEffect(() => {
+    if (isAdminRoute) return;
+    if (pathname !== "/") {
+      setHomeNavbarRevealed(true);
+      return;
+    }
+
+    const onScrollReveal = () => {
+      const threshold =
+        window.innerWidth < 768 ? 80 : Math.max(120, window.innerHeight * 0.45);
+      if (window.scrollY > threshold) {
+        setHomeNavbarRevealed(true);
+      }
+    };
+
+    window.addEventListener("scroll", onScrollReveal, { passive: true });
+    return () => window.removeEventListener("scroll", onScrollReveal);
+  }, [isAdminRoute, pathname]);
 
   if (isAdminRoute) {
     return <div className="flex-1 min-h-screen relative z-10">{children}</div>;

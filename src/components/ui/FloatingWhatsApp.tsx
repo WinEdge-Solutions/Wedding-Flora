@@ -2,15 +2,23 @@
 
 import React from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useCms } from "@/components/cms/CmsProvider";
+import { useHomeNavbarRevealed } from "@/components/layout/SiteChromeShell";
 
 export const FloatingWhatsApp: React.FC = () => {
   const cms = useCms();
+  const pathname = usePathname();
+  const homeNavbarRevealed = useHomeNavbarRevealed();
+  const isVisible = pathname !== "/" || homeNavbarRevealed;
 
   return (
     <aside
       aria-label="WhatsApp Concierge"
-      className="fixed bottom-4 right-4 sm:bottom-5 sm:right-6 z-50 w-12 h-12 sm:w-14 sm:h-14 pointer-events-auto"
+      aria-hidden={!isVisible}
+      className={`fixed bottom-4 right-4 sm:bottom-5 sm:right-6 z-50 w-12 h-12 sm:w-14 sm:h-14 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        isVisible ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 translate-y-3 pointer-events-none"
+      }`}
     >
       <a
         href={cms.site.contact.whatsapp}

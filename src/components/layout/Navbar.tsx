@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useState, useCallback, useRef } from "react";
+import React, { useState, useCallback, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
 import type { NavItem, NavSubItem } from "@/lib/site";
 import { useCms } from "@/components/cms/CmsProvider";
+import { useHomeNavbarRevealed } from "@/components/layout/SiteChromeShell";
 import { Menu, X, ChevronDown } from "lucide-react";
 
 const EASE_LUXE = [0.22, 1, 0.36, 1] as const;
@@ -40,6 +41,19 @@ export const Navbar: React.FC = () => {
   const closeTimerRef = useRef<number | null>(null);
   const pathname = usePathname();
   const cms = useCms();
+  const isHome = pathname === "/";
+  const homeNavbarRevealed = useHomeNavbarRevealed();
+  const isNavbarVisible = !isHome || homeNavbarRevealed;
+  const [allowOverflow, setAllowOverflow] = useState(false);
+
+  useEffect(() => {
+    if (!isHome || !isNavbarVisible) {
+      const t = window.setTimeout(() => setAllowOverflow(false), 0);
+      return () => window.clearTimeout(t);
+    }
+    const timer = window.setTimeout(() => setAllowOverflow(true), 1400);
+    return () => window.clearTimeout(timer);
+  }, [isHome, isNavbarVisible]);
 
   const navItems = cms.site.navbar.items.filter((item) => item.visible !== false);
   const closeMobileMenu = useCallback(() => setMobileMenuOpen(false), []);
@@ -71,7 +85,27 @@ export const Navbar: React.FC = () => {
       : rawLogo;
 
   return (
-    <header className="sticky top-0 z-50 bg-[#FFFFFF]/95 backdrop-blur-xl border-b border-[#EAEAEA] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
+    <header
+      aria-hidden={!isNavbarVisible}
+      className={`sticky top-0 z-50 ${
+        isHome
+          ? `grid transition-[grid-template-rows,opacity,transform,filter] duration-[1350ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              isNavbarVisible
+                ? "grid-rows-[1fr] opacity-100 translate-y-0 blur-0 pointer-events-auto"
+                : "grid-rows-[0fr] opacity-0 -translate-y-4 blur-[6px] pointer-events-none"
+            }`
+          : "opacity-100 pointer-events-auto"
+      }`}
+    >
+      <div
+        className={`${
+          isHome ? `${allowOverflow ? "overflow-visible" : "overflow-hidden"} min-h-0` : ""
+        } bg-[#FFFFFF]/95 backdrop-blur-xl ${
+          isHome && !isNavbarVisible
+            ? "border-b-0"
+            : "border-b border-[#EAEAEA] shadow-[0_8px_32px_rgba(0,0,0,0.06)]"
+        }`}
+      >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-8 pt-2.5 pb-2 flex flex-col items-center">
         {/* Top Row: Centered Enhanced Transparent Brand Logo + Mobile Menu Trigger */}
         <div className="w-full relative flex items-center justify-center">
@@ -279,6 +313,7 @@ export const Navbar: React.FC = () => {
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
     </header>
   );
 };
