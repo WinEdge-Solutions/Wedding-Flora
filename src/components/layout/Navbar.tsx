@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useCallback, useRef, useEffect } from "react";
+import React, { useState, useCallback, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
@@ -41,54 +41,6 @@ export const Navbar: React.FC = () => {
   const pathname = usePathname();
   const cms = useCms();
 
-  const isHome = pathname === "/";
-  // Hidden on Home while scrolling through the Varmala video; on desktop reveals only once video finishes (>= 98.5%)
-  const [homeNavVisible, setHomeNavVisible] = useState(false);
-
-  useEffect(() => {
-    if (!isHome) return;
-
-    const onProgress = (e: Event) => {
-      const detail = (e as CustomEvent<{ progress?: number; visible?: boolean }>).detail;
-      if (typeof detail?.visible === "boolean") {
-        setHomeNavVisible(detail.visible);
-        return;
-      }
-      if (typeof detail?.progress === "number") {
-        const threshold = window.innerWidth >= 768 ? 0.985 : 0.96;
-        setHomeNavVisible(detail.progress >= threshold);
-      }
-    };
-
-    const syncPastStory = () => {
-      const storyEl = document.getElementById("varmala-scroll-story");
-      if (storyEl) {
-        const rect = storyEl.getBoundingClientRect();
-        // Only force show via DOM scroll fallback once scrolled completely past the sticky story container
-        if (rect.bottom <= window.innerHeight - 8) {
-          setHomeNavVisible(true);
-        }
-        return;
-      }
-      const isDesktop = window.innerWidth >= 768;
-      const scrollSpan = isDesktop ? 4.2 : 1.5;
-      const ratio = isDesktop ? 0.985 : 0.96;
-      if (window.scrollY >= window.innerHeight * scrollSpan * ratio) {
-        setHomeNavVisible(true);
-      }
-    };
-
-    syncPastStory();
-    window.addEventListener("wf-varmala-progress", onProgress);
-    window.addEventListener("scroll", syncPastStory, { passive: true });
-    return () => {
-      window.removeEventListener("wf-varmala-progress", onProgress);
-      window.removeEventListener("scroll", syncPastStory);
-    };
-  }, [isHome]);
-
-  const isVisible = !isHome || homeNavVisible;
-
   const navItems = cms.site.navbar.items.filter((item) => item.visible !== false);
   const closeMobileMenu = useCallback(() => setMobileMenuOpen(false), []);
 
@@ -119,15 +71,7 @@ export const Navbar: React.FC = () => {
       : rawLogo;
 
   return (
-    <header
-      className={`${
-        isHome ? "fixed top-0 inset-x-0" : "sticky top-0"
-      } z-50 bg-[#FFFFFF]/95 backdrop-blur-xl border-b border-[#EAEAEA] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        isVisible
-          ? "opacity-100 translate-y-0 pointer-events-auto"
-          : "opacity-0 -translate-y-full pointer-events-none"
-      }`}
-    >
+    <header className="sticky top-0 z-50 bg-[#FFFFFF]/95 backdrop-blur-xl border-b border-[#EAEAEA] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-8 pt-3.5 pb-2.5 flex flex-col items-center">
         {/* Top Row: Centered Enhanced Transparent Brand Logo + Mobile Menu Trigger */}
         <div className="w-full relative flex items-center justify-center">
