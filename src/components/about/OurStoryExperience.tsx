@@ -1,10 +1,19 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowDown, ArrowRight, Sparkles } from "lucide-react";
+import {
+  AnimatePresence,
+  MotionConfig,
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import { ArrowDown, ArrowRight, Camera, Sparkles } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Divider } from "@/components/ui/Divider";
 import { Button } from "@/components/ui/Button";
@@ -191,12 +200,269 @@ const STORY_SCENES: StoryScene[] = [
   },
 ];
 
+const CAMERA_POLAROIDS = [
+  {
+    label: "Happy Weddings",
+    tag: "Scene 01",
+    image: "/images/hero/varmala-couple.jpg",
+    rotate: -7,
+    xOffset: -36,
+  },
+  {
+    label: "Intimate & Grand",
+    tag: "Scene 02",
+    image: "/images/rituals/pinterest-ritual-haldi.jpg",
+    rotate: 6,
+    xOffset: 28,
+  },
+  {
+    label: "Passionate Craft",
+    tag: "Scene 03",
+    image: "/images/service-varmala-mandap.jpg",
+    rotate: -4,
+    xOffset: -16,
+  },
+  {
+    label: "Lasting Memories",
+    tag: "Scene 06",
+    image: "/images/service-crystal-reception.jpg",
+    rotate: 3,
+    xOffset: 12,
+  },
+] as const;
+
 const FADE_UP = {
-  initial: { opacity: 0, y: 18 },
+  initial: { opacity: 0, y: 22 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.18 },
-  transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const },
+  viewport: { once: true, amount: 0.16 },
+  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
 };
+
+function InteractiveTiltCard({
+  children,
+  className = "",
+  tiltStrength = 6,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  tiltStrength?: number;
+}) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const glareX = useMotionValue(50);
+  const glareY = useMotionValue(50);
+  const glareOpacity = useMotionValue(0);
+
+  const rotateX = useSpring(rawX, { stiffness: 240, damping: 24 });
+  const rotateY = useSpring(rawY, { stiffness: 240, damping: 24 });
+  const smoothGlareOpacity = useSpring(glareOpacity, { stiffness: 220, damping: 26 });
+  const glareBackground = useMotionTemplate`radial-gradient(circle at ${glareX}% ${glareY}%, rgba(248, 229, 193, 0.28), transparent 62%)`;
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse" || !cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    rawY.set((px - 0.5) * tiltStrength * 2);
+    rawX.set((0.5 - py) * tiltStrength * 2);
+    glareX.set(px * 100);
+    glareY.set(py * 100);
+    glareOpacity.set(1);
+  };
+
+  const handlePointerLeave = () => {
+    rawX.set(0);
+    rawY.set(0);
+    glareOpacity.set(0);
+  };
+
+  return (
+    <motion.div
+      ref={cardRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+      style={{
+        rotateX,
+        rotateY,
+        transformPerspective: 950,
+        transformStyle: "preserve-3d",
+      }}
+      className={`relative will-change-transform ${className}`}
+    >
+      {children}
+      <motion.div
+        aria-hidden="true"
+        style={{
+          background: glareBackground,
+          opacity: smoothGlareOpacity,
+        }}
+        className="pointer-events-none absolute inset-0 rounded-[inherit] z-20"
+      />
+    </motion.div>
+  );
+}
+
+function CameraEjectionStage() {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [shutterCount, setShutterCount] = useState(0);
+  const [flashActive, setFlashActive] = useState(false);
+
+  const { scrollYProgress } = useScroll({
+    target: stageRef,
+    offset: ["start start", "end end"],
+  });
+  const smooth = useSpring(scrollYProgress, { stiffness: 95, damping: 24 });
+
+  const y0 = useTransform(smooth, [0.04, 0.27], [160, -95]);
+  const op0 = useTransform(smooth, [0.03, 0.14], [0, 1]);
+  const sc0 = useTransform(smooth, [0.04, 0.22], [0.84, 1]);
+
+  const y1 = useTransform(smooth, [0.23, 0.49], [175, -75]);
+  const op1 = useTransform(smooth, [0.21, 0.33], [0, 1]);
+  const sc1 = useTransform(smooth, [0.23, 0.41], [0.84, 1]);
+
+  const y2 = useTransform(smooth, [0.44, 0.71], [190, -55]);
+  const op2 = useTransform(smooth, [0.42, 0.55], [0, 1]);
+  const sc2 = useTransform(smooth, [0.44, 0.63], [0.84, 1]);
+
+  const y3 = useTransform(smooth, [0.66, 0.93], [205, -35]);
+  const op3 = useTransform(smooth, [0.64, 0.78], [0, 1]);
+  const sc3 = useTransform(smooth, [0.66, 0.85], [0.84, 1]);
+
+  const bg = useTransform(smooth, [0, 0.5, 1], ["#D62020", "#C59867", "#7D95AB"]);
+  const watermarkScale = useTransform(smooth, [0, 0.5, 1], [0.94, 1.04, 1]);
+  const cameraY = useTransform(smooth, [0, 0.25, 0.5, 0.75, 1], [0, 6, -2, 6, 0]);
+  const cameraScale = useTransform(smooth, [0, 0.5, 1], [0.97, 1.03, 1]);
+
+  const cardAnims = [
+    { y: y0, opacity: op0, scale: sc0 },
+    { y: y1, opacity: op1, scale: sc1 },
+    { y: y2, opacity: op2, scale: sc2 },
+    { y: y3, opacity: op3, scale: sc3 },
+  ];
+
+  const triggerShutter = () => {
+    setShutterCount((prev) => prev + 1);
+    setFlashActive(true);
+    window.setTimeout(() => setFlashActive(false), 260);
+  };
+
+  return (
+    <section
+      aria-label="Captured Wedding Memories Camera Animation"
+      ref={stageRef}
+      className="relative h-[225vh]"
+    >
+      <motion.div
+        style={{ backgroundColor: bg }}
+        className="sticky top-20 sm:top-24 h-[80vh] min-h-[520px] max-h-[760px] rounded-[20px] overflow-hidden flex flex-col items-center justify-between pt-8 pb-4 px-4 sm:px-6 shadow-2xl"
+      >
+        {/* Shutter Flash Pulse */}
+        <AnimatePresence>
+          {flashActive && (
+            <motion.div
+              key={shutterCount}
+              initial={{ opacity: 0.75 }}
+              animate={{ opacity: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              className="pointer-events-none absolute inset-0 bg-[#FFFFFF] z-40"
+            />
+          )}
+        </AnimatePresence>
+
+        <div className="relative z-10 text-center space-y-1.5 max-w-xl">
+          <p className="font-engraved font-bold text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-[#F8E5C1]">
+            Thousand Little Moments
+          </p>
+          <p className="font-editorial font-bold text-lg sm:text-2xl text-[#FFFFFF] leading-snug">
+            Scroll to Watch Each Celebration Memory Develop
+          </p>
+        </div>
+
+        {/* Polaroids Ejecting Upward */}
+        <div className="relative flex-1 w-full flex items-center justify-center">
+          <motion.span
+            style={{ scale: watermarkScale }}
+            className="font-script text-6xl sm:text-8xl lg:text-9xl text-[#F8E5C1]/85 select-none pointer-events-none"
+          >
+            Our Memories
+          </motion.span>
+
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+            {CAMERA_POLAROIDS.map((card, i) => (
+              <motion.div
+                key={card.label}
+                style={{
+                  y: cardAnims[i].y,
+                  opacity: cardAnims[i].opacity,
+                  scale: cardAnims[i].scale,
+                  rotate: card.rotate,
+                  x: card.xOffset,
+                }}
+                whileHover={{
+                  scale: 1.09,
+                  rotate: 0,
+                  zIndex: 45,
+                  transition: { type: "spring", stiffness: 280, damping: 20 },
+                }}
+                className="pointer-events-auto cursor-pointer absolute w-40 sm:w-52 bg-[#FFFFFF] p-2 sm:p-2.5 pb-5 rounded-[8px] shadow-[0_22px_50px_rgba(0,0,0,0.42)] hover:shadow-[0_28px_60px_rgba(0,0,0,0.55)] transition-shadow"
+              >
+                <div className="relative aspect-square w-full overflow-hidden rounded-[4px] bg-[#000000]">
+                  <Image
+                    src={card.image}
+                    alt={card.label}
+                    fill
+                    sizes="208px"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="pt-2 text-center space-y-0.5">
+                  <span className="block font-engraved font-bold text-[8.5px] uppercase tracking-[0.16em] text-[#FF3333]">
+                    {card.tag}
+                  </span>
+                  <p className="font-editorial font-bold text-xs sm:text-sm text-[#000000]">
+                    {card.label}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* User Retro Rangefinder Camera */}
+        <div className="relative z-30 -mb-6 sm:-mb-8 flex flex-col items-center">
+          <motion.button
+            type="button"
+            onClick={triggerShutter}
+            aria-label="Click retro camera shutter"
+            style={{ y: cameraY, scale: cameraScale }}
+            whileHover={{ scale: 1.05, y: -3 }}
+            whileTap={{ scale: 0.96, y: 2 }}
+            transition={{ type: "spring", stiffness: 320, damping: 20 }}
+            className="group relative w-64 sm:w-80 lg:w-[340px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] rounded-[16px]"
+          >
+            <Image
+              src="/images/about/retro-camera.png"
+              alt="Vintage rangefinder camera capturing Wedding Flora memories"
+              width={648}
+              height={356}
+              sizes="(max-width: 640px) 256px, 340px"
+              className="w-full h-auto drop-shadow-[0_20px_35px_rgba(0,0,0,0.45)] select-none"
+            />
+            <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute -top-7 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#000000]/80 text-[#F8E5C1] font-engraved font-bold text-[9.5px] uppercase tracking-[0.16em] whitespace-nowrap backdrop-blur-sm">
+              <Camera size={11} className="text-[#FF3333]" />
+              <span>Click Shutter</span>
+            </span>
+          </motion.button>
+        </div>
+      </motion.div>
+    </section>
+  );
+}
 
 function SceneCopy({ scene, dark = false }: { scene: StoryScene; dark?: boolean }) {
   return (
@@ -231,7 +497,11 @@ function SceneCopy({ scene, dark = false }: { scene: StoryScene; dark?: boolean 
         ))}
       </div>
 
-      <blockquote
+      <motion.blockquote
+        initial={{ opacity: 0, x: -12 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.35 }}
+        transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
         className={`border-l-2 pl-4 py-0.5 font-editorial font-semibold italic text-lg sm:text-xl leading-snug ${
           dark
             ? "border-[#FF3333] text-[#F8E5C1]"
@@ -239,51 +509,75 @@ function SceneCopy({ scene, dark = false }: { scene: StoryScene; dark?: boolean 
         }`}
       >
         {scene.closingLine}
-      </blockquote>
+      </motion.blockquote>
     </div>
   );
 }
 
-function SceneVisual({ scene }: { scene: StoryScene }) {
+function SceneVisual({
+  scene,
+  sectionRef,
+}: {
+  scene: StoryScene;
+  sectionRef: React.RefObject<HTMLElement | null>;
+}) {
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const smooth = useSpring(scrollYProgress, { stiffness: 100, damping: 24 });
+
+  const yearShiftX = useTransform(smooth, [0, 1], [28, -28]);
+  const primaryY = useTransform(smooth, [0, 1], [18, -18]);
+  const secondaryY = useTransform(smooth, [0, 1], [-14, 14]);
+  const cinemaScale = useTransform(smooth, [0, 0.5, 1], [1.08, 1, 1.03]);
+
   const [primary, secondary, third, fourth] = scene.images;
 
   switch (scene.layout) {
     case "split-layered":
       return (
         <div className="relative">
-          <span
+          <motion.span
             aria-hidden="true"
-            className="hidden sm:block font-editorial font-bold text-[110px] xl:text-[138px] leading-none text-[#000000]/[0.05] select-none absolute -top-12 -right-2 pointer-events-none"
+            style={{ x: yearShiftX }}
+            className="hidden sm:block font-editorial font-bold text-[110px] xl:text-[138px] leading-none text-[#000000]/[0.06] select-none absolute -top-12 -right-2 pointer-events-none"
           >
             2014
-          </span>
+          </motion.span>
           <div className="grid grid-cols-12 gap-3.5 sm:gap-4 items-end relative z-10">
-            <div className="col-span-8 relative aspect-[4/5] rounded-[20px] overflow-hidden bg-[#F2F2F2] group">
-              <Image
-                src={primary.src}
-                alt={primary.alt}
-                fill
-                sizes="(max-width: 1024px) 66vw, 34vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-              />
-            </div>
-            {secondary && (
-              <div className="col-span-4 space-y-2.5">
-                <div className="relative aspect-[3/4] rounded-[16px] overflow-hidden bg-[#F2F2F2] group">
+            <motion.div style={{ y: primaryY }} className="col-span-8">
+              <InteractiveTiltCard className="rounded-[20px]">
+                <div className="relative aspect-[4/5] rounded-[20px] overflow-hidden bg-[#F2F2F2] group shadow-md hover:shadow-xl transition-shadow duration-300">
                   <Image
-                    src={secondary.src}
-                    alt={secondary.alt}
+                    src={primary.src}
+                    alt={primary.alt}
                     fill
-                    sizes="(max-width: 1024px) 33vw, 18vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    sizes="(max-width: 1024px) 66vw, 34vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.05]"
                   />
                 </div>
+              </InteractiveTiltCard>
+            </motion.div>
+            {secondary && (
+              <motion.div style={{ y: secondaryY }} className="col-span-4 space-y-2.5">
+                <InteractiveTiltCard className="rounded-[16px]" tiltStrength={8}>
+                  <div className="relative aspect-[3/4] rounded-[16px] overflow-hidden bg-[#F2F2F2] group shadow-sm hover:shadow-lg transition-shadow duration-300">
+                    <Image
+                      src={secondary.src}
+                      alt={secondary.alt}
+                      fill
+                      sizes="(max-width: 1024px) 33vw, 18vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+                    />
+                  </div>
+                </InteractiveTiltCard>
                 {primary.caption && (
                   <p className="font-engraved font-bold text-[9.5px] uppercase tracking-[0.16em] text-[#736755] pl-0.5">
                     {primary.caption}
                   </p>
                 )}
-              </div>
+              </motion.div>
             )}
           </div>
         </div>
@@ -291,24 +585,30 @@ function SceneVisual({ scene }: { scene: StoryScene }) {
 
     case "duality-pair":
       return (
-        <div className="grid grid-cols-2 gap-4">
-          {scene.images.map((img) => (
-            <div key={img.src} className="space-y-2 group">
-              <div className="relative aspect-[4/5] rounded-[20px] overflow-hidden bg-[#F2F2F2]">
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  fill
-                  sizes="(max-width: 1024px) 48vw, 26vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                />
-              </div>
+        <div className="grid grid-cols-2 gap-4 group/pair">
+          {scene.images.map((img, i) => (
+            <motion.div
+              key={img.src}
+              style={{ y: i === 0 ? primaryY : secondaryY }}
+              className="space-y-2 transition-opacity duration-300 group-hover/pair:opacity-70 hover:!opacity-100"
+            >
+              <InteractiveTiltCard className="rounded-[20px]">
+                <div className="relative aspect-[4/5] rounded-[20px] overflow-hidden bg-[#F2F2F2] group shadow-sm hover:shadow-xl transition-shadow duration-300">
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    fill
+                    sizes="(max-width: 1024px) 48vw, 26vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+                  />
+                </div>
+              </InteractiveTiltCard>
               {img.caption && (
                 <p className="font-engraved font-bold text-[10px] uppercase tracking-[0.16em] text-[#736755] text-center">
                   {img.caption}
                 </p>
               )}
-            </div>
+            </motion.div>
           ))}
         </div>
       );
@@ -316,33 +616,44 @@ function SceneVisual({ scene }: { scene: StoryScene }) {
     case "cinema-triptych":
       return (
         <div className="space-y-4">
-          <div className="relative aspect-[16/9] w-full rounded-[20px] overflow-hidden bg-[#000000] group">
-            <Image
-              src={primary.src}
-              alt={primary.alt}
-              fill
-              sizes="(max-width: 1024px) 100vw, 72vw"
-              className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-            />
+          <div className="relative aspect-[16/9] w-full rounded-[20px] overflow-hidden bg-[#000000] group shadow-md">
+            <motion.div style={{ scale: cinemaScale }} className="relative w-full h-full">
+              <Image
+                src={primary.src}
+                alt={primary.alt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 72vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+              />
+            </motion.div>
           </div>
           <div className="grid grid-cols-3 gap-3 sm:gap-4">
-            {[secondary, third, fourth].filter(Boolean).map((img) => (
-              <div key={img.src} className="space-y-1.5 group">
-                <div className="relative aspect-[4/3] rounded-[14px] overflow-hidden bg-[#F2F2F2]">
-                  <Image
-                    src={img.src}
-                    alt={img.alt}
-                    fill
-                    sizes="(max-width: 768px) 32vw, 22vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                  />
-                </div>
+            {[secondary, third, fourth].filter(Boolean).map((img, idx) => (
+              <motion.div
+                key={img.src}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                className="space-y-1.5 group"
+              >
+                <InteractiveTiltCard className="rounded-[14px]" tiltStrength={7}>
+                  <div className="relative aspect-[4/3] rounded-[14px] overflow-hidden bg-[#F2F2F2] shadow-sm hover:shadow-lg transition-shadow duration-300">
+                    <Image
+                      src={img.src}
+                      alt={img.alt}
+                      fill
+                      sizes="(max-width: 768px) 32vw, 22vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+                    />
+                  </div>
+                </InteractiveTiltCard>
                 {img.caption && (
-                  <p className="font-engraved font-bold text-[9.5px] uppercase tracking-[0.14em] text-[#736755] text-center truncate">
+                  <p className="font-engraved font-bold text-[9.5px] uppercase tracking-[0.14em] text-[#736755] group-hover:text-[#FF3333] transition-colors text-center truncate">
                     {img.caption}
                   </p>
                 )}
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -351,27 +662,33 @@ function SceneVisual({ scene }: { scene: StoryScene }) {
     case "detail-collage":
       return (
         <div className="grid grid-cols-12 gap-4 items-center">
-          <div className="col-span-7 relative aspect-[4/5] rounded-[20px] overflow-hidden bg-[#F2F2F2] group">
-            <Image
-              src={primary.src}
-              alt={primary.alt}
-              fill
-              sizes="(max-width: 1024px) 58vw, 30vw"
-              className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-            />
-          </div>
-          {secondary && (
-            <div className="col-span-5 space-y-3">
-              <div className="relative aspect-square rounded-[20px] overflow-hidden bg-[#F2F2F2] group">
+          <motion.div style={{ y: primaryY }} className="col-span-7">
+            <InteractiveTiltCard className="rounded-[20px]">
+              <div className="relative aspect-[4/5] rounded-[20px] overflow-hidden bg-[#F2F2F2] group shadow-md hover:shadow-xl transition-shadow duration-300">
                 <Image
-                  src={secondary.src}
-                  alt={secondary.alt}
+                  src={primary.src}
+                  alt={primary.alt}
                   fill
-                  sizes="(max-width: 1024px) 40vw, 22vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  sizes="(max-width: 1024px) 58vw, 30vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.05]"
                 />
               </div>
-              <div className="rounded-[14px] bg-[#F2F2F2] border border-[#E5E5E5] p-3.5 space-y-1">
+            </InteractiveTiltCard>
+          </motion.div>
+          {secondary && (
+            <motion.div style={{ y: secondaryY }} className="col-span-5 space-y-3">
+              <InteractiveTiltCard className="rounded-[20px]" tiltStrength={8}>
+                <div className="relative aspect-square rounded-[20px] overflow-hidden bg-[#F2F2F2] group shadow-sm hover:shadow-lg transition-shadow duration-300">
+                  <Image
+                    src={secondary.src}
+                    alt={secondary.alt}
+                    fill
+                    sizes="(max-width: 1024px) 40vw, 22vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+                  />
+                </div>
+              </InteractiveTiltCard>
+              <div className="twf-gold-rim-light rounded-[14px] bg-[#F2F2F2] border border-[#E5E5E5] p-3.5 space-y-1 transition-transform duration-300 hover:-translate-y-0.5">
                 <p className="font-engraved font-bold text-[9.5px] uppercase tracking-[0.16em] text-[#FF3333]">
                   Every Perfect Moment
                 </p>
@@ -379,7 +696,7 @@ function SceneVisual({ scene }: { scene: StoryScene }) {
                   Story · Emotion · A thousand little things coming together
                 </p>
               </div>
-            </div>
+            </motion.div>
           )}
         </div>
       );
@@ -388,55 +705,65 @@ function SceneVisual({ scene }: { scene: StoryScene }) {
       return (
         <div className="grid grid-cols-2 gap-4">
           {scene.images.map((img, i) => (
-            <div
+            <motion.div
               key={img.src}
+              style={{ y: i === 0 ? primaryY : secondaryY }}
               className={`space-y-2 group ${i === 1 ? "sm:pt-8" : ""}`}
             >
-              <div className="relative aspect-[3/4] rounded-[20px] overflow-hidden bg-[#F2F2F2]">
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  fill
-                  sizes="(max-width: 1024px) 48vw, 26vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                />
-              </div>
+              <InteractiveTiltCard className="rounded-[20px]" tiltStrength={7}>
+                <div className="relative aspect-[3/4] rounded-[20px] overflow-hidden bg-[#F2F2F2] shadow-sm hover:shadow-xl transition-shadow duration-300">
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    fill
+                    sizes="(max-width: 1024px) 48vw, 26vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+                  />
+                </div>
+              </InteractiveTiltCard>
               {img.caption && (
                 <p className="font-engraved font-bold text-[9.5px] uppercase tracking-[0.16em] text-[#736755] text-center">
                   {img.caption}
                 </p>
               )}
-            </div>
+            </motion.div>
           ))}
         </div>
       );
 
     case "finale-dark":
       return (
-        <div className="relative aspect-[16/10] w-full rounded-[16px] overflow-hidden bg-[#141414] group">
-          <Image
-            src={primary.src}
-            alt={primary.alt}
-            fill
-            sizes="(max-width: 1024px) 100vw, 44vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-          />
-          <div className="trailer-content-wrap absolute inset-0 pointer-events-none" />
-          <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-[#FFFFFF]">
-            <span className="font-script text-2xl text-[#F8E5C1]">Since July 2014</span>
-            <span className="font-engraved font-bold text-[9.5px] uppercase tracking-[0.18em] text-[#FFFFFF]/80">
-              Wedding Flora
-            </span>
+        <InteractiveTiltCard className="rounded-[16px]" tiltStrength={5}>
+          <div className="relative aspect-[16/10] w-full rounded-[16px] overflow-hidden bg-[#141414] group shadow-xl">
+            <motion.div style={{ scale: cinemaScale }} className="relative w-full h-full">
+              <Image
+                src={primary.src}
+                alt={primary.alt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 44vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+              />
+            </motion.div>
+            <div className="trailer-content-wrap absolute inset-0 pointer-events-none" />
+            <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-[#FFFFFF]">
+              <span className="font-script text-2xl text-[#F8E5C1]">Since July 2014</span>
+              <span className="font-engraved font-bold text-[9.5px] uppercase tracking-[0.18em] text-[#FFFFFF]/80">
+                Wedding Flora
+              </span>
+            </div>
           </div>
-        </div>
+        </InteractiveTiltCard>
       );
   }
 }
 
 function SceneSection({ scene }: { scene: StoryScene }) {
+  const sectionRef = useRef<HTMLElement>(null);
+
   if (scene.layout === "cinema-triptych") {
     return (
       <motion.section
+        ref={sectionRef}
         id={scene.id}
         data-scene={scene.id}
         {...FADE_UP}
@@ -445,7 +772,7 @@ function SceneSection({ scene }: { scene: StoryScene }) {
         <div className="max-w-3xl">
           <SceneCopy scene={scene} />
         </div>
-        <SceneVisual scene={scene} />
+        <SceneVisual scene={scene} sectionRef={sectionRef} />
       </motion.section>
     );
   }
@@ -453,14 +780,15 @@ function SceneSection({ scene }: { scene: StoryScene }) {
   if (scene.layout === "personal-quote") {
     return (
       <motion.section
+        ref={sectionRef}
         id={scene.id}
         data-scene={scene.id}
         {...FADE_UP}
-        className="scroll-mt-32 rounded-[20px] bg-[#F2F2F2] border border-[#E5E5E5] p-6 sm:p-10"
+        className="twf-gold-rim-light scroll-mt-32 rounded-[20px] bg-[#F2F2F2] border border-[#E5E5E5] p-6 sm:p-10"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="lg:col-span-6">
-            <SceneVisual scene={scene} />
+            <SceneVisual scene={scene} sectionRef={sectionRef} />
           </div>
           <div className="lg:col-span-6">
             <SceneCopy scene={scene} />
@@ -473,6 +801,7 @@ function SceneSection({ scene }: { scene: StoryScene }) {
   if (scene.layout === "finale-dark") {
     return (
       <motion.section
+        ref={sectionRef}
         id={scene.id}
         data-scene={scene.id}
         {...FADE_UP}
@@ -483,7 +812,7 @@ function SceneSection({ scene }: { scene: StoryScene }) {
             <SceneCopy scene={scene} dark />
           </div>
           <div className="lg:col-span-6">
-            <SceneVisual scene={scene} />
+            <SceneVisual scene={scene} sectionRef={sectionRef} />
           </div>
         </div>
 
@@ -521,13 +850,14 @@ function SceneSection({ scene }: { scene: StoryScene }) {
 
   return (
     <motion.section
+      ref={sectionRef}
       id={scene.id}
       data-scene={scene.id}
       {...FADE_UP}
       className="scroll-mt-32 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
     >
       <div className={`lg:col-span-6 ${imageFirst ? "lg:order-1" : "lg:order-2"}`}>
-        <SceneVisual scene={scene} />
+        <SceneVisual scene={scene} sectionRef={sectionRef} />
       </div>
       <div className={`lg:col-span-6 ${imageFirst ? "lg:order-2" : "lg:order-1"}`}>
         <SceneCopy scene={scene} />
@@ -539,6 +869,22 @@ function SceneSection({ scene }: { scene: StoryScene }) {
 export function OurStoryExperience() {
   const cms = useCms();
   const [activeSceneId, setActiveSceneId] = useState<string>(STORY_SCENES[0].id);
+
+  const heroRef = useRef<HTMLElement>(null);
+  const storyFlowRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress: heroScroll } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const heroImageY = useTransform(heroScroll, [0, 1], [0, 56]);
+  const heroImageScale = useTransform(heroScroll, [0, 1], [1, 1.09]);
+
+  const { scrollYProgress: storyScroll } = useScroll({
+    target: storyFlowRef,
+    offset: ["start center", "end end"],
+  });
+  const storyProgress = useSpring(storyScroll, { stiffness: 120, damping: 28 });
 
   useEffect(() => {
     const sections = document.querySelectorAll<HTMLElement>("[data-scene]");
@@ -566,160 +912,203 @@ export function OurStoryExperience() {
   };
 
   return (
-    <main className="bg-[#FAFAFA] text-[#000000] relative">
-      {/* Editorial Prologue Header */}
-      <section className="pt-8 pb-8 sm:pt-11 sm:pb-10 border-b border-[#E5E5E5] bg-[#FAFAFA]">
-        <Container className="text-center">
-          <div className="max-w-3xl mx-auto space-y-3">
-            <p className="font-engraved font-bold text-[10.5px] sm:text-xs uppercase tracking-[0.24em] text-[#736755]">
-              Our Story · Est. July 2014
-            </p>
-            <h1 className="font-editorial font-bold text-3xl sm:text-5xl lg:text-[52px] text-[#000000] leading-[1.08] tracking-tight">
-              Crafting Happy Weddings{" "}
-              <span className="italic font-bold text-[#FF3333]">Since July 2014.</span>
-            </h1>
-            <p className="font-script text-2xl sm:text-[28px] text-[#6E6352] leading-snug">
-              &ldquo;What started as enthusiasm became experience. What started as a vision became {cms.site.name}.&rdquo;
-            </p>
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-              <Button
-                type="button"
-                variant="primary"
-                size="sm"
-                onClick={() => jumpToScene("scene-01")}
-                className="gap-2"
-              >
-                <span>Begin at Scene 01</span>
-                <ArrowDown size={13} />
-              </Button>
-              <Button href="/about/director" variant="outline" size="sm">
-                Meet Our Director
-              </Button>
-            </div>
-          </div>
+    <MotionConfig reducedMotion="user">
+      <main className="bg-[#FAFAFA] text-[#000000] relative">
+        {/* Scroll Progress Accent Hairline */}
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX: storyProgress }}
+          className="fixed top-0 left-0 right-0 h-[2.5px] bg-[#FF3333] origin-left z-[60] pointer-events-none"
+        />
 
-          <div className="relative mt-7 sm:mt-9 aspect-[16/8] sm:aspect-[21/9] w-full rounded-[20px] overflow-hidden bg-[#000000]">
-            <Image
-              src="/images/hero/hero-slide-1.jpg"
-              alt="Wedding Flora celebration courtyard bathed in warm evening light"
-              fill
-              priority
-              sizes="(max-width: 1280px) 100vw, 1216px"
-              className="object-cover"
-            />
-            <div className="trailer-content-wrap absolute inset-0 pointer-events-none" />
-            <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between text-left text-[#FFFFFF]">
-              <p className="font-editorial font-semibold italic text-base sm:text-xl text-[#F8E5C1]">
-                Six Chapters of {cms.site.name}
+        {/* Editorial Prologue Header with Scroll Parallax */}
+        <section ref={heroRef} className="pt-8 pb-8 sm:pt-11 sm:pb-10 border-b border-[#E5E5E5] bg-[#FAFAFA]">
+          <Container className="text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="max-w-3xl mx-auto space-y-3"
+            >
+              <p className="font-engraved font-bold text-[10.5px] sm:text-xs uppercase tracking-[0.24em] text-[#736755]">
+                Our Story · Est. July 2014
               </p>
-              <span className="hidden sm:inline font-engraved font-bold text-[10px] uppercase tracking-[0.2em] text-[#FFFFFF]/80">
-                July 2014 — Present
-              </span>
-            </div>
-          </div>
-        </Container>
-      </section>
+              <h1 className="font-editorial font-bold text-3xl sm:text-5xl lg:text-[52px] text-[#000000] leading-[1.08] tracking-tight">
+                Crafting Happy Weddings{" "}
+                <span className="italic font-bold text-[#FF3333]">Since July 2014.</span>
+              </h1>
+              <p className="font-script text-2xl sm:text-[28px] text-[#6E6352] leading-snug">
+                &ldquo;What started as enthusiasm became experience. What started as a vision became {cms.site.name}.&rdquo;
+              </p>
+              <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+                <Button
+                  type="button"
+                  variant="primary"
+                  size="sm"
+                  onClick={() => jumpToScene("scene-01")}
+                  className="gap-2 group"
+                >
+                  <span>Begin at Scene 01</span>
+                  <ArrowDown size={13} className="transition-transform duration-300 group-hover:translate-y-0.5" />
+                </Button>
+                <Button href="/about/director" variant="outline" size="sm">
+                  Meet Our Director
+                </Button>
+              </div>
+            </motion.div>
 
-      {/* Mobile Compact Scene Jump Bar */}
-      <nav
-        aria-label="Our Story Scenes"
-        className="lg:hidden sticky top-[66px] sm:top-[74px] z-30 bg-[#FAFAFA]/95 backdrop-blur-md border-b border-[#E5E5E5] py-2.5 overflow-x-auto no-scrollbar"
-      >
-        <div className="flex items-center gap-2 px-4 min-w-max">
-          {STORY_SCENES.map((scene) => {
-            const active = activeSceneId === scene.id;
-            return (
-              <button
-                key={scene.id}
-                type="button"
-                onClick={() => jumpToScene(scene.id)}
-                className={`px-3.5 py-1 rounded-full text-[10.5px] font-engraved font-bold whitespace-nowrap transition-colors uppercase tracking-[0.12em] ${
-                  active
-                    ? "bg-[#000000] text-[#F8E5C1]"
-                    : "bg-[#EFEFEF] text-[#333333]"
-                }`}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="twf-gold-rim relative mt-7 sm:mt-9 aspect-[16/8] sm:aspect-[21/9] w-full rounded-[20px] overflow-hidden bg-[#000000] group"
+            >
+              <motion.div
+                style={{ y: heroImageY, scale: heroImageScale }}
+                className="relative w-full h-full will-change-transform"
               >
-                {scene.num} · {scene.title}
-              </button>
-            );
-          })}
-        </div>
-      </nav>
-
-      {/* Main Two-Column Story Canvas */}
-      <div className="py-10 sm:py-14">
-        <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-start">
-            {/* Desktop Sticky Chapter Index */}
-            <aside className="twf-gold-rim hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-28 self-start rounded-[18px] bg-[#000000] text-[#FFFFFF] p-5 space-y-5">
-              <div className="space-y-3">
-                <p className="font-engraved text-[10.5px] font-bold tracking-[0.2em] uppercase text-[#F8E5C1] pb-2.5 border-b border-[#FFFFFF]/15 flex items-center gap-2">
-                  <Sparkles size={12} className="text-[#FF3333]" />
-                  <span>Our Story · 6 Scenes</span>
+                <Image
+                  src="/images/hero/hero-slide-1.jpg"
+                  alt="Wedding Flora celebration courtyard bathed in warm evening light"
+                  fill
+                  priority
+                  sizes="(max-width: 1280px) 100vw, 1216px"
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+              </motion.div>
+              <div className="trailer-content-wrap absolute inset-0 pointer-events-none" />
+              <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between text-left text-[#FFFFFF]">
+                <p className="font-editorial font-semibold italic text-base sm:text-xl text-[#F8E5C1]">
+                  Six Chapters of {cms.site.name}
                 </p>
+                <span className="hidden sm:inline font-engraved font-bold text-[10px] uppercase tracking-[0.2em] text-[#FFFFFF]/80">
+                  July 2014 — Present
+                </span>
+              </div>
+            </motion.div>
+          </Container>
+        </section>
 
-                <ul className="space-y-1">
-                  {STORY_SCENES.map((scene) => {
-                    const active = activeSceneId === scene.id;
-                    return (
-                      <li key={scene.id}>
-                        <button
-                          type="button"
-                          onClick={() => jumpToScene(scene.id)}
-                          className={`w-full text-left px-3 py-2.5 rounded-[12px] transition-colors flex items-start gap-2.5 ${
-                            active
-                              ? "bg-[#FFFFFF]/10 text-[#FFFFFF]"
-                              : "text-[#A3A3A3] hover:text-[#FFFFFF] hover:bg-[#FFFFFF]/5"
-                          }`}
-                        >
-                          <span
-                            className={`font-engraved font-bold text-[10.5px] pt-0.5 shrink-0 ${
-                              active ? "text-[#FF3333]" : "text-[#8B8171]"
+        {/* Mobile Compact Scene Jump Bar */}
+        <nav
+          aria-label="Our Story Scenes"
+          className="lg:hidden sticky top-[66px] sm:top-[74px] z-30 bg-[#FAFAFA]/95 backdrop-blur-md border-b border-[#E5E5E5] py-2.5 overflow-x-auto no-scrollbar"
+        >
+          <div className="flex items-center gap-2 px-4 min-w-max">
+            {STORY_SCENES.map((scene) => {
+              const active = activeSceneId === scene.id;
+              return (
+                <button
+                  key={scene.id}
+                  type="button"
+                  onClick={() => jumpToScene(scene.id)}
+                  className={`px-3.5 py-1 rounded-full text-[10.5px] font-engraved font-bold whitespace-nowrap transition-all uppercase tracking-[0.12em] ${
+                    active
+                      ? "bg-[#000000] text-[#F8E5C1] scale-[1.03]"
+                      : "bg-[#EFEFEF] text-[#333333] hover:bg-[#E2E2E2]"
+                  }`}
+                >
+                  {scene.num} · {scene.title}
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+
+        {/* Main Two-Column Story Canvas */}
+        <div ref={storyFlowRef} className="py-10 sm:py-14">
+          <Container>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-start">
+              {/* Desktop Sticky Chapter Index */}
+              <aside className="twf-gold-rim hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-28 self-start rounded-[18px] bg-[#000000] text-[#FFFFFF] p-5 space-y-5">
+                <div className="space-y-3">
+                  <div className="pb-2.5 border-b border-[#FFFFFF]/15 flex items-center justify-between">
+                    <p className="font-engraved text-[10.5px] font-bold tracking-[0.2em] uppercase text-[#F8E5C1] flex items-center gap-2">
+                      <Sparkles size={12} className="text-[#FF3333]" />
+                      <span>Our Story · 6 Scenes</span>
+                    </p>
+                  </div>
+
+                  {/* Subtle Story Progress Track */}
+                  <div className="h-0.5 w-full bg-[#FFFFFF]/15 rounded-full overflow-hidden">
+                    <motion.div
+                      style={{ scaleX: storyProgress }}
+                      className="h-full bg-[#FF3333] origin-left"
+                    />
+                  </div>
+
+                  <ul className="space-y-1">
+                    {STORY_SCENES.map((scene) => {
+                      const active = activeSceneId === scene.id;
+                      return (
+                        <li key={scene.id} className="relative">
+                          {active && (
+                            <motion.span
+                              layoutId="about-active-scene-pill"
+                              transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                              className="absolute inset-0 rounded-[12px] bg-[#FFFFFF]/10 border border-[#F8E5C1]/20"
+                            />
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => jumpToScene(scene.id)}
+                            className={`relative z-10 w-full text-left px-3 py-2.5 rounded-[12px] transition-colors flex items-start gap-2.5 group ${
+                              active
+                                ? "text-[#FFFFFF]"
+                                : "text-[#A3A3A3] hover:text-[#FFFFFF]"
                             }`}
                           >
-                            {scene.num}
-                          </span>
-                          <span className="min-w-0">
-                            <span className="block font-editorial font-bold text-sm leading-tight">
-                              {scene.title}
+                            <span
+                              className={`font-engraved font-bold text-[10.5px] pt-0.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 ${
+                                active ? "text-[#FF3333]" : "text-[#8B8171]"
+                              }`}
+                            >
+                              {scene.num}
                             </span>
-                            <span className="block font-body-lato text-[11px] text-[#A3A3A3] truncate mt-0.5">
-                              {scene.subtitle}
+                            <span className="min-w-0">
+                              <span className="block font-editorial font-bold text-sm leading-tight">
+                                {scene.title}
+                              </span>
+                              <span className="block font-body-lato text-[11px] text-[#A3A3A3] truncate mt-0.5">
+                                {scene.subtitle}
+                              </span>
                             </span>
-                          </span>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
 
-              <div className="pt-4 border-t border-[#FFFFFF]/15 space-y-2.5">
-                <p className="font-body-lato text-xs text-[#D4D4D4] leading-relaxed">
-                  Meet the founder who oversees every celebration personally.
-                </p>
-                <Link
-                  href="/about/director"
-                  className="inline-flex items-center gap-1.5 font-engraved font-bold text-[10px] uppercase tracking-[0.16em] text-[#F8E5C1] hover:text-[#FF3333] transition-colors"
-                >
-                  <span>About Director</span>
-                  <ArrowRight size={12} />
-                </Link>
-              </div>
-            </aside>
+                <div className="pt-4 border-t border-[#FFFFFF]/15 space-y-2.5">
+                  <p className="font-body-lato text-xs text-[#D4D4D4] leading-relaxed">
+                    Meet the founder who oversees every celebration personally.
+                  </p>
+                  <Link
+                    href="/about/director"
+                    className="inline-flex items-center gap-1.5 font-engraved font-bold text-[10px] uppercase tracking-[0.16em] text-[#F8E5C1] hover:text-[#FF3333] transition-colors group"
+                  >
+                    <span>About Director</span>
+                    <ArrowRight size={12} className="transition-transform duration-200 group-hover:translate-x-1" />
+                  </Link>
+                </div>
+              </aside>
 
-            {/* Six Editorial Scenes */}
-            <div className="lg:col-span-8 xl:col-span-9 space-y-14 sm:space-y-20 min-w-0">
-              {STORY_SCENES.map((scene, idx) => (
-                <React.Fragment key={scene.id}>
-                  <SceneSection scene={scene} />
-                  {(idx === 1 || idx === 3) && <Divider variant="ornamental" />}
-                </React.Fragment>
-              ))}
+              {/* Six Editorial Scenes + Camera Ejection Interlude */}
+              <div className="lg:col-span-8 xl:col-span-9 space-y-14 sm:space-y-20 min-w-0">
+                {STORY_SCENES.map((scene, idx) => (
+                  <React.Fragment key={scene.id}>
+                    <SceneSection scene={scene} />
+                    {idx === 1 && <Divider variant="ornamental" />}
+                    {idx === 2 && <CameraEjectionStage />}
+                    {idx === 3 && <Divider variant="ornamental" />}
+                  </React.Fragment>
+                ))}
+              </div>
             </div>
-          </div>
-        </Container>
-      </div>
-    </main>
+          </Container>
+        </div>
+      </main>
+    </MotionConfig>
   );
 }
