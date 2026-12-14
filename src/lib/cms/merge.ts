@@ -89,10 +89,11 @@ export function mergeCmsData(partial: unknown): SiteCmsData {
     merged.pages.services = DEFAULT_CMS_DATA.pages.services;
   }
 
-  // Upgrade legacy Working Process defaults to curated Pinterest photos & plain-English copy
+  // Upgrade legacy Working Process defaults to the 6-step process & updated copy
   if (
     Array.isArray(merged.collections.processSteps) &&
-    merged.collections.processSteps.some((s) => s.image === "/images/rituals/process-1.webp")
+    (merged.collections.processSteps.some((s) => s.image === "/images/rituals/process-1.webp") ||
+      merged.collections.processSteps[0]?.title === "First Conversation & Vision Planning")
   ) {
     merged.collections.processSteps = DEFAULT_CMS_DATA.collections.processSteps;
   }
@@ -106,13 +107,17 @@ export function mergeCmsData(partial: unknown): SiteCmsData {
   }
   if (
     Array.isArray(merged.collections.ritualFaqs) &&
-    merged.collections.ritualFaqs[0]?.question ===
-      "How do you align traditional Vedic rituals with luxury hotel logistics?"
+    (merged.collections.ritualFaqs[0]?.question ===
+      "How do you align traditional Vedic rituals with luxury hotel logistics?" ||
+      merged.collections.ritualFaqs.some((f) => f.question.includes("7-step planning process")))
   ) {
     merged.collections.ritualFaqs = DEFAULT_CMS_DATA.collections.ritualFaqs;
   }
   const processHero = merged.pages.workingProcess?.sections?.[0];
-  if (processHero?.content?.eyebrow === "Proven Methodology & Royal Curation") {
+  if (
+    processHero?.content?.eyebrow === "Proven Methodology & Royal Curation" ||
+    processHero?.content?.subtitle?.includes("7-step")
+  ) {
     merged.pages.workingProcess = DEFAULT_CMS_DATA.pages.workingProcess;
   }
   const ritualsSection = merged.pages.workingProcess?.sections?.find(

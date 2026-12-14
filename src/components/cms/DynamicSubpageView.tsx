@@ -112,7 +112,7 @@ function renderSection(
                       href="#working-process"
                       className="px-3.5 py-1.5 rounded-full bg-[#000000] text-[#F8E5C1] hover:bg-[#FF3333] hover:text-[#FFFFFF] text-[10px] font-engraved font-bold uppercase tracking-[0.14em] transition-colors whitespace-nowrap"
                     >
-                      7 Planning Steps
+                      6 Planning Steps
                     </a>
                     <a
                       href="#sacred-ceremonies"

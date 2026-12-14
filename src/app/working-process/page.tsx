@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { DynamicSubpageView } from "@/components/cms/DynamicSubpageView";
 
 export const metadata: Metadata = {
-  title: "Our 7-Step Wedding Planning Process & Ceremonies | Wedding Flora",
+  title: "Our 6-Step Wedding Planning Process & Ceremonies | Wedding Flora",
   description:
-    "See how Wedding Flora plans your destination wedding in 7 clear steps—from venue site visits, 3D decor renders, and transparent budgets to Haldi, Mehendi, Sangeet, and Vedic Pheras across Udaipur & Jaipur.",
+    "See how Wedding Flora plans your celebration in 6 clear steps—from your first conversation, conceptualisation, and design detailing to budgeting, execution, and the celebration.",
   keywords: [
     "Indian wedding planning process",
     "destination wedding checklist India",

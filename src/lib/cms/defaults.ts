@@ -663,9 +663,9 @@ export const DEFAULT_CMS_DATA: SiteCmsData = {
       key: "workingProcess",
       label: "Working Process",
       route: "/working-process",
-      seoTitle: "Our 7-Step Wedding Planning Process & Ceremonies | Wedding Flora",
+      seoTitle: "Our 6-Step Wedding Planning Process & Ceremonies | Wedding Flora",
       seoDescription:
-        "See how Wedding Flora plans your destination wedding in 7 clear steps—from venue site visits, 3D decor renders, and transparent budgets to Haldi, Mehendi, Sangeet, and Vedic Pheras across Udaipur & Jaipur.",
+        "See how Wedding Flora plans your celebration in 6 clear steps—from your first conversation, conceptualisation, and design detailing to budgeting, execution, and the celebration.",
       sections: [
         {
           id: "process-hero",
@@ -678,7 +678,7 @@ export const DEFAULT_CMS_DATA: SiteCmsData = {
             eyebrow: "Step-by-Step Wedding Planning · Calm & Transparent",
             title: "Our Working Process",
             subtitle:
-              "From your first conversation and palace visits in Rajasthan to live day-of coordination, follow our simple 7-step journey designed so your family enjoys every ceremony.",
+              "From your first conversation and creative conceptualisation to detailed design, budgeting, coordination, and the celebration, follow our 6-step journey designed so you can be completely present.",
             showCrest: false,
             showDivider: true,
             showQuickJump: true,
@@ -687,13 +687,13 @@ export const DEFAULT_CMS_DATA: SiteCmsData = {
         {
           id: "process-steps",
           kind: "process-steps",
-          name: "7-Step Planning Blueprint",
+          name: "6-Step Planning Blueprint",
           visible: true,
           bgVariant: "ivory",
           layout: "default",
           content: {
             eyebrow: "How We Plan Together",
-            title: "Seven Calm Steps to Wedding Day",
+            title: "Six Calm Steps to Wedding Day",
           },
         },
         {
@@ -732,7 +732,7 @@ export const DEFAULT_CMS_DATA: SiteCmsData = {
             eyebrow: "Start Your Wedding Conversation",
             title: "Ready to Plan Your Wedding With Confidence?",
             subtitle:
-              "Chat with our planning team in Jaipur to explore ideal palace dates, review our 7-step roadmap, and get a transparent proposal.",
+              "Chat with our planning team in Jaipur to explore ideal palace dates, review our 6-step roadmap, and get a transparent proposal.",
             primaryCtaLabel: "Book Free Consultation",
             primaryCtaHref: "/contact",
             secondaryCtaLabel: "Message on WhatsApp",

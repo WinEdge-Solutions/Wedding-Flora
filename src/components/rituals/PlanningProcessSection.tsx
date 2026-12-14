@@ -20,7 +20,7 @@ export const PlanningProcessSection: React.FC<{ section?: PageSectionConfig }> =
           {c?.eyebrow || "How We Work"}
         </p>
         <h2 className="font-editorial font-bold text-2xl sm:text-4xl text-[#000000] leading-tight">
-          {c?.title || "Seven Calm Steps to Wedding Day"}
+          {c?.title || "Six Calm Steps to Wedding Day"}
         </h2>
         <p className="font-body-lato font-normal text-[13.5px] sm:text-sm text-[#262626] leading-relaxed">
           {c?.subtitle ||

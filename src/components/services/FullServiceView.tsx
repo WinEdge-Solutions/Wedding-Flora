@@ -48,38 +48,11 @@ const defaultEditorialSlides = [
   },
 ];
 
-const processSteps = [
-  {
-    step: "01",
-    title: "Listen & Plan",
-    desc: "We learn your family traditions, ideal season, guest count, and wedding vision.",
-  },
-  {
-    step: "02",
-    title: "Book the Venue",
-    desc: "We inspect properties in person and secure honest buyout contracts for you.",
-  },
-  {
-    step: "03",
-    title: "Design Every Mood",
-    desc: "You review 3D decor renders, flower palettes, and lighting before anything is built.",
-  },
-  {
-    step: "04",
-    title: "Coordinate Vendors",
-    desc: "Artists, sound, hospitality, hampers, and photographers align under one master plan.",
-  },
-  {
-    step: "05",
-    title: "Enjoy Stress-Free",
-    desc: "Our on-site directors run every cue quietly so your family lives in the moment.",
-  },
-];
-
 export function FullServiceView({ section }: { section?: PageSectionConfig }) {
   const cms = useCms();
   const servicesData = cms.collections.services;
   const operationalPillars = cms.collections.operationalPillars;
+  const processSteps = cms.collections.processSteps;
   const editorialSlides = defaultEditorialSlides;
   const c = section?.content;
 
@@ -445,31 +418,31 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                 </div>
               </section>
 
-              {/* Compact 5-Step Journey */}
+              {/* Compact 6-Step Journey */}
               <section aria-label="Wedding Planning Journey" className="border-t border-[#E5E5E5] pt-8 space-y-5">
                 <div className="space-y-1 max-w-xl">
                   <span className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#736755] block">
-                    Simple 5-Step Process
+                    Simple 6-Step Process
                   </span>
                   <h2 className="font-editorial font-bold text-2xl sm:text-3xl text-[#000000]">
-                    From First Call to Vidaai
+                    From First Conversation to Celebration
                   </h2>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                  {processSteps.map((s, idx) => (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                  {processSteps.map((s) => (
                     <div
-                      key={idx}
+                      key={s.stepNumber}
                       className="rounded-[16px] bg-[#FFFFFF] border border-[#E5E5E5] p-4 space-y-1.5"
                     >
                       <span className="font-editorial font-bold italic text-xl text-[#FF3333] block">
-                        {s.step}
+                        {s.stepNumber}
                       </span>
                       <h3 className="font-editorial font-bold text-[15px] text-[#000000] leading-snug">
                         {s.title}
                       </h3>
                       <p className="font-body-lato font-normal text-[12px] text-[#2B2B2B] leading-snug">
-                        {s.desc}
+                        {s.description}
                       </p>
                     </div>
                   ))}
