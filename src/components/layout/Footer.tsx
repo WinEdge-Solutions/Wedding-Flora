@@ -13,6 +13,14 @@ export const Footer: React.FC = () => {
   const [showVideo, setShowVideo] = useState(false);
   const currentYear = new Date().getFullYear();
   const youtubeUrl = cms.site.contact.youtube || "https://www.youtube.com/@weddingflora";
+  const rawLogo = cms.site.logoFullUrl;
+  const logoSrc =
+    !rawLogo ||
+    rawLogo === "/images/logo.png" ||
+    rawLogo === "/images/logo-emblem.png" ||
+    rawLogo === "/images/logo-original.jpg"
+      ? "/images/logo-transparent.png"
+      : rawLogo;
 
   useEffect(() => {
     const el = footerRef.current;
@@ -60,11 +68,26 @@ export const Footer: React.FC = () => {
           )}
           <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/45 to-black/90 pointer-events-none" />
 
-          {/* Top Illuminated Script Wordmark + Centered White Enquire Pill */}
+          {/* Top Illuminated Brand Logo + Centered White Enquire Pill */}
           <div className="relative z-10 flex flex-col items-center justify-center text-center pt-4 sm:pt-6 space-y-6">
-            <span className="font-script text-4xl sm:text-5xl text-[#FF3333] drop-shadow-[0_0_24px_rgba(255,51,51,0.55)]">
-              {cms.site.name}
-            </span>
+            <Link
+              href="/"
+              aria-label={cms.site.name}
+              className="group relative inline-flex items-center justify-center px-6 py-2"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-x-6 -inset-y-3 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,248,242,0.72)_0%,rgba(248,229,193,0.38)_45%,rgba(255,51,51,0.22)_74%,transparent_100%)] blur-2xl opacity-90 transition-opacity duration-500 group-hover:opacity-100"
+              />
+              <Image
+                src={logoSrc}
+                alt={cms.site.name}
+                width={312}
+                height={160}
+                unoptimized
+                className="wf-logo-glow relative h-16 sm:h-20 md:h-24 w-auto object-contain transition-transform duration-500 group-hover:scale-[1.04]"
+              />
+            </Link>
 
             <Link
               href={cms.site.navbar.enquireHref || "/contact"}
