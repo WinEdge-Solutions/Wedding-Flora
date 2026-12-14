@@ -28,7 +28,7 @@ export const Divider: React.FC<DividerProps> = ({
   });
 
   if (variant === "gold") {
-    return <hr className={`border-t border-[#E0E0E0] my-6 ${className}`} />;
+    return <hr className={`border-t border-[#DDE6DA]/20 my-6 ${className}`} />;
   }
 
   return (
@@ -47,15 +47,15 @@ export const Divider: React.FC<DividerProps> = ({
       >
         <path
           d={HEART_THREAD_PATH}
-          stroke="#FF3333"
-          strokeOpacity={0.14}
+          stroke="#FF2E8A"
+          strokeOpacity={0.18}
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <motion.path
           d={HEART_THREAD_PATH}
-          stroke="#FF3333"
+          stroke="#FF2E8A"
           strokeWidth="1.8"
           strokeLinecap="round"
           strokeLinejoin="round"

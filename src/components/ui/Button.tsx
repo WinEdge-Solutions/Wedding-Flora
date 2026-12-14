@@ -31,15 +31,15 @@ export const Button: React.FC<ButtonProps> = ({
   ...rest
 }) => {
   const baseClasses =
-    "relative inline-flex items-center justify-center font-sans tracking-[0.4px] text-sm font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF3333] focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none rounded-full";
+    "relative inline-flex items-center justify-center font-sans tracking-[0.4px] text-sm font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2E8A] focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none rounded-full";
 
   const variantClasses = {
     primary:
-      "bg-[#000000] text-[#FAFAFA] border border-[#000000] hover:bg-[#FF3333] hover:border-[#FF3333]",
+      "bg-[#FF2E8A] text-[#FFFFFF] border border-[#FF2E8A] hover:bg-[#DDE6DA] hover:text-[#12302A] hover:border-[#DDE6DA]",
     outline:
-      "bg-transparent text-[#000000] border border-[#E0E0E0] hover:border-[#000000] hover:bg-[#000000] hover:text-[#FAFAFA]",
+      "bg-transparent text-[#DDE6DA] border border-[#DDE6DA]/40 hover:border-[#DDE6DA] hover:bg-[#DDE6DA] hover:text-[#12302A]",
     text:
-      "bg-transparent text-[#000000] hover:text-[#FF3333] underline underline-offset-4 p-0 border-0 rounded-none",
+      "bg-transparent text-[#DDE6DA] hover:text-[#FF2E8A] underline underline-offset-4 p-0 border-0 rounded-none",
   };
 
   const sizeClasses = {

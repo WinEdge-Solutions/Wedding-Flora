@@ -171,10 +171,10 @@ export default async function RootLayout({
       className={`${cormorant.variable} ${jakarta.variable} ${parisienne.variable} ${playfair.variable} ${cinzel.variable} ${lato.variable}`}
     >
       <body
-        className="font-sans min-h-screen flex flex-col selection:bg-[#FF3333] selection:text-[#FAFAFA] relative"
+        className="font-sans min-h-screen flex flex-col selection:bg-[#FF2E8A] selection:text-[#FFFFFF] relative"
         style={{
-          backgroundColor: "var(--wf-paper, #FAFAFA)",
-          color: "var(--wf-ink, #000000)",
+          backgroundColor: "var(--wf-paper, #12302A)",
+          color: "var(--wf-ink, #DDE6DA)",
           fontSize: "var(--wf-body-size, 14px)",
         }}
       >

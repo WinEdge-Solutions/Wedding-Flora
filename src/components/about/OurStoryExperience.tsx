@@ -332,7 +332,7 @@ function CameraEjectionStage() {
   const op3 = useTransform(smooth, [0.64, 0.78], [0, 1]);
   const sc3 = useTransform(smooth, [0.66, 0.85], [0.84, 1]);
 
-  const bg = useTransform(smooth, [0, 0.5, 1], ["#D62020", "#C59867", "#7D95AB"]);
+  const bg = useTransform(smooth, [0, 0.5, 1], ["#FF2E8A", "#1C493F", "#0B1E1A"]);
   const watermarkScale = useTransform(smooth, [0, 0.5, 1], [0.94, 1.04, 1]);
   const cameraY = useTransform(smooth, [0, 0.25, 0.5, 0.75, 1], [0, 6, -2, 6, 0]);
   const cameraScale = useTransform(smooth, [0, 0.5, 1], [0.97, 1.03, 1]);
@@ -418,10 +418,10 @@ function CameraEjectionStage() {
                   />
                 </div>
                 <div className="pt-2 text-center space-y-0.5">
-                  <span className="block font-engraved font-bold text-[8.5px] uppercase tracking-[0.16em] text-[#FF3333]">
+                  <span className="block font-engraved font-bold text-[8.5px] uppercase tracking-[0.16em] text-[#FF2E8A]">
                     {card.tag}
                   </span>
-                  <p className="font-editorial font-bold text-xs sm:text-sm text-[#000000]">
+                  <p className="font-editorial font-bold text-xs sm:text-sm text-[#12302A]">
                     {card.label}
                   </p>
                 </div>
@@ -450,8 +450,8 @@ function CameraEjectionStage() {
               sizes="(max-width: 640px) 256px, 340px"
               className="w-full h-auto drop-shadow-[0_20px_35px_rgba(0,0,0,0.45)] select-none"
             />
-            <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute -top-7 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#000000]/80 text-[#F8E5C1] font-engraved font-bold text-[9.5px] uppercase tracking-[0.16em] whitespace-nowrap backdrop-blur-sm">
-              <Camera size={11} className="text-[#FF3333]" />
+            <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute -top-7 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B1E1A]/85 text-[#DDE6DA] font-engraved font-bold text-[9.5px] uppercase tracking-[0.16em] whitespace-nowrap backdrop-blur-sm">
+              <Camera size={11} className="text-[#FF2E8A]" />
               <span>Click Shutter</span>
             </span>
           </motion.button>
@@ -461,20 +461,22 @@ function CameraEjectionStage() {
   );
 }
 
-function SceneCopy({ scene, dark = false }: { scene: StoryScene; dark?: boolean }) {
+function SceneCopy({ scene, surface = "canvas" }: { scene: StoryScene; surface?: "canvas" | "sage" | "dark" }) {
+  const isSage = surface === "sage";
+  const isDark = surface === "dark";
   return (
     <div className="space-y-4">
       <div className="space-y-1.5">
         <p
           className={`font-engraved font-bold text-[10.5px] sm:text-[11px] uppercase tracking-[0.22em] ${
-            dark ? "text-[#F8E5C1]" : "text-[#FF3333]"
+            isDark ? "text-[#F8E5C1]" : "text-[#FF2E8A]"
           }`}
         >
           Scene {scene.num} — {scene.title}
         </p>
         <h2
           className={`font-editorial font-bold text-3xl sm:text-4xl lg:text-[42px] leading-[1.1] tracking-tight ${
-            dark ? "text-[#FFFFFF]" : "text-[#000000]"
+            isSage ? "text-[#12302A]" : "text-[#FFFFFF]"
           }`}
         >
           {scene.subtitle}
@@ -486,7 +488,7 @@ function SceneCopy({ scene, dark = false }: { scene: StoryScene; dark?: boolean 
           <p
             key={idx}
             className={`font-body-lato font-normal text-sm sm:text-[15.5px] leading-[1.75] ${
-              dark ? "text-[#E5E5E5]" : "text-[#262626]"
+              isSage ? "text-[#183932]" : "text-[#DDE6DA]"
             }`}
           >
             {text}
@@ -499,10 +501,8 @@ function SceneCopy({ scene, dark = false }: { scene: StoryScene; dark?: boolean 
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.35 }}
         transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-        className={`border-l-2 pl-4 py-0.5 font-editorial font-semibold italic text-lg sm:text-xl leading-snug ${
-          dark
-            ? "border-[#FF3333] text-[#F8E5C1]"
-            : "border-[#FF3333] text-[#000000]"
+        className={`border-l-2 border-[#FF2E8A] pl-4 py-0.5 font-editorial font-semibold italic text-lg sm:text-xl leading-snug ${
+          isSage ? "text-[#12302A]" : isDark ? "text-[#F8E5C1]" : "text-[#FFFFFF]"
         }`}
       >
         {scene.closingLine}
@@ -538,14 +538,14 @@ function SceneVisual({
           <motion.span
             aria-hidden="true"
             style={{ x: yearShiftX }}
-            className="hidden sm:block font-editorial font-bold text-[110px] xl:text-[138px] leading-none text-[#000000]/[0.06] select-none absolute -top-12 -right-2 pointer-events-none"
+            className="hidden sm:block font-editorial font-bold text-[110px] xl:text-[138px] leading-none text-[#DDE6DA]/[0.08] select-none absolute -top-12 -right-2 pointer-events-none"
           >
             2014
           </motion.span>
           <div className="grid grid-cols-12 gap-3.5 sm:gap-4 items-end relative z-10">
             <motion.div style={{ y: primaryY }} className="col-span-8">
               <InteractiveTiltCard className="rounded-[20px]">
-                <div className="relative aspect-[4/5] rounded-[20px] overflow-hidden bg-[#F2F2F2] group shadow-md hover:shadow-xl transition-shadow duration-300">
+                <div className="relative aspect-[4/5] rounded-[20px] overflow-hidden bg-[#0E2621] group shadow-md hover:shadow-xl transition-shadow duration-300">
                   <Image
                     src={primary.src}
                     alt={primary.alt}
@@ -559,7 +559,7 @@ function SceneVisual({
             {secondary && (
               <motion.div style={{ y: secondaryY }} className="col-span-4 space-y-2.5">
                 <InteractiveTiltCard className="rounded-[16px]" tiltStrength={8}>
-                  <div className="relative aspect-[3/4] rounded-[16px] overflow-hidden bg-[#F2F2F2] group shadow-sm hover:shadow-lg transition-shadow duration-300">
+                  <div className="relative aspect-[3/4] rounded-[16px] overflow-hidden bg-[#0E2621] group shadow-sm hover:shadow-lg transition-shadow duration-300">
                     <Image
                       src={secondary.src}
                       alt={secondary.alt}
@@ -570,7 +570,7 @@ function SceneVisual({
                   </div>
                 </InteractiveTiltCard>
                 {primary.caption && (
-                  <p className="font-engraved font-bold text-[9.5px] uppercase tracking-[0.16em] text-[#736755] pl-0.5">
+                  <p className="font-engraved font-bold text-[9.5px] uppercase tracking-[0.16em] text-[#B8C9B3] pl-0.5">
                     {primary.caption}
                   </p>
                 )}
@@ -601,7 +601,7 @@ function SceneVisual({
                 </div>
               </InteractiveTiltCard>
               {img.caption && (
-                <p className="font-engraved font-bold text-[10px] uppercase tracking-[0.16em] text-[#736755] text-center">
+                <p className="font-engraved font-bold text-[10px] uppercase tracking-[0.16em] text-[#B8C9B3] text-center">
                   {img.caption}
                 </p>
               )}
@@ -646,7 +646,7 @@ function SceneVisual({
                   </div>
                 </InteractiveTiltCard>
                 {img.caption && (
-                  <p className="font-engraved font-bold text-[9.5px] uppercase tracking-[0.14em] text-[#736755] group-hover:text-[#FF3333] transition-colors text-center truncate">
+                  <p className="font-engraved font-bold text-[9.5px] uppercase tracking-[0.14em] text-[#B8C9B3] group-hover:text-[#FF2E8A] transition-colors text-center truncate">
                     {img.caption}
                   </p>
                 )}
@@ -685,11 +685,11 @@ function SceneVisual({
                   />
                 </div>
               </InteractiveTiltCard>
-              <div className="twf-gold-rim-light rounded-[14px] bg-[#F2F2F2] border border-[#E5E5E5] p-3.5 space-y-1 transition-transform duration-300 hover:-translate-y-0.5">
-                <p className="font-engraved font-bold text-[9.5px] uppercase tracking-[0.16em] text-[#FF3333]">
+              <div className="twf-gold-rim-light rounded-[14px] bg-[#DDE6DA] border border-[#BFCDBE] p-3.5 space-y-1 transition-transform duration-300 hover:-translate-y-0.5">
+                <p className="font-engraved font-bold text-[9.5px] uppercase tracking-[0.16em] text-[#FF2E8A]">
                   Every Perfect Moment
                 </p>
-                <p className="font-editorial font-semibold italic text-xs sm:text-sm text-[#000000]">
+                <p className="font-editorial font-semibold italic text-xs sm:text-sm text-[#12302A]">
                   Story · Emotion · A thousand little things coming together
                 </p>
               </div>
@@ -719,7 +719,7 @@ function SceneVisual({
                 </div>
               </InteractiveTiltCard>
               {img.caption && (
-                <p className="font-engraved font-bold text-[9.5px] uppercase tracking-[0.16em] text-[#736755] text-center">
+                <p className="font-engraved font-bold text-[9.5px] uppercase tracking-[0.16em] text-[#1B423A] text-center">
                   {img.caption}
                 </p>
               )}
@@ -781,14 +781,14 @@ function SceneSection({ scene }: { scene: StoryScene }) {
         id={scene.id}
         data-scene={scene.id}
         {...FADE_UP}
-        className="twf-gold-rim-light scroll-mt-32 rounded-[20px] bg-[#F2F2F2] border border-[#E5E5E5] p-6 sm:p-10"
+        className="twf-gold-rim-light scroll-mt-32 rounded-[20px] bg-[#DDE6DA] border border-[#BFCDBE] p-6 sm:p-10"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="lg:col-span-6">
             <SceneVisual scene={scene} sectionRef={sectionRef} />
           </div>
           <div className="lg:col-span-6">
-            <SceneCopy scene={scene} />
+            <SceneCopy scene={scene} surface="sage" />
           </div>
         </div>
       </motion.section>
@@ -802,11 +802,11 @@ function SceneSection({ scene }: { scene: StoryScene }) {
         id={scene.id}
         data-scene={scene.id}
         {...FADE_UP}
-        className="twf-gold-rim scroll-mt-32 rounded-[20px] bg-[#000000] text-[#FFFFFF] p-6 sm:p-10 lg:p-12 space-y-8"
+        className="twf-gold-rim scroll-mt-32 rounded-[20px] bg-[#0B1E1A] border border-[#DDE6DA]/15 text-[#FFFFFF] p-6 sm:p-10 lg:p-12 space-y-8"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="lg:col-span-6">
-            <SceneCopy scene={scene} dark />
+            <SceneCopy scene={scene} surface="dark" />
           </div>
           <div className="lg:col-span-6">
             <SceneVisual scene={scene} sectionRef={sectionRef} />
@@ -814,13 +814,13 @@ function SceneSection({ scene }: { scene: StoryScene }) {
         </div>
 
         <div className="pt-6 border-t border-[#FFFFFF]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <p className="font-body-lato text-xs sm:text-sm text-[#D4D4D4]">
+          <p className="font-body-lato text-xs sm:text-sm text-[#DDE6DA]">
             Planning an upcoming celebration? Let&apos;s write your chapter together.
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/contact"
-              className="wf-roll-btn inline-flex items-center justify-center rounded-full bg-[#FF3333] hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#000000] px-6 py-2.5 font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] transition-colors"
+              className="wf-roll-btn inline-flex items-center justify-center rounded-full bg-[#FF2E8A] hover:bg-[#DDE6DA] text-[#FFFFFF] hover:text-[#12302A] px-6 py-2.5 font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] transition-colors"
             >
               <span className="wf-roll-inner">
                 <span>
@@ -910,16 +910,16 @@ export function OurStoryExperience() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <main className="bg-[#FAFAFA] text-[#000000] relative">
+      <main className="bg-[#12302A] text-[#DDE6DA] relative">
         {/* Scroll Progress Accent Hairline */}
         <motion.div
           aria-hidden="true"
           style={{ scaleX: storyProgress }}
-          className="fixed top-0 left-0 right-0 h-[2.5px] bg-[#FF3333] origin-left z-[60] pointer-events-none"
+          className="fixed top-0 left-0 right-0 h-[2.5px] bg-[#FF2E8A] origin-left z-[60] pointer-events-none"
         />
 
         {/* Editorial Prologue Header with Scroll Parallax */}
-        <section ref={heroRef} className="pt-8 pb-8 sm:pt-11 sm:pb-10 border-b border-[#E5E5E5] bg-[#FAFAFA]">
+        <section ref={heroRef} className="pt-8 pb-8 sm:pt-11 sm:pb-10 border-b border-[#DDE6DA]/15 bg-[#12302A]">
           <Container className="text-center">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -927,14 +927,14 @@ export function OurStoryExperience() {
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="max-w-3xl mx-auto space-y-3"
             >
-              <p className="font-engraved font-bold text-[10.5px] sm:text-xs uppercase tracking-[0.24em] text-[#736755]">
+              <p className="font-engraved font-bold text-[10.5px] sm:text-xs uppercase tracking-[0.24em] text-[#B8C9B3]">
                 Our Story · Est. July 2014
               </p>
-              <h1 className="font-editorial font-bold text-3xl sm:text-5xl lg:text-[52px] text-[#000000] leading-[1.08] tracking-tight">
+              <h1 className="font-editorial font-bold text-3xl sm:text-5xl lg:text-[52px] text-[#FFFFFF] leading-[1.08] tracking-tight">
                 Crafting Happy Weddings{" "}
-                <span className="italic font-bold text-[#FF3333]">Since July 2014.</span>
+                <span className="italic font-bold text-[#FF2E8A]">Since July 2014.</span>
               </h1>
-              <p className="font-script text-2xl sm:text-[28px] text-[#6E6352] leading-snug">
+              <p className="font-script text-2xl sm:text-[28px] text-[#DDE6DA] leading-snug">
                 &ldquo;What started as enthusiasm became experience. What started as a vision became {cms.site.name}.&rdquo;
               </p>
               <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
@@ -989,7 +989,7 @@ export function OurStoryExperience() {
         {/* Mobile Compact Scene Jump Bar */}
         <nav
           aria-label="Our Story Scenes"
-          className="lg:hidden sticky top-[66px] sm:top-[74px] z-30 bg-[#FAFAFA]/95 backdrop-blur-md border-b border-[#E5E5E5] py-2.5 overflow-x-auto no-scrollbar"
+          className="lg:hidden sticky top-[66px] sm:top-[74px] z-30 bg-[#12302A]/95 backdrop-blur-md border-b border-[#DDE6DA]/15 py-2.5 overflow-x-auto no-scrollbar"
         >
           <div className="flex items-center gap-2 px-4 min-w-max">
             {STORY_SCENES.map((scene) => {
@@ -1001,8 +1001,8 @@ export function OurStoryExperience() {
                   onClick={() => jumpToScene(scene.id)}
                   className={`px-3.5 py-1 rounded-full text-[10.5px] font-engraved font-bold whitespace-nowrap transition-all uppercase tracking-[0.12em] ${
                     active
-                      ? "bg-[#000000] text-[#F8E5C1] scale-[1.03]"
-                      : "bg-[#EFEFEF] text-[#333333] hover:bg-[#E2E2E2]"
+                      ? "bg-[#FF2E8A] text-[#FFFFFF] scale-[1.03]"
+                      : "bg-[#183C34] text-[#DDE6DA] hover:bg-[#DDE6DA] hover:text-[#12302A]"
                   }`}
                 >
                   {scene.num} · {scene.title}
@@ -1017,11 +1017,11 @@ export function OurStoryExperience() {
           <Container>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-start">
               {/* Desktop Sticky Chapter Index */}
-              <aside className="twf-gold-rim hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-28 self-start rounded-[18px] bg-[#000000] text-[#FFFFFF] p-5 space-y-5">
+              <aside className="twf-gold-rim hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-28 self-start rounded-[18px] bg-[#0B1E1A] border border-[#DDE6DA]/15 text-[#FFFFFF] p-5 space-y-5">
                 <div className="space-y-3">
                   <div className="pb-2.5 border-b border-[#FFFFFF]/15 flex items-center justify-between">
-                    <p className="font-engraved text-[10.5px] font-bold tracking-[0.2em] uppercase text-[#F8E5C1] flex items-center gap-2">
-                      <Sparkles size={12} className="text-[#FF3333]" />
+                    <p className="font-engraved text-[10.5px] font-bold tracking-[0.2em] uppercase text-[#DDE6DA] flex items-center gap-2">
+                      <Sparkles size={12} className="text-[#FF2E8A]" />
                       <span>Our Story · 6 Scenes</span>
                     </p>
                   </div>
@@ -1030,7 +1030,7 @@ export function OurStoryExperience() {
                   <div className="h-0.5 w-full bg-[#FFFFFF]/15 rounded-full overflow-hidden">
                     <motion.div
                       style={{ scaleX: storyProgress }}
-                      className="h-full bg-[#FF3333] origin-left"
+                      className="h-full bg-[#FF2E8A] origin-left"
                     />
                   </div>
 
@@ -1043,7 +1043,7 @@ export function OurStoryExperience() {
                             <motion.span
                               layoutId="about-active-scene-pill"
                               transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                              className="absolute inset-0 rounded-[12px] bg-[#FFFFFF]/10 border border-[#F8E5C1]/20"
+                              className="absolute inset-0 rounded-[12px] bg-[#FFFFFF]/10 border border-[#FF2E8A]/45"
                             />
                           )}
                           <button
@@ -1052,12 +1052,12 @@ export function OurStoryExperience() {
                             className={`relative z-10 w-full text-left px-3 py-2.5 rounded-[12px] transition-colors flex items-start gap-2.5 group ${
                               active
                                 ? "text-[#FFFFFF]"
-                                : "text-[#A3A3A3] hover:text-[#FFFFFF]"
+                                : "text-[#B8C9B3] hover:text-[#FFFFFF]"
                             }`}
                           >
                             <span
                               className={`font-engraved font-bold text-[10.5px] pt-0.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 ${
-                                active ? "text-[#FF3333]" : "text-[#8B8171]"
+                                active ? "text-[#FF2E8A]" : "text-[#8BA388]"
                               }`}
                             >
                               {scene.num}
@@ -1066,7 +1066,7 @@ export function OurStoryExperience() {
                               <span className="block font-editorial font-bold text-sm leading-tight">
                                 {scene.title}
                               </span>
-                              <span className="block font-body-lato text-[11px] text-[#A3A3A3] truncate mt-0.5">
+                              <span className="block font-body-lato text-[11px] text-[#B8C9B3] truncate mt-0.5">
                                 {scene.subtitle}
                               </span>
                             </span>
@@ -1078,12 +1078,12 @@ export function OurStoryExperience() {
                 </div>
 
                 <div className="pt-4 border-t border-[#FFFFFF]/15 space-y-2.5">
-                  <p className="font-body-lato text-xs text-[#D4D4D4] leading-relaxed">
+                  <p className="font-body-lato text-xs text-[#DDE6DA] leading-relaxed">
                     Meet the founder who oversees every celebration personally.
                   </p>
                   <Link
                     href="/about/director"
-                    className="inline-flex items-center gap-1.5 font-engraved font-bold text-[10px] uppercase tracking-[0.16em] text-[#F8E5C1] hover:text-[#FF3333] transition-colors group"
+                    className="inline-flex items-center gap-1.5 font-engraved font-bold text-[10px] uppercase tracking-[0.16em] text-[#F8E5C1] hover:text-[#FF2E8A] transition-colors group"
                   >
                     <span>About Director</span>
                     <ArrowRight size={12} className="transition-transform duration-200 group-hover:translate-x-1" />

@@ -19,13 +19,13 @@ export const RitualsFaqSection: React.FC<{ section?: PageSectionConfig }> = ({ s
   return (
     <div className="max-w-4xl mx-auto space-y-5">
       <div className="text-center space-y-1.5">
-        <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.22em] text-[#736755]">
+        <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.22em] text-[#B8C9B3]">
           {c?.eyebrow || "Helpful Answers"}
         </p>
-        <h2 className="font-editorial font-bold text-2xl sm:text-3xl text-[#000000]">
+        <h2 className="font-editorial font-bold text-2xl sm:text-3xl text-[#FFFFFF]">
           {c?.title || "Common Wedding Planning Questions"}
         </h2>
-        <p className="font-body-lato font-normal text-xs sm:text-sm text-[#262626]">
+        <p className="font-body-lato font-normal text-xs sm:text-sm text-[#DDE6DA]">
           {c?.subtitle ||
             "Quick, honest notes on timings, Vedic rituals, palace rules, and when to begin planning."}
         </p>
@@ -38,17 +38,17 @@ export const RitualsFaqSection: React.FC<{ section?: PageSectionConfig }> = ({ s
           return (
             <div
               key={index}
-              className="rounded-[14px] bg-[#FFFFFF] border border-[#E5E5E5] overflow-hidden"
+              className="rounded-[14px] bg-[#DDE6DA] border border-[#BFCDBE] overflow-hidden"
             >
               <button
                 type="button"
                 onClick={() => toggle(index)}
-                className="w-full flex items-center justify-between px-4 py-3.5 text-left text-[15px] sm:text-[17px] font-editorial font-bold text-[#000000] hover:text-[#FF3333] transition-colors gap-3"
+                className="w-full flex items-center justify-between px-4 py-3.5 text-left text-[15px] sm:text-[17px] font-editorial font-bold text-[#12302A] hover:text-[#FF2E8A] transition-colors gap-3"
                 aria-expanded={isOpen}
               >
                 <span>{faq.question}</span>
                 <ChevronDown
-                  className={`w-4 h-4 text-[#FF3333] shrink-0 transition-transform duration-300 ${
+                  className={`w-4 h-4 text-[#FF2E8A] shrink-0 transition-transform duration-300 ${
                     isOpen ? "rotate-180" : ""
                   }`}
                 />
@@ -63,7 +63,7 @@ export const RitualsFaqSection: React.FC<{ section?: PageSectionConfig }> = ({ s
                     transition={{ duration: 0.25 }}
                     className="overflow-hidden"
                   >
-                    <div className="px-4 pb-3.5 text-xs sm:text-[13.5px] text-[#262626] font-body-lato font-normal leading-relaxed">
+                    <div className="px-4 pb-3.5 text-xs sm:text-[13.5px] text-[#183932] font-body-lato font-normal leading-relaxed">
                       {faq.answer}
                     </div>
                   </motion.div>

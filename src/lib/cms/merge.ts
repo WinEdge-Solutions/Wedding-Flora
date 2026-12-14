@@ -48,6 +48,20 @@ export function mergeCmsData(partial: unknown): SiteCmsData {
     }
   }
 
+  // Enforce the Forest Green / Soft Sage / Hot Pink palette over legacy persisted theme colors
+  if (
+    !merged.theme?.colors ||
+    merged.theme.colors.paper === "#FAFAFA" ||
+    merged.theme.colors.paper === "#FDFAF5" ||
+    merged.theme.colors.gold === "#FF3333" ||
+    merged.theme.colors.gold === "#D4AF37"
+  ) {
+    merged.theme = {
+      ...merged.theme,
+      colors: DEFAULT_CMS_DATA.theme.colors,
+    };
+  }
+
   // Enforce the unified transparent Wedding Flora logo across any legacy persisted DB values
   const legacyLogoPaths = new Set([
     "",

@@ -38,25 +38,25 @@ export const BlogGrid: React.FC<{ columns?: 2 | 3 }> = ({ columns = 3 }) => {
 
   return (
     <div className="space-y-10">
-      <div className="rounded-[18px] bg-[#F2F2F2] border border-[#E5E5E5] p-5 sm:p-6 space-y-4">
+      <div className="rounded-[18px] bg-[#DDE6DA] border border-[#BACAB6] p-5 sm:p-6 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#736755]">
+            <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#4A655D]">
               Helpful Wedding Tips &amp; Cost Guides
             </p>
-            <h2 className="font-editorial font-bold text-2xl sm:text-3xl text-[#000000]">
+            <h2 className="font-editorial font-bold text-2xl sm:text-3xl text-[#12302A]">
               Indian Destination Wedding Blog
             </h2>
           </div>
 
           <div className="relative w-full md:w-72">
-            <Search className="w-4 h-4 text-[#525252] absolute left-4 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#4A655D] absolute left-4 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Search guides, venues..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 rounded-full bg-white border border-[#D4D4D4] font-body-lato text-sm font-normal text-[#000000] placeholder-[#666666] focus:outline-none focus:border-[#000000]"
+              className="w-full pl-10 pr-4 py-2 rounded-full bg-[#FFFFFF] border border-[#BACAB6] font-body-lato text-sm font-normal text-[#12302A] placeholder-[#4A655D] focus:outline-none focus:border-[#FF2E8A]"
             />
           </div>
         </div>
@@ -77,8 +77,8 @@ export const BlogGrid: React.FC<{ columns?: 2 | 3 }> = ({ columns = 3 }) => {
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`px-3.5 py-1.5 rounded-full font-engraved font-bold text-[10.5px] uppercase tracking-[0.12em] border transition-colors ${
                   active
-                    ? "bg-[#FF3333] border-[#FF3333] text-[#FAFAFA]"
-                    : "bg-white border-[#D4D4D4] text-[#171717] hover:border-[#000000]"
+                    ? "bg-[#FF2E8A] border-[#FF2E8A] text-[#FFFFFF]"
+                    : "bg-[#FFFFFF] border-[#BACAB6] text-[#12302A] hover:border-[#12302A]"
                 }`}
               >
                 {cat.label} ({count})
@@ -89,8 +89,8 @@ export const BlogGrid: React.FC<{ columns?: 2 | 3 }> = ({ columns = 3 }) => {
       </div>
 
       {filteredPosts.length === 0 ? (
-        <div className="text-center py-10 rounded-[18px] bg-[#F2F2F2] p-6 space-y-3">
-          <p className="text-[#262626] font-editorial font-bold text-xl">
+        <div className="text-center py-10 rounded-[18px] bg-[#DDE6DA] border border-[#BACAB6] p-6 space-y-3">
+          <p className="text-[#12302A] font-editorial font-bold text-xl">
             No articles found matching &ldquo;{searchQuery}&rdquo;.
           </p>
           <button
@@ -99,7 +99,7 @@ export const BlogGrid: React.FC<{ columns?: 2 | 3 }> = ({ columns = 3 }) => {
               setSearchQuery("");
               setSelectedCategory("ALL");
             }}
-            className="px-5 py-2 rounded-full bg-[#000000] text-white font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em]"
+            className="px-5 py-2 rounded-full bg-[#12302A] text-[#DDE6DA] hover:bg-[#FF2E8A] hover:text-[#FFFFFF] font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] transition-colors"
           >
             View All Guides
           </button>
@@ -115,7 +115,7 @@ export const BlogGrid: React.FC<{ columns?: 2 | 3 }> = ({ columns = 3 }) => {
               <div className="space-y-3.5">
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="twf-gold-rim-light block relative aspect-[16/10] overflow-hidden rounded-[20px] bg-[#F2F2F2]"
+                  className="twf-gold-rim-light block relative aspect-[16/10] overflow-hidden rounded-[20px] bg-[#0E2621]"
                 >
                   <Image
                     src={post.coverImage}
@@ -128,23 +128,23 @@ export const BlogGrid: React.FC<{ columns?: 2 | 3 }> = ({ columns = 3 }) => {
                 </Link>
 
                 <div className="space-y-1.5 px-1">
-                  <p className="font-engraved font-bold text-[10px] uppercase tracking-[0.18em] text-[#736755]">
+                  <p className="font-engraved font-bold text-[10px] uppercase tracking-[0.18em] text-[#B8C9B3]">
                     {post.category} · {post.readTime}
                   </p>
-                  <h3 className="font-editorial font-bold text-xl text-[#000000] group-hover:text-[#FF3333] transition-colors leading-snug">
+                  <h3 className="font-editorial font-bold text-xl text-[#FFFFFF] group-hover:text-[#FF2E8A] transition-colors leading-snug">
                     <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                   </h3>
-                  <p className="font-body-lato font-normal text-xs text-[#262626] line-clamp-3 leading-relaxed">
+                  <p className="font-body-lato font-normal text-xs text-[#DDE6DA] line-clamp-3 leading-relaxed">
                     {post.excerpt}
                   </p>
                 </div>
               </div>
 
               <div className="px-1 flex items-center justify-between text-xs">
-                <span className="font-body-lato font-semibold text-[#525252]">{post.publishedAt}</span>
+                <span className="font-body-lato font-semibold text-[#B8C9B3]">{post.publishedAt}</span>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="inline-flex items-center gap-1.5 font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] text-[#000000] hover:text-[#FF3333] transition-colors"
+                  className="inline-flex items-center gap-1.5 font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] text-[#DDE6DA] hover:text-[#FF2E8A] transition-colors"
                 >
                   <span>Read Full Guide</span>
                   <ArrowRight size={13} />

@@ -34,20 +34,20 @@ export const SacredCeremoniesSection: React.FC<{ section?: PageSectionConfig }> 
     <div className="space-y-8 sm:space-y-10">
       {/* Section Header */}
       <div className="text-center max-w-2xl mx-auto space-y-2">
-        <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.22em] text-[#736755]">
+        <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.22em] text-[#B8C9B3]">
           {c?.eyebrow || "Indian Wedding Ceremonies"}
         </p>
-        <h2 className="font-editorial font-bold text-2xl sm:text-4xl text-[#000000] leading-tight">
+        <h2 className="font-editorial font-bold text-2xl sm:text-4xl text-[#FFFFFF] leading-tight">
           {c?.title || "Sacred Ceremonies We Curate"}
         </h2>
-        <p className="font-body-lato font-normal text-[13.5px] sm:text-sm text-[#262626] leading-relaxed">
+        <p className="font-body-lato font-normal text-[13.5px] sm:text-sm text-[#DDE6DA] leading-relaxed">
           {c?.subtitle ||
             "Every ritual carries family memories and warm emotion. We stage each ceremony with natural floral beauty, respectful timing, and zero stress."}
         </p>
       </div>
 
       {/* Featured Interactive Ceremony Stage */}
-      <div className="twf-gold-rim-light rounded-[20px] bg-[#FFFFFF] border border-[#E5E5E5] p-4 sm:p-6 lg:p-8 shadow-[0_12px_34px_rgba(0,0,0,0.04)]">
+      <div className="twf-gold-rim-light rounded-[20px] bg-[#DDE6DA] border border-[#BFCDBE] p-4 sm:p-6 lg:p-8 shadow-[0_12px_34px_rgba(0,0,0,0.18)]">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeRitual.id}
@@ -59,7 +59,7 @@ export const SacredCeremoniesSection: React.FC<{ section?: PageSectionConfig }> 
           >
             {/* Left Photo Frame */}
             <div className="lg:col-span-6">
-              <div className="relative aspect-[4/3] w-full rounded-[16px] overflow-hidden bg-[#F2F2F2] group">
+              <div className="relative aspect-[4/3] w-full rounded-[16px] overflow-hidden bg-[#12302A] group">
                 <Image
                   src={activeRitual.image}
                   alt={`${activeRitual.title} — Indian Wedding Ceremony Decor`}
@@ -69,12 +69,12 @@ export const SacredCeremoniesSection: React.FC<{ section?: PageSectionConfig }> 
                   className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                 />
                 <div className="trailer-content-wrap absolute inset-0 pointer-events-none" />
-                <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#000000]/80 backdrop-blur-md text-[10px] font-engraved font-bold uppercase tracking-[0.18em] text-[#F8E5C1]">
+                <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#0B1E1A]/85 backdrop-blur-md text-[10px] font-engraved font-bold uppercase tracking-[0.18em] text-[#DDE6DA]">
                   Ceremony 0{safeIndex + 1} / 0{totalCount}
                 </div>
                 <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-[#FFFFFF]">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#000000]/75 backdrop-blur-sm font-engraved font-bold text-[9.5px] uppercase tracking-[0.14em] text-[#F8E5C1]">
-                    <Clock size={11} className="text-[#FF3333]" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B1E1A]/80 backdrop-blur-sm font-engraved font-bold text-[9.5px] uppercase tracking-[0.14em] text-[#DDE6DA]">
+                    <Clock size={11} className="text-[#FF2E8A]" />
                     <span>{activeRitual.duration}</span>
                   </span>
                 </div>
@@ -84,37 +84,37 @@ export const SacredCeremoniesSection: React.FC<{ section?: PageSectionConfig }> 
             {/* Right Editorial Story & Details */}
             <div className="lg:col-span-6 flex flex-col justify-between space-y-4">
               <div className="space-y-3">
-                <span className="inline-block font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#FF3333]">
+                <span className="inline-block font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#FF2E8A]">
                   Ceremony 0{safeIndex + 1}
                 </span>
 
-                <h3 className="font-editorial font-bold text-2xl sm:text-3xl lg:text-[34px] text-[#000000] leading-[1.12]">
+                <h3 className="font-editorial font-bold text-2xl sm:text-3xl lg:text-[34px] text-[#12302A] leading-[1.12]">
                   {activeRitual.title}
                 </h3>
 
-                <blockquote className="border-l-2 border-[#FF3333] pl-3.5 font-editorial font-semibold italic text-base sm:text-lg text-[#6E6352] leading-snug">
+                <blockquote className="border-l-2 border-[#FF2E8A] pl-3.5 font-editorial font-semibold italic text-base sm:text-lg text-[#1B423A] leading-snug">
                   &ldquo;{activeRitual.significance}&rdquo;
                 </blockquote>
 
-                <p className="font-body-lato font-normal text-sm sm:text-[15px] text-[#262626] leading-relaxed">
+                <p className="font-body-lato font-normal text-sm sm:text-[15px] text-[#183932] leading-relaxed">
                   {activeRitual.description}
                 </p>
 
-                <div className="rounded-[14px] bg-[#FAF6F0] border border-[#EAE2D6] px-4 py-3 space-y-1">
-                  <span className="font-engraved font-bold text-[9.5px] uppercase tracking-[0.18em] text-[#6E6352] flex items-center gap-1.5">
-                    <Sparkles size={11} className="text-[#FF3333]" />
+                <div className="rounded-[14px] bg-[#FFFFFF]/75 border border-[#BFCDBE] px-4 py-3 space-y-1">
+                  <span className="font-engraved font-bold text-[9.5px] uppercase tracking-[0.18em] text-[#1B423A] flex items-center gap-1.5">
+                    <Sparkles size={11} className="text-[#FF2E8A]" />
                     <span>Decor &amp; Atmosphere</span>
                   </span>
-                  <p className="font-body-lato font-normal text-xs sm:text-[13.5px] text-[#000000] leading-snug">
+                  <p className="font-body-lato font-normal text-xs sm:text-[13.5px] text-[#12302A] leading-snug">
                     {activeRitual.decorVibe}
                   </p>
                 </div>
               </div>
 
-              <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#EAEAEA]">
+              <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#12302A]/15">
                 <Link
                   href={`/contact?package=custom-bespoke&ritual=${activeRitual.id}`}
-                  className="wf-roll-btn inline-flex items-center justify-center rounded-full bg-[#000000] hover:bg-[#FF3333] text-[#FFFFFF] px-6 py-2.5 font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] transition-colors"
+                  className="wf-roll-btn inline-flex items-center justify-center rounded-full bg-[#12302A] hover:bg-[#FF2E8A] text-[#DDE6DA] hover:text-[#FFFFFF] px-6 py-2.5 font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] transition-colors"
                 >
                   <span className="wf-roll-inner">
                     <span>
@@ -131,7 +131,7 @@ export const SacredCeremoniesSection: React.FC<{ section?: PageSectionConfig }> 
                     type="button"
                     onClick={handlePrev}
                     aria-label="Previous ceremony"
-                    className="w-9 h-9 rounded-full border border-[#D4D4D4] hover:border-[#000000] hover:bg-[#000000] hover:text-[#FFFFFF] text-[#000000] flex items-center justify-center transition-colors"
+                    className="w-9 h-9 rounded-full border border-[#12302A]/30 hover:border-[#12302A] hover:bg-[#12302A] hover:text-[#DDE6DA] text-[#12302A] flex items-center justify-center transition-colors"
                   >
                     <ChevronLeft size={16} />
                   </button>
@@ -139,7 +139,7 @@ export const SacredCeremoniesSection: React.FC<{ section?: PageSectionConfig }> 
                     type="button"
                     onClick={handleNext}
                     aria-label="Next ceremony"
-                    className="w-9 h-9 rounded-full border border-[#D4D4D4] hover:border-[#000000] hover:bg-[#000000] hover:text-[#FFFFFF] text-[#000000] flex items-center justify-center transition-colors"
+                    className="w-9 h-9 rounded-full border border-[#12302A]/30 hover:border-[#12302A] hover:bg-[#12302A] hover:text-[#DDE6DA] text-[#12302A] flex items-center justify-center transition-colors"
                   >
                     <ChevronRight size={16} />
                   </button>
@@ -165,9 +165,9 @@ export const SacredCeremoniesSection: React.FC<{ section?: PageSectionConfig }> 
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveIndex(idx)}
-              className={`group relative aspect-[4/3] w-full rounded-[16px] overflow-hidden text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF3333] ${
+              className={`group relative aspect-[4/3] w-full rounded-[16px] overflow-hidden text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2E8A] ${
                 isActive
-                  ? "ring-2 ring-[#FF3333] ring-offset-2 ring-offset-[#F2F2F2] -translate-y-0.5 shadow-lg"
+                  ? "ring-2 ring-[#FF2E8A] ring-offset-2 ring-offset-[#0E2621] -translate-y-0.5 shadow-lg"
                   : "opacity-85 hover:opacity-100 hover:-translate-y-0.5 shadow-sm"
               }`}
             >
@@ -184,8 +184,8 @@ export const SacredCeremoniesSection: React.FC<{ section?: PageSectionConfig }> 
               <span
                 className={`absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[9.5px] font-engraved font-bold uppercase tracking-[0.14em] transition-colors ${
                   isActive
-                    ? "bg-[#FF3333] text-[#FFFFFF]"
-                    : "bg-[#000000]/75 text-[#F8E5C1]"
+                    ? "bg-[#FF2E8A] text-[#FFFFFF]"
+                    : "bg-[#0B1E1A]/80 text-[#DDE6DA]"
                 }`}
               >
                 0{idx + 1}

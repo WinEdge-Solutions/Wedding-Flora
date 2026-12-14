@@ -81,7 +81,7 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
             className="mb-2 sm:mb-4"
           />
 
-          {/* TWF Inverted Top Dot Pagination (#222222 40px pill) */}
+          {/* Top Dot Pagination */}
           <div className="flex items-center justify-center gap-2">
             {testimonialsList.map((item, idx) => (
               <button
@@ -90,7 +90,7 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`View quote by ${item.couple}`}
                 className={`h-1.5 rounded-full transition-all duration-300 ${
-                  idx === safeIdx ? "w-10 bg-[#222222]" : "w-1.5 bg-[#222222]/40 hover:bg-[#222222]/70"
+                  idx === safeIdx ? "w-10 bg-[#FF2E8A]" : "w-1.5 bg-[#DDE6DA]/40 hover:bg-[#DDE6DA]/80"
                 }`}
               />
             ))}
@@ -101,7 +101,7 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
               type="button"
               onClick={handlePrev}
               aria-label="Previous note of gratitude"
-              className="hidden sm:flex w-12 h-24 items-center justify-center text-[#000000]/40 hover:text-[#000000] transition-colors shrink-0"
+              className="hidden sm:flex w-12 h-24 items-center justify-center text-[#DDE6DA]/50 hover:text-[#FFFFFF] transition-colors shrink-0"
             >
               <ChevronLeft size={28} strokeWidth={1.25} />
             </button>
@@ -118,14 +118,14 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
                     transition={{ duration: 0.2, ease: "easeOut" }}
                     className="space-y-4 max-w-md mx-auto"
                   >
-                    <blockquote className="font-editorial font-bold italic text-[18px] sm:text-[21px] leading-relaxed text-[#000000]">
+                    <blockquote className="font-editorial font-bold italic text-[18px] sm:text-[21px] leading-relaxed text-[#FFFFFF]">
                       &ldquo;{current.quote}&rdquo;
                     </blockquote>
                     <div className="space-y-0.5">
-                      <p className="font-engraved font-bold text-[12px] uppercase tracking-[0.2em] text-[#000000]">
+                      <p className="font-engraved font-bold text-[12px] uppercase tracking-[0.2em] text-[#DDE6DA]">
                         {current.couple}
                       </p>
-                      <p className="font-body-lato font-bold text-[12px] tracking-[0.06em] text-[#6E6352]">
+                      <p className="font-body-lato font-bold text-[12px] tracking-[0.06em] text-[#B8C9B3]">
                         {current.venue} · {current.location}
                       </p>
                     </div>
@@ -142,7 +142,7 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0.45 }}
                     transition={{ duration: 0.22, ease: "easeOut" }}
-                    className="twf-gold-rim-light relative aspect-[4/3] sm:aspect-[5/4] w-full rounded-[20px] overflow-hidden bg-[#F2F2F2]"
+                    className="twf-gold-rim-light relative aspect-[4/3] sm:aspect-[5/4] w-full rounded-[20px] overflow-hidden bg-[#0E2621]"
                   >
                     <Image
                       src={current.imageUrl}
@@ -160,7 +160,7 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
               type="button"
               onClick={handleNext}
               aria-label="Next note of gratitude"
-              className="hidden sm:flex w-12 h-24 items-center justify-center text-[#000000]/40 hover:text-[#000000] transition-colors shrink-0"
+              className="hidden sm:flex w-12 h-24 items-center justify-center text-[#DDE6DA]/50 hover:text-[#FFFFFF] transition-colors shrink-0"
             >
               <ChevronRight size={28} strokeWidth={1.25} />
             </button>
@@ -197,13 +197,13 @@ export const TestimonialsSection: React.FC<{ section?: PageSectionConfig }> = ({
                     />
                   </div>
                   <div className="space-y-1 px-1">
-                    <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#736755]">
+                    <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#B8C9B3]">
                       {pillar.eyebrow}
                     </p>
-                    <h3 className="font-editorial font-bold text-xl text-[#000000] group-hover:text-[#FF3333] transition-colors leading-snug">
+                    <h3 className="font-editorial font-bold text-xl text-[#FFFFFF] group-hover:text-[#FF2E8A] transition-colors leading-snug">
                       {pillar.title}
                     </h3>
-                    <p className="font-body-lato font-normal text-[12.5px] leading-snug text-[#262626]">
+                    <p className="font-body-lato font-normal text-[12.5px] leading-snug text-[#DDE6DA]">
                       {pillar.desc}
                     </p>
                   </div>

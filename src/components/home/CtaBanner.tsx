@@ -23,20 +23,20 @@ export const CtaBanner: React.FC<{ section?: PageSectionConfig }> = ({ section }
   return (
     <Section variant="ivory" className="!py-4 sm:!py-6">
       <Container>
-        <div className="twf-gold-rim-light rounded-[18px] bg-[#F2F2F2] border border-[#E5E5E5] px-5 py-7 sm:p-10 text-center space-y-3">
-          <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.22em] text-[#736755]">
+        <div className="twf-gold-rim-light rounded-[18px] bg-[#DDE6DA] border border-[#BFCDBE] px-5 py-7 sm:p-10 text-center space-y-3">
+          <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.22em] text-[#1B423A]">
             {eyebrow}
           </p>
-          <h2 className="font-editorial font-bold text-2xl sm:text-4xl text-[#000000] leading-tight">
-            {title} {highlight && <span className="italic font-bold text-[#FF3333]">{highlight}</span>}
+          <h2 className="font-editorial font-bold text-2xl sm:text-4xl text-[#12302A] leading-tight">
+            {title} {highlight && <span className="italic font-bold text-[#FF2E8A]">{highlight}</span>}
           </h2>
-          <p className="font-body-lato font-normal text-xs sm:text-sm text-[#262626] max-w-xl mx-auto leading-relaxed">
+          <p className="font-body-lato font-normal text-xs sm:text-sm text-[#183932] max-w-xl mx-auto leading-relaxed">
             {subtitle}
           </p>
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               href={primaryHref}
-              className="wf-roll-btn px-7 py-2.5 rounded-full bg-[#FF3333] text-[#FAFAFA] font-engraved font-bold text-[11px] uppercase tracking-[0.14em] hover:bg-[#e62929] transition-colors"
+              className="wf-roll-btn px-7 py-2.5 rounded-full bg-[#FF2E8A] text-[#FFFFFF] font-engraved font-bold text-[11px] uppercase tracking-[0.14em] hover:bg-[#12302A] hover:text-[#DDE6DA] transition-colors"
             >
               <span className="wf-roll-inner">
                 <span>
@@ -50,7 +50,7 @@ export const CtaBanner: React.FC<{ section?: PageSectionConfig }> = ({ section }
             {secondaryLabel && (
               <Link
                 href={secondaryHref}
-                className="px-7 py-2.5 rounded-full border border-[#D4D4D4] text-[#000000] hover:border-[#000000] font-engraved font-bold text-[11px] uppercase tracking-[0.14em] transition-colors"
+                className="px-7 py-2.5 rounded-full border border-[#12302A]/35 text-[#12302A] hover:border-[#12302A] hover:bg-[#12302A] hover:text-[#DDE6DA] font-engraved font-bold text-[11px] uppercase tracking-[0.14em] transition-colors"
               >
                 {secondaryLabel}
               </Link>

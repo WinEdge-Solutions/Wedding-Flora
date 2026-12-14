@@ -27,7 +27,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
       {eyebrow && (
         <p
           className={`font-engraved font-bold text-[10.5px] sm:text-[11px] uppercase tracking-[0.22em] mb-1.5 ${
-            light ? "text-[#F8E5C1]" : "text-[#736755]"
+            light ? "text-[#F8E5C1]" : "text-[#B8C9B3]"
           }`}
         >
           {eyebrow}
@@ -36,7 +36,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
 
       <h2
         className={`font-editorial font-bold text-2xl sm:text-4xl leading-tight tracking-tight ${
-          light ? "text-[#FAFAFA]" : "text-[#000000]"
+          light ? "text-[#FFFFFF]" : "text-[#FFFFFF]"
         }`}
       >
         {title}
@@ -51,7 +51,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
       {subtitle && (
         <p
           className={`font-body-lato font-normal text-xs sm:text-[14.5px] leading-relaxed mt-2 ${
-            light ? "text-[#E5E5E5]" : "text-[#262626]"
+            light ? "text-[#DDE6DA]" : "text-[#DDE6DA]"
           }`}
         >
           {subtitle}

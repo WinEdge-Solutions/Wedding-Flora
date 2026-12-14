@@ -119,7 +119,7 @@ function TrailerCard({
             type="button"
             onClick={handleToggleMute}
             aria-label={isMuted ? "Unmute" : "Mute"}
-            className="w-8 h-8 rounded-full bg-black/55 hover:bg-[#FF3333] text-white backdrop-blur-sm flex items-center justify-center transition-colors"
+            className="w-8 h-8 rounded-full bg-black/55 hover:bg-[#FF2E8A] text-white backdrop-blur-sm flex items-center justify-center transition-colors"
           >
             {isMuted ? <VolumeX size={13} /> : <Volume2 size={13} />}
           </button>
@@ -204,8 +204,8 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
                   onClick={() => setActiveTab(tab.id)}
                   className={`px-4 py-1.5 rounded-full font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] transition-colors border ${
                     isActive
-                      ? "bg-[#FF3333] border-[#FF3333] text-[#FAFAFA]"
-                      : "bg-transparent border-[#DCDCDC] text-[#171717] hover:border-[#000000]"
+                      ? "bg-[#FF2E8A] border-[#FF2E8A] text-[#FFFFFF]"
+                      : "bg-[#194038] border-[#DDE6DA]/25 text-[#DDE6DA] hover:border-[#FF2E8A] hover:text-[#FFFFFF]"
                   }`}
                 >
                   {tab.label}
@@ -221,11 +221,11 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
             ))}
           </div>
 
-          {/* Centered Black "view more ->" Pill */}
+          {/* Centered "See All Real Weddings ->" Pill */}
           <div className="text-center pt-2">
             <Link
               href={c?.primaryCtaHref || "/celebrations"}
-              className="wf-roll-btn px-7 py-2.5 rounded-full bg-[#000000] text-[#FAFAFA] hover:bg-[#FF3333] font-engraved font-bold text-[11px] uppercase tracking-[0.15em] transition-colors"
+              className="wf-roll-btn px-7 py-2.5 rounded-full bg-[#DDE6DA] text-[#12302A] hover:bg-[#FF2E8A] hover:text-[#FFFFFF] font-engraved font-bold text-[11px] uppercase tracking-[0.15em] transition-colors"
             >
               <span className="wf-roll-inner">
                 <span>
@@ -252,7 +252,7 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.98 }}
               transition={{ duration: 0.25 }}
-              className="relative max-w-5xl w-full bg-[#000000] border border-white/15 rounded-[20px] overflow-hidden shadow-2xl"
+              className="relative max-w-5xl w-full bg-[#0B1E1A] border border-white/15 rounded-[20px] overflow-hidden shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="px-6 py-3.5 border-b border-white/10 flex items-center justify-between text-xs text-white">
@@ -264,7 +264,7 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
                     type="button"
                     onClick={() => stepTheater(-1)}
                     aria-label="Previous"
-                    className="w-8 h-8 rounded-full border border-white/20 hover:border-[#FF3333] flex items-center justify-center"
+                    className="w-8 h-8 rounded-full border border-white/20 hover:border-[#FF2E8A] flex items-center justify-center"
                   >
                     <ChevronLeft size={15} />
                   </button>
@@ -272,7 +272,7 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
                     type="button"
                     onClick={() => stepTheater(1)}
                     aria-label="Next"
-                    className="w-8 h-8 rounded-full border border-white/20 hover:border-[#FF3333] flex items-center justify-center"
+                    className="w-8 h-8 rounded-full border border-white/20 hover:border-[#FF2E8A] flex items-center justify-center"
                   >
                     <ChevronRight size={15} />
                   </button>
@@ -280,7 +280,7 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
                     type="button"
                     onClick={() => setTheaterIdx(null)}
                     aria-label="Close modal"
-                    className="w-8 h-8 rounded-full bg-white text-black hover:bg-[#FF3333] hover:text-white flex items-center justify-center ml-2 transition-colors"
+                    className="w-8 h-8 rounded-full bg-[#DDE6DA] text-[#12302A] hover:bg-[#FF2E8A] hover:text-white flex items-center justify-center ml-2 transition-colors"
                   >
                     <X size={15} />
                   </button>
@@ -331,7 +331,7 @@ export const FeaturedWork: React.FC<{ section?: PageSectionConfig }> = ({ sectio
 
                 <Link
                   href={`/contact?inspiration=${encodeURIComponent(activeTheaterItem.title)}`}
-                  className="px-6 py-2.5 rounded-full bg-[#FF3333] text-[#FAFAFA] font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] hover:bg-[#e62929] inline-flex items-center gap-1.5 shrink-0"
+                  className="px-6 py-2.5 rounded-full bg-[#FF2E8A] text-[#FFFFFF] font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] hover:bg-[#DDE6DA] hover:text-[#12302A] inline-flex items-center gap-1.5 shrink-0 transition-colors"
                 >
                   <span>Enquire About This Vision</span>
                   <ArrowRight size={13} />

@@ -100,10 +100,10 @@ export const Navbar: React.FC = () => {
       <div
         className={`${
           isHome ? `${allowOverflow ? "overflow-visible" : "overflow-hidden"} min-h-0` : ""
-        } bg-[#FFFFFF]/95 backdrop-blur-xl ${
+        } bg-[#DDE6DA]/95 backdrop-blur-xl ${
           isHome && !isNavbarVisible
             ? "border-b-0"
-            : "border-b border-[#EAEAEA] shadow-[0_8px_32px_rgba(0,0,0,0.06)]"
+            : "border-b border-[#BFCDBE] shadow-[0_8px_32px_rgba(0,0,0,0.16)]"
         }`}
       >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-8 pt-2.5 pb-2 flex flex-col items-center">
@@ -129,7 +129,7 @@ export const Navbar: React.FC = () => {
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-            className="lg:hidden absolute right-0 top-1/2 -translate-y-1/2 p-2 text-[#1A1A1A] hover:text-[#FF3333] transition-colors"
+            className="lg:hidden absolute right-0 top-1/2 -translate-y-1/2 p-2 text-[#12302A] hover:text-[#FF2E8A] transition-colors"
           >
             {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -157,8 +157,8 @@ export const Navbar: React.FC = () => {
                   href={item.href}
                   className={`relative inline-flex items-center gap-1 pb-2 font-body-lato text-[13px] tracking-[0.04em] transition-colors duration-200 ${
                     active
-                      ? "text-[#000000] font-bold"
-                      : "text-[#262626] hover:text-[#000000] font-bold"
+                      ? "text-[#12302A] font-bold"
+                      : "text-[#12302A]/85 hover:text-[#FF2E8A] font-bold"
                   }`}
                 >
                   <span>{item.label}</span>
@@ -166,7 +166,7 @@ export const Navbar: React.FC = () => {
                     <ChevronDown
                       size={12}
                       className={`transition-transform duration-200 ${
-                        isHovered ? "rotate-180 text-[#000000]" : "text-[#838383]"
+                        isHovered ? "rotate-180 text-[#FF2E8A]" : "text-[#12302A]/60"
                       }`}
                     />
                   )}
@@ -174,7 +174,7 @@ export const Navbar: React.FC = () => {
                     <motion.span
                       layoutId="top-nav-underline"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#000000]"
+                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#FF2E8A]"
                     />
                   )}
                 </Link>
@@ -189,7 +189,7 @@ export const Navbar: React.FC = () => {
                       transition={{ duration: 0.18, ease: EASE_LUXE }}
                       className="absolute left-1/2 -translate-x-1/2 top-full pt-2 z-50"
                     >
-                      <div className="min-w-[210px] rounded-[14px] bg-white/98 backdrop-blur-xl border border-[#E5E5E5] shadow-[0_14px_34px_rgba(0,0,0,0.08)] py-2 px-1.5">
+                      <div className="min-w-[210px] rounded-[14px] bg-[#DDE6DA]/98 backdrop-blur-xl border border-[#BFCDBE] shadow-[0_14px_34px_rgba(0,0,0,0.18)] py-2 px-1.5">
                         {subItems.map((sub) => {
                           const subActive = pathname === sub.href;
                           return (
@@ -199,8 +199,8 @@ export const Navbar: React.FC = () => {
                               onClick={() => setHoveredKey(null)}
                               className={`block px-3.5 py-2 rounded-[10px] font-body-lato text-[12.5px] transition-colors ${
                                 subActive
-                                  ? "bg-[#F4F4F4] text-[#000000] font-bold"
-                                  : "text-[#262626] font-semibold hover:bg-[#FAFAFA] hover:text-[#000000]"
+                                  ? "bg-[#12302A] text-[#DDE6DA] font-bold"
+                                  : "text-[#12302A] font-semibold hover:bg-[#12302A]/10 hover:text-[#FF2E8A]"
                               }`}
                             >
                               {sub.label}
@@ -220,8 +220,8 @@ export const Navbar: React.FC = () => {
               href={cms.site.navbar.enquireHref || "/contact"}
               className={`relative pb-2 font-body-lato text-[13px] tracking-[0.04em] transition-colors ${
                 pathname === (cms.site.navbar.enquireHref || "/contact")
-                  ? "text-[#000000] font-bold"
-                  : "text-[#262626] hover:text-[#000000] font-bold"
+                  ? "text-[#12302A] font-bold"
+                  : "text-[#12302A]/85 hover:text-[#FF2E8A] font-bold"
               }`}
             >
               <span>{cms.site.navbar.enquireLabel || "Enquire"}</span>
@@ -229,7 +229,7 @@ export const Navbar: React.FC = () => {
                 <motion.span
                   layoutId="top-nav-underline"
                   transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                  className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#000000]"
+                  className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#FF2E8A]"
                 />
               )}
             </Link>
@@ -245,7 +245,7 @@ export const Navbar: React.FC = () => {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: EASE_LUXE }}
-            className="lg:hidden overflow-hidden bg-white border-t border-[#EAEAEA]"
+            className="lg:hidden overflow-hidden bg-[#DDE6DA] border-t border-[#BFCDBE]"
           >
             <nav className="px-5 py-4 space-y-1 max-h-[75vh] overflow-y-auto">
               {navItems.map((item) => {
@@ -255,13 +255,13 @@ export const Navbar: React.FC = () => {
                 const expanded = openMobileSub === item.href;
 
                 return (
-                  <div key={item.href} className="border-b border-[#F2F2F2] last:border-b-0 py-1">
+                  <div key={item.href} className="border-b border-[#12302A]/10 last:border-b-0 py-1">
                     <div className="flex items-center justify-between">
                       <Link
                         href={item.href}
                         onClick={closeMobileMenu}
                         className={`py-2 font-body-lato text-sm font-bold tracking-[0.03em] ${
-                          active ? "text-[#000000]" : "text-[#262626]"
+                          active ? "text-[#FF2E8A]" : "text-[#12302A]"
                         }`}
                       >
                         {item.label}
@@ -270,7 +270,7 @@ export const Navbar: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setOpenMobileSub(expanded ? null : item.href)}
-                          className="p-2 text-[#838383]"
+                          className="p-2 text-[#12302A]/70"
                           aria-label={`Toggle ${item.label} submenu`}
                         >
                           <ChevronDown
@@ -287,7 +287,7 @@ export const Navbar: React.FC = () => {
                             key={sub.href}
                             href={sub.href}
                             onClick={closeMobileMenu}
-                            className="block py-1.5 text-xs text-[#666666] hover:text-[#000000]"
+                            className="block py-1.5 text-xs text-[#1B423A] hover:text-[#FF2E8A]"
                           >
                             {sub.label}
                           </Link>
@@ -303,7 +303,7 @@ export const Navbar: React.FC = () => {
                   <Link
                     href={cms.site.navbar.enquireHref || "/contact"}
                     onClick={closeMobileMenu}
-                    className="block w-full text-center py-2.5 rounded-full bg-[#000000] text-white text-xs uppercase tracking-[1.5px]"
+                    className="block w-full text-center py-2.5 rounded-full bg-[#12302A] text-[#DDE6DA] hover:bg-[#FF2E8A] hover:text-[#FFFFFF] text-xs uppercase tracking-[1.5px] transition-colors"
                   >
                     {cms.site.navbar.enquireLabel || "Enquire"}
                   </Link>

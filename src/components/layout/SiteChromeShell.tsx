@@ -154,13 +154,13 @@ export function SiteChromeShell({ children }: { children: React.ReactNode }) {
   }, [isAdminRoute, pathname]);
 
   if (isAdminRoute) {
-    return <div className="flex-1 min-h-screen relative z-10">{children}</div>;
+    return <div className="flex-1 min-h-screen relative z-10 bg-[#FAFAFA] text-[#000000]">{children}</div>;
   }
 
   return (
-    <div className="wf-public-site flex flex-col min-h-screen w-full bg-[#FAFAFA]">
+    <div className="wf-public-site flex flex-col min-h-screen w-full bg-[#12302A] text-[#DDE6DA]">
       <Navbar />
-      <div className="flex-1 min-w-0 flex flex-col bg-[#FAFAFA] relative z-10">
+      <div className="flex-1 min-w-0 flex flex-col bg-[#12302A] relative z-10">
         <div className="flex-1">{children}</div>
         <Footer />
       </div>

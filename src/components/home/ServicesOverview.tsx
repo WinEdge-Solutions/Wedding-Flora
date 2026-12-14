@@ -40,27 +40,27 @@ export const ServicesOverview: React.FC<{ section?: PageSectionConfig }> = ({ se
               transition={{ duration: 0.55 }}
               className="lg:col-span-6 space-y-4"
             >
-              <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.22em] text-[#736755]">
+              <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.22em] text-[#B8C9B3]">
                 {c?.eyebrow || "Full-Service Indian Wedding Planning"}
               </p>
-              <h2 className="font-editorial font-bold text-3xl sm:text-4xl leading-tight text-[#000000]">
+              <h2 className="font-editorial font-bold text-3xl sm:text-4xl leading-tight text-[#FFFFFF]">
                 {c?.title ? (
                   c.title
                 ) : (
                   <>
                     Everything Your Wedding Needs,{" "}
-                    <span className="italic font-bold text-[#FF3333]">Calmly Planned.</span>
+                    <span className="italic font-bold text-[#FF2E8A]">Calmly Planned.</span>
                   </>
                 )}
               </h2>
-              <p className="font-body-lato font-normal text-sm sm:text-[15px] text-[#262626] leading-relaxed max-w-md">
+              <p className="font-body-lato font-normal text-sm sm:text-[15px] text-[#DDE6DA] leading-relaxed max-w-md">
                 {c?.subtitle ||
                   "From booking palaces in Udaipur and Jaipur to designing fresh floral mandaps, live Sangeet music, and 24/7 guest care—we handle every detail."}
               </p>
               <div className="pt-2">
                 <Link
                   href={c?.primaryCtaHref || "/services"}
-                  className="wf-roll-btn px-7 py-2.5 rounded-full bg-[#000000] text-[#FAFAFA] hover:bg-[#FF3333] font-engraved font-bold text-[11px] uppercase tracking-[0.15em] transition-colors"
+                  className="wf-roll-btn px-7 py-2.5 rounded-full bg-[#DDE6DA] text-[#12302A] hover:bg-[#FF2E8A] hover:text-[#FFFFFF] font-engraved font-bold text-[11px] uppercase tracking-[0.15em] transition-colors"
                 >
                   <span className="wf-roll-inner">
                     <span>
@@ -100,12 +100,12 @@ export const ServicesOverview: React.FC<{ section?: PageSectionConfig }> = ({ se
                           "conic-gradient(from 40deg, transparent 0deg, rgba(255,255,255,0.22) 28deg, transparent 64deg, transparent 200deg, rgba(255,255,255,0.16) 230deg, transparent 265deg)",
                       }}
                     />
-                    {/* Red Center Record Label */}
-                    <div className="relative w-14 h-14 sm:w-18 sm:h-18 rounded-full bg-[#FF3333] border-[3px] border-black flex items-center justify-center shadow-inner">
+                    {/* Hot Pink Center Record Label */}
+                    <div className="relative w-14 h-14 sm:w-18 sm:h-18 rounded-full bg-[#FF2E8A] border-[3px] border-[#0B1E1A] flex items-center justify-center shadow-inner">
                       <span className="text-[7px] sm:text-[8px] font-engraved font-bold uppercase tracking-[0.16em] text-white">
                         Flora
                       </span>
-                      <span className="absolute w-2.5 h-2.5 rounded-full bg-[#FAFAFA] border border-black" />
+                      <span className="absolute w-2.5 h-2.5 rounded-full bg-[#12302A] border border-black" />
                     </div>
                   </div>
                 </div>
@@ -165,10 +165,10 @@ export const ServicesOverview: React.FC<{ section?: PageSectionConfig }> = ({ se
                     </div>
                   </div>
                   <div className="space-y-1 px-1">
-                    <h3 className="font-editorial font-bold text-[14px] sm:text-[15.5px] leading-snug text-[#000000] group-hover:text-[#FF3333] transition-colors line-clamp-2">
+                    <h3 className="font-editorial font-bold text-[14px] sm:text-[15.5px] leading-snug text-[#FFFFFF] group-hover:text-[#FF2E8A] transition-colors line-clamp-2">
                       {service.title}
                     </h3>
-                    <p className="font-body-lato font-normal text-[11.5px] sm:text-[12px] leading-relaxed text-[#525252] line-clamp-2">
+                    <p className="font-body-lato font-normal text-[11.5px] sm:text-[12px] leading-relaxed text-[#B8C9B3] line-clamp-2">
                       {service.tagline}
                     </p>
                   </div>

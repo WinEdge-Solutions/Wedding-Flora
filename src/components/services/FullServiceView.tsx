@@ -91,37 +91,37 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
   };
 
   return (
-    <div className="w-full bg-[#FAFAFA] text-[#000000]">
+    <div className="w-full bg-[#12302A] text-[#DDE6DA]">
       {/* ── Compact Editorial Hero Banner with Bold Hierarchy ── */}
-      <section className="relative py-8 sm:py-11 overflow-hidden bg-[#FAFAFA] border-b border-[#E5E5E5]">
+      <section className="relative py-8 sm:py-11 overflow-hidden bg-[#12302A] border-b border-[#DDE6DA]/15">
         <Container className="relative z-10 text-center">
           <div className="max-w-3xl mx-auto space-y-3">
-            <p className="font-engraved font-bold text-[10.5px] sm:text-xs uppercase tracking-[0.24em] text-[#736755]">
+            <p className="font-engraved font-bold text-[10.5px] sm:text-xs uppercase tracking-[0.24em] text-[#B8C9B3]">
               {c?.eyebrow || "End-to-End Indian Wedding Planning · Est. Jaipur & Udaipur"}
             </p>
 
-            <h1 className="font-editorial font-bold text-3xl sm:text-5xl lg:text-[52px] text-[#000000] leading-[1.08] tracking-tight">
+            <h1 className="font-editorial font-bold text-3xl sm:text-5xl lg:text-[52px] text-[#FFFFFF] leading-[1.08] tracking-tight">
               Thoughtful Weddings,{" "}
-              <span className="italic font-bold text-[#FF3333]">Effortlessly Managed.</span>
+              <span className="italic font-bold text-[#FF2E8A]">Effortlessly Managed.</span>
             </h1>
 
-            <p className="font-script text-2xl sm:text-[28px] text-[#6E6352] max-w-2xl mx-auto leading-snug">
+            <p className="font-script text-2xl sm:text-[28px] text-[#DDE6DA] max-w-2xl mx-auto leading-snug">
               &ldquo;{c?.quoteText || "Be a relaxed guest at your own celebration while we handle every detail."}&rdquo;
             </p>
 
-            <p className="font-body-lato font-normal text-sm sm:text-[15px] text-[#262626] leading-relaxed max-w-2xl mx-auto">
+            <p className="font-body-lato font-normal text-sm sm:text-[15px] text-[#DDE6DA]/90 leading-relaxed max-w-2xl mx-auto">
               {c?.subtitle ||
                 "From booking royal palaces in Udaipur and designing floral mandaps to welcoming every guest at the airport, Wedding Flora manages all eight pillars of your wedding under one calm roof."}
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-2 text-[10px] font-engraved font-bold uppercase tracking-[0.16em] text-[#000000]">
-              <span className="px-3.5 py-1 rounded-full bg-[#EFEFEF] border border-[#DFDFDF]">
+            <div className="pt-2 flex flex-wrap items-center justify-center gap-2 text-[10px] font-engraved font-bold uppercase tracking-[0.16em] text-[#DDE6DA]">
+              <span className="px-3.5 py-1 rounded-full bg-[#0E2621] border border-[#DDE6DA]/20">
                 8 Complete Services
               </span>
-              <span className="px-3.5 py-1 rounded-full bg-[#EFEFEF] border border-[#DFDFDF]">
+              <span className="px-3.5 py-1 rounded-full bg-[#0E2621] border border-[#DDE6DA]/20">
                 Jaipur · Udaipur · Jodhpur · Goa
               </span>
-              <span className="px-3.5 py-1 rounded-full bg-[#000000] text-[#F8E5C1]">
+              <span className="px-3.5 py-1 rounded-full bg-[#DDE6DA] text-[#12302A]">
                 Single Point of Contact
               </span>
             </div>
@@ -132,7 +132,7 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
       {/* ── Mobile Sticky Service Tabs ── */}
       <nav
         aria-label="Wedding Services Quick Navigation"
-        className="lg:hidden sticky top-[81px] z-30 bg-[#FAFAFA]/95 backdrop-blur-md border-b border-[#E5E5E5] py-2.5 overflow-x-auto no-scrollbar"
+        className="lg:hidden sticky top-[81px] z-30 bg-[#12302A]/95 backdrop-blur-md border-b border-[#DDE6DA]/15 py-2.5 overflow-x-auto no-scrollbar"
       >
         <div className="flex items-center gap-2 px-4 min-w-max">
           {servicesData.map((s, idx) => {
@@ -144,8 +144,8 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                 onClick={() => scrollToService(s.id)}
                 className={`px-3.5 py-1 rounded-full text-[10.5px] font-engraved font-bold whitespace-nowrap transition-colors uppercase tracking-[0.12em] ${
                   isActive
-                    ? "bg-[#000000] text-[#F8E5C1]"
-                    : "bg-[#EFEFEF] text-[#333333]"
+                    ? "bg-[#FF2E8A] text-[#FFFFFF]"
+                    : "bg-[#0E2621] text-[#DDE6DA] border border-[#DDE6DA]/20"
                 }`}
               >
                 0{idx + 1} · {s.title}
@@ -160,10 +160,10 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 xl:gap-10 items-start">
             {/* Sticky Left Index Sidebar */}
-            <aside className="twf-gold-rim hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-28 self-start space-y-4 rounded-[18px] bg-[#000000] text-[#FFFFFF] p-5">
+            <aside className="twf-gold-rim hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-28 self-start space-y-4 rounded-[18px] bg-[#0B1E1A] text-[#DDE6DA] p-5 border border-[#DDE6DA]/15">
               <div className="space-y-2.5">
-                <h2 className="font-engraved text-[10.5px] font-bold tracking-[0.2em] uppercase text-[#F8E5C1] pb-2.5 border-b border-[#FFFFFF]/15 flex items-center gap-2">
-                  <Sparkles size={12} className="text-[#FF3333]" />
+                <h2 className="font-engraved text-[10.5px] font-bold tracking-[0.2em] uppercase text-[#DDE6DA] pb-2.5 border-b border-[#DDE6DA]/15 flex items-center gap-2">
+                  <Sparkles size={12} className="text-[#FF2E8A]" />
                   <span>Wedding Services Menu</span>
                 </h2>
 
@@ -177,13 +177,13 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                           onClick={() => scrollToService(s.id)}
                           className={`w-full text-left py-2 px-2.5 rounded-lg transition-colors flex items-baseline gap-2 ${
                             isActive
-                              ? "bg-[#FAFAFA] text-[#000000] font-bold"
-                              : "text-[#FFFFFF]/80 font-normal hover:text-[#FFFFFF] hover:bg-[#FFFFFF]/10"
+                              ? "bg-[#DDE6DA] text-[#12302A] font-bold"
+                              : "text-[#DDE6DA]/80 font-normal hover:text-[#FFFFFF] hover:bg-[#DDE6DA]/10"
                           }`}
                         >
                           <span
                             className={`text-[10px] font-engraved font-bold ${
-                              isActive ? "text-[#FF3333]" : "text-[#F8E5C1]"
+                              isActive ? "text-[#FF2E8A]" : "text-[#B8C9B3]"
                             }`}
                           >
                             0{idx + 1}
@@ -196,11 +196,11 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                 </ul>
               </div>
 
-              <div className="pt-3 border-t border-[#FFFFFF]/15 space-y-2.5">
-                <p className="font-engraved font-bold text-[10px] uppercase tracking-[0.2em] text-[#F8E5C1]">
+              <div className="pt-3 border-t border-[#DDE6DA]/15 space-y-2.5">
+                <p className="font-engraved font-bold text-[10px] uppercase tracking-[0.2em] text-[#DDE6DA]">
                   Speak With Our Planners
                 </p>
-                <p className="font-body-lato text-xs text-[#E5E5E5] leading-snug">
+                <p className="font-body-lato text-xs text-[#B8C9B3] leading-snug">
                   Share your dates and guest count for a tailored planning proposal.
                 </p>
                 <div className="space-y-1.5 pt-0.5">
@@ -208,16 +208,16 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                     href={cms.site.contact.whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-2 px-4 rounded-full bg-[#FF3333] text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#000000] transition-colors flex items-center justify-center gap-2 text-[10.5px] font-engraved font-bold uppercase tracking-[0.14em]"
+                    className="w-full py-2 px-4 rounded-full bg-[#FF2E8A] text-[#FFFFFF] hover:bg-[#DDE6DA] hover:text-[#12302A] transition-colors flex items-center justify-center gap-2 text-[10.5px] font-engraved font-bold uppercase tracking-[0.14em]"
                   >
                     <MessageCircle className="w-3.5 h-3.5" />
                     <span>WhatsApp Concierge</span>
                   </a>
                   <a
                     href={`tel:${cms.site.contact.phone.replace(/[^0-9+]/g, "")}`}
-                    className="w-full py-1.5 px-4 rounded-full border border-[#FFFFFF]/30 text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#000000] transition-colors flex items-center justify-center gap-2 text-[11px] font-body-lato font-bold"
+                    className="w-full py-1.5 px-4 rounded-full border border-[#DDE6DA]/30 text-[#DDE6DA] hover:bg-[#DDE6DA] hover:text-[#12302A] transition-colors flex items-center justify-center gap-2 text-[11px] font-body-lato font-bold"
                   >
-                    <PhoneCall className="w-3.5 h-3.5 text-[#FF3333]" />
+                    <PhoneCall className="w-3.5 h-3.5 text-[#FF2E8A]" />
                     <span>{cms.site.contact.phone}</span>
                   </a>
                 </div>
@@ -230,22 +230,22 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
               <section aria-label="Curated Wedding Inspiration Highlights" className="space-y-3">
                 <div className="flex flex-wrap items-end justify-between gap-3">
                   <div>
-                    <span className="font-engraved font-bold text-[10px] uppercase tracking-[0.22em] text-[#736755] block">
+                    <span className="font-engraved font-bold text-[10px] uppercase tracking-[0.22em] text-[#B8C9B3] block">
                       Real Atmosphere &amp; Details
                     </span>
-                    <h2 className="font-editorial font-bold text-xl sm:text-2xl text-[#000000]">
+                    <h2 className="font-editorial font-bold text-xl sm:text-2xl text-[#FFFFFF]">
                       What Every Celebration Feels Like
                     </h2>
                   </div>
 
                   <div className="flex items-center gap-2 text-xs">
-                    <span className="font-engraved font-bold tracking-[0.2em] text-[10.5px] text-[#000000]">
+                    <span className="font-engraved font-bold tracking-[0.2em] text-[10.5px] text-[#DDE6DA]">
                       0{currentSlide + 1} / 0{editorialSlides.length}
                     </span>
                     <button
                       type="button"
                       onClick={() => swiperRef.current?.slidePrev()}
-                      className="w-8 h-8 rounded-full border border-[#D4D4D4] hover:border-[#000000] hover:bg-[#000000] hover:text-[#FFFFFF] text-[#000000] flex items-center justify-center transition-colors"
+                      className="w-8 h-8 rounded-full border border-[#DDE6DA]/30 hover:border-[#FF2E8A] hover:bg-[#FF2E8A] hover:text-[#FFFFFF] text-[#DDE6DA] flex items-center justify-center transition-colors"
                       aria-label="Previous wedding inspiration slide"
                     >
                       <ChevronLeft className="w-4 h-4" />
@@ -253,7 +253,7 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                     <button
                       type="button"
                       onClick={() => swiperRef.current?.slideNext()}
-                      className="w-8 h-8 rounded-full border border-[#D4D4D4] hover:border-[#000000] hover:bg-[#000000] hover:text-[#FFFFFF] text-[#000000] flex items-center justify-center transition-colors"
+                      className="w-8 h-8 rounded-full border border-[#DDE6DA]/30 hover:border-[#FF2E8A] hover:bg-[#FF2E8A] hover:text-[#FFFFFF] text-[#DDE6DA] flex items-center justify-center transition-colors"
                       aria-label="Next wedding inspiration slide"
                     >
                       <ChevronRight className="w-4 h-4" />
@@ -261,7 +261,7 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                   </div>
                 </div>
 
-                <div className="twf-gold-rim-light relative rounded-[18px] overflow-hidden bg-[#000000]">
+                <div className="twf-gold-rim-light relative rounded-[18px] overflow-hidden bg-[#0B1E1A]">
                   <Swiper
                     modules={[Autoplay, Pagination]}
                     onSwiper={(sw) => {
@@ -270,7 +270,7 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                     onSlideChange={(sw) => setCurrentSlide(sw.activeIndex)}
                     autoplay={{ delay: 5000, disableOnInteraction: true }}
                     pagination={{ clickable: true }}
-                    className="wf-swiper"
+                    className="wf-swiper wf-swiper-dark"
                   >
                     {editorialSlides.map((slide, i) => (
                       <SwiperSlide key={i}>
@@ -283,15 +283,15 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                             className="object-cover object-center"
                             priority={i === 0}
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/85 via-[#000000]/25 to-transparent" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#0B1E1A]/90 via-[#12302A]/30 to-transparent" />
                           <div className="absolute bottom-5 left-5 right-5 sm:bottom-7 sm:left-7 text-[#FFFFFF] max-w-xl space-y-1">
-                            <span className="font-engraved font-bold text-[10px] uppercase tracking-[0.22em] text-[#F8E5C1] block">
+                            <span className="font-engraved font-bold text-[10px] uppercase tracking-[0.22em] text-[#DDE6DA] block">
                               {slide.venue}
                             </span>
                             <h3 className="font-editorial font-bold text-xl sm:text-3xl leading-tight">
                               {slide.title}
                             </h3>
-                            <p className="font-body-lato font-normal text-xs sm:text-sm text-[#FFFFFF]/90 hidden sm:block">
+                            <p className="font-body-lato font-normal text-xs sm:text-sm text-[#DDE6DA]/90 hidden sm:block">
                               {slide.subtitle}
                             </p>
                           </div>
@@ -310,12 +310,12 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                     <article
                       key={service.id}
                       id={service.id}
-                      className="twf-gold-rim-light rounded-[18px] bg-[#FFFFFF] border border-[#E5E5E5] p-4 sm:p-5 lg:p-6 scroll-mt-28 shadow-[0_6px_20px_rgba(0,0,0,0.03)]"
+                      className="twf-gold-rim-light rounded-[18px] bg-[#DDE6DA] border border-[#BACAB6] p-4 sm:p-5 lg:p-6 scroll-mt-28 shadow-[0_8px_24px_rgba(0,0,0,0.2)]"
                     >
                       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
                         {/* Compact Framed Pinterest Photo */}
                         <div className={`lg:col-span-4 ${isEven ? "lg:order-2" : "lg:order-1"}`}>
-                          <div className="relative aspect-[4/3] sm:aspect-square w-full rounded-[14px] overflow-hidden bg-[#F2F2F2] group/img">
+                          <div className="relative aspect-[4/3] sm:aspect-square w-full rounded-[14px] overflow-hidden bg-[#12302A] group/img">
                             <Image
                               src={service.imageUrl}
                               alt={`${service.title} — ${service.tagline}`}
@@ -324,7 +324,7 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                               sizes="(max-width: 1024px) 100vw, 320px"
                               className="object-cover object-center transition-transform duration-700 group-hover/img:scale-[1.03]"
                             />
-                            <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-black/80 backdrop-blur-md text-[10px] font-engraved font-bold uppercase tracking-[0.16em] text-[#F8E5C1]">
+                            <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#12302A]/90 backdrop-blur-md text-[10px] font-engraved font-bold uppercase tracking-[0.16em] text-[#DDE6DA]">
                               0{index + 1} / 0{servicesData.length}
                             </div>
                           </div>
@@ -333,32 +333,32 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                         {/* Bold Plain-English Story & 2-Col Checklist */}
                         <div className={`lg:col-span-8 space-y-3 ${isEven ? "lg:order-1" : "lg:order-2"}`}>
                           <div className="space-y-0.5">
-                            <span className="font-engraved font-bold text-[10px] uppercase tracking-[0.2em] text-[#FF3333] block">
+                            <span className="font-engraved font-bold text-[10px] uppercase tracking-[0.2em] text-[#FF2E8A] block">
                               Service 0{index + 1}
                             </span>
-                            <h3 className="font-editorial font-bold text-xl sm:text-[26px] text-[#000000] leading-tight">
+                            <h3 className="font-editorial font-bold text-xl sm:text-[26px] text-[#12302A] leading-tight">
                               {service.title}
                             </h3>
-                            <p className="font-editorial font-semibold italic text-[13.5px] sm:text-sm text-[#6E6352]">
+                            <p className="font-editorial font-semibold italic text-[13.5px] sm:text-sm text-[#4A655D]">
                               {service.tagline}
                             </p>
                           </div>
 
-                          <p className="font-body-lato font-normal text-[13px] sm:text-[14px] text-[#262626] leading-relaxed">
+                          <p className="font-body-lato font-normal text-[13px] sm:text-[14px] text-[#183932] leading-relaxed">
                             {service.description}
                           </p>
 
-                          <div className="pt-2.5 border-t border-[#EAEAEA] space-y-1.5">
-                            <p className="font-engraved font-bold text-[9.5px] uppercase tracking-[0.18em] text-[#555555]">
+                          <div className="pt-2.5 border-t border-[#12302A]/15 space-y-1.5">
+                            <p className="font-engraved font-bold text-[9.5px] uppercase tracking-[0.18em] text-[#4A655D]">
                               What&apos;s Included
                             </p>
                             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1">
                               {service.features.map((feat, fIdx) => (
                                 <li
                                   key={fIdx}
-                                  className="font-body-lato font-bold flex items-start gap-2 text-[12px] text-[#171717] leading-snug"
+                                  className="font-body-lato font-bold flex items-start gap-2 text-[12px] text-[#12302A] leading-snug"
                                 >
-                                  <Check className="w-3.5 h-3.5 text-[#FF3333] stroke-[2.5] shrink-0 mt-0.5" />
+                                  <Check className="w-3.5 h-3.5 text-[#FF2E8A] stroke-[2.5] shrink-0 mt-0.5" />
                                   <span>{feat}</span>
                                 </li>
                               ))}
@@ -370,6 +370,7 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                               href={`/contact?service=${service.id}`}
                               variant="outline"
                               size="sm"
+                              className="!border-[#12302A] !text-[#12302A] hover:!bg-[#12302A] hover:!text-[#DDE6DA]"
                             >
                               <span className="font-engraved font-bold tracking-[0.1em] text-[10.5px]">
                                 Book {service.title}
@@ -385,15 +386,15 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
               </section>
 
               {/* Compact Core Promises */}
-              <section aria-label="Our Planning Guarantees" className="border-t border-[#E5E5E5] pt-8 space-y-5">
+              <section aria-label="Our Planning Guarantees" className="border-t border-[#DDE6DA]/15 pt-8 space-y-5">
                 <div className="space-y-1 max-w-2xl">
-                  <span className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#736755] block">
+                  <span className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#B8C9B3] block">
                     Peace of Mind Guarantee
                   </span>
-                  <h2 className="font-editorial font-bold text-2xl sm:text-3xl text-[#000000] leading-tight">
+                  <h2 className="font-editorial font-bold text-2xl sm:text-3xl text-[#FFFFFF] leading-tight">
                     Why Families Trust Wedding Flora
                   </h2>
-                  <p className="font-body-lato font-normal text-xs sm:text-sm text-[#333333] leading-relaxed">
+                  <p className="font-body-lato font-normal text-xs sm:text-sm text-[#DDE6DA]/90 leading-relaxed">
                     Hosting hundreds of loved ones across multiple events takes calm coordination. Here is how we protect your time, budget, and peace of mind.
                   </p>
                 </div>
@@ -402,15 +403,15 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                   {operationalPillars.map((pillar, pIdx) => (
                     <div
                       key={pIdx}
-                      className="rounded-[16px] bg-[#F2F2F2] p-4 sm:p-5 space-y-1.5 border border-[#E4E4E4]"
+                      className="rounded-[16px] bg-[#DDE6DA] p-4 sm:p-5 space-y-1.5 border border-[#BACAB6]"
                     >
-                      <span className="font-engraved font-bold text-[11px] text-[#FF3333] block">
+                      <span className="font-engraved font-bold text-[11px] text-[#FF2E8A] block">
                         0{pIdx + 1}
                       </span>
-                      <h3 className="font-editorial font-bold text-lg text-[#000000] leading-snug">
+                      <h3 className="font-editorial font-bold text-lg text-[#12302A] leading-snug">
                         {pillar.title}
                       </h3>
-                      <p className="font-body-lato font-normal text-[12.5px] text-[#2B2B2B] leading-snug">
+                      <p className="font-body-lato font-normal text-[12.5px] text-[#183932] leading-snug">
                         {pillar.description}
                       </p>
                     </div>
@@ -419,12 +420,12 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
               </section>
 
               {/* Compact 6-Step Journey */}
-              <section aria-label="Wedding Planning Journey" className="border-t border-[#E5E5E5] pt-8 space-y-5">
+              <section aria-label="Wedding Planning Journey" className="border-t border-[#DDE6DA]/15 pt-8 space-y-5">
                 <div className="space-y-1 max-w-xl">
-                  <span className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#736755] block">
+                  <span className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#B8C9B3] block">
                     Simple 6-Step Process
                   </span>
-                  <h2 className="font-editorial font-bold text-2xl sm:text-3xl text-[#000000]">
+                  <h2 className="font-editorial font-bold text-2xl sm:text-3xl text-[#FFFFFF]">
                     From First Conversation to Celebration
                   </h2>
                 </div>
@@ -433,15 +434,15 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                   {processSteps.map((s) => (
                     <div
                       key={s.stepNumber}
-                      className="rounded-[16px] bg-[#FFFFFF] border border-[#E5E5E5] p-4 space-y-1.5"
+                      className="rounded-[16px] bg-[#DDE6DA] border border-[#BACAB6] p-4 space-y-1.5"
                     >
-                      <span className="font-editorial font-bold italic text-xl text-[#FF3333] block">
+                      <span className="font-editorial font-bold italic text-xl text-[#FF2E8A] block">
                         {s.stepNumber}
                       </span>
-                      <h3 className="font-editorial font-bold text-[15px] text-[#000000] leading-snug">
+                      <h3 className="font-editorial font-bold text-[15px] text-[#12302A] leading-snug">
                         {s.title}
                       </h3>
-                      <p className="font-body-lato font-normal text-[12px] text-[#2B2B2B] leading-snug">
+                      <p className="font-body-lato font-normal text-[12px] text-[#183932] leading-snug">
                         {s.description}
                       </p>
                     </div>
@@ -449,15 +450,15 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                 </div>
               </section>
 
-              {/* Compact Black Consultation Callout */}
-              <section className="twf-gold-rim bg-[#000000] text-[#FFFFFF] rounded-[18px] p-6 sm:p-9 text-center space-y-3.5">
-                <span className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.22em] text-[#F8E5C1] block">
+              {/* Compact Deep Consultation Callout */}
+              <section className="twf-gold-rim bg-[#0B1E1A] text-[#DDE6DA] rounded-[18px] p-6 sm:p-9 text-center space-y-3.5 border border-[#DDE6DA]/15">
+                <span className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.22em] text-[#B8C9B3] block">
                   Start Your Wedding Conversation
                 </span>
                 <h2 className="font-editorial font-bold text-2xl sm:text-4xl text-[#FFFFFF] leading-tight">
-                  Let&apos;s Plan Your <span className="italic font-bold text-[#F8E5C1]">Dream Celebration</span>
+                  Let&apos;s Plan Your <span className="italic font-bold text-[#FF2E8A]">Dream Celebration</span>
                 </h2>
-                <p className="font-body-lato font-normal text-xs sm:text-[14px] text-[#E8E8E8] max-w-xl mx-auto leading-relaxed">
+                <p className="font-body-lato font-normal text-xs sm:text-[14px] text-[#DDE6DA] max-w-xl mx-auto leading-relaxed">
                   Tell us your tentative wedding dates, favorite cities, and guest count—and receive a clear, friendly planning roadmap from our directors.
                 </p>
                 <div className="pt-1 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -465,7 +466,7 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                     href="/contact"
                     variant="primary"
                     size="md"
-                    className="!bg-[#FF3333] !text-[#FFFFFF] !border-[#FF3333] hover:!bg-[#FFFFFF] hover:!text-[#000000] !font-bold"
+                    className="!bg-[#FF2E8A] !text-[#FFFFFF] !border-[#FF2E8A] hover:!bg-[#DDE6DA] hover:!text-[#12302A] hover:!border-[#DDE6DA] !font-bold"
                   >
                     Book Free Consultation
                   </Button>
@@ -473,9 +474,9 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                     href={cms.site.contact.whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-[11px] font-engraved font-bold uppercase tracking-[0.15em] text-[#FFFFFF] hover:text-[#000000] hover:bg-[#FFFFFF] transition-colors py-2.5 px-6 rounded-full border border-[#FFFFFF]/30"
+                    className="inline-flex items-center gap-2 text-[11px] font-engraved font-bold uppercase tracking-[0.15em] text-[#DDE6DA] hover:text-[#12302A] hover:bg-[#DDE6DA] transition-colors py-2.5 px-6 rounded-full border border-[#DDE6DA]/30"
                   >
-                    <MessageCircle className="w-4 h-4 text-[#FF3333]" />
+                    <MessageCircle className="w-4 h-4 text-[#FF2E8A]" />
                     <span>Message on WhatsApp</span>
                   </a>
                 </div>

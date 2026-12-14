@@ -58,7 +58,7 @@ function HeartMarker({ active }: { active: boolean }) {
   return (
     <path
       d="M0 4.5 C-0.5 3.8 -6 0 -6 -3.8 C-6 -6.2 -4 -7.5 -2.2 -7.5 C-0.9 -7.5 0 -6.6 0 -5.7 C0 -6.6 0.9 -7.5 2.2 -7.5 C4 -7.5 6 -6.2 6 -3.8 C6 0 0.5 3.8 0 4.5 Z"
-      fill="#FF3333"
+      fill="#FF2E8A"
       stroke="#FFFFFF"
       strokeWidth={active ? 1.5 : 0.9}
       transform={active ? "scale(1.4)" : "scale(1)"}
@@ -218,18 +218,18 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
             className="mb-4 sm:mb-6"
           />
 
-          {/* TWF Pure White Framed Rounded-20px Interactive 3D Globe */}
+          {/* Soft Sage Framed Rounded-20px Interactive 3D Globe */}
           <div
             onWheel={handleWheel}
-            className="relative rounded-[20px] border border-[#E0E0E0] bg-[#FFFFFF] h-[540px] sm:h-[630px] overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.03)]"
+            className="relative rounded-[20px] border border-[#BFCDBE] bg-[#DDE6DA] h-[540px] sm:h-[630px] overflow-hidden shadow-[0_12px_36px_rgba(0,0,0,0.2)]"
           >
             {/* Corner Map Controls */}
-            <div className="absolute top-4 left-4 z-20 flex items-center gap-2 opacity-85 hover:opacity-100 transition-opacity">
+            <div className="absolute top-4 left-4 z-20 flex items-center gap-2 opacity-90 hover:opacity-100 transition-opacity">
               <button
                 type="button"
                 onClick={() => flyToCamera({ ...camera, scale: Math.min(3400, camera.scale * 1.45) })}
                 aria-label="Zoom in globe"
-                className="w-8 h-8 rounded-full bg-white border border-[#E0E0E0] text-black hover:border-black flex items-center justify-center shadow-sm"
+                className="w-8 h-8 rounded-full bg-white border border-[#BFCDBE] text-[#12302A] hover:border-[#12302A] flex items-center justify-center shadow-sm"
               >
                 <Plus size={14} />
               </button>
@@ -237,7 +237,7 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
                 type="button"
                 onClick={() => flyToCamera({ ...camera, scale: Math.max(220, camera.scale * 0.7) })}
                 aria-label="Zoom out globe"
-                className="w-8 h-8 rounded-full bg-white border border-[#E0E0E0] text-black hover:border-black flex items-center justify-center shadow-sm"
+                className="w-8 h-8 rounded-full bg-white border border-[#BFCDBE] text-[#12302A] hover:border-[#12302A] flex items-center justify-center shadow-sm"
               >
                 <Minus size={14} />
               </button>
@@ -246,7 +246,7 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
                 onClick={() => flyToCamera(CAM_GLOBAL)}
                 aria-label="Reset globe overview"
                 title="Globe Overview"
-                className="px-3 h-8 rounded-full bg-white border border-[#E0E0E0] text-black hover:border-black font-engraved font-bold text-[10px] uppercase tracking-[0.1em] inline-flex items-center gap-1.5 shadow-sm"
+                className="px-3 h-8 rounded-full bg-white border border-[#BFCDBE] text-[#12302A] hover:border-[#12302A] font-engraved font-bold text-[10px] uppercase tracking-[0.1em] inline-flex items-center gap-1.5 shadow-sm"
               >
                 <RotateCcw size={12} />
                 <span>World View</span>
@@ -254,9 +254,9 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
               <button
                 type="button"
                 onClick={() => flyToCamera(CAM_INDIA)}
-                className="px-3 h-8 rounded-full bg-white border border-[#E0E0E0] text-black hover:border-black font-engraved font-bold text-[10px] uppercase tracking-[0.1em] inline-flex items-center gap-1.5 shadow-sm"
+                className="px-3 h-8 rounded-full bg-white border border-[#BFCDBE] text-[#12302A] hover:border-[#12302A] font-engraved font-bold text-[10px] uppercase tracking-[0.1em] inline-flex items-center gap-1.5 shadow-sm"
               >
-                <Globe2 size={12} className="text-[#FF3333]" />
+                <Globe2 size={12} className="text-[#FF2E8A]" />
                 <span>Rajasthan</span>
               </button>
             </div>
@@ -265,7 +265,7 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
               <button
                 type="button"
                 onClick={() => setDrawerOpen(true)}
-                className="absolute top-4 right-4 z-20 px-4 h-9 rounded-full bg-[#000000] text-[#FAFAFA] font-engraved font-bold text-[10px] uppercase tracking-[0.12em] hover:bg-[#FF3333] transition-colors shadow-md"
+                className="absolute top-4 right-4 z-20 px-4 h-9 rounded-full bg-[#12302A] text-[#DDE6DA] font-engraved font-bold text-[10px] uppercase tracking-[0.12em] hover:bg-[#FF2E8A] hover:text-[#FFFFFF] transition-colors shadow-md"
               >
                 Open Sanctuaries
               </button>
@@ -363,7 +363,7 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
                       <text
                         x={10}
                         y={3}
-                        fill="#000000"
+                        fill="#12302A"
                         fontSize={active ? 11 : 9}
                         fontWeight={active ? 700 : 500}
                         letterSpacing="0.08em"
@@ -386,7 +386,7 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.92, y: 8 }}
                   transition={{ duration: 0.22 }}
-                  className="twf-gold-rim absolute bottom-5 left-5 sm:bottom-10 sm:left-10 z-20 w-[230px] sm:w-[250px] bg-[#000000] text-[#FFFFFF] rounded-[20px] p-3 shadow-2xl border border-white/10"
+                  className="twf-gold-rim absolute bottom-5 left-5 sm:bottom-10 sm:left-10 z-20 w-[230px] sm:w-[250px] bg-[#0B1E1A] text-[#FFFFFF] rounded-[20px] p-3 shadow-2xl border border-white/10"
                 >
                   <div className="relative aspect-[5/4] w-full rounded-[14px] overflow-hidden bg-neutral-900">
                     {matchingReel?.videoUrl ? (
@@ -424,7 +424,7 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
                     </div>
                     <Link
                       href={`/destinations/${selectedCity.id}`}
-                      className="wf-roll-btn w-full py-1.5 px-4 rounded-full bg-[#FFFFFF] text-[#000000] hover:bg-[#FF3333] hover:text-[#FFFFFF] font-engraved font-bold text-[10px] uppercase tracking-[0.12em] transition-colors"
+                      className="wf-roll-btn w-full py-1.5 px-4 rounded-full bg-[#DDE6DA] text-[#12302A] hover:bg-[#FF2E8A] hover:text-[#FFFFFF] font-engraved font-bold text-[10px] uppercase tracking-[0.12em] transition-colors"
                     >
                       <span className="wf-roll-inner">
                         <span>
@@ -446,24 +446,24 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
                 type="button"
                 onClick={() => setShowPopup(false)}
                 aria-label="Dismiss destination preview"
-                className="hidden sm:flex absolute bottom-4 right-[330px] z-20 w-8 h-8 rounded-full bg-[#000000] text-white hover:bg-[#FF3333] items-center justify-center shadow-lg transition-colors"
+                className="hidden sm:flex absolute bottom-4 right-[330px] z-20 w-8 h-8 rounded-full bg-[#12302A] text-white hover:bg-[#FF2E8A] items-center justify-center shadow-lg transition-colors"
               >
                 <X size={14} />
               </button>
             )}
 
-            {/* TWF Floating Right Black Drawer */}
+            {/* TWF Floating Right Forest Drawer */}
             {drawerOpen && (
-              <div className="twf-gold-rim hidden md:flex flex-col absolute top-4 right-4 bottom-4 w-[285px] lg:w-[310px] rounded-[20px] bg-[#000000] text-[#FAFAFA] z-20 p-4 shadow-2xl">
+              <div className="twf-gold-rim hidden md:flex flex-col absolute top-4 right-4 bottom-4 w-[285px] lg:w-[310px] rounded-[20px] bg-[#0B1E1A] text-[#DDE6DA] z-20 p-4 shadow-2xl">
                 <div className="flex items-center justify-between pb-3 border-b border-white/10">
-                  <h3 className="font-editorial font-bold text-[17px] text-[#FAFAFA]">
+                  <h3 className="font-editorial font-bold text-[17px] text-[#FFFFFF]">
                     Curated Sanctuaries
                   </h3>
                   <button
                     type="button"
                     onClick={() => setDrawerOpen(false)}
                     aria-label="Hide destinations drawer"
-                    className="w-7 h-7 rounded-full border border-white/25 text-white hover:border-[#FF3333] hover:text-[#FF3333] flex items-center justify-center transition-colors"
+                    className="w-7 h-7 rounded-full border border-white/25 text-white hover:border-[#FF2E8A] hover:text-[#FF2E8A] flex items-center justify-center transition-colors"
                   >
                     <X size={13} />
                   </button>

@@ -110,7 +110,7 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
         className="group cursor-pointer space-y-3"
       >
         {/* TWF Landscape ~16:10 Rounded-14px Card */}
-        <div className="twf-gold-rim relative aspect-[16/10] w-full rounded-[14px] overflow-hidden bg-black">
+        <div className="twf-gold-rim relative aspect-[16/10] w-full rounded-[14px] overflow-hidden bg-[#0B1E1A]">
           <Image
             src={item.imageUrl}
             alt={item.alt}
@@ -121,14 +121,14 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
           />
 
           {idx === 0 && (
-            <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#F8E5C1] text-[#000000] font-engraved font-bold text-[9.5px] uppercase tracking-[0.14em]">
+            <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#DDE6DA] text-[#12302A] font-engraved font-bold text-[9.5px] uppercase tracking-[0.14em]">
               Featured
             </span>
           )}
 
           {item.category === "RECEPTION" && (
             <span
-              className="absolute top-3 right-3 w-7 h-7 rounded-full bg-white text-black flex items-center justify-center shadow"
+              className="absolute top-3 right-3 w-7 h-7 rounded-full bg-[#DDE6DA] text-[#12302A] flex items-center justify-center shadow"
               title="Private Celebration Archive"
             >
               <Lock size={12} />
@@ -136,8 +136,8 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
           )}
 
           {isVideo && (
-            <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors flex items-center justify-center">
-              <div className="w-12 h-12 rounded-full bg-black/60 text-white backdrop-blur-sm border border-white/25 flex items-center justify-center group-hover:bg-[#FF3333] group-hover:border-[#FF3333] transition-colors">
+            <div className="absolute inset-0 bg-[#0B1E1A]/25 group-hover:bg-[#0B1E1A]/45 transition-colors flex items-center justify-center">
+              <div className="w-12 h-12 rounded-full bg-[#0B1E1A]/75 text-[#FFFFFF] backdrop-blur-sm border border-[#DDE6DA]/30 flex items-center justify-center group-hover:bg-[#FF2E8A] group-hover:border-[#FF2E8A] transition-colors">
                 <Play size={16} className="fill-current ml-0.5" />
               </div>
             </div>
@@ -145,10 +145,10 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
         </div>
 
         <div className="space-y-0.5 text-left px-0.5">
-          <p className="font-engraved font-bold text-[10px] uppercase tracking-[0.18em] text-[#736755]">
+          <p className="font-engraved font-bold text-[10px] uppercase tracking-[0.18em] text-[#B8C9B3]">
             {item.year} • {item.location}
           </p>
-          <h3 className="font-editorial font-bold text-lg text-[#000000] group-hover:text-[#FF3333] transition-colors leading-snug line-clamp-1">
+          <h3 className="font-editorial font-bold text-lg text-[#FFFFFF] group-hover:text-[#FF2E8A] transition-colors leading-snug line-clamp-1">
             {item.title}
           </h3>
         </div>
@@ -172,8 +172,8 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
                 }}
                 className={`px-4 py-1.5 rounded-full font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] border transition-colors ${
                   currentMode === m
-                    ? "bg-[#000000] border-[#000000] text-[#FAFAFA]"
-                    : "border-[#D4D4D4] text-[#171717] hover:border-[#000000]"
+                    ? "bg-[#DDE6DA] border-[#DDE6DA] text-[#12302A]"
+                    : "border-[#DDE6DA]/30 text-[#DDE6DA] hover:border-[#DDE6DA]"
                 }`}
               >
                 {m === "all" ? "All Photos & Videos" : m === "photos" ? "Wedding Photos" : "Highlight Videos"}
@@ -199,8 +199,8 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
                   onClick={() => setActiveCategory(cat.id)}
                   className={`px-4 py-1.5 rounded-full font-engraved font-bold text-[10.5px] uppercase tracking-[0.12em] border transition-colors ${
                     active
-                      ? "bg-[#FF3333] border-[#FF3333] text-[#FAFAFA]"
-                      : "border-[#D4D4D4] text-[#171717] hover:border-[#000000]"
+                      ? "bg-[#FF2E8A] border-[#FF2E8A] text-[#FFFFFF]"
+                      : "border-[#DDE6DA]/30 text-[#DDE6DA] hover:border-[#DDE6DA]"
                   }`}
                 >
                   {cat.label} ({count})
@@ -217,13 +217,13 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
           {swimlanes.map((lane) => (
             <div key={lane.key} className="space-y-4">
               <div className="flex items-center justify-between gap-4">
-                <h2 className="font-editorial font-bold text-2xl sm:text-3xl text-[#000000]">
+                <h2 className="font-editorial font-bold text-2xl sm:text-3xl text-[#FFFFFF]">
                   {lane.title}
                 </h2>
                 <button
                   type="button"
                   onClick={() => setActiveCategory(lane.key)}
-                  className="px-4 py-1.5 rounded-full bg-[#000000] text-[#FAFAFA] hover:bg-[#FF3333] font-engraved font-bold text-[10px] uppercase tracking-[0.14em] transition-colors shrink-0"
+                  className="px-4 py-1.5 rounded-full bg-[#DDE6DA] text-[#12302A] hover:bg-[#FF2E8A] hover:text-[#FFFFFF] font-engraved font-bold text-[10px] uppercase tracking-[0.14em] transition-colors shrink-0"
                 >
                   view all
                 </button>
@@ -244,7 +244,7 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
       <AnimatePresence>
         {activeItem && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-black/92 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-[#0B1E1A]/92 backdrop-blur-md"
             onClick={() => setActiveItem(null)}
           >
             <motion.div
@@ -252,11 +252,11 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.98 }}
               transition={{ duration: 0.25 }}
-              className="relative max-w-5xl w-full bg-[#000000] border border-white/15 rounded-[20px] overflow-hidden shadow-2xl"
+              className="relative max-w-5xl w-full bg-[#0B1E1A] border border-[#DDE6DA]/20 rounded-[20px] overflow-hidden shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="px-6 py-3.5 border-b border-white/10 flex items-center justify-between text-xs text-white">
-                <span className="font-engraved font-bold uppercase tracking-[0.2em] text-[10.5px] text-[#F8E5C1]">
+              <div className="px-6 py-3.5 border-b border-[#DDE6DA]/15 flex items-center justify-between text-xs text-[#FFFFFF]">
+                <span className="font-engraved font-bold uppercase tracking-[0.2em] text-[10.5px] text-[#DDE6DA]">
                   {activeItem.videoUrl ? "Film Screening" : "Archive Frame"} ·{" "}
                   {activeLightboxIdx + 1} / {finalItems.length}
                 </span>
@@ -267,7 +267,7 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
                         type="button"
                         onClick={() => stepLightbox(-1)}
                         aria-label="Previous"
-                        className="w-8 h-8 rounded-full border border-white/20 hover:border-[#FF3333] flex items-center justify-center"
+                        className="w-8 h-8 rounded-full border border-[#DDE6DA]/25 hover:border-[#FF2E8A] hover:text-[#FF2E8A] flex items-center justify-center transition-colors"
                       >
                         <ChevronLeft size={15} />
                       </button>
@@ -275,7 +275,7 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
                         type="button"
                         onClick={() => stepLightbox(1)}
                         aria-label="Next"
-                        className="w-8 h-8 rounded-full border border-white/20 hover:border-[#FF3333] flex items-center justify-center"
+                        className="w-8 h-8 rounded-full border border-[#DDE6DA]/25 hover:border-[#FF2E8A] hover:text-[#FF2E8A] flex items-center justify-center transition-colors"
                       >
                         <ChevronRight size={15} />
                       </button>
@@ -285,14 +285,14 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
                     type="button"
                     onClick={() => setActiveItem(null)}
                     aria-label="Close modal"
-                    className="w-8 h-8 rounded-full bg-white text-black hover:bg-[#FF3333] hover:text-white flex items-center justify-center ml-2 transition-colors"
+                    className="w-8 h-8 rounded-full bg-[#DDE6DA] text-[#12302A] hover:bg-[#FF2E8A] hover:text-[#FFFFFF] flex items-center justify-center ml-2 transition-colors"
                   >
                     <X size={15} />
                   </button>
                 </div>
               </div>
 
-              <div className="relative w-full aspect-[16/9] max-h-[65vh] bg-black">
+              <div className="relative w-full aspect-[16/9] max-h-[65vh] bg-[#091A16]">
                 {activeItem.videoUrl ? (
                   <video
                     key={activeItem.videoUrl}
@@ -318,22 +318,22 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({ mode, columns = 3 }) =
                 )}
               </div>
 
-              <div className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10">
+              <div className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#DDE6DA]/15">
                 <div className="space-y-1 max-w-xl">
-                  <span className="font-engraved font-bold text-[10px] uppercase tracking-[0.2em] text-[#F8E5C1] block">
+                  <span className="font-engraved font-bold text-[10px] uppercase tracking-[0.2em] text-[#B8C9B3] block">
                     {activeItem.location} · {activeItem.year}
                   </span>
-                  <h3 className="font-editorial font-bold text-2xl text-white">
+                  <h3 className="font-editorial font-bold text-2xl text-[#FFFFFF]">
                     {activeItem.title}
                   </h3>
                   {activeItem.caption && (
-                    <p className="font-body-lato font-normal text-xs text-white/85 leading-relaxed">{activeItem.caption}</p>
+                    <p className="font-body-lato font-normal text-xs text-[#DDE6DA]/90 leading-relaxed">{activeItem.caption}</p>
                   )}
                 </div>
 
                 <Link
                   href={`/contact?inspiration=${encodeURIComponent(activeItem.title)}`}
-                  className="px-6 py-2.5 rounded-full bg-[#FF3333] text-[#FAFAFA] hover:bg-[#e62929] font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] inline-flex items-center gap-1.5 shrink-0"
+                  className="px-6 py-2.5 rounded-full bg-[#FF2E8A] text-[#FFFFFF] hover:bg-[#DDE6DA] hover:text-[#12302A] font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] inline-flex items-center gap-1.5 shrink-0 transition-colors"
                 >
                   <span>Enquire About This Vision</span>
                   <ArrowRight size={13} />

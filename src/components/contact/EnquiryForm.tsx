@@ -7,10 +7,10 @@ import { CheckCircle2, MessageCircle, ArrowRight } from "lucide-react";
 import { InstagramIcon } from "@/components/ui/InstagramIcon";
 
 const fieldClass =
-  "w-full px-4 py-2.5 rounded-[12px] bg-[#FFFFFF] border border-[#D4D4D4] font-body-lato font-normal text-[#000000] placeholder-[#666666] text-sm focus:outline-none focus:border-[#000000] transition-colors";
+  "w-full px-4 py-2.5 rounded-[12px] bg-[#FFFFFF] border border-[#BACAB6] font-body-lato font-normal text-[#12302A] placeholder-[#4A655D] text-sm focus:outline-none focus:border-[#FF2E8A] transition-colors";
 
 const labelClass =
-  "font-engraved font-bold text-[10px] uppercase tracking-[0.16em] text-[#000000] block";
+  "font-engraved font-bold text-[10px] uppercase tracking-[0.16em] text-[#12302A] block";
 
 export const EnquiryForm: React.FC = () => {
   const searchParams = useSearchParams();
@@ -54,19 +54,19 @@ export const EnquiryForm: React.FC = () => {
 
   if (isSubmitted) {
     return (
-      <div className="p-8 sm:p-12 rounded-[20px] bg-[#F2F2F2] text-center space-y-6">
-        <div className="w-12 h-12 mx-auto rounded-full bg-[#FF3333]/10 text-[#FF3333] flex items-center justify-center">
+      <div className="p-8 sm:p-12 rounded-[20px] bg-[#DDE6DA] border border-[#BACAB6] text-center space-y-6">
+        <div className="w-12 h-12 mx-auto rounded-full bg-[#FF2E8A]/12 text-[#FF2E8A] flex items-center justify-center">
           <CheckCircle2 className="w-6 h-6" />
         </div>
 
         <div className="space-y-1.5">
-          <span className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#FF3333] block">
+          <span className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#FF2E8A] block">
             Thank You — Request Sent
           </span>
-          <h3 className="font-editorial font-bold text-3xl text-[#000000]">
+          <h3 className="font-editorial font-bold text-3xl text-[#12302A]">
             We Received Your Details, {formData.fullName || "Dear Family"}
           </h3>
-          <p className="font-body-lato font-normal text-sm text-[#262626] max-w-md mx-auto leading-relaxed">
+          <p className="font-body-lato font-normal text-sm text-[#183932] max-w-md mx-auto leading-relaxed">
             Our Jaipur &amp; Udaipur wedding planners have received your message and will call or email you within 24 hours with venue ideas and costs.
           </p>
         </div>
@@ -76,7 +76,7 @@ export const EnquiryForm: React.FC = () => {
             href={`${siteConfig.contact.whatsapp}?text=${whatsappMessage}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#000000] text-[#FAFAFA] font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] hover:bg-[#FF3333] transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#12302A] text-[#DDE6DA] font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] hover:bg-[#FF2E8A] hover:text-[#FFFFFF] transition-colors"
           >
             <MessageCircle className="w-4 h-4" />
             <span>Continue on WhatsApp</span>
@@ -86,9 +86,9 @@ export const EnquiryForm: React.FC = () => {
             href={siteConfig.contact.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-[#E0E0E0] bg-white text-[#000000] text-xs hover:border-[#000000] transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-[#BACAB6] bg-[#FFFFFF] text-[#12302A] text-xs hover:border-[#12302A] transition-colors"
           >
-            <InstagramIcon className="w-4 h-4 text-[#FF3333]" />
+            <InstagramIcon className="w-4 h-4 text-[#FF2E8A]" />
             <span>Instagram</span>
           </a>
         </div>
@@ -99,28 +99,28 @@ export const EnquiryForm: React.FC = () => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="twf-gold-rim-light p-5 sm:p-8 rounded-[18px] bg-[#F2F2F2] border border-[#E5E5E5] space-y-5"
+      className="twf-gold-rim-light p-5 sm:p-8 rounded-[18px] bg-[#DDE6DA] border border-[#BACAB6] space-y-5"
     >
-      <div className="space-y-1 border-b border-black/10 pb-3.5">
-        <span className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#FF3333] block">
+      <div className="space-y-1 border-b border-[#12302A]/15 pb-3.5">
+        <span className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#FF2E8A] block">
           Free Wedding Consultation
         </span>
-        <h3 className="font-editorial font-bold text-2xl sm:text-3xl text-[#000000]">
+        <h3 className="font-editorial font-bold text-2xl sm:text-3xl text-[#12302A]">
           Tell Us About Your Wedding
         </h3>
-        <p className="font-body-lato font-normal text-xs sm:text-sm text-[#262626]">
+        <p className="font-body-lato font-normal text-xs sm:text-sm text-[#183932]">
           Share your preferred month, destination city, and approximate guest count to get free venue suggestions and a budget estimate.
         </p>
 
         {formData.venue && (
-          <div className="mt-3 p-3 rounded-[12px] bg-white border border-[#E0E0E0] flex items-center justify-between text-xs">
+          <div className="mt-3 p-3 rounded-[12px] bg-[#FFFFFF] border border-[#BACAB6] text-[#12302A] flex items-center justify-between text-xs">
             <span>
               Selected Venue: <strong>{formData.venue}</strong> ({formData.destination})
             </span>
             <button
               type="button"
               onClick={() => setFormData({ ...formData, venue: "" })}
-              className="text-[#FF3333] underline text-[11px]"
+              className="text-[#FF2E8A] underline text-[11px]"
             >
               Clear
             </button>
@@ -280,13 +280,13 @@ export const EnquiryForm: React.FC = () => {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full py-3 rounded-full bg-[#FF3333] hover:bg-[#e62929] text-[#FAFAFA] font-engraved font-bold text-[11.5px] uppercase tracking-[0.14em] transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-50"
+        className="w-full py-3 rounded-full bg-[#FF2E8A] hover:bg-[#12302A] text-[#FFFFFF] hover:text-[#DDE6DA] font-engraved font-bold text-[11.5px] uppercase tracking-[0.14em] transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-50"
       >
         <span>{isSubmitting ? "Sending Request..." : "Get Free Wedding Quote"}</span>
         <ArrowRight size={15} />
       </button>
 
-      <p className="font-body-lato font-semibold text-[11px] text-[#525252] text-center">
+      <p className="font-body-lato font-semibold text-[11px] text-[#4A655D] text-center">
         100% private &amp; answered personally by our senior Jaipur planning team.
       </p>
     </form>

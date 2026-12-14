@@ -216,8 +216,8 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
           transition={{ duration: 0.5 }}
           className="relative w-12 h-12 mx-auto flex items-center justify-center"
         >
-          <div className="absolute inset-0 rounded-full border border-dashed border-[#000000]/35 animate-[spin_18s_linear_infinite]" />
-          <Heart className="w-4 h-4 text-[#FF3333] fill-[#FF3333]" />
+          <div className="absolute inset-0 rounded-full border border-dashed border-[#DDE6DA]/40 animate-[spin_18s_linear_infinite]" />
+          <Heart className="w-4 h-4 text-[#FF2E8A] fill-[#FF2E8A]" />
         </motion.div>
 
         <motion.div
@@ -227,18 +227,18 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
           transition={{ duration: 0.5 }}
           className="space-y-1"
         >
-          <p className="font-script text-[24px] sm:text-[30px] leading-[34px] tracking-[0.5px] text-[#000000]">
+          <p className="font-script text-[24px] sm:text-[30px] leading-[34px] tracking-[0.5px] text-[#FFFFFF]">
             &ldquo;{quoteText}&rdquo;
           </p>
-          <p className="font-script text-[20px] sm:text-[24px] leading-[26px] tracking-[0.5px] text-[#FF3333]">
+          <p className="font-script text-[20px] sm:text-[24px] leading-[26px] tracking-[0.5px] text-[#FF2E8A]">
             - {cms.site.name}
           </p>
         </motion.div>
       </Container>
 
-      {/* ── Band 7: #F2F2F2 Rounded-20px Split Showcase with YouTube Player & Tabs ── */}
+      {/* ── Band 7: Soft Sage Rounded-20px Split Showcase with YouTube Player & Tabs ── */}
       <Container>
-        <div className="twf-gold-rim-light rounded-[20px] bg-[#F2F2F2] p-5 sm:p-8 lg:p-12">
+        <div className="twf-gold-rim-light rounded-[20px] bg-[#DDE6DA] border border-[#BFCDBE] p-5 sm:p-8 lg:p-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-6">
               <div className="relative aspect-video w-full rounded-[16px] overflow-hidden bg-[#000000] shadow-lg group/player">
@@ -287,7 +287,7 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
                         type="button"
                         onClick={togglePlay}
                         aria-label="Play showcase video"
-                        className="absolute inset-0 m-auto w-14 h-14 rounded-full bg-black/70 hover:bg-[#FF3333] text-white flex items-center justify-center transition-colors shadow-xl"
+                        className="absolute inset-0 m-auto w-14 h-14 rounded-full bg-black/70 hover:bg-[#FF2E8A] text-white flex items-center justify-center transition-colors shadow-xl"
                       >
                         <Play size={22} className="fill-current ml-0.5" />
                       </button>
@@ -296,7 +296,7 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
                     <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent pt-6 pb-3 px-3.5 space-y-2">
                       <div className="w-full h-[3px] rounded-full bg-white/25 overflow-hidden">
                         <div
-                          className="h-full bg-[#FF3333] transition-all duration-150"
+                          className="h-full bg-[#FF2E8A] transition-all duration-150"
                           style={{ width: `${progressPct}%` }}
                         />
                       </div>
@@ -307,7 +307,7 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
                             type="button"
                             onClick={togglePlay}
                             aria-label={isPlaying ? "Pause video" : "Play video"}
-                            className="p-1 hover:text-[#FF3333] transition-colors"
+                            className="p-1 hover:text-[#FF2E8A] transition-colors"
                           >
                             {isPlaying ? <Pause size={15} /> : <Play size={15} className="fill-current" />}
                           </button>
@@ -315,7 +315,7 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
                             type="button"
                             onClick={toggleMute}
                             aria-label={isMuted ? "Unmute video" : "Mute video"}
-                            className="p-1 hover:text-[#FF3333] transition-colors"
+                            className="p-1 hover:text-[#FF2E8A] transition-colors"
                           >
                             {isMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
                           </button>
@@ -325,9 +325,9 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
                           href={youtubeChannel}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-black/70 hover:bg-[#FF3333] text-white text-[11px] font-medium transition-colors"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-black/70 hover:bg-[#FF2E8A] text-white text-[11px] font-medium transition-colors"
                         >
-                          <svg className="w-3.5 h-3.5 fill-current text-[#FF3333] group-hover/player:text-white" viewBox="0 0 24 24" aria-hidden="true">
+                          <svg className="w-3.5 h-3.5 fill-current text-[#FF2E8A] group-hover/player:text-white" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
                           </svg>
                           <span>YouTube</span>
@@ -342,20 +342,20 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
 
             <div className="lg:col-span-6 flex flex-col justify-between space-y-5">
               <div className="space-y-2.5">
-                <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.22em] text-[#736755]">
+                <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.22em] text-[#1B423A]">
                   {activeFeature.eyebrow}
                 </p>
-                <h2 className="font-editorial font-bold text-2xl sm:text-[34px] leading-tight text-[#000000]">
+                <h2 className="font-editorial font-bold text-2xl sm:text-[34px] leading-tight text-[#12302A]">
                   {activeFeature.titleBlack}{" "}
-                  <span className="italic font-bold text-[#FF3333] block sm:inline">{activeFeature.titleRed}</span>
+                  <span className="italic font-bold text-[#FF2E8A] block sm:inline">{activeFeature.titleRed}</span>
                 </h2>
-                <p className="font-body-lato font-normal text-[13.5px] sm:text-[14.5px] leading-relaxed text-[#262626] max-w-lg">
+                <p className="font-body-lato font-normal text-[13.5px] sm:text-[14.5px] leading-relaxed text-[#183932] max-w-lg">
                   {activeFeature.desc}
                 </p>
                 <div className="pt-1 flex flex-wrap items-center gap-4">
                   <Link
                     href={activeFeature.href}
-                    className="inline-flex items-center gap-1.5 font-engraved font-bold text-[11px] uppercase tracking-[0.14em] text-[#000000] hover:text-[#FF3333] transition-colors"
+                    className="inline-flex items-center gap-1.5 font-engraved font-bold text-[11px] uppercase tracking-[0.14em] text-[#12302A] hover:text-[#FF2E8A] transition-colors"
                   >
                     <span>Explore {activeFeature.label}</span>
                     <ExternalLink size={12} />
@@ -364,7 +364,7 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
                     href={youtubeChannel}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-engraved font-bold text-[11px] uppercase tracking-[0.14em] text-[#6E6352] hover:text-[#FF3333] transition-colors"
+                    className="inline-flex items-center gap-1.5 font-engraved font-bold text-[11px] uppercase tracking-[0.14em] text-[#1B423A] hover:text-[#FF2E8A] transition-colors"
                   >
                     <span>Watch on YouTube</span>
                     <ExternalLink size={12} />
@@ -372,7 +372,7 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-black/10">
+              <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-[#12302A]/15">
                 {featureTabs.map((tab, i) => (
                   <button
                     key={tab.id}
@@ -380,8 +380,8 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
                     onClick={() => handleSelectTab(i)}
                     className={`px-3.5 py-1.5 rounded-full font-body-lato text-[12px] sm:text-[13px] font-bold tracking-[0.3px] transition-colors border ${
                       i === activeFeatureIdx
-                        ? "bg-[#000000] border-[#000000] text-[#FAFAFA]"
-                        : "bg-white/75 border-black/15 text-[#262626] hover:border-[#000000] hover:text-[#000000]"
+                        ? "bg-[#12302A] border-[#12302A] text-[#DDE6DA]"
+                        : "bg-white/75 border-[#12302A]/20 text-[#12302A] hover:border-[#FF2E8A] hover:text-[#FF2E8A]"
                     }`}
                   >
                     {tab.label}
@@ -398,16 +398,16 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
         <div ref={filmSectionRef} className="space-y-6">
           <SectionHeading eyebrow={eyebrow} title={title} className="mb-4 sm:mb-6" />
 
-          <div className="twf-gold-rim relative w-full rounded-[20px] bg-[#000000] py-4 sm:py-6 overflow-hidden shadow-xl">
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-14 bg-gradient-to-r from-black/95 to-transparent z-10" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-14 bg-gradient-to-l from-black/95 to-transparent z-10" />
+          <div className="twf-gold-rim relative w-full rounded-[20px] bg-[#0B1E1A] border border-[#DDE6DA]/15 py-4 sm:py-6 overflow-hidden shadow-xl">
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-14 bg-gradient-to-r from-[#0B1E1A]/95 to-transparent z-10" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-14 bg-gradient-to-l from-[#0B1E1A]/95 to-transparent z-10" />
             <motion.div style={{ x: stripX }} className="w-max will-change-transform px-4 sm:px-6">
-              {/* Continuous Top 35mm White Film Perforations */}
+              {/* Continuous Top 35mm Soft Sage Film Perforations */}
               <div className="flex items-center gap-5 sm:gap-6 pb-3 sm:pb-4 px-2">
                 {SPROCKETS.map((n) => (
                   <span
                     key={`top-${n}`}
-                    className="w-4 h-3 sm:w-5 sm:h-3.5 rounded-[3px] bg-[#FAFAFA] shrink-0"
+                    className="w-4 h-3 sm:w-5 sm:h-3.5 rounded-[3px] bg-[#DDE6DA] shrink-0"
                   />
                 ))}
               </div>
@@ -445,7 +445,7 @@ export function HorizontalGallery({ section }: { section?: PageSectionConfig }) 
                 {SPROCKETS.map((n) => (
                   <span
                     key={`bot-${n}`}
-                    className="w-4 h-3 sm:w-5 sm:h-3.5 rounded-[3px] bg-[#FAFAFA] shrink-0"
+                    className="w-4 h-3 sm:w-5 sm:h-3.5 rounded-[3px] bg-[#DDE6DA] shrink-0"
                   />
                 ))}
               </div>
