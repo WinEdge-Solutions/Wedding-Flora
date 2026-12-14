@@ -202,7 +202,7 @@ export const DEFAULT_CMS_DATA: SiteCmsData = {
             eyebrow: "Full-Service Indian Wedding Planning",
             title: "Everything Your Wedding Needs, Calmly Planned.",
             subtitle:
-              "From booking palaces in Udaipur and Jaipur to designing fresh floral mandaps, live Sangeet music, and 24/7 guest care—we handle every detail.",
+              "From booking palaces in Jaipur and Udaipur to designing fresh floral mandaps, live Sangeet music, and 24/7 guest care—we handle every detail.",
             primaryCtaLabel: "See All 7 Services",
             primaryCtaHref: "/services",
           },

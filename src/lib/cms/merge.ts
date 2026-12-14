@@ -214,6 +214,12 @@ export function mergeCmsData(partial: unknown): SiteCmsData {
   if (homeServices?.content?.primaryCtaLabel === "See All 8 Services") {
     homeServices.content.primaryCtaLabel = "See All 7 Services";
   }
+  if (homeServices?.content?.subtitle?.includes("palaces in Udaipur and Jaipur")) {
+    homeServices.content.subtitle = homeServices.content.subtitle.replace(
+      "palaces in Udaipur and Jaipur",
+      "palaces in Jaipur and Udaipur"
+    );
+  }
   if (homeServices && homeServices.itemLimit === 8) {
     homeServices.itemLimit = 7;
   }

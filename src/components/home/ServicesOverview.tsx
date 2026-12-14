@@ -56,7 +56,7 @@ export const ServicesOverview: React.FC<{ section?: PageSectionConfig }> = ({ se
               </h2>
               <p className="font-body-lato font-normal text-sm sm:text-[15px] text-[#DDE6DA] leading-relaxed max-w-md">
                 {c?.subtitle ||
-                  "From booking palaces in Udaipur and Jaipur to designing fresh floral mandaps, live Sangeet music, and 24/7 guest care—we handle every detail."}
+                  "From booking palaces in Jaipur and Udaipur to designing fresh floral mandaps, live Sangeet music, and 24/7 guest care—we handle every detail."}
               </p>
               <div className="pt-2">
                 <Link
