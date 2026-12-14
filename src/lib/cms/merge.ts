@@ -104,6 +104,11 @@ export function mergeCmsData(partial: unknown): SiteCmsData {
     )
   ) {
     merged.collections.sacredRituals = DEFAULT_CMS_DATA.collections.sacredRituals;
+  } else if (Array.isArray(merged.collections.sacredRituals)) {
+    merged.collections.sacredRituals = merged.collections.sacredRituals.map((r) => ({
+      ...r,
+      hindiTitle: undefined,
+    }));
   }
   if (
     Array.isArray(merged.collections.ritualFaqs) &&

@@ -13,7 +13,7 @@ export interface ProcessStep {
 export interface SacredRitual {
   id: string;
   title: string;
-  hindiTitle: string;
+  hindiTitle?: string;
   significance: string;
   description: string;
   decorVibe: string;
@@ -129,7 +129,6 @@ export const sacredRitualsList: SacredRitual[] = [
   {
     id: "ganesh-pujan",
     title: "Ganesh Pujan & Mandap Muhurat",
-    hindiTitle: "श्री गणेश पूजन एवं मंडप मुहूर्त",
     significance: "Welcoming good fortune and peaceful energy before celebrations begin.",
     description:
       "The serene morning prayer that opens an Indian wedding week. With fresh marigolds, brass lamps, and learned priests, families seek Lord Ganesha's blessings for joyful, obstacle-free days ahead.",
@@ -140,7 +139,6 @@ export const sacredRitualsList: SacredRitual[] = [
   {
     id: "mehendi",
     title: "Mehendi Ki Raat & Chooda",
-    hindiTitle: "मेहंदी की रात एवं चूड़ा रस्म",
     significance: "Music, folk songs, and intricate bridal henna filled with love and laughter.",
     description:
       "A relaxed afternoon filled with heirloom henna designs, colorful chooda bangles, dholak songs, and sunlit cocktails. Guests lounge comfortably on garden cushions while live craft counters keep everyone smiling.",
@@ -151,7 +149,6 @@ export const sacredRitualsList: SacredRitual[] = [
   {
     id: "haldi",
     title: "Haldi & Phoolon Ki Holi",
-    hindiTitle: "हल्दी एवं फूलों की होली",
     significance: "Sacred turmeric blessings followed by a joyful shower of fresh flower petals.",
     description:
       "Friends and elders gather in cheerful yellow attire to apply fragrant sandalwood-haldi paste to the bride and groom, followed by an unforgettable Phoolon Ki Holi bursting with rose and marigold petals.",
@@ -162,7 +159,6 @@ export const sacredRitualsList: SacredRitual[] = [
   {
     id: "sangeet",
     title: "Sangeet Night & Cocktail Gala",
-    hindiTitle: "शाही संगीत एवं कॉकटेल संध्या",
     significance: "Two families uniting on one illuminated stage through music and dance.",
     description:
       "A high-energy celebration with choreographed family performances, custom concert lighting, sparkler entrances, and live singers—turning the dance floor into the heart of the entire weekend.",
@@ -173,7 +169,6 @@ export const sacredRitualsList: SacredRitual[] = [
   {
     id: "shahi-baraat",
     title: "The Shahi Baraat & Welcome",
-    hindiTitle: "शाही बारात एवं भव्य स्वागत",
     significance: "The groom's celebratory arrival greeted warmly at the palace gates.",
     description:
       "Vintage cars, live brass bands, energetic dhol beats, and cheering cousins guide the groom's procession to the venue entrance, where the bride's parents welcome the family with garlands and traditional aarti.",
@@ -184,7 +179,6 @@ export const sacredRitualsList: SacredRitual[] = [
   {
     id: "jaimala-pheras",
     title: "Varmala & Sacred Vedic Pheras",
-    hindiTitle: "वैदिक फेरे एवं पावन वरमाला",
     significance: "Exchanging flower garlands and taking seven timeless vows around the sacred fire.",
     description:
       "Beneath a handcrafted floral mandap, the couple exchanges fragrant rose-and-jasmine varmalas before taking the seven sacred vows around Agni—honored quietly with crystal-clear mantras and unhurried grace.",
@@ -195,7 +189,6 @@ export const sacredRitualsList: SacredRitual[] = [
   {
     id: "vidaai",
     title: "Kanyadaan & Emotional Vidaai",
-    hindiTitle: "कन्यादान एवं भावुक विदाई",
     significance: "Heartfelt parental blessings as the bride begins her next chapter.",
     description:
       "An intimate, deeply moving farewell backed by soft flute or shehnai melodies, warm candlelight, and flower petals—handled gently by our team so every family embrace stays private and unrushed.",
@@ -206,7 +199,6 @@ export const sacredRitualsList: SacredRitual[] = [
   {
     id: "reception",
     title: "Grand Wedding Reception",
-    hindiTitle: "भव्य शाही रिसेप्शन",
     significance: "Celebrating the newlyweds with heartfelt toasts, dinner, and music.",
     description:
       "A refined celebration dinner under crystal chandeliers or palace fairy lights—featuring warm family speeches, multi-course festive menus, champagne toasts, and a lively after-dinner DJ lounge.",

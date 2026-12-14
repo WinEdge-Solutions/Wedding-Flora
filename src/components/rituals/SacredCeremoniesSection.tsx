@@ -1,11 +1,12 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, ChevronLeft, ChevronRight, Clock, Sparkles } from "lucide-react";
 import { useCms } from "@/components/cms/CmsProvider";
 import type { PageSectionConfig } from "@/lib/cms/types";
-import { ArrowRight } from "lucide-react";
 
 export const SacredCeremoniesSection: React.FC<{ section?: PageSectionConfig }> = ({
   section,
@@ -13,17 +14,25 @@ export const SacredCeremoniesSection: React.FC<{ section?: PageSectionConfig }> 
   const cms = useCms();
   const sacredRitualsList = cms.collections.sacredRituals;
   const c = section?.content;
-  const cols =
-    section?.columns ?? (section?.layout === "grid-2" ? 2 : section?.layout === "grid-3" ? 3 : 4);
-  const gridColsClass =
-    cols === 2
-      ? "grid-cols-1 md:grid-cols-2"
-      : cols === 3
-        ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
-        : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4";
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  if (sacredRitualsList.length === 0) return null;
+
+  const safeIndex = activeIndex < sacredRitualsList.length ? activeIndex : 0;
+  const activeRitual = sacredRitualsList[safeIndex];
+  const totalCount = sacredRitualsList.length;
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev === 0 ? totalCount - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev === totalCount - 1 ? 0 : prev + 1));
+  };
 
   return (
     <div className="space-y-8 sm:space-y-10">
+      {/* Section Header */}
       <div className="text-center max-w-2xl mx-auto space-y-2">
         <p className="font-engraved font-bold text-[10.5px] uppercase tracking-[0.22em] text-[#736755]">
           {c?.eyebrow || "Indian Wedding Ceremonies"}
@@ -37,74 +46,162 @@ export const SacredCeremoniesSection: React.FC<{ section?: PageSectionConfig }> 
         </p>
       </div>
 
-      <div className={`grid ${gridColsClass} gap-4 sm:gap-5`}>
-        {sacredRitualsList.map((ritual, idx) => (
-          <article
-            key={ritual.id}
-            className="twf-gold-rim-light group flex flex-col justify-between space-y-3 rounded-[16px] bg-[#FFFFFF] border border-[#E5E5E5] p-3.5 shadow-[0_4px_16px_rgba(0,0,0,0.03)]"
+      {/* Featured Interactive Ceremony Stage */}
+      <div className="twf-gold-rim-light rounded-[20px] bg-[#FFFFFF] border border-[#E5E5E5] p-4 sm:p-6 lg:p-8 shadow-[0_12px_34px_rgba(0,0,0,0.04)]">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeRitual.id}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center"
           >
-            <div className="space-y-2.5">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[12px] bg-[#F2F2F2]">
+            {/* Left Photo Frame */}
+            <div className="lg:col-span-6">
+              <div className="relative aspect-[4/3] w-full rounded-[16px] overflow-hidden bg-[#F2F2F2] group">
                 <Image
-                  src={ritual.image}
-                  alt={`${ritual.title} — Indian Wedding Ceremony Decor`}
+                  src={activeRitual.image}
+                  alt={`${activeRitual.title} — Indian Wedding Ceremony Decor`}
                   fill
                   unoptimized
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
-                  loading="lazy"
                 />
-                <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-black/80 backdrop-blur-md text-[9.5px] font-engraved font-bold uppercase tracking-[0.16em] text-[#F8E5C1]">
-                  0{idx + 1}
+                <div className="trailer-content-wrap absolute inset-0 pointer-events-none" />
+                <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#000000]/80 backdrop-blur-md text-[10px] font-engraved font-bold uppercase tracking-[0.18em] text-[#F8E5C1]">
+                  Ceremony 0{safeIndex + 1} / 0{totalCount}
+                </div>
+                <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-[#FFFFFF]">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#000000]/75 backdrop-blur-sm font-engraved font-bold text-[9.5px] uppercase tracking-[0.14em] text-[#F8E5C1]">
+                    <Clock size={11} className="text-[#FF3333]" />
+                    <span>{activeRitual.duration}</span>
+                  </span>
                 </div>
               </div>
+            </div>
 
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-engraved font-bold text-[9.5px] uppercase tracking-[0.18em] text-[#FF3333]">
-                    Ceremony 0{idx + 1}
-                  </span>
-                  <span className="font-script text-[17px] text-[#6E6352] font-bold">
-                    {ritual.hindiTitle}
-                  </span>
-                </div>
+            {/* Right Editorial Story & Details */}
+            <div className="lg:col-span-6 flex flex-col justify-between space-y-4">
+              <div className="space-y-3">
+                <span className="inline-block font-engraved font-bold text-[10.5px] uppercase tracking-[0.2em] text-[#FF3333]">
+                  Ceremony 0{safeIndex + 1}
+                </span>
 
-                <h3 className="font-editorial font-bold text-lg sm:text-[19px] text-[#000000] group-hover:text-[#FF3333] transition-colors leading-snug">
-                  {ritual.title}
+                <h3 className="font-editorial font-bold text-2xl sm:text-3xl lg:text-[34px] text-[#000000] leading-[1.12]">
+                  {activeRitual.title}
                 </h3>
 
-                <p className="font-editorial font-semibold italic text-[12px] text-[#6E6352] leading-snug">
-                  &ldquo;{ritual.significance}&rdquo;
+                <blockquote className="border-l-2 border-[#FF3333] pl-3.5 font-editorial font-semibold italic text-base sm:text-lg text-[#6E6352] leading-snug">
+                  &ldquo;{activeRitual.significance}&rdquo;
+                </blockquote>
+
+                <p className="font-body-lato font-normal text-sm sm:text-[15px] text-[#262626] leading-relaxed">
+                  {activeRitual.description}
                 </p>
 
-                <p className="font-body-lato font-normal text-[12px] text-[#262626] leading-snug">
-                  {ritual.description}
-                </p>
-
-                <div className="space-y-0.5 pt-2 border-t border-[#EAEAEA] text-[11px] font-body-lato text-[#262626]">
-                  <p>
-                    <span className="font-bold text-[#000000]">Decor: </span>
-                    {ritual.decorVibe}
-                  </p>
-                  <p>
-                    <span className="font-bold text-[#000000]">Timing: </span>
-                    {ritual.duration}
+                <div className="rounded-[14px] bg-[#FAF6F0] border border-[#EAE2D6] px-4 py-3 space-y-1">
+                  <span className="font-engraved font-bold text-[9.5px] uppercase tracking-[0.18em] text-[#6E6352] flex items-center gap-1.5">
+                    <Sparkles size={11} className="text-[#FF3333]" />
+                    <span>Decor &amp; Atmosphere</span>
+                  </span>
+                  <p className="font-body-lato font-normal text-xs sm:text-[13.5px] text-[#000000] leading-snug">
+                    {activeRitual.decorVibe}
                   </p>
                 </div>
               </div>
-            </div>
 
-            <div className="pt-1">
-              <Link
-                href={`/contact?package=custom-bespoke&ritual=${ritual.id}`}
-                className="font-engraved font-bold inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.15em] text-[#000000] hover:text-[#FF3333] transition-colors"
-              >
-                <span>Plan This Ceremony</span>
-                <ArrowRight size={12} />
-              </Link>
+              <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#EAEAEA]">
+                <Link
+                  href={`/contact?package=custom-bespoke&ritual=${activeRitual.id}`}
+                  className="wf-roll-btn inline-flex items-center justify-center rounded-full bg-[#000000] hover:bg-[#FF3333] text-[#FFFFFF] px-6 py-2.5 font-engraved font-bold text-[10.5px] uppercase tracking-[0.14em] transition-colors"
+                >
+                  <span className="wf-roll-inner">
+                    <span>
+                      Plan This Ceremony <ArrowRight size={13} />
+                    </span>
+                    <span>
+                      Plan This Ceremony <ArrowRight size={13} />
+                    </span>
+                  </span>
+                </Link>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handlePrev}
+                    aria-label="Previous ceremony"
+                    className="w-9 h-9 rounded-full border border-[#D4D4D4] hover:border-[#000000] hover:bg-[#000000] hover:text-[#FFFFFF] text-[#000000] flex items-center justify-center transition-colors"
+                  >
+                    <ChevronLeft size={16} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    aria-label="Next ceremony"
+                    className="w-9 h-9 rounded-full border border-[#D4D4D4] hover:border-[#000000] hover:bg-[#000000] hover:text-[#FFFFFF] text-[#000000] flex items-center justify-center transition-colors"
+                  >
+                    <ChevronRight size={16} />
+                  </button>
+                </div>
+              </div>
             </div>
-          </article>
-        ))}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* 8-Ceremony Visual Index Grid */}
+      <div
+        role="tablist"
+        aria-label="Select a wedding ceremony"
+        className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4"
+      >
+        {sacredRitualsList.map((ritual, idx) => {
+          const isActive = idx === safeIndex;
+          return (
+            <button
+              key={ritual.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => setActiveIndex(idx)}
+              className={`group relative aspect-[4/3] w-full rounded-[16px] overflow-hidden text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF3333] ${
+                isActive
+                  ? "ring-2 ring-[#FF3333] ring-offset-2 ring-offset-[#F2F2F2] -translate-y-0.5 shadow-lg"
+                  : "opacity-85 hover:opacity-100 hover:-translate-y-0.5 shadow-sm"
+              }`}
+            >
+              <Image
+                src={ritual.image}
+                alt={ritual.title}
+                fill
+                unoptimized
+                sizes="(max-width: 640px) 50vw, 25vw"
+                className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.06]"
+              />
+              <div className="trailer-content-wrap absolute inset-0 pointer-events-none" />
+
+              <span
+                className={`absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[9.5px] font-engraved font-bold uppercase tracking-[0.14em] transition-colors ${
+                  isActive
+                    ? "bg-[#FF3333] text-[#FFFFFF]"
+                    : "bg-[#000000]/75 text-[#F8E5C1]"
+                }`}
+              >
+                0{idx + 1}
+              </span>
+
+              <div className="absolute bottom-2.5 left-3 right-3 space-y-0.5">
+                <p className="font-editorial font-bold text-xs sm:text-sm text-[#FFFFFF] leading-snug line-clamp-2">
+                  {ritual.title}
+                </p>
+                <p className="font-engraved font-bold text-[9px] uppercase tracking-[0.12em] text-[#F8E5C1] truncate">
+                  {ritual.duration}
+                </p>
+              </div>
+            </button>
+          );
+        })}
       </div>
     </div>
   );
