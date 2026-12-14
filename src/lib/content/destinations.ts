@@ -50,7 +50,7 @@ export const rajasthanDestinations: DestinationCity[] = [
     ],
     "vibe": "Grand Palaces & Easy Guest Travel",
     "bestSeason": "October to March",
-    "imageUrl": "/images/service-royal-night.jpg",
+    "imageUrl": "/images/destinations/pinterest-jaipur.jpg",
     "hotels": [
       {
         "name": "The Leela Palace Jaipur",
@@ -563,7 +563,7 @@ export const rajasthanDestinations: DestinationCity[] = [
     ],
     "vibe": "Lakeside Romance & Palace Courtyards",
     "bestSeason": "September to March",
-    "imageUrl": "/images/hero/varmala-exchange.jpg",
+    "imageUrl": "/images/destinations/pinterest-udaipur.jpg",
     "hotels": [
       {
         "name": "ITC Mementos Udaipur",
@@ -871,7 +871,7 @@ export const rajasthanDestinations: DestinationCity[] = [
     ],
     "vibe": "Sandstone Forts & Royal Heritage",
     "bestSeason": "October to March",
-    "imageUrl": "/images/service-crystal-reception.jpg",
+    "imageUrl": "/images/destinations/pinterest-jodhpur.jpg",
     "hotels": [
       {
         "name": "Umaid Bhawan Palace, Jodhpur",
@@ -989,7 +989,7 @@ export const rajasthanDestinations: DestinationCity[] = [
     ],
     "vibe": "Private Palaces & Peaceful Hospitality",
     "bestSeason": "November to February",
-    "imageUrl": "/images/hero-bg.jpg",
+    "imageUrl": "/images/destinations/pinterest-bikaner.jpg",
     "hotels": [
       {
         "name": "The Laxmi Niwas Palace, Bikaner",
@@ -1040,7 +1040,7 @@ export const rajasthanDestinations: DestinationCity[] = [
     ],
     "vibe": "Spiritual Serenity & Desert Resorts",
     "bestSeason": "October to March",
-    "imageUrl": "/images/services/service-social-gatherings.webp",
+    "imageUrl": "/images/destinations/pinterest-pushkar.jpg",
     "hotels": [
       {
         "name": "The Westin Pushkar Resort & Spa",
@@ -1110,7 +1110,7 @@ export const rajasthanDestinations: DestinationCity[] = [
     ],
     "vibe": "Heritage Forts & Nature Resorts",
     "bestSeason": "October to April",
-    "imageUrl": "/images/services/service-luxury-offsites.webp",
+    "imageUrl": "/images/destinations/pinterest-ranthambore.jpg",
     "hotels": [
       {
         "name": "Six Senses Fort Barwara",
@@ -1213,7 +1213,7 @@ export const rajasthanDestinations: DestinationCity[] = [
     ],
     "vibe": "Golden Forts & Starry Desert Nights",
     "bestSeason": "November to March",
-    "imageUrl": "/images/services/service-destination-wedding-planning.webp",
+    "imageUrl": "/images/destinations/pinterest-jaisalmer.jpg",
     "hotels": [
       {
         "name": "Suryagarh Jaisalmer",
@@ -1296,7 +1296,7 @@ export const rajasthanDestinations: DestinationCity[] = [
     ],
     "vibe": "Historic Havelis & Intimate Gatherings",
     "bestSeason": "October to March",
-    "imageUrl": "/images/services/service-space-management.webp",
+    "imageUrl": "/images/destinations/pinterest-jhunjhunu.jpg",
     "hotels": [
       {
         "name": "Abheygarh, Khetri",

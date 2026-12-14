@@ -374,12 +374,9 @@ function CameraEjectionStage() {
           )}
         </AnimatePresence>
 
-        <div className="relative z-10 text-center space-y-1.5 max-w-xl">
+        <div className="relative z-10 text-center max-w-xl">
           <p className="font-engraved font-bold text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-[#F8E5C1]">
             Thousand Little Moments
-          </p>
-          <p className="font-editorial font-bold text-lg sm:text-2xl text-[#FFFFFF] leading-snug">
-            Scroll to Watch Each Celebration Memory Develop
           </p>
         </div>
 

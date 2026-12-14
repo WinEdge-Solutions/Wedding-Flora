@@ -335,6 +335,24 @@ export function mergeCmsData(partial: unknown): SiteCmsData {
     merged.collections.destinations = DEFAULT_CMS_DATA.collections.destinations;
   }
 
+  const legacyDestinationCityImages = new Set([
+    "/images/service-royal-night.jpg",
+    "/images/hero/varmala-exchange.jpg",
+    "/images/service-crystal-reception.jpg",
+    "/images/hero-bg.jpg",
+    "/images/services/service-social-gatherings.webp",
+    "/images/services/service-luxury-offsites.webp",
+    "/images/services/service-destination-wedding-planning.webp",
+    "/images/services/service-space-management.webp",
+  ]);
+  if (Array.isArray(merged.collections.destinations)) {
+    merged.collections.destinations = merged.collections.destinations.map((city) => {
+      if (!legacyDestinationCityImages.has(city.imageUrl)) return city;
+      const updated = DEFAULT_CMS_DATA.collections.destinations.find((d) => d.id === city.id);
+      return updated ? { ...city, imageUrl: updated.imageUrl } : city;
+    });
+  }
+
   return merged;
 }
 
