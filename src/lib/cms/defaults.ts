@@ -197,13 +197,13 @@ export const DEFAULT_CMS_DATA: SiteCmsData = {
           bgVariant: "ivory",
           layout: "split-left",
           columns: 4,
-          itemLimit: 8,
+          itemLimit: 7,
           content: {
             eyebrow: "Full-Service Indian Wedding Planning",
             title: "Everything Your Wedding Needs, Calmly Planned.",
             subtitle:
               "From booking palaces in Udaipur and Jaipur to designing fresh floral mandaps, live Sangeet music, and 24/7 guest care—we handle every detail.",
-            primaryCtaLabel: "See All 8 Services",
+            primaryCtaLabel: "See All 7 Services",
             primaryCtaHref: "/services",
           },
         },
@@ -438,7 +438,7 @@ export const DEFAULT_CMS_DATA: SiteCmsData = {
               "Talk with our Jaipur & Udaipur wedding planners about ideal palace dates, floral themes, and realistic budgets for your guest count.",
             primaryCtaLabel: "Book Free Consultation",
             primaryCtaHref: "/contact",
-            secondaryCtaLabel: "Explore Our 8 Services",
+            secondaryCtaLabel: "Explore Our 7 Services",
             secondaryCtaHref: "/services",
           },
         },
@@ -578,7 +578,7 @@ export const DEFAULT_CMS_DATA: SiteCmsData = {
             eyebrow: "End-to-End Indian Wedding Planning · Jaipur & Udaipur",
             title: "Thoughtful Weddings, Effortlessly Managed",
             subtitle:
-              "From booking royal palaces in Udaipur and designing floral mandaps to welcoming every guest at the airport, Wedding Flora manages all eight parts of your wedding under one calm roof.",
+              "From booking royal palaces in Udaipur and designing floral decor to welcoming every guest at the airport, Wedding Flora manages all seven parts of your wedding under one calm roof.",
             primaryCtaLabel: "Plan Your Wedding With Us",
             primaryCtaHref: "/contact",
             secondaryCtaLabel: "Explore Real Celebrations",

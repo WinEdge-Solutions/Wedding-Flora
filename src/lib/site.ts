@@ -57,49 +57,43 @@ export const siteConfig = {
       href: "/services",
       children: [
         {
-          label: "Wedding Planning & Site Visits",
+          label: "Wedding planning & site visits",
           href: "/services#planning-reccee-process",
           description:
             "Complete wedding budgets, venue visits, ceremony schedules, and calm on-site management.",
         },
         {
-          label: "Destination & Palace Venues",
-          href: "/services#destination-venue",
-          description:
-            "Handpicked palaces, heritage forts, and luxury 5-star wedding resorts across India.",
-        },
-        {
-          label: "Mandap Decor & Wedding Styling",
-          href: "/services#event-styling",
-          description:
-            "Custom 3D previews, fresh floral mandaps, fairy lights, and warm candlelit dining.",
-        },
-        {
-          label: "Guest Hospitality & Logistics",
+          label: "Guest hospitality & logistics",
           href: "/services#hospitality-logistics",
           description:
             "24/7 airport welcome teams, smooth hotel check-ins, room deliveries, and guest cars.",
         },
         {
-          label: "Sangeet Artists & Live Entertainment",
-          href: "/services#artist-entertainment",
-          description:
-            "Live singers, celebrity artists, Sufi bands, DJs, and traditional Rajasthani folk music.",
-        },
-        {
-          label: "Stage Lighting, Sound & SFX",
-          href: "/services#production-technical",
-          description:
-            "Clear sound systems, custom concert stages, ambient palace lights, and safe cold pyro.",
-        },
-        {
-          label: "Wedding Hampers & Guest Favors",
+          label: "Gifting & hampers",
           href: "/services#gifting-hampers",
           description:
             "Thoughtful room welcome baskets, handmade mithai boxes, and custom family return gifts.",
         },
         {
-          label: "Wedding Photography & BTS Reels",
+          label: "Venue decor & styling",
+          href: "/services#event-styling",
+          description:
+            "Custom 3D previews, fresh floral mandaps, fairy lights, and warm candlelit dining.",
+        },
+        {
+          label: "Artist & entertainment",
+          href: "/services#artist-entertainment",
+          description:
+            "Live singers, celebrity artists, Sufi bands, DJs, and traditional Rajasthani folk music.",
+        },
+        {
+          label: "Production & technical",
+          href: "/services#production-technical",
+          description:
+            "Clear sound systems, custom concert stages, ambient palace lights, and safe cold pyro.",
+        },
+        {
+          label: "Photography and BTS",
           href: "/services#photography-bts",
           description:
             "Natural candid wedding photos, 4K celebration films, and next-day Instagram reels.",

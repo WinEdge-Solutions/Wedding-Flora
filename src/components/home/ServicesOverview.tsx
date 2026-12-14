@@ -13,10 +13,11 @@ import { ArrowRight, Play } from "lucide-react";
 
 export const ServicesOverview: React.FC<{ section?: PageSectionConfig }> = ({ section }) => {
   const cms = useCms();
-  const limit = section?.itemLimit ?? 8;
+  const limit = section?.itemLimit ?? 7;
   const servicesList = cms.collections.services.slice(0, limit);
   const c = section?.content;
 
+  const isOddSeven = servicesList.length === 7;
   const gridColsClass =
     servicesList.length === 5
       ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
@@ -64,10 +65,10 @@ export const ServicesOverview: React.FC<{ section?: PageSectionConfig }> = ({ se
                 >
                   <span className="wf-roll-inner">
                     <span>
-                      {c?.primaryCtaLabel || "See All 8 Services"} <ArrowRight size={14} />
+                      {c?.primaryCtaLabel || "See All 7 Services"} <ArrowRight size={14} />
                     </span>
                     <span>
-                      {c?.primaryCtaLabel || "See All 8 Services"} <ArrowRight size={14} />
+                      {c?.primaryCtaLabel || "See All 7 Services"} <ArrowRight size={14} />
                     </span>
                   </span>
                 </Link>
@@ -137,10 +138,21 @@ export const ServicesOverview: React.FC<{ section?: PageSectionConfig }> = ({ se
           </div>
 
           {/* Balanced Artwork Cards Grid with Hover Play Reveal */}
-          <div className={`grid ${gridColsClass} gap-4 sm:gap-6 items-start`}>
+          <div
+            className={
+              isOddSeven
+                ? "flex flex-wrap justify-center gap-4 sm:gap-6 items-start"
+                : `grid ${gridColsClass} gap-4 sm:gap-6 items-start`
+            }
+          >
             {servicesList.map((service, idx) => (
               <motion.div
                 key={service.id}
+                className={
+                  isOddSeven
+                    ? "w-[calc(50%-0.5rem)] sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)]"
+                    : undefined
+                }
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}

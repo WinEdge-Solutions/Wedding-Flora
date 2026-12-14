@@ -76,7 +76,7 @@ export function mergeCmsData(partial: unknown): SiteCmsData {
     merged.site.logoFullUrl = "/images/logo-transparent.png";
   }
 
-  // Upgrade legacy service defaults to curated Pinterest imagery & plain-English copy
+  // Upgrade legacy service defaults & 8-service lists to the 7 core services order
   const legacyServiceImages = new Set([
     "/images/hero-royal-stage.jpg",
     "/images/destinations/hotels/rambagh-palace.webp",
@@ -87,9 +87,24 @@ export function mergeCmsData(partial: unknown): SiteCmsData {
     "/images/services/service-social-gatherings.webp",
     "/images/service-crystal-reception.jpg",
   ]);
+  const legacyServiceTitles = new Set([
+    "Wedding Planning & Site Visits",
+    "Destination & Palace Venues",
+    "Mandap Decor & Wedding Styling",
+    "Sangeet Artists & Live Entertainment",
+    "Stage Lighting, Sound & SFX",
+    "Wedding Hampers & Guest Favors",
+    "Wedding Photography & BTS Reels",
+  ]);
   if (
-    Array.isArray(merged.collections.services) &&
-    merged.collections.services.some((s) => legacyServiceImages.has(s.imageUrl))
+    !Array.isArray(merged.collections.services) ||
+    merged.collections.services.length === 8 ||
+    merged.collections.services.some(
+      (s) =>
+        legacyServiceImages.has(s.imageUrl) ||
+        s.id === "destination-venue" ||
+        legacyServiceTitles.has(s.title)
+    )
   ) {
     merged.collections.services = DEFAULT_CMS_DATA.collections.services;
     merged.collections.operationalPillars = DEFAULT_CMS_DATA.collections.operationalPillars;
@@ -97,8 +112,8 @@ export function mergeCmsData(partial: unknown): SiteCmsData {
 
   const servicesHero = merged.pages.services?.sections?.[0];
   if (
-    servicesHero?.content?.eyebrow ===
-    "Turnkey Palatial Production & Bespoke Curation"
+    servicesHero?.content?.eyebrow === "Turnkey Palatial Production & Bespoke Curation" ||
+    servicesHero?.content?.subtitle?.includes("all eight parts")
   ) {
     merged.pages.services = DEFAULT_CMS_DATA.pages.services;
   }
@@ -196,6 +211,12 @@ export function mergeCmsData(partial: unknown): SiteCmsData {
       (s) => s.id === "home-services"
     )!.content;
   }
+  if (homeServices?.content?.primaryCtaLabel === "See All 8 Services") {
+    homeServices.content.primaryCtaLabel = "See All 7 Services";
+  }
+  if (homeServices && homeServices.itemLimit === 8) {
+    homeServices.itemLimit = 7;
+  }
 
   const homeFeatured = merged.pages.home?.sections?.find((s) => s.id === "home-featured-work");
   const legacyFeaturedTitles = new Set(["Recent Wedding Celebrations", "Watch A Celebration"]);
@@ -260,6 +281,10 @@ export function mergeCmsData(partial: unknown): SiteCmsData {
     merged.pages.about?.sections?.[0]?.content?.title?.includes("Quietly Considered")
   ) {
     merged.pages.about = DEFAULT_CMS_DATA.pages.about;
+  }
+  const aboutCta = merged.pages.about?.sections?.find((s) => s.id === "about-cta");
+  if (aboutCta?.content?.secondaryCtaLabel === "Explore Our 8 Services") {
+    aboutCta.content.secondaryCtaLabel = "Explore Our 7 Services";
   }
   if (
     merged.pages.director?.sections?.[0]?.content?.eyebrow === "The Visionary Behind Wedding Flora" ||

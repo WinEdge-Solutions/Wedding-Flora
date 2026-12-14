@@ -49,49 +49,21 @@ export const operationalPillars: OperationalPillar[] = [
 export const servicesData: ServiceItem[] = [
   {
     id: "planning-reccee-process",
-    title: "Wedding Planning & Site Visits",
-    tagline: "Step-by-step planning so your family enjoys every ceremony stress-free",
+    title: "Wedding planning & site visits",
+    tagline: "Step-by-step planning, venue site visits, and smooth coordination",
     description:
-      "Great Indian weddings start with thoughtful planning. From visiting wedding venues across Rajasthan to building your wedding budget and ceremony schedule, we handle every detail behind the scenes.",
+      "Great Indian weddings start with thoughtful planning and venue shortlisting. From inspecting palaces and luxury resorts across Rajasthan to building your budget and ceremony run sheets, we handle every detail behind the scenes.",
     features: [
-      "Personal wedding directors looking after the couple and parents across every event",
-      "Full venue site visits (reccees) to check space layout, power backup, and guest comfort",
+      "Full venue site visits (reccees) to inspect spaces, rooms, power backup, and guest flow",
+      "Handpicked palace, fort, and 5-star resort shortlisting with clear hotel buyout terms",
       "Clear wedding timelines keeping haldi, mehendi, sangeet, and pheras running on time",
-      "Honest vendor budgets, contract checks, and backup weather plans before the big day",
+      "Transparent vendor budgets, contract reviews, and weather backup plans from day one",
     ],
     imageUrl: "/images/services/pinterest-planning.jpg",
   },
   {
-    id: "destination-venue",
-    title: "Destination & Palace Venues",
-    tagline: "Handpicked palaces, heritage resorts, and scenic wedding venues across India",
-    description:
-      "Finding the right palace or beachfront resort sets the tone for your entire wedding weekend. We shortlist the best properties in Udaipur, Jaipur, Jodhpur, and Goa and lock in full buyout deals for you.",
-    features: [
-      "Insider access to royal palaces, desert forts, and luxury resorts in Rajasthan and Goa",
-      "Group room blocks, exclusive property buyouts, and transparent hotel contract terms",
-      "Full handling of heritage venue permissions, local permits, and sound rules",
-      "Detailed floor-plan checks to match guest counts for each ceremony effortlessly",
-    ],
-    imageUrl: "/images/services/pinterest-destination.jpg",
-  },
-  {
-    id: "event-styling",
-    title: "Mandap Decor & Wedding Styling",
-    tagline: "Fresh floral mandaps, moodboards, and warm candlelit reception tables",
-    description:
-      "Every event deserves its own mood and personality. Our wedding designers create custom floral mandaps, cozy daytime haldi corners, and candlelit reception dinners using fresh seasonal blooms.",
-    features: [
-      "3D wedding design previews and custom color palettes shared well before the wedding",
-      "Fresh marigold, mogra, rose, and orchid mandaps built around your chosen setting",
-      "Warm fairy-light canopies, crystal chandeliers, and romantic brass diyas at dusk",
-      "Custom wedding stationery, table menus, linen palettes, and floral seating charts",
-    ],
-    imageUrl: "/images/services/pinterest-styling.jpg",
-  },
-  {
     id: "hospitality-logistics",
-    title: "Guest Hospitality & Logistics",
+    title: "Guest hospitality & logistics",
     tagline: "Warm Atithi Devo Bhava care from airport welcome to fond farewell",
     description:
       "Your guests travel far to celebrate with you—we make sure every single family member feels pampered. Our 24/7 hospitality desk coordinates airport pickups, hotel check-ins, room deliveries, and concierge requests.",
@@ -104,8 +76,36 @@ export const servicesData: ServiceItem[] = [
     imageUrl: "/images/services/pinterest-hospitality.jpg",
   },
   {
+    id: "gifting-hampers",
+    title: "Gifting & hampers",
+    tagline: "Thoughtful welcome baskets, artisanal mithai boxes, and keepsake gifts",
+    description:
+      "Welcome guests into their hotel rooms with curated hampers that feel personal and local. From handmade regional sweets and hangover kits to silver-plated keepsakes and personalized wedding notes, we pack and deliver every box.",
+    features: [
+      "Curated welcome hampers with fresh artisan mithai, dry fruits, tea, and recovery kits",
+      "Handcrafted return favors like brass keepsakes, scented mogra candles, and potlis",
+      "Themed daily room drops matched to your haldi, sangeet, and wedding colors",
+      "Custom monogram boxes, silk ribbons, and warm welcome cards from the family",
+    ],
+    imageUrl: "/images/services/pinterest-gifting.jpg",
+  },
+  {
+    id: "event-styling",
+    title: "Venue decor & styling",
+    tagline: "Fresh floral mandaps, moodboards, and warm candlelit reception tables",
+    description:
+      "Every event deserves its own mood and personality. Our wedding designers create custom floral mandaps, cozy daytime haldi corners, and candlelit reception dinners using fresh seasonal blooms.",
+    features: [
+      "3D wedding design previews and custom color palettes shared well before the wedding",
+      "Fresh marigold, mogra, rose, and orchid mandaps built around your chosen setting",
+      "Warm fairy-light canopies, crystal chandeliers, and romantic brass diyas at dusk",
+      "Custom wedding stationery, table menus, linen palettes, and floral seating charts",
+    ],
+    imageUrl: "/images/services/pinterest-styling.jpg",
+  },
+  {
     id: "artist-entertainment",
-    title: "Sangeet Artists & Live Entertainment",
+    title: "Artist & entertainment",
     tagline: "Live singers, Bollywood stars, folk musicians, and concert-ready DJs",
     description:
       "Music brings generations together on the dance floor. Whether you dream of an intimate Sufi evening beneath palace stars, traditional Rajasthani folk artists, or a high-energy Bollywood Sangeet, we book and manage every act.",
@@ -119,7 +119,7 @@ export const servicesData: ServiceItem[] = [
   },
   {
     id: "production-technical",
-    title: "Stage Lighting, Sound & SFX",
+    title: "Production & technical",
     tagline: "Crystal-clear sound, grand stage setups, cold pyro, and dramatic lighting",
     description:
       "Flawless sound and lighting turn beautiful spaces into unforgettable experiences. We manage waterproof German hangars, concert-grade audio engineering, architectural palace lighting, and sparkling cold pyro effects.",
@@ -132,22 +132,8 @@ export const servicesData: ServiceItem[] = [
     imageUrl: "/images/services/pinterest-production.jpg",
   },
   {
-    id: "gifting-hampers",
-    title: "Wedding Hampers & Guest Favors",
-    tagline: "Thoughtful welcome baskets, artisanal mithai boxes, and keepsake gifts",
-    description:
-      "Welcome guests into their hotel rooms with curated hampers that feel personal and local. From handmade regional sweets and hangover kits to silver-plated keepsakes and personalized wedding notes, we pack and deliver every box.",
-    features: [
-      "Curated welcome hampers with fresh artisan mithai, dry fruits, tea, and recovery kits",
-      "Handcrafted return favors like brass keepsakes, scented mogra candles, and potlis",
-      "Themed daily room drops matched to your haldi, sangeet, and wedding colors",
-      "Custom monogram boxes, silk ribbons, and warm welcome cards from the family",
-    ],
-    imageUrl: "/images/services/pinterest-gifting.jpg",
-  },
-  {
     id: "photography-bts",
-    title: "Wedding Photography & BTS Reels",
+    title: "Photography and BTS",
     tagline: "Natural candid photos, 4K wedding films, and next-day Instagram reels",
     description:
       "Hold onto the glances, laughter, and happy tears forever. We pair editorial fine-art wedding photographers and cinema filmmakers with dedicated behind-the-scenes (BTS) creators for instant shareable family reels.",

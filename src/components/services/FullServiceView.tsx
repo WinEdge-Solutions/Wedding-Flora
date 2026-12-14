@@ -111,12 +111,12 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
 
             <p className="font-body-lato font-normal text-sm sm:text-[15px] text-[#DDE6DA]/90 leading-relaxed max-w-2xl mx-auto">
               {c?.subtitle ||
-                "From booking royal palaces in Udaipur and designing floral mandaps to welcoming every guest at the airport, Wedding Flora manages all eight pillars of your wedding under one calm roof."}
+                "From booking royal palaces in Udaipur and designing floral decor to welcoming every guest at the airport, Wedding Flora manages all seven pillars of your wedding under one calm roof."}
             </p>
 
             <div className="pt-2 flex flex-wrap items-center justify-center gap-2 text-[10px] font-engraved font-bold uppercase tracking-[0.16em] text-[#DDE6DA]">
               <span className="px-3.5 py-1 rounded-full bg-[#0E2621] border border-[#DDE6DA]/20">
-                8 Complete Services
+                {servicesData.length} Complete Services
               </span>
               <span className="px-3.5 py-1 rounded-full bg-[#0E2621] border border-[#DDE6DA]/20">
                 Jaipur · Udaipur · Jodhpur · Goa
