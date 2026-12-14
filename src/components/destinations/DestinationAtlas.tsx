@@ -40,9 +40,20 @@ const EXTRA_GLOBAL_PINS = [
 
 type GlobeCamera = { rotLng: number; rotLat: number; scale: number };
 
-// Mirrors TWF #1.05/39.5/14.5 perspective (shows Europe/Africa/India globe in white void)
-const CAM_GLOBAL: GlobeCamera = { rotLng: -38, rotLat: -28, scale: 270 };
-const CAM_INDIA: GlobeCamera = { rotLng: -74, rotLat: -26, scale: 1250 };
+// Center Earth view squarely on India (Nagpur ~79°E, 22°N) with rich surrounding continents
+const CAM_GLOBAL: GlobeCamera = { rotLng: -79, rotLat: -22, scale: 268 };
+const CAM_INDIA: GlobeCamera = { rotLng: -74.5, rotLat: -26, scale: 1250 };
+
+const WORLD_LAND_COLORS = [
+  "#74C69D", // emerald sage
+  "#8CC29E", // soft jade
+  "#9BC9AA", // mint botanical
+  "#84B8D0", // coastal azure
+  "#B5CE8B", // warm olive leaf
+  "#C4A9B8", // muted mauve rose
+  "#D3B88C", // warm sandstone
+  "#68B0AB", // seafoam teal
+];
 
 type CountryProps = { name?: string };
 const worldTopology = worldAtlas as unknown as Topology<{
@@ -76,6 +87,7 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
   const [selectedId, setSelectedId] = useState<string>(destinations[1]?.id || destinations[0]?.id || "udaipur");
   const [camera, setCamera] = useState<GlobeCamera>(CAM_GLOBAL);
   const [drawerOpen, setDrawerOpen] = useState(true);
+  const [isDesktop, setIsDesktop] = useState(true);
   const [showPopup, setShowPopup] = useState(false);
   const [showZoomHint, setShowZoomHint] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
@@ -117,7 +129,12 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
   }, [camera]);
 
   useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
     return () => {
+      mq.removeEventListener("change", sync);
       if (animRef.current) cancelAnimationFrame(animRef.current);
       if (hintTimerRef.current) window.clearTimeout(hintTimerRef.current);
     };
@@ -179,24 +196,25 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
   };
 
   const { projection, spherePath, gratPath, indiaPaths, otherPaths } = useMemo(() => {
+    const centerX = isDesktop && drawerOpen ? VIEW_W * 0.37 : VIEW_W * 0.5;
     const proj = geoOrthographic()
       .rotate([camera.rotLng, camera.rotLat, 0])
       .scale(camera.scale)
       .clipAngle(90)
-      .translate([drawerOpen ? VIEW_W * 0.42 : VIEW_W * 0.5, VIEW_H * 0.52]);
+      .translate([centerX, VIEW_H * 0.52]);
 
     const gen = geoPath(proj);
     const sp = gen({ type: "Sphere" }) || "";
     const gr = gen(graticuleGeo) || "";
     const ind: string[] = [];
-    const oth: string[] = [];
+    const oth: { d: string; fill: string }[] = [];
 
-    for (const f of countriesGeo.features) {
+    countriesGeo.features.forEach((f, idx) => {
       const d = gen(f);
-      if (!d) continue;
+      if (!d) return;
       if (String(f.id) === "356") ind.push(d);
-      else oth.push(d);
-    }
+      else oth.push({ d, fill: WORLD_LAND_COLORS[idx % WORLD_LAND_COLORS.length] });
+    });
     return {
       projection: proj,
       spherePath: sp,
@@ -204,7 +222,7 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
       indiaPaths: ind,
       otherPaths: oth,
     };
-  }, [camera, drawerOpen]);
+  }, [camera, drawerOpen, isDesktop]);
 
   if (!selectedCity) return null;
 
@@ -302,24 +320,56 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
               aria-label="Interactive Wedding Destinations 3D Globe"
             >
               <defs>
-                <radialGradient id="wfGlobeGrad" cx="42%" cy="38%" r="58%">
-                  <stop offset="0%" stopColor="#FFFFFF" />
-                  <stop offset="68%" stopColor="#F5F5F5" />
-                  <stop offset="100%" stopColor="#E9E9E9" />
+                <radialGradient id="wfGlobeGrad" cx="40%" cy="35%" r="62%">
+                  <stop offset="0%" stopColor="#4BA3C7" />
+                  <stop offset="52%" stopColor="#1E6B8E" />
+                  <stop offset="86%" stopColor="#134660" />
+                  <stop offset="100%" stopColor="#0C2D40" />
                 </radialGradient>
+                <linearGradient id="wfIndiaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#FFE57F" />
+                  <stop offset="55%" stopColor="#FFC247" />
+                  <stop offset="100%" stopColor="#F59E2D" />
+                </linearGradient>
+                <filter id="wfIndiaGlow" x="-25%" y="-25%" width="150%" height="150%">
+                  <feDropShadow dx="0" dy="0" stdDeviation="4" floodColor="#FFD166" floodOpacity="0.85" />
+                </filter>
               </defs>
 
-              {/* Soft sphere sea */}
-              <path d={spherePath} fill="url(#wfGlobeGrad)" stroke="#E4E4E4" strokeWidth={1} />
-              <path d={gratPath} fill="none" stroke="#EBEBEB" strokeWidth={0.5} />
+              {/* Colorful oceanic globe & crisp lat/lon graticule */}
+              <path
+                d={spherePath}
+                fill="url(#wfGlobeGrad)"
+                stroke="#1B5A78"
+                strokeWidth={1.4}
+              />
+              <path
+                d={gratPath}
+                fill="none"
+                stroke="rgba(221, 230, 218, 0.2)"
+                strokeWidth={0.5}
+              />
 
-              {/* Countries — soft archival pale grey matching TWF Mapbox light fog */}
+              {/* Colorful world continents & highlighted golden India centerpiece */}
               <g>
-                {otherPaths.map((d, i) => (
-                  <path key={i} d={d} fill="#EAEAEA" stroke="#FAFAFA" strokeWidth={0.6} />
+                {otherPaths.map((country, i) => (
+                  <path
+                    key={i}
+                    d={country.d}
+                    fill={country.fill}
+                    stroke="#134660"
+                    strokeWidth={0.55}
+                  />
                 ))}
                 {indiaPaths.map((d, i) => (
-                  <path key={`in-${i}`} d={d} fill="#E0DFDC" stroke="#FFFFFF" strokeWidth={0.85} />
+                  <path
+                    key={`in-${i}`}
+                    d={d}
+                    fill="url(#wfIndiaGrad)"
+                    stroke="#FF2E8A"
+                    strokeWidth={1.35}
+                    filter="url(#wfIndiaGlow)"
+                  />
                 ))}
               </g>
 
@@ -364,8 +414,12 @@ export const DestinationAtlas: React.FC<{ section?: PageSectionConfig }> = ({ se
                         x={10}
                         y={3}
                         fill="#12302A"
+                        stroke="#FFF9EA"
+                        strokeWidth={2.6}
+                        strokeLinejoin="round"
+                        paintOrder="stroke"
                         fontSize={active ? 11 : 9}
-                        fontWeight={active ? 700 : 500}
+                        fontWeight={active ? 700 : 600}
                         letterSpacing="0.08em"
                         className="uppercase font-sans pointer-events-none"
                       >
