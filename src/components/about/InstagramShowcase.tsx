@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { InstagramIcon } from "@/components/ui/InstagramIcon";
 import { useCms } from "@/components/cms/CmsProvider";
+import { VIDEO_URLS } from "@/lib/content/videos";
 import {
   RotateCw,
   Lock,
@@ -211,7 +212,7 @@ export const InstagramShowcase: React.FC = () => {
                   id: "r1",
                   title: "Sangeet Night",
                   desc: "Umaid Bhawan Palace, Jodhpur. Sandstone ramparts & live Sufi ensembles.",
-                  video: "/videos/reel-1.mp4",
+                  video: VIDEO_URLS.reel1,
                   poster: "/images/reel-1-poster.jpg",
                   likes: "6,420",
                 },
@@ -219,7 +220,7 @@ export const InstagramShowcase: React.FC = () => {
                   id: "r2",
                   title: "Mandap Decor",
                   desc: "Floating Lotus Mandap with 40,000 fragrant Rajnigandhas on Lake Pichola.",
-                  video: "/videos/reel-2.mp4",
+                  video: VIDEO_URLS.reel2,
                   poster: "/images/reel-2-poster.jpg",
                   likes: "8,910",
                 },
@@ -227,7 +228,7 @@ export const InstagramShowcase: React.FC = () => {
                   id: "r3",
                   title: "Midnight Sangeet",
                   desc: "Concert-grade acoustics & starlit palace courtyards in Udaipur.",
-                  video: "/videos/reel-3.mp4",
+                  video: VIDEO_URLS.reel3,
                   poster: "/images/reel-3-poster.jpg",
                   likes: "5,830",
                 },

@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/site";
+import { VIDEO_URLS } from "@/lib/content/videos";
 import { servicesData, operationalPillars } from "@/lib/content/services";
 import { galleryData } from "@/lib/content/gallery";
 import { celebrationStories } from "@/lib/content/celebrations";
@@ -108,7 +109,7 @@ export const DEFAULT_CMS_DATA: SiteCmsData = {
             primaryCtaHref: "/services",
             secondaryCtaLabel: "Enquire",
             secondaryCtaHref: "/contact",
-            videoUrl: "/videos/hero-bg.mp4",
+            videoUrl: VIDEO_URLS.heroBg,
             imageUrl: "/images/hero-bg.jpg",
             showCrest: false,
             showDivider: false,
@@ -120,7 +121,7 @@ export const DEFAULT_CMS_DATA: SiteCmsData = {
                 subtitle: "Udaipur · Jaipur · Jodhpur · Goa",
                 caption:
                   "We plan stress-free palace weddings—handling hotel bookings, floral mandap decor, guest care, and every ceremony under one roof.",
-                videoUrl: "/videos/hero-bg.mp4",
+                videoUrl: VIDEO_URLS.heroBg,
                 imageUrl: "/images/hero-bg.jpg",
                 href: "/services",
               },
@@ -229,7 +230,7 @@ export const DEFAULT_CMS_DATA: SiteCmsData = {
                 titleRed: "UDAIPUR LAKE PALACES",
                 desc: "Enjoy romantic boat processions, lakeside floral mandaps, and peaceful courtyard dinners at top Udaipur hotels—with full room blocks and guest travel managed smoothly.",
                 image: "/images/destinations/hotels/the-leela-palace-udaipur.webp",
-                video: "/videos/reel-2.mp4",
+                video: VIDEO_URLS.reel2,
                 href: "/destinations/udaipur",
               },
               {
@@ -240,7 +241,7 @@ export const DEFAULT_CMS_DATA: SiteCmsData = {
                 titleRed: "JAIPUR FORTS & PALACES",
                 desc: "We organize lively Sangeet dance nights, fresh mogra mandaps, and seamless 500+ guest hospitality at Jaipur's finest heritage palaces and 5-star wedding resorts.",
                 image: "/images/hero-bg.jpg",
-                video: "/videos/hero-bg.mp4",
+                video: VIDEO_URLS.heroBg,
                 href: "/destinations/jaipur",
               },
               {
@@ -251,7 +252,7 @@ export const DEFAULT_CMS_DATA: SiteCmsData = {
                 titleRed: "UMAID BHAWAN & JODHPUR",
                 desc: "Plan unforgettable sunset dinners, live Rajasthani folk music, and grand Baraat processions with sweeping courtyard views of Mehrangarh Fort.",
                 image: "/images/destinations/hotels/umaid-bhawan-palace-jodhpur.webp",
-                video: "/videos/reel-1.mp4",
+                video: VIDEO_URLS.reel1,
                 href: "/destinations/jodhpur",
               },
               {
@@ -262,7 +263,7 @@ export const DEFAULT_CMS_DATA: SiteCmsData = {
                 titleRed: "FROM AIRPORT TO VIDAAI",
                 desc: "Every traveling relative gets airport tarmac pickups, fast hotel check-ins, room welcome baskets, and personal coordinators helping parents at every hour.",
                 image: "/images/services/pinterest-hospitality.jpg",
-                video: "/videos/reel-3.mp4",
+                video: VIDEO_URLS.reel3,
                 href: "/services",
               },
             ],

@@ -61,7 +61,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const cms = await getPublishedCmsData();
   const homePage = cms.pages.home;
   const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://wedding-flora-seven.vercel.app";
+    process.env.NEXT_PUBLIC_SITE_URL || "https://wedding-flora.web.app";
   const seoTitle =
     homePage.seoTitle ||
     `${cms.site.name} | Top Luxury Indian Wedding & Destination Planner`;
@@ -124,7 +124,7 @@ export default async function RootLayout({
   const cmsData = await getPublishedCmsData();
   const cssVars = buildThemeCssVars(cmsData.theme) as React.CSSProperties;
   const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://wedding-flora-seven.vercel.app";
+    process.env.NEXT_PUBLIC_SITE_URL || "https://wedding-flora.web.app";
 
   const structuredData = {
     "@context": "https://schema.org",

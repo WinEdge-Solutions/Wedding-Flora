@@ -6,11 +6,12 @@ import {
   useHomeNavbarRevealed,
 } from "@/components/layout/SiteChromeShell";
 import type { PageSectionConfig } from "@/lib/cms/types";
+import { VIDEO_URLS } from "@/lib/content/videos";
 
 const INTRO_REVEAL_SECONDS = 10;
 const INTRO_CROSSFADE_START = 12.1;
-const INTRO_VIDEO_SRC = "/videos/intro-experiment.mp4";
-const REEL_VIDEO_SRC = "/videos/reel-experiment.mp4";
+const INTRO_VIDEO_SRC = VIDEO_URLS.introExperiment;
+const REEL_VIDEO_SRC = VIDEO_URLS.reelExperiment;
 
 export const Hero: React.FC<{ section?: PageSectionConfig }> = () => {
   const introRef = useRef<HTMLVideoElement | null>(null);

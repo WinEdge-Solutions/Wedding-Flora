@@ -2,8 +2,10 @@ import type { MetadataRoute } from "next";
 import { rajasthanDestinations } from "@/lib/content/destinations";
 import { blogPosts } from "@/lib/content/blog";
 
+export const dynamic = "force-static";
+
 const BASE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://wedding-flora-seven.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://wedding-flora.web.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

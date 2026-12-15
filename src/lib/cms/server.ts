@@ -1,6 +1,6 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { unstable_noStore as noStore } from "next/cache";
+import { createClient } from "@supabase/supabase-js";
 import { DEFAULT_CMS_DATA } from "./defaults";
 import { mergeCmsData } from "./merge";
 import type { SiteCmsData } from "./types";
@@ -31,13 +31,25 @@ async function writeLocalDevFile(key: "published" | "draft", data: SiteCmsData):
   await fs.writeFile(LOCAL_CMS_PATH, JSON.stringify(next, null, 2), "utf-8");
 }
 
-export async function getPublishedCmsData(): Promise<SiteCmsData> {
-  noStore();
+function createStaticSupabaseReadClient() {
+  if (!isSupabaseConfigured()) return null;
+  return createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      auth: {
+        autoRefreshToken: false,
+        persistSession: false,
+      },
+    }
+  );
+}
 
+export async function getPublishedCmsData(): Promise<SiteCmsData> {
   if (isSupabaseConfigured()) {
     try {
       const supabase =
-        createSupabaseAdminClient() ?? (await createSupabaseServerClient());
+        createSupabaseAdminClient() ?? createStaticSupabaseReadClient();
       if (supabase) {
         const { data, error } = await supabase
           .from("site_cms_config")
@@ -68,8 +80,6 @@ export async function getAdminCmsState(): Promise<{
   draft: SiteCmsData | null;
   storageMode: "supabase" | "local-dev" | "unconfigured";
 }> {
-  noStore();
-
   if (isSupabaseConfigured()) {
     const supabase = await createSupabaseServerClient();
     let published = DEFAULT_CMS_DATA;

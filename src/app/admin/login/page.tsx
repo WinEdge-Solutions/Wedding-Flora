@@ -1,18 +1,8 @@
-import React from "react";
-import { isSupabaseConfigured } from "@/lib/supabase/config";
-import { AdminLoginClient } from "@/components/admin/AdminLoginClient";
+import AdminStaticNoticePage from "../page";
 
 export const metadata = {
-  title: "Admin Studio Sign In | Wedding Flora",
+  title: "Admin Sign In Unavailable on Static Hosting | Wedding Flora",
   robots: { index: false, follow: false },
 };
 
-export default function AdminLoginPage() {
-  return (
-    <AdminLoginClient
-      supabaseConfigured={isSupabaseConfigured()}
-      isDevelopment={process.env.NODE_ENV === "development"}
-    />
-  );
-}
-
+export default AdminStaticNoticePage;

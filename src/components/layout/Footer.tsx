@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useCms } from "@/components/cms/CmsProvider";
+import { VIDEO_URLS } from "@/lib/content/videos";
 import { Container } from "@/components/layout/Container";
 import { ArrowRight, Mail, Phone, MapPin, MessageCircle, Globe } from "lucide-react";
 
@@ -63,7 +64,7 @@ export const Footer: React.FC = () => {
               poster="/images/hero-bg.jpg"
               className="absolute inset-0 w-full h-full object-cover opacity-55 pointer-events-none"
             >
-              <source src="/videos/hero-bg.mp4" type="video/mp4" />
+              <source src={VIDEO_URLS.heroBg} type="video/mp4" />
             </video>
           )}
           <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/45 to-black/90 pointer-events-none" />

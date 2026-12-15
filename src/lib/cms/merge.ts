@@ -1,4 +1,5 @@
 import { DEFAULT_CMS_DATA } from "./defaults";
+import { resolveVideoUrl } from "@/lib/content/videos";
 import type { PageKey, SiteCmsData } from "./types";
 
 function isPlainObject(val: unknown): val is Record<string, unknown> {
@@ -401,6 +402,31 @@ export function mergeCmsData(partial: unknown): SiteCmsData {
       const updated = DEFAULT_CMS_DATA.collections.destinations.find((d) => d.id === city.id);
       return updated ? { ...city, imageUrl: updated.imageUrl } : city;
     });
+  }
+
+  // Resolve any local /videos/*.mp4 paths persisted in CMS snapshots to Cloudinary CDN URLs
+  if (homeHero?.content) {
+    if (homeHero.content.videoUrl) {
+      homeHero.content.videoUrl = resolveVideoUrl(homeHero.content.videoUrl);
+    }
+    if (Array.isArray(homeHero.content.heroSlides)) {
+      homeHero.content.heroSlides = homeHero.content.heroSlides.map((slide) => ({
+        ...slide,
+        videoUrl: resolveVideoUrl(slide.videoUrl),
+      }));
+    }
+  }
+  if (homeFilmstrip?.content && Array.isArray(homeFilmstrip.content.showcaseTabs)) {
+    homeFilmstrip.content.showcaseTabs = homeFilmstrip.content.showcaseTabs.map((tab) => ({
+      ...tab,
+      video: resolveVideoUrl(tab.video),
+    }));
+  }
+  if (Array.isArray(merged.collections.gallery)) {
+    merged.collections.gallery = merged.collections.gallery.map((item) => ({
+      ...item,
+      videoUrl: item.videoUrl ? resolveVideoUrl(item.videoUrl) : item.videoUrl,
+    }));
   }
 
   return merged;

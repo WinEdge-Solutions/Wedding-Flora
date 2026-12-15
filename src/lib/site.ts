@@ -22,7 +22,7 @@ export const siteConfig = {
   tagline: "Best Destination & Palace Wedding Planner in Jaipur, Udaipur & Rajasthan",
   description:
     "Wedding Flora is a leading Indian wedding planner based in Jaipur & Udaipur. We handle destination palace venues, fresh floral mandap decor, guest hospitality, Sangeet entertainment, and stress-free coordination across Rajasthan and India.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://wedding-flora-seven.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://wedding-flora.web.app",
   contact: {
     email: "enquiries@weddingflora.com", // TODO: replace with real client email
     phone: "+91 63671 25514",

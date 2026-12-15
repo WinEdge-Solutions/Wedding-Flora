@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 
+export const dynamic = "force-static";
+
 const BASE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://wedding-flora-seven.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://wedding-flora.web.app";
 
 export default function robots(): MetadataRoute.Robots {
   return {

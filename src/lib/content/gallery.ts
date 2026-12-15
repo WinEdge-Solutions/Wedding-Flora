@@ -1,3 +1,5 @@
+import { VIDEO_URLS } from "./videos";
+
 export interface GalleryItem {
   id: string;
   title: string;
@@ -19,7 +21,7 @@ export const galleryData: GalleryItem[] = [
     location: "Rambagh Palace & Fairmont, Jaipur",
     year: "2025",
     imageUrl: "/images/hero-bg.jpg",
-    videoUrl: "/videos/hero-bg.mp4",
+    videoUrl: VIDEO_URLS.heroBg,
     aspect: "landscape",
     alt: "Jaipur luxury wedding palace decor and evening reception at Rambagh Palace",
     caption: "Highlight film featuring royal bridal entrances, fresh floral mandaps, and joyful Sangeet fireworks.",
@@ -31,7 +33,7 @@ export const galleryData: GalleryItem[] = [
     location: "Umaid Bhawan Palace, Jodhpur",
     year: "2025",
     imageUrl: "/images/reel-1-poster.jpg",
-    videoUrl: "/videos/reel-1.mp4",
+    videoUrl: VIDEO_URLS.reel1,
     aspect: "portrait",
     alt: "Jodhpur Sangeet stage lighting and live Sufi wedding celebration at Umaid Bhawan Palace",
     caption: "Custom concert stage lighting with chandeliers and live Sufi music performance.",
@@ -43,7 +45,7 @@ export const galleryData: GalleryItem[] = [
     location: "The Oberoi Udaivilas, Udaipur",
     year: "2025",
     imageUrl: "/images/reel-2-poster.jpg",
-    videoUrl: "/videos/reel-2.mp4",
+    videoUrl: VIDEO_URLS.reel2,
     aspect: "portrait",
     alt: "Udaipur lakefront wedding mandap with white floral garlands at The Oberoi Udaivilas",
     caption: "Floating lotus mandap decorated with fresh white tuberose garlands over calm palace waters.",
@@ -55,7 +57,7 @@ export const galleryData: GalleryItem[] = [
     location: "Jagmandir Island Palace, Lake Pichola",
     year: "2024",
     imageUrl: "/images/reel-3-poster.jpg",
-    videoUrl: "/videos/reel-3.mp4",
+    videoUrl: VIDEO_URLS.reel3,
     aspect: "portrait",
     alt: "Lakefront wedding dance floor and Sangeet party at Jagmandir Island Palace Udaipur",
     caption: "Outdoor glass dance floor under fairy lights beside Lake Pichola in Udaipur.",
