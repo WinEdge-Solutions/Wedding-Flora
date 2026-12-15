@@ -158,16 +158,16 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
       {/* ── Main Two-Column Atelier Content ── */}
       <div className="py-7 sm:py-10">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 xl:gap-10 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 xl:gap-9 items-start">
             {/* Sticky Left Index Sidebar */}
-            <aside className="twf-gold-rim hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-28 self-start space-y-4 rounded-[18px] bg-[#0B1E1A] text-[#DDE6DA] p-5 border border-[#DDE6DA]/15">
-              <div className="space-y-2.5">
-                <h2 className="font-engraved text-[10.5px] font-bold tracking-[0.2em] uppercase text-[#DDE6DA] pb-2.5 border-b border-[#DDE6DA]/15 flex items-center gap-2">
-                  <Sparkles size={12} className="text-[#FF2E8A]" />
+            <aside className="twf-gold-rim hidden lg:flex lg:flex-col lg:justify-between lg:col-span-4 sticky top-[106px] self-start min-h-[calc(100vh-7.75rem)] max-h-[calc(100vh-7.5rem)] overflow-y-auto no-scrollbar gap-6 rounded-[18px] bg-[#0B1E1A] text-[#DDE6DA] p-5 xl:p-6 border border-[#DDE6DA]/15">
+              <div className="space-y-3.5">
+                <h2 className="font-engraved text-xs font-bold tracking-[0.2em] uppercase text-[#DDE6DA] pb-3 border-b border-[#DDE6DA]/15 flex items-center gap-2">
+                  <Sparkles size={14} className="text-[#FF2E8A] shrink-0" />
                   <span>Wedding Services Menu</span>
                 </h2>
 
-                <ul className="space-y-0.5 font-body-lato text-xs">
+                <ul className="space-y-1.5 font-body-lato text-[14.5px] xl:text-[15.5px]">
                   {servicesData.map((s, idx) => {
                     const isActive = activeServiceId === s.id;
                     return (
@@ -175,20 +175,20 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                         <button
                           type="button"
                           onClick={() => scrollToService(s.id)}
-                          className={`w-full text-left py-2 px-2.5 rounded-lg transition-colors flex items-baseline gap-2 ${
+                          className={`w-full text-left py-2.5 px-3 rounded-xl transition-colors flex items-baseline gap-2.5 leading-snug ${
                             isActive
                               ? "bg-[#DDE6DA] text-[#12302A] font-bold"
-                              : "text-[#DDE6DA]/80 font-normal hover:text-[#FFFFFF] hover:bg-[#DDE6DA]/10"
+                              : "text-[#DDE6DA]/85 font-normal hover:text-[#FFFFFF] hover:bg-[#DDE6DA]/10"
                           }`}
                         >
                           <span
-                            className={`text-[10px] font-engraved font-bold ${
+                            className={`text-xs font-engraved font-bold shrink-0 ${
                               isActive ? "text-[#FF2E8A]" : "text-[#B8C9B3]"
                             }`}
                           >
                             0{idx + 1}
                           </span>
-                          <span className="truncate">{s.title}</span>
+                          <span>{s.title}</span>
                         </button>
                       </li>
                     );
@@ -196,26 +196,26 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                 </ul>
               </div>
 
-              <div className="pt-3 border-t border-[#DDE6DA]/15 space-y-2.5">
-                <p className="font-engraved font-bold text-[10px] uppercase tracking-[0.2em] text-[#DDE6DA]">
+              <div className="pt-4 border-t border-[#DDE6DA]/15 space-y-3">
+                <p className="font-engraved font-bold text-[11px] uppercase tracking-[0.2em] text-[#DDE6DA]">
                   Speak With Our Planners
                 </p>
-                <p className="font-body-lato text-xs text-[#B8C9B3] leading-snug">
+                <p className="font-body-lato text-[13px] text-[#B8C9B3] leading-relaxed">
                   Share your dates and guest count for a tailored planning proposal.
                 </p>
-                <div className="space-y-1.5 pt-0.5">
+                <div className="space-y-2 pt-0.5">
                   <a
                     href={cms.site.contact.whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-2 px-4 rounded-full bg-[#FF2E8A] text-[#FFFFFF] hover:bg-[#DDE6DA] hover:text-[#12302A] transition-colors flex items-center justify-center gap-2 text-[10.5px] font-engraved font-bold uppercase tracking-[0.14em]"
+                    className="w-full py-2.5 px-4 rounded-full bg-[#FF2E8A] text-[#FFFFFF] hover:bg-[#DDE6DA] hover:text-[#12302A] transition-colors flex items-center justify-center gap-2 text-[11px] font-engraved font-bold uppercase tracking-[0.14em]"
                   >
-                    <MessageCircle className="w-3.5 h-3.5" />
+                    <MessageCircle className="w-4 h-4" />
                     <span>WhatsApp Concierge</span>
                   </a>
                   <a
                     href={`tel:${cms.site.contact.phone.replace(/[^0-9+]/g, "")}`}
-                    className="w-full py-1.5 px-4 rounded-full border border-[#DDE6DA]/30 text-[#DDE6DA] hover:bg-[#DDE6DA] hover:text-[#12302A] transition-colors flex items-center justify-center gap-2 text-[11px] font-body-lato font-bold"
+                    className="w-full py-2 px-4 rounded-full border border-[#DDE6DA]/30 text-[#DDE6DA] hover:bg-[#DDE6DA] hover:text-[#12302A] transition-colors flex items-center justify-center gap-2 text-xs font-body-lato font-bold"
                   >
                     <PhoneCall className="w-3.5 h-3.5 text-[#FF2E8A]" />
                     <span>{cms.site.contact.phone}</span>
@@ -225,7 +225,7 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
             </aside>
 
             {/* Right Editorial Showcase & Services */}
-            <main className="lg:col-span-8 xl:col-span-9 space-y-9 sm:space-y-11">
+            <main className="lg:col-span-8 space-y-9 sm:space-y-11">
               {/* Compact Visual Moodboard Carousel */}
               <section aria-label="Curated Wedding Inspiration Highlights" className="space-y-3">
                 <div className="flex flex-wrap items-end justify-between gap-3">
