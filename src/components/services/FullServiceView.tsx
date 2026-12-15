@@ -61,31 +61,43 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
   );
   const [currentSlide, setCurrentSlide] = useState(0);
   const swiperRef = useRef<SwiperInstance | null>(null);
-  const observerRef = useRef<IntersectionObserver | null>(null);
 
   useEffect(() => {
-    observerRef.current = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveServiceId(entry.target.id);
-        });
-      },
-      { rootMargin: "-20% 0px -60% 0px", threshold: 0.1 }
-    );
+    let rafId: number | null = null;
+    const syncActiveOnScroll = () => {
+      rafId = null;
+      const anchorY = 180;
+      let currentId = servicesData[0]?.id || "";
+      for (const s of servicesData) {
+        const el = document.getElementById(s.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= anchorY) {
+          currentId = s.id;
+        } else {
+          break;
+        }
+      }
+      if (currentId) setActiveServiceId(currentId);
+    };
 
-    servicesData.forEach((s) => {
-      const el = document.getElementById(s.id);
-      if (el && observerRef.current) observerRef.current.observe(el);
-    });
+    const onScroll = () => {
+      if (rafId === null) rafId = window.requestAnimationFrame(syncActiveOnScroll);
+    };
 
-    return () => observerRef.current?.disconnect();
+    syncActiveOnScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
   }, [servicesData]);
 
   const scrollToService = (id: string) => {
     setActiveServiceId(id);
     const element = document.getElementById(id);
     if (element) {
-      const offsetPosition = element.getBoundingClientRect().top + window.pageYOffset - 124;
+      const offsetPosition = element.getBoundingClientRect().top + window.pageYOffset - 136;
       window.scrollTo({ top: offsetPosition, behavior: "smooth" });
     }
   };
@@ -160,14 +172,14 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 xl:gap-9 items-start">
             {/* Sticky Left Index Sidebar */}
-            <aside className="twf-gold-rim hidden lg:flex lg:flex-col lg:justify-between lg:col-span-4 sticky top-[106px] self-start min-h-[calc(100vh-7.75rem)] max-h-[calc(100vh-7.5rem)] overflow-y-auto no-scrollbar gap-6 rounded-[18px] bg-[#0B1E1A] text-[#DDE6DA] p-5 xl:p-6 border border-[#DDE6DA]/15">
-              <div className="space-y-3.5">
-                <h2 className="font-engraved text-xs font-bold tracking-[0.2em] uppercase text-[#DDE6DA] pb-3 border-b border-[#DDE6DA]/15 flex items-center gap-2">
-                  <Sparkles size={14} className="text-[#FF2E8A] shrink-0" />
+            <aside className="twf-gold-rim hidden lg:flex lg:flex-col lg:col-span-4 sticky top-[128px] self-start max-h-[calc(100vh-9rem)] overflow-y-auto no-scrollbar gap-4 rounded-[18px] bg-[#0B1E1A] text-[#DDE6DA] p-4 xl:p-5 border border-[#DDE6DA]/15">
+              <div className="space-y-2.5">
+                <h2 className="font-engraved text-[11px] xl:text-xs font-bold tracking-[0.14em] xl:tracking-[0.18em] uppercase text-[#DDE6DA] pb-2.5 border-b border-[#DDE6DA]/15 flex items-center gap-2 whitespace-nowrap">
+                  <Sparkles size={13} className="text-[#FF2E8A] shrink-0" />
                   <span>Wedding Services Menu</span>
                 </h2>
 
-                <ul className="space-y-1.5 font-body-lato text-[14.5px] xl:text-[15.5px]">
+                <ul className="space-y-1 font-body-lato text-[14px] xl:text-[15.5px]">
                   {servicesData.map((s, idx) => {
                     const isActive = activeServiceId === s.id;
                     return (
@@ -175,7 +187,7 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                         <button
                           type="button"
                           onClick={() => scrollToService(s.id)}
-                          className={`w-full text-left py-2.5 px-3 rounded-xl transition-colors flex items-baseline gap-2.5 leading-snug ${
+                          className={`w-full text-left py-2 px-3 rounded-xl transition-colors flex items-baseline gap-2.5 leading-snug ${
                             isActive
                               ? "bg-[#DDE6DA] text-[#12302A] font-bold"
                               : "text-[#DDE6DA]/85 font-normal hover:text-[#FFFFFF] hover:bg-[#DDE6DA]/10"
@@ -196,26 +208,26 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                 </ul>
               </div>
 
-              <div className="pt-4 border-t border-[#DDE6DA]/15 space-y-3">
-                <p className="font-engraved font-bold text-[11px] uppercase tracking-[0.2em] text-[#DDE6DA]">
+              <div className="pt-3.5 border-t border-[#DDE6DA]/15 space-y-2">
+                <p className="font-engraved font-bold text-[10.5px] xl:text-[11px] uppercase tracking-[0.15em] xl:tracking-[0.18em] text-[#DDE6DA] whitespace-nowrap">
                   Speak With Our Planners
                 </p>
-                <p className="font-body-lato text-[13px] text-[#B8C9B3] leading-relaxed">
+                <p className="font-body-lato text-xs text-[#B8C9B3] leading-snug">
                   Share your dates and guest count for a tailored planning proposal.
                 </p>
-                <div className="space-y-2 pt-0.5">
+                <div className="space-y-1.5 pt-0.5">
                   <a
                     href={cms.site.contact.whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-2.5 px-4 rounded-full bg-[#FF2E8A] text-[#FFFFFF] hover:bg-[#DDE6DA] hover:text-[#12302A] transition-colors flex items-center justify-center gap-2 text-[11px] font-engraved font-bold uppercase tracking-[0.14em]"
+                    className="w-full py-2 px-4 rounded-full bg-[#FF2E8A] text-[#FFFFFF] hover:bg-[#DDE6DA] hover:text-[#12302A] transition-colors flex items-center justify-center gap-2 text-[11px] font-engraved font-bold uppercase tracking-[0.14em]"
                   >
-                    <MessageCircle className="w-4 h-4" />
+                    <MessageCircle className="w-3.5 h-3.5" />
                     <span>WhatsApp Concierge</span>
                   </a>
                   <a
                     href={`tel:${cms.site.contact.phone.replace(/[^0-9+]/g, "")}`}
-                    className="w-full py-2 px-4 rounded-full border border-[#DDE6DA]/30 text-[#DDE6DA] hover:bg-[#DDE6DA] hover:text-[#12302A] transition-colors flex items-center justify-center gap-2 text-xs font-body-lato font-bold"
+                    className="w-full py-1.5 px-4 rounded-full border border-[#DDE6DA]/30 text-[#DDE6DA] hover:bg-[#DDE6DA] hover:text-[#12302A] transition-colors flex items-center justify-center gap-2 text-xs font-body-lato font-bold"
                   >
                     <PhoneCall className="w-3.5 h-3.5 text-[#FF2E8A]" />
                     <span>{cms.site.contact.phone}</span>
@@ -310,7 +322,7 @@ export function FullServiceView({ section }: { section?: PageSectionConfig }) {
                     <article
                       key={service.id}
                       id={service.id}
-                      className="twf-gold-rim-light rounded-[18px] bg-[#DDE6DA] border border-[#BACAB6] p-4 sm:p-5 lg:p-6 scroll-mt-28 shadow-[0_8px_24px_rgba(0,0,0,0.2)]"
+                      className="twf-gold-rim-light rounded-[18px] bg-[#DDE6DA] border border-[#BACAB6] p-4 sm:p-5 lg:p-6 scroll-mt-36 shadow-[0_8px_24px_rgba(0,0,0,0.2)]"
                     >
                       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
                         {/* Compact Framed Pinterest Photo */}
