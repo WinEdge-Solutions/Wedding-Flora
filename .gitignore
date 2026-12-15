@@ -56,4 +56,5 @@ VERSION
 adapters/
 model_capabilities.yaml
 skills-lock.json
-scripts/
+scripts/*
+!/scripts/fix-static-rsc-paths.mjs
